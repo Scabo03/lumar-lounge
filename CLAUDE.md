@@ -4016,3 +4016,75 @@ tanto** agganciava; con quello nuovo (`voiceOverFocusClaim(onChangeOf: dealFocus
 - **Registrazione LASCIATA ACCESA**: questa correzione va confermata dai dati **insieme** al ritmo D-108
   ancora in sospeso. **685 test verdi** (test di stabilità dell'ancora + token; pin D-109 aggiornato). iOS
   compila. **Build su TestFlight** (numero nel resoconto).
+
+### D-111 — Il repo è pubblico: la root è un insieme chiuso e nulla di riservato passa il commit
+Nella root c'era un file chiamato `-` (57 byte) con **due UDID di dispositivi**: l'uscita di un
+comando finita nel posto sbagliato, poi **tracciata** dal commit `4f4413f` (19 luglio) insieme al
+lavoro vero, quasi certamente da un `git add` generale. È rimasta nel repo pubblico per cinque
+mesi perché **niente guardava cosa veniva aggiunto**.
+- **La causa non è il file, è l'assenza di un controllo.** Togliere il file risolve l'istanza;
+  ciò che impedisce il ripetersi è un controllo che gira **prima** del commit. Aggiunto
+  `scripts/check-repo-hygiene.sh`, eseguito come **hook di pre-commit** (`.githooks/pre-commit`,
+  blocca il commit) e come **primo passo del livello rapido dei test** (copre il clone in cui
+  l'hook non è installato). L'hook si attiva una volta per clone con
+  `git config core.hooksPath .githooks`.
+- **Tre controlli, di cui il primo è strutturale.** *(1)* **La root è un insieme chiuso**: ogni
+  voce di primo livello è elencata nello script, e una voce nuova fa fallire il controllo finché
+  non la si aggiunge **di proposito**. Un file che compare nella root per errore non può più
+  entrare come effetto collaterale. *(2)* Percorsi mai ammessi: tracce (`*.jsonl`,
+  `diagnostics-traces/`), chiavi e profili, prodotti di build, file `.env`. *(3)* Contenuti mai
+  ammessi: UDID, identificativi di 40 cifre esadecimali, UUID (CoreDevice, simulatori, emittente
+  App Store Connect), chiavi private.
+- **Lo script non stampa mai il valore trovato**, solo file e riga: una guardia che riversa un
+  identificativo in un log lo sta pubblicando una seconda volta. E `--self-test` prova che ogni
+  rilevatore rilevi e che ciò che nel repo è legittimo non lo faccia scattare — un controllo che
+  nessuno verifica smette di controllare senza che nessuno se ne accorga.
+- **Trovato strada facendo:** `fastlane/.env.example` conteneva i valori **veri**
+  dell'identificativo della chiave App Store Connect e dell'emittente. Non sono la chiave, ma in
+  un modello non hanno motivo di esserci: sostituiti con segnaposto.
+- **Ciò che NON è stato fatto, e perché.** I due UDID e i due identificativi restano nella
+  **storia** di git. Toglierli significa riscriverla e forzare il push: operazione distruttiva,
+  che cambia gli identificativi di 24 commit, e che spetta all'utente decidere. È segnalata, non
+  eseguita.
+- **Conseguenza per i commit a hash pieno:** il controllo sui 40 caratteri esadecimali scatta
+  anche su un hash di commit scritto per intero. Nei documenti si usa la **forma breve**.
+- **Le tracce diagnostiche restano fuori dal repo** (`diagnostics-traces/` è ignorata e vietata
+  dallo script): nel repo entra solo la loro **analisi**.
+Dettagli in [`docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md`](docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md).
+
+### D-112 — Rimessa in strada degli strumenti (Xcode 27.2, Ruby 4.0.10, fastlane 2.242.0) e linea di base
+Il progetto era fermo dal 13 agosto; nel frattempo macOS è passato alla 27 e Xcode alla serie 27.
+Prima di cambiare qualunque cosa si è aggiornato tutto ciò che il progetto usa per compilare,
+provare e pubblicare, e si è registrata la **linea di base**.
+- **Regola seguita:** ultima versione **stabile**, mai beta né candidate, e un aggiornamento che
+  rischia più di quanto dà **non si fa e si scrive perché**. Aggiornati: Command Line Tools
+  (27.0 → 27.2), Ruby (4.0.5 → 4.0.10), Bundler (4.0.11 → 4.1.2), fastlane (2.236.1 → 2.242.0),
+  Homebrew (6 → 7). **Non** aggiornati: macOS (27.2.1 richiede il riavvio, che interrompe la
+  sessione — resta da fare a mano), Xcode 27.3 (è una Release Candidate), e le 45 formule
+  Homebrew che questo progetto non usa (toccarle rischierebbe altri progetti senza dare nulla
+  a questo).
+- **Ruby: un aggiornamento di patch può cambiare la piattaforma.** La bottiglia nuova è
+  compilata per macOS 27, quindi Ruby passa da `arm64-darwin25` a `arm64-darwin27` e cerca le
+  estensioni native in una cartella diversa: le gem con codice nativo risultano «non costruite»
+  per **tutti** i progetti che condividono quel Ruby. Rimedio: `gem pristine
+  --only-missing-extensions` subito dopo.
+- **Con Xcode 27 l'app Simulator non esiste più** (sostituita da Device Hub) e
+  `SimulatorKit.framework` ha cambiato posto. Nel progetto i simulatori si guidano **solo** con
+  `xcrun simctl` e con le destinazioni di `xcodebuild`, mai con un'app chiamata per nome.
+  Corollario accertato: `xcodebuild test` **spegne** il simulatore a fine corsa, quindi il
+  contenitore dell'app si legge **dal disco**, non con un comando che vuole il dispositivo acceso.
+- **I runtime iOS 18 non si scaricano più da riga di comando.** `xcodebuild -downloadPlatform`
+  di Xcode 27.2 risponde «not available» per ogni 17.x e 18.x, benché l'indice di Apple li
+  elenchi: le loro voci non dichiarano l'architettura, e lo strumento ne pretende una. **La via
+  che funziona è il pannello Impostazioni → Componenti di Xcode**, guidato in questa sessione
+  con l'automazione dell'interfaccia. Documentato perché a ogni cambio di macchina si ripresenta.
+- **Linea di base (codice identico a D-110):** compila senza errori; **685 test unitari verdi in
+  216,5 s**, **15 test d'interfaccia verdi in 155,5 s** su iOS 27.0. Il dato che orienta la fase
+  successiva: **43 test sopra il secondo fanno il 91% del tempo**, e sono quasi tutti calibrazioni
+  statistiche dei bot — nessuno riguarda l'esperienza VoiceOver. **Nessuna rottura nel codice**
+  dovuta agli strumenti nuovi; le due incontrate sono d'ambiente (estensioni native, runtime).
+- **Dodici punti sono già annunciati dal compilatore come errori di Swift 6** (proprietà statiche
+  del MainActor lette da contesti non isolati, mutazioni di variabili catturate): è il primo
+  assaggio della migrazione, non il conteggio.
+Numeri, tabelle e procedura dei runtime in
+[`docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md`](docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md).

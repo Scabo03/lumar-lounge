@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pre-commit guard (D-111): this repository is public. Refuse a commit that would
+# publish a key, a device identifier, a raw diagnostic trace, or a stray file in
+# the repo root. Install once per clone:  git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-repo-hygiene.sh" --staged

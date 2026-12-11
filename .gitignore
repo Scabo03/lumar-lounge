@@ -39,3 +39,9 @@ vendor/bundle/
 !.env.example
 audio_incoming/
 diagnostics-traces/
+
+# Raw diagnostic traces and test result bundles — the repo is public (D-111):
+# only the ANALYSIS of a trace is committed, never the trace itself.
+*.jsonl
+*.xcresult
+.claude/settings.local.json
