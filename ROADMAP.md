@@ -39,6 +39,11 @@ sessione, `scripts/test-full.sh` prima di un rilascio.
 Correzioni fatte ad agosto e mai ascoltate, perché la build di allora è scaduta su
 TestFlight prima della prova. Sono la ragione per cui la registrazione è ancora accesa.
 
+**Dall'11 dicembre 2026 su TestFlight c'è una build nuova, la 1797004637**, con entrambi i
+flag accesi: è quella da ascoltare. Contiene il codice di agosto più le sole modifiche di
+D-114 (area di tocco di «Lascia il tavolo», identificativi). Scade dopo novanta giorni,
+intorno all'11 marzo 2027.
+
 - **Ritmo del canale parlato (D-108 e le sue tre aggiunte).** Verificare che non ci siano
   più righe tagliate a zero secondi, ripetizioni ossessive, mani distribuite sopra l'esito
   della precedente. Dalla traccia: `q.speak.end` con durate sane, `q.retry` che recupera.
