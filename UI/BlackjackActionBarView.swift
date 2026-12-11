@@ -148,8 +148,13 @@ struct BlackjackBetBoxView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16)
             .stroke(TablePalette.accent.opacity(0.5), lineWidth: 1))
-        .accessibilityIdentifier("betbox")
+        // The container is made an element FIRST and named SECOND, like every other
+        // box. In the opposite order the identifier is not given to the container: it
+        // is pushed down onto every child, replacing theirs — all six controls were
+        // reported as "betbox" and none could be addressed by its own name (found by
+        // the end-to-end bench, D-114). Nothing a player sees or hears changes.
         .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("betbox")
     }
 
     private func stepButton(_ title: String,

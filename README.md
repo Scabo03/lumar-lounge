@@ -340,11 +340,12 @@ lumar-lounge/
 ├── UI/                        # viste SwiftUI e pipeline vocale (usa GameWorld, GameEngine, Audio)
 ├── Resources/                 # localizzazione it / en e file audio
 ├── App/                       # shell dell'app: @main, Info.plist, Assets.xcassets
-├── Tests/                     # test unitari dei quattro moduli (swift test)
-├── LumarLoungeUITests/        # test d'interfaccia (xcodebuild test)
+├── Tests/                     # test unitari dei quattro moduli e del giudice della traccia
+├── Tools/                     # `trace-check`: giudica le tracce diagnostiche (gira sul Mac)
+├── LumarLoungeUITests/        # test d'interfaccia; in `Bench/` il banco end-to-end
 ├── LumarLounge.xcodeproj/     # progetto Xcode (target app `LumarLounge`)
 ├── fastlane/                  # firma e pubblicazione su TestFlight
-├── scripts/                   # guardia del repo, indice delle decisioni, tracce diagnostiche
+├── scripts/                   # test (rapido, esteso, banco), guardia del repo, indice delle decisioni
 ├── docs/                      # decisioni, convenzioni, rapporti, cataloghi audio, storia
 └── .claude/rules/             # regole per modulo per le sessioni di Claude Code
 ```
@@ -444,6 +445,21 @@ xcrun simctl boot    <simulatore>
 xcrun simctl install <simulatore> build/dd/Build/Products/Debug-iphonesimulator/LumarLounge.app
 xcrun simctl launch  <simulatore> com.scabo.lumarlounge
 ```
+
+## Test
+
+Due livelli (D-114):
+
+```bash
+scripts/test-fast.sh        # a ogni sessione e prima di un commit: una ventina di secondi
+scripts/test-full.sh        # prima di un rilascio: tutto, banco end-to-end compreso
+scripts/bench.sh --ios 27   # solo il banco: i sette giochi giocati con VoiceOver acceso
+swift run trace-check <cartella>   # giudica una traccia diagnostica, anche del telefono
+```
+
+Il banco gioca sessioni vere nell'app vera su simulatori suoi («Lumar Bench · …»), e ne fa
+giudicare la traccia. Che cosa prova e che cosa no, con i tempi misurati, è in
+[`docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md`](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md).
 
 ## Icona app
 

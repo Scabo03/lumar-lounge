@@ -157,7 +157,9 @@ final class BotTests: XCTestCase {
 
     // MARK: - Tilt (emotional reactivity)
 
-    func testTiltLoosensAReactivePersonality() {
+    func testTiltLoosensAReactivePersonality() throws {
+
+        try extendedTier("statistical: thousands of simulated bot decisions")
         // Same marginal made hand; with a hot tilt a highly reactive bot should
         // continue more often than when calm. Count across seeds. The bet is kept
         // BELOW the 60%-pot pressure signal (D-048) and the spot is POST-flop, so
@@ -193,7 +195,9 @@ final class BotTests: XCTestCase {
         XCTAssertLessThan(stubborn, shy, "a stubborn bot demands less extra equity than a shy one")
     }
 
-    func testBigBetPressureMakesShyBotsFoldMoreThanStubbornOnes() {
+    func testBigBetPressureMakesShyBotsFoldMoreThanStubbornOnes() throws {
+
+        try extendedTier("statistical: thousands of simulated bot decisions")
         // Marginal equity (ace-high) POST-flop facing a pot-sized bet (100%>60%).
         let hole = Hand(card(.ace, .spades), card(.three, .diamonds))
         let board = [card(.king, .clubs), card(.nine, .hearts), card(.four, .diamonds)]

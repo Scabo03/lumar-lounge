@@ -1,0 +1,485 @@
+// Rules.swift
+// =====================================================================
+// The invariants of the spoken channel, the consumer loop and the focus
+// landing, stated as checks over a diagnostic trace (D-114).
+//
+// Until now these could only be judged by the player's ear on the phone. Each
+// rule below turns one of those judgements into something a machine can decide
+// from the record of what actually happened — with real timestamps, not with an
+// assumption about what the code would do.
+//
+// The rules are PURE functions of a trace. They know nothing about how the
+// trace was produced, so the same rules judge a simulator run, a phone run, and
+// a trace recorded while the player was simply playing.
+
+import Foundation
+
+public enum Severity: String, Sendable, Comparable {
+    case info, warning, failure
+    private var rank: Int { self == .info ? 0 : (self == .warning ? 1 : 2) }
+    public static func < (a: Severity, b: Severity) -> Bool { a.rank < b.rank }
+}
+
+public struct Finding: Sendable, Equatable {
+    public let severity: Severity
+    /// Stable rule identifier (see `Rule`).
+    public let rule: String
+    public let message: String
+    /// Trace time the finding refers to, when it has one.
+    public let t: Double?
+
+    public init(_ severity: Severity, _ rule: Rule, _ message: String, t: Double? = nil) {
+        self.severity = severity; self.rule = rule.rawValue; self.message = message; self.t = t
+    }
+}
+
+/// The rule identifiers. The raw value is what reports and tests cite.
+public enum Rule: String, Sendable, CaseIterable {
+    /// A HIGH line — the player's own cards, turn or result — was enqueued and
+    /// never actually spoken (D-085, D-108).
+    case highLineDelivered = "high-line-delivered"
+    /// A line VoiceOver dropped "died at zero seconds": it was reported finished
+    /// without being spoken (D-108).
+    case lineDiedUnspoken = "line-died-unspoken"
+    /// A re-posted line was posted again and did arrive (D-108).
+    case retryRecovers = "retry-recovers"
+    /// Nothing HIGH is ever dropped or flushed, by any stage (D-085, D-106).
+    case highNeverDropped = "high-never-dropped"
+    /// The game never stops on its own: outside the player's own thinking time
+    /// there is no long silence in the record (D-106).
+    case gameAdvances = "game-advances"
+    /// A box the APP opens (the blackjack wager) opens on a quiet channel, so its
+    /// focus landing cannot cut the line that explains the round (D-096, D-098).
+    case modalOpensOnQuietChannel = "modal-opens-on-quiet-channel"
+    /// At blackjack every deal re-lands VoiceOver focus (D-110).
+    case focusFollowsDeal = "focus-follows-deal"
+    /// Two presses inside a finger bounce never both act (D-106).
+    case noDoubleAction = "no-double-action"
+    /// In an ordinary session no legitimate press is refused (D-106).
+    case noSwallowedPress = "no-swallowed-press"
+    /// A `.screenChanged` posted by the app never lands on top of a HIGH line that
+    /// is still being spoken (D-096).
+    case focusNeverCutsHighLine = "focus-never-cuts-high-line"
+    /// While someone is listening the next event is not presented over narration
+    /// still owed for the previous one (D-108).
+    case eventsWaitForTheEar = "events-wait-for-the-ear"
+    /// The trace is a real run and not an empty one that passes by saying nothing.
+    case runIsNotVacuous = "run-is-not-vacuous"
+}
+
+/// What a run is expected to contain. A rule that needs a threshold takes it
+/// from here, so a test can state its expectations and the defaults stay honest
+/// for a trace nobody labelled.
+public struct Expectations: Sendable, Equatable {
+    /// Longest silence tolerated while the app — not the player — holds the
+    /// initiative. Above a Machiavelli bot's longest deliberation plus its line.
+    public var stallLimit: Double = 30
+    /// Seconds of speech the channel may still owe when an app-opened box appears.
+    public var quietTolerance: Double = 0.30
+    /// Seconds within which a deal must be followed by a focus re-landing.
+    public var focusLandingWindow: Double = 0.6
+    /// The finger-bounce window of the input belt (`InputReadiness.defaultSettle`).
+    public var bounceWindow: Double = 0.35
+    /// Seconds of speech still outstanding tolerated when the next event is presented.
+    public var presentOverSpeechTolerance: Double = 1.0
+    /// Share of presented events allowed to land over outstanding speech before it
+    /// counts as the game not waiting for the ear at all.
+    public var presentOverSpeechShare: Double = 0.20
+    /// A line still unresolved this long after being enqueued is stuck.
+    public var deliveryDeadline: Double = 30
+    /// Minimum accepted player actions for the run to count as a real session.
+    public var minAcceptedActions: Int = 0
+    /// Minimum HIGH lines that must have been spoken.
+    public var minHighLinesSpoken: Int = 0
+    /// Minimum lines of ANY priority that must have been spoken.
+    public var minLinesSpoken: Int = 0
+    /// Minimum lines the app must have handed to the queue: the channel was used.
+    public var minLinesEnqueued: Int = 0
+    /// The run presses twice on purpose, so refusals are expected, not a defect.
+    public var expectsRefusals: Bool = false
+    /// The run plays blackjack, so `focusFollowsDeal` applies.
+    public var checksDealFocus: Bool = false
+
+    public init() {}
+
+    /// The expectations a bench label implies.
+    public static func from(_ label: BenchLabel?) -> Expectations {
+        var e = Expectations()
+        guard let label else { return e }
+        e.checksDealFocus = label.game == "blackjack"
+        switch label.scenario {
+        case "session":
+            e.minAcceptedActions = 2
+            e.minLinesEnqueued = 1
+            // A threshold may only rest on what the app PROMISES. It promises that a
+            // HIGH line arrives (it is re-posted until it does, D-108); it promises
+            // nothing for the lower priorities, which VoiceOver may drop and the app
+            // lets go. The Machiavelli table narrates at MEDIUM only — nothing there
+            // is marked as the player's own — so a whole session can lose every line
+            // and still be the app working as designed. That loss is REPORTED (see
+            // `line-died-unspoken`), not turned into a verdict that would flip from
+            // run to run. Every other table must get a HIGH line through.
+            let narratesAtMediumOnly = label.game == "machiavelli"
+            e.minLinesSpoken = narratesAtMediumOnly ? 0 : 1
+            e.minHighLinesSpoken = narratesAtMediumOnly ? 0 : 1
+        case "doublePress":
+            e.expectsRefusals = true
+            e.minAcceptedActions = 1
+        default:
+            break
+        }
+        // Roulette has one committing action per spin and no card of the player's
+        // own to announce; its result line is the HIGH line.
+        return e
+    }
+}
+
+public struct Verdict: Sendable {
+    public let label: String
+    public let findings: [Finding]
+    public let metrics: Metrics
+
+    public var failures: [Finding] { findings.filter { $0.severity == .failure } }
+    public var warnings: [Finding] { findings.filter { $0.severity == .warning } }
+    public var passed: Bool { failures.isEmpty }
+}
+
+public enum TraceRules {
+
+    /// The `ui.suspend` kinds during which the PLAYER holds the initiative: the app
+    /// is waiting for a decision, so silence there is not a stall.
+    static let humanSuspensions: Set<String> = ["turn", "bet.open", "drawBox", "raiseBox", "betSlip"]
+
+    public static func check(_ trace: Trace, expectations: Expectations? = nil) -> Verdict {
+        let label = BenchLabel(trace.label)
+        let e = expectations ?? Expectations.from(label)
+        var findings: [Finding] = []
+        let lines = LineLedger(trace.records)
+
+        findings += highLineDelivered(lines, trace: trace, e)
+        findings += lineDiedUnspoken(lines)
+        findings += retryRecovers(lines, trace: trace, e)
+        findings += highNeverDropped(trace.records)
+        findings += gameAdvances(trace.records, e)
+        findings += modalOpensOnQuietChannel(trace.records, e)
+        if e.checksDealFocus { findings += focusFollowsDeal(trace.records, e) }
+        findings += noDoubleAction(trace.records, e)
+        if !e.expectsRefusals { findings += noSwallowedPress(trace.records) }
+        findings += focusNeverCutsHighLine(lines, trace.records)
+        findings += eventsWaitForTheEar(lines, trace.records, e)
+        findings += runIsNotVacuous(trace, lines, e)
+
+        return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
+    }
+
+    // MARK: - The spoken channel
+
+    static func highLineDelivered(_ ledger: LineLedger, trace: Trace, _ e: Expectations) -> [Finding] {
+        let end = trace.records.last?.t ?? 0
+        var out: [Finding] = []
+        for line in ledger.lines where line.priority == "high" {
+            switch line.fate {
+            case .spoken:
+                continue
+            case .diedUnspoken:
+                out.append(Finding(.failure, .highLineDelivered,
+                    "HIGH line never spoken, retries exhausted (\(line.retries) retries): «\(line.text)»", t: line.enqueuedAt))
+            case .dropped(let reason):
+                out.append(Finding(.failure, .highLineDelivered,
+                    "HIGH line dropped (\(reason)): «\(line.text)»", t: line.enqueuedAt))
+            case .open:
+                // Still in flight when the recording stopped. Only a failure if it
+                // had been waiting longer than any honest narration takes.
+                if end - line.enqueuedAt > e.deliveryDeadline {
+                    out.append(Finding(.failure, .highLineDelivered,
+                        "HIGH line stuck for \(fmt(end - line.enqueuedAt)) s without being spoken: «\(line.text)»", t: line.enqueuedAt))
+                }
+            case .abandoned(let at):
+                // The player left the table with the line still waiting. That is
+                // their right — unless it had already been stuck far too long.
+                if at - line.enqueuedAt > e.deliveryDeadline {
+                    out.append(Finding(.failure, .highLineDelivered,
+                        "HIGH line waited \(fmt(at - line.enqueuedAt)) s unspoken before the player left the table: «\(line.text)»", t: line.enqueuedAt))
+                }
+            }
+        }
+        return out
+    }
+
+    /// Lines VoiceOver reported finished without speaking. For a HIGH line this is
+    /// already a failure above; here the lower priorities are REPORTED, because the
+    /// app does not re-post them by design (D-108) and the player still lost them.
+    static func lineDiedUnspoken(_ ledger: LineLedger) -> [Finding] {
+        ledger.lines.compactMap { line in
+            guard line.priority != "high", case .diedUnspoken = line.fate else { return nil }
+            let how: String
+            if line.wasCutShort, let airtime = line.diedAfter {
+                // Begun, then spoken over: the player heard its opening words only.
+                let whole = line.estimatedDuration.map { " of about \(fmt($0)) s" } ?? ""
+                how = "cut short after \(fmt(airtime)) s\(whole)"
+            } else {
+                // Never begun: iOS discarded the post because VoiceOver was busy.
+                how = "discarded at zero seconds"
+            }
+            return Finding(.warning, .lineDiedUnspoken,
+                "\(line.priority.uppercased()) line \(how) and not re-posted: «\(line.text)»", t: line.enqueuedAt)
+        }
+    }
+
+    /// "The lines that matter are re-posted and really do arrive" (D-108). A line
+    /// VoiceOver dropped must end in one of two ways: spoken, or — if it is not
+    /// HIGH — given up on purpose. What it must never do is vanish: be scheduled
+    /// for a re-post that does not happen, or be re-posted until the retries run out.
+    static func retryRecovers(_ ledger: LineLedger, trace: Trace, _ e: Expectations) -> [Finding] {
+        let end = trace.records.last?.t ?? 0
+        var out: [Finding] = []
+        for line in ledger.lines where line.retries > 0 {
+            switch line.fate {
+            case .spoken, .dropped, .abandoned:
+                continue
+            case .diedUnspoken:
+                out.append(Finding(.failure, .retryRecovers,
+                    "re-posted \(line.retries) time(s) and still never spoken: «\(line.text)»", t: line.enqueuedAt))
+            case .open:
+                let since = line.lastRetryAt ?? line.enqueuedAt
+                if end - since > e.deliveryDeadline {
+                    out.append(Finding(.failure, .retryRecovers,
+                        "scheduled for a re-post \(fmt(end - since)) s before the recording ended and never posted again: «\(line.text)»", t: since))
+                }
+            }
+        }
+        return out
+    }
+
+    static func highNeverDropped(_ records: [TraceRecord]) -> [Finding] {
+        records.compactMap { record in
+            guard record.string("prio") == "high" else { return nil }
+            switch record.kind {
+            case "q.drop", "c.drop":
+                return Finding(.failure, .highNeverDropped,
+                    "\(record.kind): a HIGH line was dropped (\(record.string("reason") ?? "?")): «\(record.string("text") ?? "")»", t: record.t)
+            case "q.flush", "c.flush":
+                guard record.bool("kept") == false else { return nil }
+                return Finding(.failure, .highNeverDropped,
+                    "\(record.kind): a HIGH line was flushed: «\(record.string("text") ?? "")»", t: record.t)
+            default:
+                return nil
+            }
+        }
+    }
+
+    // MARK: - The game keeps moving
+
+    static func gameAdvances(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        // Only records the GAME produces count as signs of life, and only while a
+        // table is on screen: the time a player spends in a lobby is not a stall.
+        let alive: Set<String> = ["ui.present", "ui.suspend", "ui.action", "q.speak.start", "q.speak.end",
+                                  "c.lead.start", "c.lead.end", "c.say", "q.enqueue", "q.retry", "a.play"]
+        var out: [Finding] = []
+        var atTable = false
+        var waitingOnPlayer = false
+        var last: TraceRecord?
+
+        for record in records {
+            if record.kind == "nav.screen" {
+                atTable = (record.string("screen") ?? "").hasPrefix("table:")
+                waitingOnPlayer = false
+                last = atTable ? record : nil
+                continue
+            }
+            guard atTable, alive.contains(record.kind) else { continue }
+
+            if let previous = last, !waitingOnPlayer, record.t - previous.t > e.stallLimit {
+                out.append(Finding(.failure, .gameAdvances,
+                    "the game produced nothing for \(fmt(record.t - previous.t)) s after \(previous.kind) "
+                    + "(\(describe(previous))) while the player was not being asked to act", t: previous.t))
+            }
+
+            if record.kind == "ui.suspend", let kind = record.string("kind"), humanSuspensions.contains(kind) {
+                waitingOnPlayer = true
+            } else if record.kind == "ui.action", record.bool("accepted") == true {
+                waitingOnPlayer = false
+            } else if record.kind == "ui.present" {
+                // Something was presented: whatever was waiting on the player has
+                // been resolved (they acted, or left the table).
+                waitingOnPlayer = false
+            }
+            last = record
+        }
+        return out
+    }
+
+    static func modalOpensOnQuietChannel(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        records.compactMap { record in
+            guard record.kind == "ui.suspend", record.string("kind") == "bet.open",
+                  record.bool("listening") == true else { return nil }
+            let owes = record.number("channelOwes") ?? 0
+            let quiet = (record.bool("queueQuiet") ?? true) && (record.bool("conductorIdle") ?? true)
+            guard owes > e.quietTolerance || !quiet else { return nil }
+            return Finding(.failure, .modalOpensOnQuietChannel,
+                "the wager box opened while the channel still owed \(fmt(owes)) s of speech "
+                + "(queueQuiet=\(record.bool("queueQuiet") ?? true), conductorIdle=\(record.bool("conductorIdle") ?? true))", t: record.t)
+        }
+    }
+
+    static func focusFollowsDeal(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        var out: [Finding] = []
+        for (index, record) in records.enumerated()
+        where record.kind == "ui.present" && (record.string("event") ?? "").hasPrefix("dealt") {
+            let landed = records[(index + 1)...]
+                .prefix { $0.t - record.t <= e.focusLandingWindow }
+                .contains { $0.kind == "focus.layoutChanged" }
+            if !landed {
+                out.append(Finding(.failure, .focusFollowsDeal,
+                    "a hand was dealt and VoiceOver focus was not re-landed within \(fmt(e.focusLandingWindow)) s", t: record.t))
+            }
+        }
+        return out
+    }
+
+    // MARK: - Input
+
+    static func noDoubleAction(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        var out: [Finding] = []
+        var previous: TraceRecord?
+        for record in records {
+            // A fresh decision offered to the player closes the bounce question: the
+            // next press, however soon, answers a NEW prompt.
+            if record.kind == "ui.suspend" { previous = nil; continue }
+            guard record.kind == "ui.action", record.bool("accepted") == true else { continue }
+            if let previous, record.t - previous.t < e.bounceWindow {
+                out.append(Finding(.failure, .noDoubleAction,
+                    "two actions accepted \(fmt((record.t - previous.t) * 1000)) ms apart with no new prompt between them "
+                    + "(\(previous.string("name") ?? "?") then \(record.string("name") ?? "?"))", t: record.t))
+            }
+            previous = record
+        }
+        return out
+    }
+
+    static func noSwallowedPress(_ records: [TraceRecord]) -> [Finding] {
+        records.compactMap { record in
+            guard record.kind == "ui.action", record.bool("accepted") == false else { return nil }
+            return Finding(.failure, .noSwallowedPress,
+                "a press was refused in an ordinary session (\(record.string("name") ?? "?"); "
+                + "shown=\(record.bool("shown").map(String.init) ?? "n/a"), settled=\(record.bool("settled").map(String.init) ?? "n/a"))", t: record.t)
+        }
+    }
+
+    // MARK: - Focus and rhythm
+
+    static func focusNeverCutsHighLine(_ ledger: LineLedger, _ records: [TraceRecord]) -> [Finding] {
+        var out: [Finding] = []
+        for record in records where record.kind == "focus.screenChanged" {
+            // A screen the PLAYER asked for (navigating, or opening the raise box)
+            // may interrupt: they chose to move on. Only an interruption the app
+            // caused on its own is a defect.
+            let playerCaused = records.contains {
+                abs($0.t - record.t) <= 0.5 &&
+                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && $0.string("kind") == "raiseBox"))
+            }
+            guard !playerCaused else { continue }
+            for span in ledger.spokenSpans where span.priority == "high" {
+                // Strictly inside the line: a landing at the very end cuts nothing.
+                if record.t > span.start + 0.05, record.t < span.end - 0.15 {
+                    out.append(Finding(.failure, .focusNeverCutsHighLine,
+                        "a screen-changed focus landing fired \(fmt(record.t - span.start)) s into a HIGH line "
+                        + "that needed \(fmt(span.end - span.start)) s: «\(span.text)»", t: record.t))
+                }
+            }
+        }
+        return out
+    }
+
+    /// While someone is listening, the consumer waits for the spoken channel before
+    /// presenting the next event (D-108): otherwise the next hand is dealt over the
+    /// result of the previous one. The measure is the speech REALLY outstanding at
+    /// the instant of each presentation, rebuilt from the lines' own start and end —
+    /// not the app's estimate, which counts the whole of a line until it finishes.
+    ///
+    /// The wait is deliberately bounded (D-056, D-085), so an occasional event over
+    /// a line's tail is the safeguard doing its job and is only reported. It becomes
+    /// a failure when it is the RULE rather than the exception — which is what the
+    /// August device traces looked like before the fix: three events in four.
+    static func eventsWaitForTheEar(_ ledger: LineLedger, _ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        let presents = records.filter {
+            $0.kind == "ui.present" && (($0.bool("voRunning") ?? false) || ($0.bool("modeOn") ?? false))
+        }
+        guard !presents.isEmpty else { return [] }
+
+        func outstanding(at t: Double) -> Double {
+            var total = 0.0
+            for line in ledger.lines where line.fate == .spoken {
+                guard line.enqueuedAt <= t, let start = line.startedAt, let end = line.endedAt, end > t else { continue }
+                // In flight: what is left of it. Still queued: all of it.
+                total += start <= t ? end - t : end - start
+            }
+            return total
+        }
+
+        var over: [(record: TraceRecord, owed: Double)] = []
+        for record in presents {
+            let owed = outstanding(at: record.t)
+            if owed > e.presentOverSpeechTolerance { over.append((record, owed)) }
+        }
+        guard !over.isEmpty else { return [] }
+
+        let share = Double(over.count) / Double(presents.count)
+        if over.count > 3, share > e.presentOverSpeechShare {
+            let worst = over.max { $0.owed < $1.owed }!
+            return [Finding(.failure, .eventsWaitForTheEar,
+                "\(over.count) of \(presents.count) events (\(Int(share * 100))%) were presented while speech was still "
+                + "outstanding — the game is not waiting for the ear. Worst: \(fmt(worst.owed)) s owed at "
+                + "\(String((worst.record.string("event") ?? "").prefix(50)))", t: worst.record.t)]
+        }
+        return over.map {
+            Finding(.warning, .eventsWaitForTheEar,
+                "an event was presented with \(fmt($0.owed)) s of speech still outstanding "
+                + "(\(String(($0.record.string("event") ?? "").prefix(60))))", t: $0.record.t)
+        }
+    }
+
+    // MARK: - Not vacuous
+
+    static func runIsNotVacuous(_ trace: Trace, _ ledger: LineLedger, _ e: Expectations) -> [Finding] {
+        var out: [Finding] = []
+        if !trace.records.contains(where: { $0.kind == "session.begin" }) {
+            out.append(Finding(.failure, .runIsNotVacuous, "the trace has no header record"))
+        }
+        if zip(trace.records, trace.records.dropFirst()).contains(where: { $1.t + 0.000_001 < $0.t }) {
+            out.append(Finding(.failure, .runIsNotVacuous, "timestamps go backwards: the trace is not in order"))
+        }
+        let accepted = trace.records.filter { $0.kind == "ui.action" && $0.bool("accepted") == true }.count
+        if accepted < e.minAcceptedActions {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(accepted) player action(s) were accepted; the run expected at least \(e.minAcceptedActions)"))
+        }
+        if ledger.lines.count < e.minLinesEnqueued {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "the app handed only \(ledger.lines.count) line(s) to the spoken channel; the run expected at least \(e.minLinesEnqueued)"))
+        }
+        let spokenAny = ledger.lines.filter { $0.fate == .spoken }.count
+        if spokenAny < e.minLinesSpoken {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(spokenAny) line(s) were spoken at all; the run expected at least \(e.minLinesSpoken)"))
+        }
+        let spokenHigh = ledger.lines.filter { $0.priority == "high" && $0.fate == .spoken }.count
+        if spokenHigh < e.minHighLinesSpoken {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(spokenHigh) HIGH line(s) were spoken; the run expected at least \(e.minHighLinesSpoken)"))
+        }
+        return out
+    }
+
+    // MARK: - Helpers
+
+    static func fmt(_ value: Double) -> String { String(format: "%.2f", value) }
+
+    static func describe(_ record: TraceRecord) -> String {
+        if let event = record.string("event") { return String(event.prefix(50)) }
+        if let text = record.string("text") { return "«\(String(text.prefix(50)))»" }
+        if let kind = record.string("kind") { return kind }
+        if let name = record.string("name") { return name }
+        return "t=\(fmt(record.t))"
+    }
+}

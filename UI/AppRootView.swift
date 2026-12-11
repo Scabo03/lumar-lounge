@@ -16,7 +16,8 @@ import Audio
 
 public struct AppRootView: View {
     @StateObject private var app: AppState
-    @StateObject private var voMode = AppVoiceOverMode()
+    // The standard defaults, except under the bench's `-benchVoiceOverMode` (D-114).
+    @StateObject private var voMode = AppVoiceOverMode(store: BenchLaunch.voiceOverModeStore)
     private let audio: AudioEngine
 
     public init() {
@@ -33,8 +34,9 @@ public struct AppRootView: View {
             .onAppear {
                 // ⚠️ TEMPORANEO (D-107): start the diagnostic trace once, at launch.
                 // The recorder is inert for gameplay (it only writes to a file).
-                if DebugFlags.diagnostics && !Diagnostics.shared.isEnabled {
-                    Diagnostics.shared.enable(label: "session")
+                // A bench run names its trace and records regardless of the flag (D-114).
+                if (DebugFlags.diagnostics || BenchLaunch.label != nil) && !Diagnostics.shared.isEnabled {
+                    Diagnostics.shared.enable(label: BenchLaunch.label ?? "session")
                 }
                 Diagnostics.shared.record("nav.screen", ["screen": Self.screenLabel(app.screen)])
                 applyAmbient()

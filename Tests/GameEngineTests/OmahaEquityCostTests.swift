@@ -14,7 +14,9 @@ final class OmahaEquityCostTests: XCTestCase {
         return Date().timeIntervalSince(start) / Double(iterations) * 1000.0   // ms per call
     }
 
-    func testMeasureEquityCostOmahaVsTexas() {
+    func testMeasureEquityCostOmahaVsTexas() throws {
+
+        try extendedTier("a timing measurement: it must run alone, not beside fourteen other tests")
         let opponents = 3
         let board = [c(.queen, .hearts), c(.jack, .hearts), c(.five, .spades)]   // flop
         let iter = 20                                                            // enough for a ceiling; keeps CI quick
@@ -52,7 +54,9 @@ final class OmahaEquityCostTests: XCTestCase {
         XCTAssertLessThan(omahaMs, texasMs * 1.6, "Omaha default equity must be on par with Texas equity")
     }
 
-    func testOmahaBotDecisionOnParWithTexasBot() {
+    func testOmahaBotDecisionOnParWithTexasBot() throws {
+
+        try extendedTier("a timing measurement: it must run alone, not beside fourteen other tests")
         // Same debug environment: compare a full Omaha bot decision to a full Texas
         // bot decision. Parity (not an absolute ms) is the meaningful guarantee.
         let oseats = [OmahaSeat(id: 0, stack: 1000), OmahaSeat(id: 1, stack: 1000), OmahaSeat(id: 2, stack: 1000)]

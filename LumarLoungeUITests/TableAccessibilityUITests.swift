@@ -13,7 +13,10 @@ import XCTest
 
 final class TableAccessibilityUITests: XCTestCase {
 
-    override func setUp() { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        await UITestEnvironment.ensureVoiceOverOff()
+    }
 
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
@@ -40,6 +43,7 @@ final class TableAccessibilityUITests: XCTestCase {
     func testLayoutAndHumanInteraction() {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]   // deterministic fresh 5000 chips (M2.1)
+        app.launchArguments += UITestEnvironment.italian
         app.launch()
 
         // 0. Navigate Home → Riverwood → Classic table (the app no longer opens on

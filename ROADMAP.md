@@ -26,6 +26,10 @@ L'app è in fase di **prova sul dispositivo**: i due flag temporanei
 `DebugFlags.freePlay` e `DebugFlags.diagnostics` sono accesi, e ogni build su TestFlight
 registra una traccia diagnostica. Nessun altro gioco né casinò è in programma.
 
+Da dicembre 2026 c'è un **banco di test** che gioca sessioni vere di tutti e sette i giochi
+con VoiceOver acceso e ne giudica la traccia (D-114): `scripts/test-fast.sh` a ogni
+sessione, `scripts/test-full.sh` prima di un rilascio.
+
 ---
 
 ## Lavori aperti
@@ -46,13 +50,87 @@ TestFlight prima della prova. Sono la ragione per cui la registrazione è ancora
 - **Tempi del Blackjack (D-097, D-100).** I ritardi prima della carta del banco e prima del
   box della puntata sono stime: vanno confermati o ritoccati dopo l'ascolto.
 
-### ⏭️ 2. Chiusura della fase di prova
+### ⏭️ 2. Il giro completo dei test, rimandato
+
+La rimessa in strada di dicembre è stata chiusa in anticipo, per decisione dell'utente,
+dopo la conferma dei test principali. Resta da fare, tutto con comandi già pronti:
+
+- **`scripts/test-full.sh` da cima a fondo.** I suoi pezzi sono stati provati uno per uno,
+  mai tutti insieme in una corsa sola.
+- **Il banco su iOS 18** (`scripts/bench.sh --ios 18`). Il runtime iOS 18.6 era ancora in
+  scaricamento: va verificato che sia installato (Xcode → Impostazioni → Componenti).
+- **La stabilità, misurata ripetendo:** tre giri consecutivi del banco e dieci del livello
+  rapido, senza un fallimento. Nei giri fatti il giudice della traccia non ha mai bocciato
+  il codice dell'app; i tre fallimenti dei test erano corse dei test stessi, corrette.
+- **Il banco sul telefono** (`scripts/bench.sh --device`): mai provato. Accende VoiceOver
+  sul telefono, che parla per tutta la durata.
+- **Il runtime iOS 27.2**: scaricamento interrotto al 78% per dare banda a iOS 18.6. Il
+  banco ha girato su iOS 27.0.
+
+Dettagli in [`fase-3-banco-di-test.md`](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md).
+
+### ⏭️ 3. Migrazione a iOS 18 e a Swift 6
+
+Era la quarta fase della rimessa in strada; **non è stata iniziata**. Il codice è ancora su
+iOS 17 come minimo e in modalità Swift 5. Da dove partire:
+
+- **Che cosa:** minimo iOS 18 nel progetto Xcode e in `Package.swift`; Swift 6 come versione
+  degli strumenti e come modalità del linguaggio in tutti i target; controllo completo della
+  concorrenza; zero avvisi.
+- **Il vincolo:** è una migrazione di linguaggio, non di comportamento. `AnnouncementQueue`,
+  `SpeechConductor`, `ConsumerHandoff`, la ripubblicazione di D-108, i timeout delle
+  continuation e l'atterraggio del focus di D-110 devono conservare ordine e tempi. Ogni
+  `@unchecked Sendable` e ogni `nonisolated(unsafe)` va giustificato uno per uno.
+- **La rete di sicurezza è il banco:** un giro prima e uno dopo, confrontando i numeri del
+  giudice (righe `.high` consegnate, ripubblicazioni, eventi sopra il parlato). Serve il
+  runtime di iOS 18.
+- **Linea di base degli avvisi, oggi:** 22 distinti con `swift build --build-tests`. Dodici
+  diventano errori in Swift 6: le costanti statiche di tipi `@MainActor` lette da contesti
+  non isolati (`maxRetries`, `settleYields`, `defaultSettle`, `defaultMaxWait`,
+  `defaultStep`), le variabili catturate e modificate nei test dei driver di Omaha e Stud, e
+  `SpeechTimer` in `PacingBench.swift`. Xcode ne aggiunge dodici per `onChange(of:perform:)`,
+  deprecato. Nessun controllo di disponibilità da togliere: nei sorgenti non ce ne sono.
+- **Dove serve una scelta d'isolamento:** nel modulo `UI` 31 dichiarazioni `@MainActor`
+  (modelli di vista, direttori audio, coda, conductor), 54 `Task {` e 14 continuation; in
+  `GameWorld` gli hub e i fornitori d'azione sono già `actor`, i sei driver di sessione e
+  `PlayerAccount` sono classi non isolate; in `Audio`, `AudioEngine` e `Diagnostics` non
+  sono isolati per scelta (`AudioServicing` si costruisce dagli `init` di SwiftUI).
+
+### ⏭️ 4. Trovato dal banco: da decidere, correggere e ascoltare
+
+Difetti e domande dell'esperienza VoiceOver che il banco ha colto e che la sessione di
+dicembre non doveva toccare. Prove e numeri nel
+[rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md), §8.2.
+
+- **Machiavelli: la barra delle azioni esce dall'albero quando il turno passa**, VoiceOver
+  perde il cursore, ri-atterra su «Tavolo vuoto.» e tronca la riga dell'avversario (12 righe
+  perse su 19). Viola il principio dei sottoalberi stabili. Correzione proposta: tenere i
+  tre pulsanti nell'albero, disattivi; aggiungere al banco il controllo corrispondente.
+- **Machiavelli e Draw: la prima riga del tavolo è troncata dall'atterraggio del focus**,
+  sempre. Al Machiavelli l'atterraggio legge poi «La tua mano, 0 carte.».
+- **Poker: la prima azione di un avversario dopo la propria pressione muore a zero
+  secondi**, circa una volta per sessione. È `.low` e per scelta non si ripubblica (D-108):
+  va deciso se è accettabile.
+- **Roulette: l'esito arriva sempre al secondo tentativo**, con più di un secondo di
+  ritardo: VoiceOver rilegge il tappeto nello stesso istante.
+- **Draw: all'ingresso il cursore può finire sulle carte invece che sullo stack**; alla
+  chiusura del box dello scambio la lettura del focus tronca «le tue nuove carte…»
+  (recuperata).
+- **Blackjack: una puntata confermata entro mezzo secondo** fa arrivare tardi la lettura del
+  totale, che tronca la riga del banco (recuperata).
+- **Dietro un box modale** il pulsante delle Impostazioni e i distintivi di debug restano
+  raggiungibili con lo scorrimento (da verificare sul telefono).
+- **Debito dell'audit di accessibilità:** Dynamic Type ai tavoli (geometria fissa),
+  contrasto delle puntate esterne della Roulette e di «Lascia il tavolo» a Blackjack e
+  Roulette. Contato a ogni giro del banco; rapporto, §9.
+
+### ⏭️ 5. Chiusura della fase di prova
 
 Quando il punto 1 è confermato: una build con `DebugFlags.diagnostics = false`, poi la
 decisione su `DebugFlags.freePlay` (l'economia vera dei gettoni è costruita e testata col
 flag spento, ma non è mai stata giocata).
 
-### 🔭 3. Fonetica in attesa d'ascolto
+### 🔭 6. Fonetica in attesa d'ascolto
 
 Metodo in [`docs/conventions/fonetica.md`](docs/conventions/fonetica.md): non si cabla una
 resa che nessuno ha ascoltato.
@@ -67,7 +145,7 @@ resa che nessuno ha ascoltato.
   notazione IPA quando arriva da un'etichetta SwiftUI (D-060). Finché non lo è, si usano
   solo grafie piane.
 
-### 🔭 4. Calibrazioni da provare sul campo
+### 🔭 7. Calibrazioni da provare sul campo
 
 - **Curva di trattenimento all'abbandono (D-099):** le ancore 25 / 50 / 90 / 100% e il
   pavimento del 50% sono scelte di progetto, non misure.
@@ -77,7 +155,7 @@ resa che nessuno ha ascoltato.
 - **Riverwood ↔ Skypool:** calibrazione comparativa della difficoltà, dopo averli giocati
   entrambi. Il Riverwood non è mai stato ricalibrato.
 
-### 🔭 5. Audio ancora da produrre
+### 🔭 8. Audio ancora da produrre
 
 Ogni voce qui sotto oggi ricade sul suo ripiego: sintesi per le voci informative, silenzio
 per quelle d'atmosfera (D-030, D-066). Il gioco è completo anche senza. Cataloghi di
@@ -96,21 +174,24 @@ produzione in [`docs/audio/`](docs/audio/).
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
 
-### 🔭 6. Funzioni non ancora costruite
+### 🔭 9. Funzioni non ancora costruite
 
 - **Cassa** per ricaricare i gettoni quando finiscono.
 - **Personaggi ricorrenti** con nome, carattere e storia.
 - **Piscina e discoteca dello Skypool** come luoghi (oggi solo atmosfera).
 - **Feedback aptico.** Previsto nel piano originale insieme all'audio, mai costruito.
 
-### 🔭 7. Debiti noti
+### 🔭 10. Debiti noti
 
 - I letti ambientali del Texas e del Draw sono scelti con due criteri diversi (D-068). Non
   dà sorprese finché il Draw sta solo al Riverwood.
 - Il colore di fine mano dei bot non passa dal conductor e può sovrapporsi per un istante
   alla conclusione del piatto (D-068).
 - `PacingBench` e `DiagnosticsSelfTest` sono strumenti di misura che vivono dentro l'app:
-  vanno tolti insieme ai flag.
+  vanno tolti insieme ai flag. I varchi di lancio del banco (`UI/BenchLaunch.swift`) invece
+  restano: sono inerti senza argomenti, e il banco deve sopravvivere ai flag.
+- Venti file di guardie leggono il sorgente invece di osservare l'effetto (D-114): restano
+  come barriera, ma ogni comportamento che sorvegliano andrebbe coperto dal banco.
 - **Fuori dal codice:** l'aggiornamento a macOS 27.2.1 (richiede il riavvio), e la
   decisione se riscrivere la storia di git per togliere i due UDID e i due identificativi
   dell'account pubblicati per errore (D-111).
@@ -171,8 +252,10 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 **Rimessa in strada, dicembre 2026**
 - ✅ Strumenti aggiornati, linea di base, igiene del repo pubblico (D-111, D-112)
 - ✅ Documentazione ristrutturata (D-113)
+- ✅ Banco di test end-to-end con VoiceOver, giudice della traccia, due livelli di test
+  (D-114)
 
 > **Nota sul piano originale.** La vecchia roadmap elencava ancora come futuri cinque
 > mattoni (M3.1, M3.2, M4.1, M4.2, M5.1: motore audio, colonna sonora, tavolo giocabile,
 > contorno minimo, primo TestFlight). Sono stati tutti realizzati sotto altri nomi — M1.7,
-> M1.8, M2.1 e il primo upload di D-026 — tranne il feedback aptico, che resta al punto 6.
+> M1.8, M2.1 e il primo upload di D-026 — tranne il feedback aptico, che resta al punto 9.

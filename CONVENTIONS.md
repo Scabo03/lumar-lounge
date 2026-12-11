@@ -28,7 +28,7 @@ completo, con le ragioni.
 | [input](docs/conventions/input.md) | Controlli a incremento, corrispondenza, doppia azione | Prima di aggiungere un pulsante che impegna il giocatore |
 | [fonetica](docs/conventions/fonetica.md) | Il metodo per far pronunciare un termine | Quando una parola «viene letta male» |
 | [audio-e-voci](docs/conventions/audio-e-voci.md) | Ripieghi, categorie di voce, palette dei casinò | Prima di aggiungere un suono, una voce o un luogo |
-| [test-e-misura](docs/conventions/test-e-misura.md) | Determinismo, casualità in produzione, misure sul testo reso | Prima di scrivere un test o di fidarsi di una misura |
+| [test-e-misura](docs/conventions/test-e-misura.md) | Determinismo, casualità in produzione, misure sul testo reso, il banco di test e i due livelli | Prima di scrivere un test o di fidarsi di una misura |
 | [economia](docs/conventions/economia.md) | Gettoni, premi, abbandono, poste | Prima di toccare ciò che entra o esce da un tavolo |
 | [rilascio](docs/conventions/rilascio.md) | Git, pubblicazione, flag temporanei, metodo di lavoro | Prima di un commit o di un upload |
 
@@ -170,3 +170,19 @@ porta al capitolo in cui si trova ora.
 - Abbandonare un tavolo di POKER in anticipo forfeita parte dello stack; il BLACKJACK no (D-099) → [economia](docs/conventions/economia.md)
 - Un'iniezione economica DENTRO una sessione di poker non è mai neutra (principio permanente, D-079) → [economia](docs/conventions/economia.md)
 - L'effetto delle poste sulla durata NON è monotòno: va MISURATO (D-084) → [economia](docs/conventions/economia.md)
+
+## Voci aggiunte dopo la divisione
+
+Voci nate dopo D-113: non hanno un vecchio numero di sezione.
+
+- Ciò che finora giudicava l'orecchio dell'utente ora lo giudica un banco, e l'orecchio resta l'ultima parola (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Una prova si fa sull'effetto, non sul testo del sorgente (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- `swift test` non compila ciò che dipende da UIKit (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Due livelli, e il test lento si dichiara da sé (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Un test che guarda l'orologio gira da solo (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Chi osserva non deve disturbare, e va dimostrato (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Il giudice non ripete ciò che crede il codice giudicato (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Ogni regola ha un controllo positivo e uno negativo (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Una soglia poggia solo su ciò che l'app promette (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- L'audit di accessibilità ha una politica dichiarata, non un elenco di eccezioni (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- I simulatori di altri progetti non si toccano (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)

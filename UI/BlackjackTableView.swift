@@ -34,7 +34,7 @@ struct BlackjackTableScreen: View {
          casinoAudio: CasinoAudio = .riverwood,
          onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
-        _model = StateObject(wrappedValue: BlackjackTableViewModel(fastMode: fastMode,
+        _model = StateObject(wrappedValue: BlackjackTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode,
                                                                    audio: audio,
                                                                    mode: mode,
                                                                    rules: rules,
@@ -82,6 +82,8 @@ struct BlackjackTableScreen: View {
                 Text(verbatim: uiLocalized("table.leave"))
                     .font(.subheadline)
                     .foregroundColor(TablePalette.secondaryText)
+                    // A 44 pt touch target around a line of text (accessibility audit, D-114).
+                    .frame(minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityIdentifier("table.leave")
             .accessibilityHint(Text(verbatim: uiLocalized("table.leave.hint")))

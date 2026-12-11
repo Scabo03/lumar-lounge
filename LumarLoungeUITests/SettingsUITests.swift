@@ -8,10 +8,14 @@ import XCTest
 
 final class SettingsUITests: XCTestCase {
 
-    override func setUp() { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        await UITestEnvironment.ensureVoiceOverOff()
+    }
 
     func testSettingsButtonOpensScreenTogglesSwitchAndKeepsItsState() {
         let app = XCUIApplication()
+        app.launchArguments += UITestEnvironment.italian
         app.launch()
 
         // The settings button is permanent (top-right chrome).

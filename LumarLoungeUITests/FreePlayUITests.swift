@@ -9,11 +9,15 @@ import XCTest
 
 final class FreePlayUITests: XCTestCase {
 
-    override func setUp() { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        await UITestEnvironment.ensureVoiceOverOff()
+    }
 
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]
+        app.launchArguments += UITestEnvironment.italian
         app.launch()
         return app
     }

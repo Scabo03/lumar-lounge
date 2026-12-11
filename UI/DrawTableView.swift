@@ -24,7 +24,7 @@ struct DrawTableScreen: View {
          returnLabel: String = uiLocalized("endgame.return"), onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every deal in production (D-047).
-        _model = StateObject(wrappedValue: DrawTableViewModel(fastMode: fastMode, audio: audio, mode: mode,
+        _model = StateObject(wrappedValue: DrawTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                               rules: rules, returnLabel: returnLabel, onLeave: onLeave))
     }
 
@@ -73,6 +73,7 @@ struct DrawTableScreen: View {
                     .foregroundStyle(TablePalette.primaryText)
                     .padding(.horizontal, 10).frame(height: 36)
                     .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
             }
             .disabled(model.pendingLeave)
             .accessibilityIdentifier("table.leave")
@@ -301,6 +302,7 @@ struct DrawHeroZoneView: View {
                     .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundStyle(TablePalette.accent)
                     .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
+                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
                     .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
             }
         }

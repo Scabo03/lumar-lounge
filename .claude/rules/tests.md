@@ -1,0 +1,76 @@
+---
+paths:
+  - "Tests/**"
+  - "LumarLoungeUITests/**"
+  - "Tools/**"
+  - "scripts/test-fast.sh"
+  - "scripts/test-full.sh"
+  - "scripts/ui-tests.sh"
+  - "scripts/bench.sh"
+  - "scripts/lib/**"
+---
+
+# Regole per i test
+
+## Due livelli
+
+- **Rapido** — `scripts/test-fast.sh`, a ogni sessione e prima di un commit: guardia del
+  repo, controlli della documentazione, build, test unitari in parallelo. Secondi, nessun
+  simulatore.
+- **Esteso** — `scripts/test-full.sh`, prima di un rilascio e dopo ogni modifica alla
+  pipeline vocale: l'intera suite unitaria, le misure di tempo da sole, i test d'interfaccia
+  strutturali, il banco end-to-end su iOS 18 e iOS 27.
+- Un test che simula migliaia di mani o misura il tempo **si dichiara esteso da sé**:
+  `try extendedTier("motivo")` come prima riga. Il livello rapido ha un tetto di durata
+  complessivo; il livello esteso cronometra ogni test rapido da solo e fallisce su chi supera
+  il limite, finché non viene reso rapido o dichiarato.
+- I test che asseriscono sull'**orologio** girano in serie, da soli (elenco `TIMING` in
+  `scripts/test-full.sh`): accanto ad altri quattordici processi non sono onesti.
+
+## Cosa prova cosa
+
+- **`swift test` gira sul Mac, dove UIKit non esiste.** Il codice in `#if canImport(UIKit)` —
+  proprio quello che posta a VoiceOver — lì non viene nemmeno compilato. Una modifica a quel
+  codice si verifica compilando per iOS e facendo girare il banco.
+- **Una guardia che legge il sorgente verifica che una riga sia scritta, non che funzioni.**
+  Resta come barriera economica contro una dimenticanza, ma non conta come prova: in D-109 era
+  verde mentre il focus non atterrava mai. La prova è il banco.
+- **Il banco** (`LumarLoungeUITests/Bench/`, `scripts/bench.sh`) gioca sessioni vere nell'app
+  vera, al ritmo vero, con VoiceOver acceso dove il sistema lo consente
+  (`XCUIDevice.voiceOverService`, da iOS 27). Non passa mai `-uiTesting`, che azzera le pause.
+- **Due verdetti:** le asserzioni dei test (focus, avanzamento, doppia pressione, sottoalberi,
+  audit) e il giudizio della traccia (`Tools/TraceCheck`, `swift run trace-check`).
+- Ogni regola del giudice ha un test che la fa scattare e uno che non deve farla scattare
+  (`Tests/TraceCheckTests`). Una regola che non può fallire non è un controllo.
+
+## Scrivere un test del banco
+
+- Si preme come preme chi ascolta: `bench.press(_:_:)` — con VoiceOver è un tocco che porta
+  il cursore e un doppio tocco che attiva. Mai `tap()` diretto su un controllo.
+- Si aspetta su una **condizione**, con un tempo massimo che è un allarme (`bench.wait`), mai
+  con una pausa fissa usata come asserzione.
+- Si asserisce su ciò che **resta vero** (la mano ha una carta in più), non su uno stato di
+  passaggio che un controllo a intervalli può non vedere. E si preme solo quando l'app sta
+  **aspettando il giocatore**: mentre il gioco si muove da sé può aprire un box sotto il dito.
+- Una soglia del giudice poggia solo su ciò che l'app **promette** (una riga `.high` arriva).
+  Le righe minori perse si riportano, non fanno fallire.
+- Il focus si verifica con `bench.expectFocus(on:_:)` (o `onAnyOf:` per una zona), che
+  confronta ciò che VoiceOver dice con l'etichetta dell'elemento: nessuna stringa italiana
+  scritta nel test.
+- Le carte sono casuali, ma il seme è scritto nel registro: un giro fallito si rigioca con
+  `BENCH_SEED=<n>`.
+- VoiceOver restituisce al massimo 64 caratteri per frase, e su un simulatore appena creato
+  tace anche per due minuti: il banco lo sa (`says`, `warmUpVoiceOver`). Non aggirarlo.
+- Un test instabile non si tollera: o diventa deterministico, o va in quarantena con la
+  ragione scritta.
+
+## Simulatori
+
+- Solo quelli chiamati «Lumar Bench · …», creati dagli script. **Mai** comandi che agiscono
+  su tutti i simulatori (`shutdown all`, `erase all`, `delete unavailable`): sullo stesso Mac
+  girano i simulatori di altri progetti.
+- Da Xcode 27 l'app Simulator non esiste: solo `xcrun simctl` e destinazioni di `xcodebuild`.
+- Le tracce restano in `build/bench/`, ignorata da git. Nel repo entra la loro analisi.
+
+Riferimento completo: `docs/conventions/test-e-misura.md`,
+`docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md`.

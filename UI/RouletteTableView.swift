@@ -37,7 +37,7 @@ struct RouletteTableScreen: View {
          casinoAudio: CasinoAudio = .riverwood, onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         _model = StateObject(wrappedValue: RouletteTableViewModel(
-            fastMode: fastMode, audio: audio, mode: mode, rules: rules,
+            seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode, rules: rules,
             returnLabel: returnLabel, casinoAudio: casinoAudio, onLeave: onLeave))
     }
 
@@ -78,6 +78,8 @@ struct RouletteTableScreen: View {
             Button(action: { model.requestLeave() }) {
                 Text(verbatim: uiLocalized("roulette.leave"))
                     .font(.subheadline).foregroundColor(TablePalette.secondaryText)
+                    // A 44 pt touch target around a line of text (accessibility audit, D-114).
+                    .frame(minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityIdentifier("roulette.leave")
             .accessibilityHint(Text(verbatim: uiLocalized("roulette.leave.hint")))

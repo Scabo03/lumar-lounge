@@ -272,4 +272,16 @@ l'indirizzo dell'Apple ID in `Appfile` e nel README.
 
 ## 7. Esito dei runtime
 
-*(Aggiornato quando gli scaricamenti si concludono.)*
+Stato alla chiusura della sessione, 11 dicembre 2026:
+
+| Runtime | Stato | Nota |
+|---|---|---|
+| iOS 27.0 (24A434) | installato | è quello su cui ha girato il banco |
+| iOS 26.5 (23F77) | installato | non usato |
+| iOS 18.6 | **in scaricamento**, al 53% di 8,86 GB | avviato dal pannello Impostazioni → Componenti di Xcode, l'unica strada che Xcode 27.2 offre per i runtime precedenti a iOS 26 (D-112). Prosegue finché Xcode resta aperto |
+| iOS 27.2 (24B8117) | **interrotto al 78%** | `xcodebuild -downloadPlatform iOS -buildVersion 27.2`. Fermato di proposito per lasciare la banda a iOS 18.6, che serve al banco; iOS 27.0 basta per «iOS 27». Da rilanciare |
+
+La connessione, veloce a inizio sessione, è scesa nel pomeriggio a circa 200 KB/s
+(misurata verso un server neutro): a quel ritmo i 4 GB mancanti di iOS 18.6 chiedono
+ore. È la ragione per cui il banco non ha girato su iOS 18 in questa sessione
+([`fase-3-banco-di-test.md`](fase-3-banco-di-test.md), §10).

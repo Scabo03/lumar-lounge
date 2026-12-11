@@ -33,7 +33,7 @@ struct TableScreen: View {
          casinoAudio: CasinoAudio = .riverwood, onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every hand in production (D-047).
-        _model = StateObject(wrappedValue: TableViewModel(fastMode: fastMode, audio: audio, mode: mode,
+        _model = StateObject(wrappedValue: TableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                           rules: rules, returnLabel: returnLabel,
                                                           casinoAudio: casinoAudio, onLeave: onLeave))
     }
@@ -90,6 +90,7 @@ struct TableScreen: View {
                     .foregroundStyle(TablePalette.primaryText)
                     .padding(.horizontal, 10).frame(height: 36)
                     .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
             }
             .disabled(model.pendingLeave)
             .accessibilityIdentifier("table.leave")

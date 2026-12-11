@@ -37,7 +37,7 @@ esac
 ROOT_ALLOWED=(
   .claude .githooks .gitignore
   App Audio GameEngine GameWorld UI
-  Tests LumarLoungeUITests Resources
+  Tests LumarLoungeUITests Resources Tools
   LumarLounge.xcodeproj Package.swift
   Gemfile Gemfile.lock fastlane scripts
   docs README.md CLAUDE.md CONVENTIONS.md ROADMAP.md

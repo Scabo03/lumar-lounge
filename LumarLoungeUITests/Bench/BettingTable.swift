@@ -1,0 +1,200 @@
+// BettingTable.swift
+// =====================================================================
+// The shared walk through a poker table for the bench (D-114): Texas Hold'em,
+// Omaha, Seven-Card Stud and Five-Card Draw differ in their rules, not in what
+// a blind player needs from the interface, so they are held to the same checks.
+//
+//  • the table lands focus on the player's stack on entry (D-057);
+//  • every decision arrives — a watchdog fails the test the moment the game stops;
+//  • the raise box lands focus on its amount, and closing it brings focus home to
+//    the player's cards (D-092);
+//  • the draw box keeps its subtree and the cursor still while cards are selected
+//    (D-046), and closing it brings focus home too;
+//  • the table is audited and its identifiers are unique.
+
+import XCTest
+
+@MainActor
+struct BettingTable {
+    let bench: Bench
+    let casino: String
+    let table: String
+    /// Whether Raise opens the amount box. At Five-Card Draw the betting is limit:
+    /// Raise is a fixed amount and acts at once (D-044).
+    var hasRaiseBox = true
+    /// Longest wait for the next decision before the game is declared stopped.
+    var decisionTimeout: TimeInterval = 150
+
+    private var app: XCUIApplication { bench.app }
+    private var checkCall: XCUIElement { app.buttons["action.checkcall"] }
+    private var raise: XCUIElement { app.buttons["action.raise"] }
+    private var drawConfirm: XCUIElement { app.buttons["draw.confirm"] }
+    private var endgame: XCUIElement { bench.element("endgame.message") }
+
+    private var decisions: Int {
+        ProcessInfo.processInfo.environment["BENCH_DECISIONS"].flatMap(Int.init) ?? 6
+    }
+
+    private func somethingToDo() -> Bool {
+        (checkCall.exists && checkCall.isEnabled) || drawConfirm.exists || endgame.exists
+    }
+
+    /// Sits down and checks the entry landing.
+    func sitDown() -> Bool {
+        bench.open(casino: casino, table: table)
+        let stack = bench.element("hero.stack")
+        guard bench.wait(30, { stack.exists }) else {
+            XCTFail("\(table): the table never appeared"); return false
+        }
+        // The player's ZONE: the stack is the declared landing (D-057), and the cards
+        // beside it are just as much "home". Which of the two it was is logged.
+        bench.expectFocus(onAnyOf: [stack, bench.element("hero.cards")],
+                          "the player's zone on entering the table", within: 10)
+        return true
+    }
+
+    /// Plays `decisions` decisions, raising once through the box.
+    /// - Parameter raiseOn: which decision opens the raise box (0 = never).
+    func play(raiseOn: Int = 2) {
+        guard sitDown() else { return }
+        var audited = false
+        var raised = false
+        var drew = false
+
+        for decision in 1...decisions {
+            guard bench.wait(decisionTimeout, { self.somethingToDo() }) else {
+                XCTFail("\(table): decision \(decision) never arrived in \(Int(decisionTimeout)) s — the game stopped advancing")
+                return
+            }
+            if endgame.exists {
+                bench.note("the session ended at decision \(decision)")
+                bench.expectFocus(on: endgame, "the end-of-session message")
+                bench.press(app.buttons["endgame.button"], "return to the casino")
+                XCTAssertTrue(bench.wait(20) { self.bench.element("\(self.casino).title").exists },
+                              "the end-of-session button did not return to the \(casino) lobby")
+                return
+            }
+            if drawConfirm.exists {
+                exchange(checkStability: !drew)
+                drew = true
+                continue
+            }
+
+            if !audited {
+                audited = true
+                bench.expectUniqueIdentifiers("\(table) table")
+                bench.audit("\(table) table")
+            }
+
+            if decision >= raiseOn, raiseOn > 0, !raised, raise.exists, raise.isEnabled {
+                raised = true
+                if hasRaiseBox { raiseThroughTheBox() } else { bench.press(raise, "raise (fixed amount, decision \(decision))") }
+            } else {
+                bench.press(checkCall, "check/call (decision \(decision))")
+            }
+            bench.listenFor(0.6)     // a human does not press again within a bounce
+        }
+
+        standUp()
+    }
+
+    /// Leaves the table at a moment the app is WAITING for the player: their own
+    /// turn. While the game moves by itself it can open something under the finger —
+    /// at Five-Card Draw the exchange box opens on its own when the drawing round
+    /// begins, and a press aimed at "leave" a moment earlier lands on the box instead
+    /// (seen once in the stability runs). A press made on the player's own turn
+    /// cannot race anything.
+    private func standUp() {
+        for _ in 1...3 {
+            guard bench.wait(decisionTimeout, { self.somethingToDo() }) else {
+                XCTFail("\(table): the game stopped advancing before the player could stand up")
+                return
+            }
+            if endgame.exists {
+                bench.note("the session ended before the player stood up")
+                bench.press(app.buttons["endgame.button"], "return to the casino")
+                XCTAssertTrue(bench.wait(20) { self.bench.element("\(self.casino).title").exists },
+                              "the end-of-session button did not return to the \(casino) lobby")
+                return
+            }
+            if drawConfirm.exists { exchange(checkStability: false); continue }
+            break
+        }
+        bench.leaveTable(to: casino)
+    }
+
+    /// Opens the raise box, nudges the amount, confirms, and checks both landings.
+    private func raiseThroughTheBox() {
+        bench.press(raise, "raise (opens the box)")
+        let confirm = app.buttons["raise.confirm"]
+        guard bench.wait(10, { confirm.exists }) else {
+            XCTFail("\(table): the raise box did not open"); return
+        }
+        bench.expectFocus(on: bench.element("raise.value"), "the raise amount when the box opens")
+        bench.expectUniqueIdentifiers("\(table) raise box")
+        bench.audit("\(table) raise box")
+
+        let plus = app.buttons["raise.plus"]
+        if plus.exists, plus.isEnabled { bench.press(plus, "raise +") }
+        bench.listenFor(0.8)
+        bench.press(confirm, "confirm raise")
+        guard bench.wait(10, { !confirm.exists }) else {
+            XCTFail("\(table): the raise box did not close after confirming"); return
+        }
+        // D-092: the button just pressed no longer exists; focus must come home.
+        bench.expectFocus(onAnyOf: [bench.element("hero.cards"), bench.element("hero.stack")],
+                          "the player's zone after the raise box closes")
+    }
+
+    /// The Five-Card Draw exchange box.
+    private func exchange(checkStability: Bool) {
+        bench.expectFocus(on: bench.element("draw.box.title"), "the exchange box title when it opens")
+        let first = app.buttons["draw.card.0"]
+        guard bench.wait(10, { first.exists }) else { XCTFail("the exchange box has no cards"); return }
+
+        if checkStability {
+            bench.expectUniqueIdentifiers("draw exchange box")
+            bench.audit("draw exchange box")
+
+            // D-046: selecting a card changes its LABEL and nothing else. The set and
+            // order of the box's elements must be identical before and after.
+            let before = bench.identifiers(startingWith: "draw.")
+            let labelBefore = first.label
+            bench.press(first, "select card 0 for the discard")
+            XCTAssertTrue(bench.wait(5) { first.label != labelBefore },
+                          "selecting a card did not change its spoken state (was «\(labelBefore)»)")
+            XCTAssertEqual(bench.identifiers(startingWith: "draw."), before,
+                           "selecting a card restructured the exchange box's accessibility subtree")
+            // And the cursor has not moved off the card: the next swipe reaches card 1.
+            if let next = bench.voiceOverNext() {
+                let second = app.buttons["draw.card.1"].label
+                XCTAssertTrue(Bench.says(next, second),
+                              "after selecting card 0 the next element is not card 1: heard «\(next)», expected «\(second)»")
+            }
+            bench.press(first, "deselect card 0")
+            XCTAssertTrue(bench.wait(5) { first.label == labelBefore }, "deselecting did not restore the card's state")
+            XCTAssertEqual(bench.identifiers(startingWith: "draw."), before,
+                           "deselecting a card restructured the exchange box's accessibility subtree")
+        }
+
+        bench.press(drawConfirm, "confirm the exchange (stand pat)")
+        guard bench.wait(10, { !self.drawConfirm.exists }) else {
+            XCTFail("the exchange box did not close after confirming"); return
+        }
+        bench.expectFocus(onAnyOf: [bench.element("hero.cards"), bench.element("hero.stack")],
+                          "the player's zone after the exchange box closes")
+    }
+
+    /// A finger bounce on check/call: the trace must show a single accepted action.
+    func bounceOnACall() {
+        guard sitDown() else { return }
+        guard bench.wait(decisionTimeout, { self.checkCall.exists && self.checkCall.isEnabled }) else {
+            XCTFail("\(table): no decision arrived to press on"); return
+        }
+        bench.pressTwiceQuickly(checkCall, "check/call")
+        // The hand must go on normally after the bounce.
+        XCTAssertTrue(bench.wait(decisionTimeout) { self.somethingToDo() },
+                      "\(table): after a double press the game never reached another decision")
+        bench.listenFor(2)
+    }
+}

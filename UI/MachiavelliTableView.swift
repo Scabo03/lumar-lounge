@@ -28,7 +28,7 @@ struct MachiavelliTableScreen: View {
          onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         _model = StateObject(wrappedValue: MachiavelliTableViewModel(
-            fastMode: fastMode, audio: audio, mode: mode, rules: rules, casinoAudio: casinoAudio,
+            seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode, rules: rules, casinoAudio: casinoAudio,
             progress: progress, returnLabel: returnLabel, onLeave: onLeave))
     }
 
@@ -69,6 +69,7 @@ struct MachiavelliTableScreen: View {
                     .font(.subheadline.weight(.semibold)).foregroundStyle(TablePalette.primaryText)
                     .padding(.horizontal, 10).frame(height: 36)
                     .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
             }
             .disabled(model.pendingLeave)
             .accessibilityIdentifier("table.leave")

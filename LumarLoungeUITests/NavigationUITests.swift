@@ -9,11 +9,15 @@ import XCTest
 
 final class NavigationUITests: XCTestCase {
 
-    override func setUp() { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        await UITestEnvironment.ensureVoiceOverOff()
+    }
 
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]   // fresh 5000 chips
+        app.launchArguments += UITestEnvironment.italian
         app.launch()
         return app
     }

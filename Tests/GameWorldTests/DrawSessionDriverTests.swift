@@ -54,6 +54,8 @@ final class DrawSessionDriverTests: XCTestCase {
     // MARK: - Four players (one a simulated human), chips conserved
 
     func testFourPlayerSessionWithSimulatedHumanConservesChips() async throws {
+
+        try extendedTier("a full simulated session, hand after hand")
         // Seat 0 is a passive "human" (never opens); the rest are bots.
         let driver = DrawSessionDriver(capacity: 4, seats: fourSeats([
             NeverOpenProvider(),
@@ -136,6 +138,8 @@ final class DrawSessionDriverTests: XCTestCase {
     // MARK: - Determinism end-to-end
 
     func testSameSeedProducesSameSession() async throws {
+
+        try extendedTier("a full simulated session, hand after hand")
         func play() async throws -> [Int: Int] {
             let driver = DrawSessionDriver(capacity: 4, seats: fourSeats([
                 bot(.eagerNovice, seed: 1), bot(.conservativeRock, seed: 2),

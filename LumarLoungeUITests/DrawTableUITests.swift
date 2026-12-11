@@ -12,11 +12,15 @@ import XCTest
 
 final class DrawTableUITests: XCTestCase {
 
-    override func setUp() { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        await UITestEnvironment.ensureVoiceOverOff()
+    }
 
     private func launchAtDrawTable() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet", "-uiTesting"]
+        app.launchArguments += UITestEnvironment.italian
         app.launch()
         XCTAssertTrue(app.staticTexts["home.title"].waitForExistence(timeout: 20), "did not open on Home")
         app.buttons["home.casino.riverwood"].tap()

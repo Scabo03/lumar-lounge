@@ -233,7 +233,8 @@ final class MachiavelliTests: XCTestCase {
     /// PATIENCE axis, isolated (same search depth). Two personalities that differ ONLY
     /// in patience: facing a small placement with a live stock, the impatient one plays
     /// it, the patient one holds and draws. Proves patience is a real, separate axis.
-    func testPatienceAxisIsIndependentOfDepth() {
+    func testPatienceAxisIsIndependentOfDepth() throws {
+        try extendedTier("statistical: many full Machiavelli searches per archetype")
         let base = Personality(name: "base", tightness: 0.5, aggression: 0.5, bluffFrequency: 0,
                                riskTolerance: 0.5, positionAwareness: 0.5, rationality: 0.5, tiltReactivity: 0.2,
                                machiavelliSearchDepth: 0.6, machiavelliPatience: 0.0)
@@ -263,7 +264,8 @@ final class MachiavelliTests: XCTestCase {
     /// LESS OFTEN, because it is more PATIENT. If the presets were one scale, "more
     /// search" would mean "more melding" — here the deeper bot plays less. The two axes
     /// pull in different directions.
-    func testArchetypesAreNotThreeGradesOfOneScale() {
+    func testArchetypesAreNotThreeGradesOfOneScale() throws {
+        try extendedTier("statistical: many full Machiavelli searches per archetype")
         // Small placement available (extend the group of 2s by one), big hand, live stock.
         let hand = [c(.two, .clubs), c(.five, .hearts), c(.nine, .diamonds), c(.king, .clubs),
                     c(.four, .hearts), c(.jack, .spades)]
@@ -289,7 +291,9 @@ final class MachiavelliTests: XCTestCase {
 
     // MARK: - Interruptible search NEVER overruns its budget (D-070)
 
-    func testTimeBudgetNeverOverrunsOnAComplexTable() {
+    func testTimeBudgetNeverOverrunsOnAComplexTable() throws {
+
+        try extendedTier("a wall-clock assertion: it must run alone, not beside fourteen other tests")
         // A deliberately busy table + a full hand, to force heavy search.
         let table: [[Card]] = [
             [c(.two, .spades), c(.three, .spades), c(.four, .spades), c(.five, .spades)],
@@ -434,7 +438,8 @@ final class MachiavelliTests: XCTestCase {
     /// The core D-071 requirement: a PATIENT bot does not hold indefinitely once heavy
     /// cards are at risk. With an opponent one card from out, the same patient
     /// personality holds far LESS when it is also malus-averse.
-    func testMalusAversionStopsThePatientBotFromHoldingHeavies() {
+    func testMalusAversionStopsThePatientBotFromHoldingHeavies() throws {
+        try extendedTier("statistical: many full Machiavelli searches per archetype")
         func patient(malus: Double) -> Personality {
             Personality(name: "p", tightness: 0.5, aggression: 0.5, bluffFrequency: 0, riskTolerance: 0.5,
                         positionAwareness: 0.5, rationality: 0.5, tiltReactivity: 0.2,

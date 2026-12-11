@@ -56,6 +56,23 @@ let package = Package(
             path: "UI",
             exclude: ["README.md"]
         ),
+        // Host-side judge of diagnostic traces for the end-to-end bench (D-114).
+        // A development tool, outside the app's module graph: nothing above imports
+        // it, and it imports nothing above. Foundation only.
+        .target(
+            name: "TraceCheck",
+            path: "Tools/TraceCheck"
+        ),
+        .executableTarget(
+            name: "trace-check",
+            dependencies: ["TraceCheck"],
+            path: "Tools/trace-check"
+        ),
+        .testTarget(
+            name: "TraceCheckTests",
+            dependencies: ["TraceCheck"],
+            path: "Tests/TraceCheckTests"
+        ),
         // Unit tests for the pure rules engine.
         .testTarget(
             name: "GameEngineTests",

@@ -36,7 +36,9 @@ final class FastTablePersonalityTests: XCTestCase {
         return count
     }
 
-    func testFastRosterCommitsChipsMoreOftenThanClassic() {
+    func testFastRosterCommitsChipsMoreOftenThanClassic() throws {
+
+        try extendedTier("statistical: thousands of simulated hands per roster")
         // Marginal hands facing a bet: a tight roster folds, a loose one plays back.
         let contexts = [
             facingBet(hole: Hand(Card(.nine, .hearts), Card(.eight, .hearts)),
@@ -66,7 +68,8 @@ final class FastTablePersonalityTests: XCTestCase {
     /// D-048: at the Fast table the bots resist heavy pressure more than at the
     /// Classic table — facing a pot-sized bet with a marginal hand, the Fast roster
     /// folds LESS often (higher pressureResistance).
-    func testFastRosterFoldsToHeavyPressureLessThanClassic() {
+    func testFastRosterFoldsToHeavyPressureLessThanClassic() throws {
+        try extendedTier("statistical: thousands of simulated hands per roster")
         // Ace-high, marginal, facing a pot-sized bet (100 into 100 ⇒ potSize 200).
         let hole = Hand(Card(.ace, .spades), Card(.three, .diamonds))
         let board = [Card(.king, .clubs), Card(.nine, .hearts), Card(.four, .diamonds)]

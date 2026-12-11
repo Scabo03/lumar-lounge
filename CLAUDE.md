@@ -39,6 +39,7 @@ UI ──▶ GameWorld ──▶ GameEngine        Audio: trasversale, non conos
 | Una convenzione, con le ragioni | `CONVENTIONS.md` (indice) → `docs/conventions/` (quindici capitoli) |
 | Cosa resta da fare | `ROADMAP.md` |
 | Analisi, misure, inventari | `docs/reports/<sessione>/` |
+| Il banco di test e il giudice della traccia | `LumarLoungeUITests/Bench/`, `Tools/TraceCheck/` · D-114 |
 | Stato dei file audio | `docs/audio/` |
 | Com'era il progetto fino ad agosto 2026 | `docs/history/` (congelata) |
 | Ambiente, build, pubblicazione in dettaglio | `README.md` |
@@ -123,10 +124,10 @@ xcodebuild build -project LumarLounge.xcodeproj -scheme LumarLounge \
   -destination 'generic/platform=iOS Simulator'
 
 # Provare
-scripts/check-repo-hygiene.sh                 # nulla di riservato è tracciato
-swift test                                    # test unitari
-xcodebuild test -project LumarLounge.xcodeproj -scheme LumarLounge \
-  -destination 'platform=iOS Simulator,name=<simulatore>'   # test d'interfaccia
+scripts/test-fast.sh                          # a ogni sessione e prima di un commit: ~20 s
+scripts/test-full.sh                          # prima di un rilascio: tutto, banco compreso
+scripts/bench.sh --ios 27                     # solo il banco end-to-end (VoiceOver acceso)
+swift run trace-check <cartella>              # giudica una traccia diagnostica
 
 # Documentazione
 scripts/decisions-index.sh                    # rigenera l'indice delle decisioni
@@ -149,14 +150,19 @@ da Xcode 27 l'app Simulator non esiste più.
   illimitati) e `DebugFlags.diagnostics` (registrazione della traccia) sono **accesi di
   proposito** e non vanno spenti senza richiesta.
 - **Strumenti:** Xcode 27.2, Swift 6.4, iOS 17 come minimo, linguaggio in modalità Swift 5.
-  La migrazione a iOS 18 e Swift 6 è in corso in questa sessione.
-- **Ultima decisione:** D-113.
+  La migrazione a iOS 18 e Swift 6 **non è iniziata**: è il punto 3 di `ROADMAP.md`.
+- **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
+  e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
+- **Ultima decisione:** D-114.
 
 ## Lavori aperti, in breve
 
 1. **Ascoltare sul telefono** le correzioni di agosto mai provate: ritmo del canale parlato
    (D-108), atterraggio del focus al Blackjack (D-110), affidabilità dell'input (D-106).
-2. Poi, una build con la registrazione spenta.
-3. Fonetica in attesa d'ascolto, calibrazioni da provare, audio da produrre.
+2. **Il giro completo dei test**, rimandato: banco su iOS 18 e sul telefono, stabilità
+   misurata ripetendo.
+3. **Migrazione a iOS 18 e Swift 6**, non iniziata.
+4. **Ciò che il banco ha trovato** nell'esperienza VoiceOver, da decidere e correggere.
+5. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

@@ -31,7 +31,7 @@ struct StudTableScreen: View {
          returnLabel: String = uiLocalized("endgame.return.clocktower"),
          casinoAudio: CasinoAudio = .clockTower, onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
-        _model = StateObject(wrappedValue: StudTableViewModel(fastMode: fastMode, audio: audio, mode: mode,
+        _model = StateObject(wrappedValue: StudTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                               rules: rules, returnLabel: returnLabel,
                                                               casinoAudio: casinoAudio, onLeave: onLeave))
     }
@@ -82,6 +82,7 @@ struct StudTableScreen: View {
                     .foregroundStyle(TablePalette.primaryText)
                     .padding(.horizontal, 10).frame(height: 36)
                     .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
             }
             .disabled(model.pendingLeave)
             .accessibilityIdentifier("table.leave")
@@ -318,6 +319,7 @@ struct StudHeroZoneView: View {
                     .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundStyle(ClockPalette.accent)
                     .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
+                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
                     .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
             }
             cards

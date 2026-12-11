@@ -33,7 +33,7 @@ struct OmahaTableScreen: View {
          casinoAudio: CasinoAudio = .skypool, onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every hand in production (D-047).
-        _model = StateObject(wrappedValue: OmahaTableViewModel(fastMode: fastMode, audio: audio, mode: mode,
+        _model = StateObject(wrappedValue: OmahaTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                                rules: rules, returnLabel: returnLabel,
                                                                casinoAudio: casinoAudio, onLeave: onLeave))
     }
@@ -84,6 +84,7 @@ struct OmahaTableScreen: View {
                     .foregroundStyle(TablePalette.primaryText)
                     .padding(.horizontal, 10).frame(height: 36)
                     .background(Capsule().fill(Color.white.opacity(0.10)))
+                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
             }
             .disabled(model.pendingLeave)
             .accessibilityIdentifier("table.leave")
@@ -281,6 +282,7 @@ struct OmahaHeroZoneView: View {
                     .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundStyle(MarblePalette.accent)
                     .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
+                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
                     .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
             }
         }

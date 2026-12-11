@@ -1,0 +1,513 @@
+// TraceRulesTests.swift
+// =====================================================================
+// Every rule of the trace judge is proven BOTH ways: on a synthetic trace that
+// must trip it, and on one that must not. A rule that cannot fail is not a
+// check, and a rule that fails on healthy play would be switched off within a
+// week — so each gets a positive and a negative control (D-114).
+
+import XCTest
+@testable import TraceCheck
+
+/// Builds a trace record by record, so a test reads like the timeline it describes.
+private struct Script {
+    private(set) var records: [TraceRecord] = []
+    private var seq = 0
+
+    init(label: String = "run|blackjack|session|vo=1|mode=0") {
+        add(0, "session.begin", ["label": .string(label), "system": .string("27.0")])
+    }
+
+    @discardableResult
+    mutating func add(_ t: Double, _ kind: String, _ fields: [String: TraceValue] = [:]) -> Script {
+        seq += 1
+        records.append(TraceRecord(seq: seq, t: t, kind: kind, fields: fields))
+        return self
+    }
+
+    mutating func table(_ t: Double) { add(t, "nav.screen", ["screen": .string("table:riverwood.table.blackjack")]) }
+    mutating func enqueue(_ t: Double, _ text: String, _ prio: String = "high") {
+        add(t, "q.enqueue", ["text": .string(text), "prio": .string(prio), "voRunning": .bool(true)])
+    }
+    mutating func start(_ t: Double, _ text: String, _ prio: String = "high") {
+        add(t, "q.speak.start", ["text": .string(text), "prio": .string(prio), "voRunning": .bool(true)])
+    }
+    mutating func end(_ t: Double, _ text: String, _ prio: String = "high", ok: Bool = true, dur: Double = 1.2) {
+        add(t, "q.speak.end", ["text": .string(text), "prio": .string(prio), "spokenOK": .bool(ok),
+                               "actualDur": .number(dur), "estDur": .number(1.3)])
+    }
+    /// A line that is enqueued, spoken and confirmed.
+    mutating func spoken(_ t: Double, _ text: String, _ prio: String = "high", dur: Double = 1.2) {
+        enqueue(t, text, prio); start(t, text, prio); end(t + dur, text, prio, dur: dur)
+    }
+    mutating func action(_ t: Double, _ name: String, accepted: Bool = true) {
+        add(t, "ui.action", ["name": .string(name), "accepted": .bool(accepted)])
+    }
+    mutating func suspend(_ t: Double, _ kind: String, _ extra: [String: TraceValue] = [:]) {
+        var fields = extra; fields["kind"] = .string(kind)
+        add(t, "ui.suspend", fields)
+    }
+    mutating func present(_ t: Double, _ event: String, owes: Double = 0, voRunning: Bool = true) {
+        add(t, "ui.present", ["event": .string(event), "channelOwes": .number(owes), "voRunning": .bool(voRunning)])
+    }
+
+    var trace: Trace { Trace(label: records.first?.string("label") ?? "session", system: "27.0", records: records) }
+}
+
+final class TraceRulesTests: XCTestCase {
+
+    private func failures(_ script: Script, _ rule: Rule, _ e: Expectations = Expectations()) -> [Finding] {
+        TraceRules.check(script.trace, expectations: e).findings.filter { $0.rule == rule.rawValue && $0.severity == .failure }
+    }
+    private func warnings(_ script: Script, _ rule: Rule, _ e: Expectations = Expectations()) -> [Finding] {
+        TraceRules.check(script.trace, expectations: e).findings.filter { $0.rule == rule.rawValue && $0.severity == .warning }
+    }
+
+    // MARK: - A healthy round passes everything
+
+    /// The shape of a real blackjack round with VoiceOver on, as recorded on the
+    /// iOS 27 simulator. Nothing here may trip any rule.
+    func testAHealthyRoundRaisesNothing() {
+        var s = Script()
+        s.table(5.0)
+        s.suspend(5.1, "bet.enter", ["channelOwes": .number(0)])
+        s.suspend(8.6, "bet.open", ["channelOwes": .number(0), "listening": .bool(true),
+                                    "queueQuiet": .bool(true), "conductorIdle": .bool(true)])
+        s.add(8.61, "focus.screenChanged")
+        s.action(9.4, "confirmBet")
+        s.present(9.45, "roundBegan(round: 1)")
+        s.present(9.46, "dealt(handIndex: 0)")
+        s.add(9.47, "focus.layoutChanged")
+        s.spoken(13.1, "Banco: tre.")
+        s.suspend(14.4, "turn")
+        s.action(15.0, "hit")
+        s.present(15.05, "playerActed(hit)")
+        s.spoken(15.1, "tre. Totale 15.", dur: 1.8)
+        s.suspend(16.95, "turn")
+        s.action(18.5, "stand")
+        s.spoken(18.6, "Il banco sballa con 23. Vinci 20.", dur: 2.9)
+
+        var e = Expectations.from(BenchLabel("run|blackjack|session|vo=1|mode=0"))
+        e.minAcceptedActions = 3
+        let verdict = TraceRules.check(s.trace, expectations: e)
+        XCTAssertTrue(verdict.failures.isEmpty, "healthy round failed: \(verdict.failures.map(\.message))")
+        XCTAssertTrue(verdict.warnings.isEmpty, "healthy round warned: \(verdict.warnings.map(\.message))")
+        XCTAssertEqual(verdict.metrics.linesSpoken["high"], 3)
+        XCTAssertEqual(verdict.metrics.actionsAccepted, 3)
+        XCTAssertEqual(verdict.metrics.focusLayoutChanged, 1)
+    }
+
+    // MARK: - high-line-delivered
+
+    /// The D-108 defect exactly: the player's own result is reported finished at
+    /// zero seconds, and nothing re-posts it.
+    func testAHighLineThatDiesUnspokenFails() {
+        var s = Script()
+        s.enqueue(1.0, "Raddoppi. Totale 21."); s.start(1.0, "Raddoppi. Totale 21.")
+        s.end(1.01, "Raddoppi. Totale 21.", ok: false, dur: 0.0)
+        let found = failures(s, .highLineDelivered)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("Raddoppi"))
+    }
+
+    func testAHighLineRecoveredByARetryPasses() {
+        var s = Script()
+        s.enqueue(1.0, "Raddoppi. Totale 21."); s.start(1.0, "Raddoppi. Totale 21.")
+        s.add(1.01, "q.retry", ["text": .string("Raddoppi. Totale 21."), "delay": .number(0.4), "reason": .string("unsuccessful")])
+        s.start(1.45, "Raddoppi. Totale 21.")
+        s.end(3.2, "Raddoppi. Totale 21.", dur: 1.75)
+        XCTAssertTrue(failures(s, .highLineDelivered).isEmpty)
+        XCTAssertTrue(failures(s, .retryRecovers).isEmpty)
+        let metrics = TraceRules.check(s.trace).metrics
+        XCTAssertEqual(metrics.retries, 1)
+        XCTAssertEqual(metrics.linesRecoveredByRetry, 1)
+        XCTAssertEqual(metrics.highLatencyMax, 0.45, accuracy: 0.001, "latency must include the drop the line survived")
+    }
+
+    func testAHighLineStuckInTheQueueFails() {
+        var s = Script()
+        s.enqueue(1.0, "Le tue carte: asso, re.")
+        s.add(50.0, "a.play")     // the recording went on for 49 s and the line never started
+        XCTAssertEqual(failures(s, .highLineDelivered).count, 1)
+    }
+
+    func testALineStillInFlightWhenTheRecordingStopsIsNotAFailure() {
+        var s = Script()
+        s.enqueue(1.0, "Le tue carte: asso, re."); s.start(1.0, "Le tue carte: asso, re.")
+        s.add(2.0, "a.play")      // the test left the table a second later
+        XCTAssertTrue(failures(s, .highLineDelivered).isEmpty)
+    }
+
+    /// Two identical lines (the dealer shows a three in two different rounds) are
+    /// resolved in order: the first one dying must not be hidden by the second.
+    func testIdenticalLinesAreMatchedInOrder() {
+        var s = Script()
+        s.enqueue(1.0, "Banco: tre."); s.start(1.0, "Banco: tre."); s.end(1.01, "Banco: tre.", ok: false, dur: 0)
+        s.spoken(20.0, "Banco: tre.")
+        XCTAssertEqual(failures(s, .highLineDelivered).count, 1)
+        XCTAssertEqual(TraceRules.check(s.trace).metrics.linesSpoken["high"], 1)
+    }
+
+    /// A trace from before the queue recorded `spokenOK` (the August device
+    /// traces): the ledger must find the dead line from the durations alone.
+    func testALineThatFinishedImplausiblyFastIsDeadEvenIfTheQueueDidNotSaySo() {
+        var s = Script()
+        s.enqueue(1.0, "Dividi. Ora hai 4 mani."); s.start(1.0, "Dividi. Ora hai 4 mani.")
+        s.add(1.02, "q.speak.end", ["text": .string("Dividi. Ora hai 4 mani."), "prio": .string("high"),
+                                    "actualDur": .number(0.004), "estDur": .number(2.1)])   // no spokenOK at all
+        XCTAssertEqual(failures(s, .highLineDelivered).count, 1)
+    }
+
+    /// With nobody listening a line "finishes" at once and that is correct: it must
+    /// not be mistaken for a line VoiceOver dropped.
+    func testAnInstantFinishWithVoiceOverOffIsNotADeadLine() {
+        var s = Script()
+        s.add(1.0, "q.enqueue", ["text": .string("Banco: tre."), "prio": .string("high"), "voRunning": .bool(false)])
+        s.add(1.0, "q.speak.start", ["text": .string("Banco: tre."), "prio": .string("high"), "voRunning": .bool(false)])
+        s.add(1.001, "q.speak.end", ["text": .string("Banco: tre."), "prio": .string("high"),
+                                     "actualDur": .number(0.0005), "estDur": .number(1.27), "spokenOK": .bool(true)])
+        XCTAssertTrue(failures(s, .highLineDelivered).isEmpty)
+    }
+
+    // MARK: - line-died-unspoken (lower priorities are reported, not failed)
+
+    func testALineCutShortIsToldApartFromOneDiscardedAtZeroSeconds() {
+        // Two ways of dying, two causes: spoken over after it began (a focus
+        // re-landing), or never begun because VoiceOver was busy.
+        var s = Script()
+        s.enqueue(1.0, "lo Studente pesca dal tallone.", "medium"); s.start(1.0, "lo Studente pesca dal tallone.", "medium")
+        s.end(2.12, "lo Studente pesca dal tallone.", "medium", ok: false, dur: 1.12)
+        s.enqueue(5.0, "giocatore 1 chiama", "low"); s.start(5.0, "giocatore 1 chiama", "low")
+        s.end(5.01, "giocatore 1 chiama", "low", ok: false, dur: 0.01)
+        let found = warnings(s, .lineDiedUnspoken).map(\.message)
+        XCTAssertEqual(found.count, 2)
+        XCTAssertTrue(found[0].contains("cut short after 1.12 s"), found[0])
+        XCTAssertTrue(found[1].contains("discarded at zero seconds"), found[1])
+        let metrics = TraceRules.check(s.trace, expectations: Expectations()).metrics
+        XCTAssertEqual(metrics.linesDiedUnspoken, ["medium": 1, "low": 1])
+        XCTAssertEqual(metrics.linesCutShort, ["medium": 1])
+    }
+
+    func testAMediumLineDroppedByVoiceOverIsReportedAsAWarning() {
+        var s = Script()
+        s.enqueue(1.0, "Flop: asso, re, dieci.", "medium"); s.start(1.0, "Flop: asso, re, dieci.", "medium")
+        s.end(1.02, "Flop: asso, re, dieci.", "medium", ok: false, dur: 0)
+        XCTAssertEqual(warnings(s, .lineDiedUnspoken).count, 1)
+        XCTAssertTrue(failures(s, .highLineDelivered).isEmpty, "a medium line is not a HIGH failure")
+        XCTAssertTrue(TraceRules.check(s.trace, expectations: Expectations()).passed,
+                      "a line the app does not re-post by design is reported, not failed")
+    }
+
+    // MARK: - retry-recovers
+
+    func testARetryThatIsNeverPostedAgainFails() {
+        var s = Script()
+        s.enqueue(1.0, "Hai vinto."); s.start(1.0, "Hai vinto.")
+        s.add(1.01, "q.retry", ["text": .string("Hai vinto."), "delay": .number(0.4)])
+        s.add(60.0, "a.play")     // a minute later the line has still not been posted again
+        XCTAssertEqual(failures(s, .retryRecovers).count, 1)
+    }
+
+    /// The August split burst: re-posted again and again into a flooded VoiceOver
+    /// until the retries ran out.
+    func testALineRePostedUntilTheRetriesRunOutFails() {
+        var s = Script()
+        s.enqueue(1.0, "In tutto: meno 1000."); s.start(1.0, "In tutto: meno 1000.")
+        for attempt in 0..<4 {
+            s.add(1.01 + Double(attempt), "q.retry", ["text": .string("In tutto: meno 1000."), "delay": .number(0.4)])
+            s.start(1.5 + Double(attempt), "In tutto: meno 1000.")
+        }
+        s.end(5.6, "In tutto: meno 1000.", ok: false, dur: 0)
+        XCTAssertEqual(failures(s, .retryRecovers).count, 1)
+        XCTAssertEqual(failures(s, .highLineDelivered).count, 1)
+    }
+
+    /// Leaving the table abandons its queue. That is the player's choice, not a loss.
+    func testLinesStillWaitingWhenThePlayerLeavesTheTableAreNotFailures() {
+        var s = Script()
+        s.table(1.0)
+        s.enqueue(5.0, "Il Novizio: doppia coppia, otto e sei.")
+        s.enqueue(5.1, "hai perso la sessione")
+        s.add(9.0, "nav.screen", ["screen": .string("casino:riverwood")])
+        s.add(400.0, "a.play")    // the recording went on in another game
+        XCTAssertTrue(failures(s, .highLineDelivered).isEmpty)
+    }
+
+    func testALineStuckLongBeforeThePlayerLeftIsStillAFailure() {
+        var s = Script()
+        s.table(1.0)
+        s.enqueue(5.0, "Le tue carte: asso, re.")
+        s.add(95.0, "nav.screen", ["screen": .string("casino:riverwood")])
+        XCTAssertEqual(failures(s, .highLineDelivered).count, 1)
+    }
+
+    // MARK: - high-never-dropped
+
+    func testDroppingOrFlushingAHighLineFails() {
+        var s = Script()
+        s.add(1.0, "q.drop", ["text": .string("A"), "prio": .string("high"), "reason": .string("queueBacklog")])
+        s.add(2.0, "c.drop", ["text": .string("B"), "prio": .string("high"), "reason": .string("channelBudget")])
+        s.add(3.0, "q.flush", ["text": .string("C"), "prio": .string("high"), "kept": .bool(false)])
+        s.add(4.0, "c.flush", ["text": .string("D"), "prio": .string("high"), "kept": .bool(false)])
+        XCTAssertEqual(failures(s, .highNeverDropped).count, 4)
+    }
+
+    func testDroppingChatterAndKeepingHighOnAFlushIsFine() {
+        var s = Script()
+        s.add(1.0, "q.drop", ["text": .string("giocatore 2 passa"), "prio": .string("low"), "reason": .string("channelBudget")])
+        s.add(2.0, "c.drop", ["text": .string("giocatore 3 chiama"), "prio": .string("medium"), "reason": .string("channelBudget")])
+        s.add(3.0, "q.flush", ["text": .string("Le tue carte"), "prio": .string("high"), "kept": .bool(true)])
+        XCTAssertTrue(failures(s, .highNeverDropped).isEmpty)
+    }
+
+    // MARK: - game-advances
+
+    func testALongSilenceAfterThePlayerActedIsAStall() {
+        var s = Script()
+        s.table(1.0)
+        s.suspend(2.0, "turn")
+        s.action(3.0, "hit")
+        s.present(48.0, "playerActed(hit)")      // 45 s of nothing after an accepted press
+        let found = failures(s, .gameAdvances)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("45.00"))
+    }
+
+    func testThePlayerTakingTheirTimeIsNotAStall() {
+        var s = Script()
+        s.table(1.0)
+        s.present(1.5, "dealt")
+        s.suspend(2.0, "turn")
+        s.action(80.0, "stand")                  // the player thought for 78 s: their right
+        s.present(80.1, "handSettled")
+        XCTAssertTrue(failures(s, .gameAdvances).isEmpty)
+    }
+
+    func testTimeSpentInALobbyIsNotAStall() {
+        var s = Script()
+        s.add(1.0, "nav.screen", ["screen": .string("casino:riverwood")])
+        s.add(120.0, "nav.screen", ["screen": .string("table:riverwood.table.blackjack")])
+        s.present(121.0, "roundBegan")
+        XCTAssertTrue(failures(s, .gameAdvances).isEmpty)
+    }
+
+    // MARK: - modal-opens-on-quiet-channel
+
+    func testAWagerBoxOpeningOverSpeechFails() {
+        var s = Script()
+        s.suspend(5.0, "bet.open", ["channelOwes": .number(2.4), "listening": .bool(true),
+                                    "queueQuiet": .bool(false), "conductorIdle": .bool(true)])
+        XCTAssertEqual(failures(s, .modalOpensOnQuietChannel).count, 1)
+    }
+
+    func testAWagerBoxForASightedPlayerIsNotHeldToTheEar() {
+        var s = Script()
+        s.suspend(5.0, "bet.open", ["channelOwes": .number(2.4), "listening": .bool(false)])
+        XCTAssertTrue(failures(s, .modalOpensOnQuietChannel).isEmpty)
+    }
+
+    // MARK: - focus-follows-deal
+
+    /// The D-109 regression: the claim never fired, so no deal re-landed focus.
+    func testADealWithoutAFocusLandingFails() {
+        var s = Script()
+        s.present(1.0, "dealt(handIndex: 0)")
+        s.present(30.0, "dealt(handIndex: 0)")
+        s.add(30.02, "focus.layoutChanged")
+        var e = Expectations(); e.checksDealFocus = true
+        let found = failures(s, .focusFollowsDeal, e)
+        XCTAssertEqual(found.count, 1, "only the first deal lacked its landing")
+        XCTAssertEqual(found[0].t, 1.0)
+    }
+
+    func testTheDealFocusRuleOnlyAppliesToBlackjack() {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        s.present(1.0, "dealt(handIndex: 0)")
+        XCTAssertTrue(TraceRules.check(s.trace).findings.filter { $0.rule == Rule.focusFollowsDeal.rawValue }.isEmpty)
+    }
+
+    // MARK: - no-double-action / no-swallowed-press
+
+    func testTwoActionsInsideABounceFail() {
+        var s = Script()
+        s.suspend(1.0, "turn")
+        s.action(2.00, "hit")
+        s.action(2.12, "hit")                    // 120 ms later, no new prompt between
+        XCTAssertEqual(failures(s, .noDoubleAction).count, 1)
+    }
+
+    func testAQuickAnswerToANewPromptIsNotADoubleAction() {
+        var s = Script()
+        s.suspend(1.0, "turn"); s.action(2.00, "hit")
+        s.suspend(2.10, "turn"); s.action(2.20, "stand")   // a fresh decision was offered in between
+        XCTAssertTrue(failures(s, .noDoubleAction).isEmpty)
+    }
+
+    func testARefusedPressInAnOrdinarySessionFails() {
+        var s = Script()
+        s.action(2.0, "hit", accepted: false)
+        XCTAssertEqual(failures(s, .noSwallowedPress).count, 1)
+    }
+
+    func testARefusedPressIsExpectedWhenTheRunPressesTwiceOnPurpose() {
+        var s = Script(label: "run|blackjack|doublePress|vo=1|mode=0")
+        s.suspend(1.0, "turn"); s.action(2.0, "hit"); s.action(2.1, "hit", accepted: false)
+        let verdict = TraceRules.check(s.trace)
+        XCTAssertTrue(verdict.findings.filter { $0.rule == Rule.noSwallowedPress.rawValue }.isEmpty)
+        XCTAssertTrue(verdict.findings.filter { $0.rule == Rule.noDoubleAction.rawValue }.isEmpty,
+                      "the second press was refused, so only one action was accepted")
+        XCTAssertEqual(verdict.metrics.actionsRefused, 1)
+    }
+
+    // MARK: - focus-never-cuts-high-line
+
+    /// The D-096 defect: the next wager box lands focus in the middle of the line
+    /// that explains the round.
+    func testAScreenChangedInsideAHighLineFails() {
+        var s = Script()
+        s.enqueue(10.0, "Il banco: 19. Perdi 20."); s.start(10.0, "Il banco: 19. Perdi 20.")
+        s.add(11.0, "focus.screenChanged")
+        s.end(12.8, "Il banco: 19. Perdi 20.", dur: 2.8)
+        XCTAssertEqual(failures(s, .focusNeverCutsHighLine).count, 1)
+    }
+
+    func testAScreenChangedThePlayerAskedForMayInterrupt() {
+        var s = Script()
+        s.enqueue(10.0, "Il banco: 19. Perdi 20."); s.start(10.0, "Il banco: 19. Perdi 20.")
+        s.add(11.0, "nav.screen", ["screen": .string("casino:riverwood")])
+        s.add(11.02, "focus.screenChanged")
+        s.end(12.8, "Il banco: 19. Perdi 20.", dur: 2.8)
+        XCTAssertTrue(failures(s, .focusNeverCutsHighLine).isEmpty)
+    }
+
+    func testAScreenChangedAfterTheLineIsFine() {
+        var s = Script()
+        s.spoken(10.0, "Il banco: 19. Perdi 20.", dur: 2.8)
+        s.add(16.4, "focus.screenChanged")
+        XCTAssertTrue(failures(s, .focusNeverCutsHighLine).isEmpty)
+    }
+
+    // MARK: - events-wait-for-the-ear
+
+    /// One event over the tail of a line: the bounded wait doing its job. Reported.
+    func testAnEventPresentedOverOutstandingSpeechIsReported() {
+        var s = Script()
+        s.enqueue(4.0, "Il banco: 19. Perdi 20."); s.start(4.0, "Il banco: 19. Perdi 20.")
+        s.present(5.0, "handBegan")                       // 1.8 s of the line still to come
+        s.end(6.8, "Il banco: 19. Perdi 20.", dur: 2.8)
+        XCTAssertEqual(warnings(s, .eventsWaitForTheEar).count, 1)
+        XCTAssertTrue(failures(s, .eventsWaitForTheEar).isEmpty)
+    }
+
+    /// The app's own estimate counts a whole line until it ends; the rule must use
+    /// what was REALLY left. 80 ms before a line's end is not "over speech".
+    func testAnEventAtTheVeryEndOfALineIsNotOverSpeech() {
+        var s = Script()
+        s.enqueue(4.0, "Banco: cinque."); s.start(4.0, "Banco: cinque.")
+        s.present(5.45, "handTurnBegan", owes: 2.96)      // the app's estimate says 2.96 s
+        s.end(5.53, "Banco: cinque.", dur: 1.53)
+        XCTAssertTrue(warnings(s, .eventsWaitForTheEar).isEmpty)
+    }
+
+    /// The August defect: with iOS VoiceOver on and the app's mode off, the game
+    /// never waited at all. When it is the rule, it is a failure.
+    func testTheGameNotWaitingForTheEarAtAllFails() {
+        var s = Script()
+        for hand in 0..<6 {
+            let base = Double(hand) * 10
+            s.enqueue(base, "riga \(hand)"); s.start(base, "riga \(hand)")
+            s.present(base + 0.5, "playerActed")          // 5.5 s still outstanding, every time
+            s.end(base + 6.0, "riga \(hand)", dur: 6.0)
+        }
+        XCTAssertEqual(failures(s, .eventsWaitForTheEar).count, 1)
+    }
+
+    func testASightedPlayerIsNeverPaced() {
+        var s = Script()
+        s.enqueue(4.0, "Il banco: 19. Perdi 20."); s.start(4.0, "Il banco: 19. Perdi 20.")
+        s.present(5.0, "handBegan", voRunning: false)
+        s.end(6.8, "Il banco: 19. Perdi 20.", dur: 2.8)
+        XCTAssertTrue(warnings(s, .eventsWaitForTheEar).isEmpty)
+    }
+
+    // MARK: - run-is-not-vacuous
+
+    func testAnEmptyRunDoesNotPassBySayingNothing() {
+        let s = Script()
+        let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|blackjack|session|vo=1|mode=0")))
+        XCTAssertFalse(verdict.passed)
+        XCTAssertEqual(verdict.failures.filter { $0.rule == Rule.runIsNotVacuous.rawValue }.count, 4,
+                       "the missing actions, the unused channel, the missing speech and the missing HIGH line must each be named")
+    }
+
+    /// The Machiavelli table narrates at MEDIUM only, and the app does not re-post
+    /// a MEDIUM line VoiceOver drops (D-108). A session in which every one of them
+    /// died is the app working as designed: it is REPORTED, line by line, and must
+    /// not fail — a verdict resting on what the app never promised would flip from
+    /// run to run.
+    func testAMachiavelliSessionThatLostEveryMediumLineIsReportedNotFailed() {
+        var s = Script()
+        s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
+        for (index, t) in [10.0, 20.0, 30.0].enumerated() {
+            s.action(t, "submit")
+            s.enqueue(t + 0.2, "lo Studente pesca dal tallone.", "medium"); s.start(t + 0.2, "lo Studente pesca dal tallone.", "medium")
+            s.end(t + 1.3, "lo Studente pesca dal tallone.", "medium", ok: false, dur: 1.1)
+            _ = index
+        }
+        let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
+        XCTAssertTrue(verdict.passed, "\(verdict.failures.map(\.message))")
+        XCTAssertEqual(verdict.warnings.filter { $0.rule == Rule.lineDiedUnspoken.rawValue }.count, 3,
+                       "every lost line is still named")
+    }
+
+    /// …but a Machiavelli session in which the app never used the spoken channel
+    /// at all is an empty run, and does fail.
+    func testAMachiavelliSessionThatNeverUsedTheSpokenChannelFails() {
+        var s = Script()
+        s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
+        s.action(10, "submit"); s.action(20, "submit")
+        let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
+        XCTAssertEqual(verdict.failures.map(\.rule), [Rule.runIsNotVacuous.rawValue])
+    }
+
+    /// At every other table the same loss of a HIGH line is a failure: there the
+    /// app does promise delivery.
+    func testAtAPokerTableASessionWithNoHighLineSpokenStillFails() {
+        var s = Script()
+        s.add(0.0, "session.begin", ["label": .string("run|texas|session|vo=1|mode=0")])
+        s.action(10, "call"); s.action(20, "call")
+        s.spoken(11, "giocatore 1 chiama", "low")
+        let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|texas|session|vo=1|mode=0")))
+        XCTAssertTrue(verdict.failures.contains { $0.rule == Rule.runIsNotVacuous.rawValue && $0.message.contains("HIGH") })
+    }
+
+    func testTimestampsGoingBackwardsAreRejected() {
+        var s = Script()
+        s.add(5.0, "a.play"); s.add(4.0, "a.play")
+        XCTAssertEqual(failures(s, .runIsNotVacuous).count, 1)
+    }
+
+    // MARK: - Reading the file
+
+    func testParsesTheRecordersJSONLinesAndSurvivesATornLastLine() {
+        let text = """
+        {"k":"session.begin","seq":1,"t":0.001,"label":"r1|blackjack|session|vo=1|mode=0","system":"27.0","voiceOverRunning":true}
+        {"k":"q.enqueue","seq":2,"t":1.5,"text":"Banco: tre.","prio":"high","pending":0,"speaking":false,"voRunning":true}
+        {"k":"q.speak.end","seq":3,"t":2.7,"text":"Banco: tre.","prio":"high","actualDur":1.2,"estDur":1.27,"spokenOK":true}
+        {"k":"q.speak.st
+        """
+        let (trace, malformed) = Trace.parse(text)
+        XCTAssertEqual(malformed, 1)
+        XCTAssertEqual(trace.records.count, 3)
+        XCTAssertEqual(trace.system, "27.0")
+        XCTAssertEqual(BenchLabel(trace.label)?.game, "blackjack")
+        XCTAssertEqual(trace.records[1].bool("voRunning"), true, "true must stay a boolean, not become 1")
+        XCTAssertEqual(trace.records[1].number("pending"), 0, "0 must stay a number, not become false")
+        XCTAssertEqual(trace.records[2].number("actualDur"), 1.2)
+    }
+
+    func testABenchLabelRoundTripsAndAPlainSessionLabelIsNotOne() {
+        let label = BenchLabel(runID: "20261211-1", game: "stud", scenario: "session", voiceOver: true, appMode: false)
+        XCTAssertEqual(BenchLabel(label.text), label)
+        XCTAssertNil(BenchLabel("session"), "a real play session has no bench label and gets the defaults")
+    }
+}

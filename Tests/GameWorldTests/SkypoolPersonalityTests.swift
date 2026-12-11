@@ -63,7 +63,9 @@ final class SkypoolPersonalityTests: XCTestCase {
 
     // MARK: - Recognisably different behaviour (D-066)
 
-    func testUrbanRosterPlaysRecognisablyDifferentlyFromTheFrontierClassic() {
+    func testUrbanRosterPlaysRecognisablyDifferentlyFromTheFrontierClassic() throws {
+
+        try extendedTier("statistical: thousands of simulated hands per roster")
         let contexts = [
             facingBet(hole: Hand(Card(.nine, .hearts), Card(.eight, .hearts)),
                       board: [Card(.two, .spades), Card(.king, .diamonds), Card(.five, .clubs)], toCall: 40),

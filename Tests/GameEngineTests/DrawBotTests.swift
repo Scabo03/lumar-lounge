@@ -62,7 +62,9 @@ final class DrawBotTests: XCTestCase {
 
     // MARK: - Decisive-hand contextual boost (D-053)
 
-    func testDecisiveBoostHalvesTrashFolding() {
+    func testDecisiveBoostHalvesTrashFolding() throws {
+
+        try extendedTier("statistical: thousands of simulated bot decisions")
         // A loose caller that would otherwise call garbage, so the fold rate isolates
         // trashFoldTendency; the decisive scale of 0.5 should roughly halve it.
         let garbage = [c(.two, .spades), c(.seven, .hearts), c(.nine, .diamonds), c(.jack, .clubs), c(.king, .spades)]
@@ -237,7 +239,9 @@ final class DrawBotTests: XCTestCase {
 
     // MARK: - Opening discipline characterisation
 
-    func testDisciplinedBotNeverBluffOpensWhileAggressorSometimesDoes() {
+    func testDisciplinedBotNeverBluffOpensWhileAggressorSometimesDoes() throws {
+
+        try extendedTier("statistical: thousands of simulated bot decisions")
         var rockOpens = 0, aggressorOpens = 0, samples = 0
         for seed in UInt64(0)..<400 {
             let hand = deal(seed: seed)

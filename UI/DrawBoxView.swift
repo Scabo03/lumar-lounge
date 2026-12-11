@@ -28,6 +28,7 @@ struct DrawBoxView: View {
                 .accessibilityLabel(Text(verbatim: uiLocalized("draw.box.title.a11y", box.discardCount)))
                 // Land VoiceOver on the title (which reads the instruction + count) when
                 // the box opens (D-044, via the shared focus-landing pattern D-057).
+                .accessibilityIdentifier("draw.box.title")   // addressable by the bench (D-114)
                 .voiceOverFocusLanding()
 
             HStack(spacing: 8) {

@@ -77,7 +77,8 @@ final class DrawCalibrationTests: XCTestCase {
     /// small bet into a pot of three antes, so walking away from a MADE hand before
     /// the draw is economically absurd. The rock used to fold 98% of pairs and 93% of
     /// two pair here; it must now overwhelmingly stay.
-    func testRockDoesNotFoldMadeHandsBeforeTheExchange() {
+    func testRockDoesNotFoldMadeHandsBeforeTheExchange() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         let rates = foldRates(rock)
         XCTAssertLessThan(rates.madeHands, 0.25,
                           "The rock folds \(Int(rates.madeHands * 100))% of jacks-or-better before the draw")
@@ -85,7 +86,8 @@ final class DrawCalibrationTests: XCTestCase {
 
     /// The same property for the whole roster: nobody throws away a made hand pre-draw
     /// at a limit table with a small bet.
-    func testNobodyFoldsMadeHandsWholesaleBeforeTheExchange() {
+    func testNobodyFoldsMadeHandsWholesaleBeforeTheExchange() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         for (name, p) in [("novice", novice), ("rock", rock), ("aggressor", aggressor)] {
             let rates = foldRates(p)
             XCTAssertLessThan(rates.madeHands, 0.30,
@@ -129,7 +131,8 @@ final class DrawCalibrationTests: XCTestCase {
     /// win by folding everyone out, and reaching showdown is an automatic loss. The
     /// aggressor used to open on air 36% of the time while opening legitimately only 3%
     /// — the exact inversion. It must now open FAR more often with the goods than without.
-    func testAggressorOpensMostlyWhenItActuallyHoldsOpeners() {
+    func testAggressorOpensMostlyWhenItActuallyHoldsOpeners() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         let bot = HeuristicDrawBot(personality: aggressor, seed: 9)
         var rng = SeededGenerator(seed: 777)
         var airSpots = 0, airOpens = 0, openerSpots = 0, legitOpens = 0
@@ -158,7 +161,8 @@ final class DrawCalibrationTests: XCTestCase {
     /// The fix is structural, not a lobotomy: a light open is a real weapon HEADS-UP
     /// (where folding everyone out is plausible) and a losing move multi-way. The
     /// aggressor's reckless `openingDiscipline` is deliberately left untouched.
-    func testLightOpeningSurvivesHeadsUpAndCollapsesMultiWay() {
+    func testLightOpeningSurvivesHeadsUpAndCollapsesMultiWay() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         let bot = HeuristicDrawBot(personality: aggressor, seed: 9)
         func airOpenRate(opponents: Int) -> Double {
             var rng = SeededGenerator(seed: 31)
@@ -182,7 +186,8 @@ final class DrawCalibrationTests: XCTestCase {
     }
 
     /// The rock's signature is intact: it never opens without provable openers.
-    func testRockNeverOpensOnAir() {
+    func testRockNeverOpensOnAir() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         let bot = HeuristicDrawBot(personality: rock, seed: 9)
         var rng = SeededGenerator(seed: 88)
         var opens = 0
@@ -198,6 +203,7 @@ final class DrawCalibrationTests: XCTestCase {
     /// A rock that puts almost nothing in play cannot be beaten — it is a wall, not a
     /// hard opponent (D-082). Its chips must actually circulate.
     func testRockChipsCirculate() async throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         func provider(_ p: Personality, _ s: UInt64) -> DrawBotActionProvider {
             DrawBotActionProvider(HeuristicDrawBot(personality: p, seed: s))
         }
@@ -227,7 +233,8 @@ final class DrawCalibrationTests: XCTestCase {
 
     /// The recalibration must NOT flatten the roster toward the middle: the three
     /// characters must remain ordered and clearly apart on the axis that defines them.
-    func testPersonalitiesRemainRecognisablyDistinct() {
+    func testPersonalitiesRemainRecognisablyDistinct() throws {
+        try extendedTier("statistical calibration: thousands of simulated Five-Card Draw hands")
         let n = foldRates(novice).all
         let r = foldRates(rock).all
         let a = foldRates(aggressor).all

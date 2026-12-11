@@ -43,3 +43,57 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   una **cucitura di localizzazione** iniettabile e far rendere al test le stringhe **lette da disco**;
   e quando una metrica non si può rendere onesta, misurarla in un'unità che **non dipende dal
   bundle** (le righe, non i caratteri).
+
+## Il banco di test (da D-114)
+
+- **Ciò che finora giudicava l'orecchio dell'utente ora lo giudica un banco, e l'orecchio resta
+  l'ultima parola (D-114).** Il banco end-to-end gioca sessioni vere di tutti e sette i giochi
+  nell'app vera, al ritmo vero, con VoiceOver acceso (`XCUIDevice.voiceOverService`, da iOS 27),
+  e verifica: che il gioco avanzi sempre; che nessuna riga importante vada persa; che le righe
+  ripubblicate arrivino; che il focus atterri dove deve; che una doppia pressione agisca una
+  volta; che i sottoalberi restino stabili; l'audit di accessibilità. Sul simulatore dà
+  ampiezza; la contesa reale di VoiceOver sul telefono resta da confermare sul telefono.
+- **Una prova si fa sull'effetto, non sul testo del sorgente (D-114).** Un test che legge un
+  file `.swift` e vi cerca un modificatore verifica che qualcuno l'abbia scritto. In D-109 una
+  guardia così era verde mentre il focus non atterrava mai. Le guardie sul sorgente restano
+  come barriera contro una dimenticanza; la **prova** che un comportamento d'accessibilità
+  funziona è un test che lo osserva accadere.
+- **`swift test` non compila ciò che dipende da UIKit (D-114).** Gira sul Mac: tutto il codice
+  in `#if canImport(UIKit)` — la chiamata che posta a VoiceOver, l'ascolto della notifica di
+  fine annuncio — lì non esiste. Una modifica in quei rami va compilata per iOS e passata dal
+  banco, altrimenti non l'ha verificata nessuno.
+- **Due livelli, e il test lento si dichiara da sé (D-114).** Il livello rapido
+  (`scripts/test-fast.sh`) deve restare una questione di secondi o smette di essere lanciato. Un
+  test che simula migliaia di mani o misura il tempo apre con `try extendedTier("motivo")` e
+  gira solo nel livello esteso (`scripts/test-full.sh`). La dichiarazione sta **nel test**, non
+  in un elenco tenuto altrove. Due tetti la fanno rispettare: il livello rapido ne ha uno sulla
+  durata complessiva, e il livello esteso cronometra ogni test rapido da solo — in parallelo un
+  test lento si nasconde dietro gli altri, da solo no.
+- **Un test che guarda l'orologio gira da solo (D-114).** Un'asserzione su una durata è onesta
+  solo se nient'altro si contende il processore. Le misure di tempo girano in serie, dopo tutto
+  il resto.
+- **Chi osserva non deve disturbare, e va dimostrato (D-114).** Un banco che ascolta VoiceOver
+  potrebbe alterare proprio il parlato che osserva. È stato verificato con un esperimento a
+  varianti: le ripubblicazioni di una riga interrotta avvengono con la stessa frequenza con
+  l'ascolto acceso e spento. Quando invece il banco deve davvero interferire — interrogare il
+  cursore con uno scorrimento avanti e uno indietro — lo fa solo come ripiego, e lo scrive nel
+  registro.
+- **Il giudice non ripete ciò che crede il codice giudicato (D-114).** `trace-check` ricostruisce
+  la sorte di ogni riga dai tempi registrati: una riga di più parole «finita» in pochi centesimi
+  di secondo con VoiceOver acceso è morta, anche se la coda l'ha segnata come detta. Così regge
+  anche il giorno in cui il giudizio della coda regredisse — e ha ritrovato da solo, nelle tracce
+  del telefono di agosto, i difetti descritti in D-108.
+- **Ogni regola ha un controllo positivo e uno negativo (D-114).** Una regola che non può
+  fallire non controlla nulla; una che fallisce sul gioco sano viene spenta entro una settimana.
+- **Una soglia poggia solo su ciò che l'app promette (D-114).** L'app promette che una riga
+  `.high` arriva; per le altre non promette nulla e per scelta non le ripubblica (D-108). Un
+  controllo che fallisse su una riga `.medium` persa cambierebbe verdetto da un giro
+  all'altro: quella perdita **si riporta, riga per riga, e non fa fallire**. Lo stesso vale nei
+  test: si asserisce su ciò che resta vero (la mano ha una carta in più), non su uno stato di
+  passaggio che un controllo a intervalli può non vedere (un pulsante disattivo per un secondo);
+  e si preme solo quando l'app sta aspettando il giocatore.
+- **L'audit di accessibilità ha una politica dichiarata, non un elenco di eccezioni (D-114).**
+  Per ogni *tipo* di rilievo è scritto se fa fallire il banco o se viene registrato come debito,
+  e perché (`BenchAudit`). Il debito è contato e riportato, mai taciuto.
+- **I simulatori di altri progetti non si toccano (D-114).** Gli script usano solo quelli che
+  creano («Lumar Bench · …») e non lanciano mai comandi che agiscono su tutti i simulatori.

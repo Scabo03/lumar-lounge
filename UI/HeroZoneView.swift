@@ -30,6 +30,7 @@ struct HeroZoneView: View {
                     .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundStyle(TablePalette.accent)
                     .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
+                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
                     .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
             }
         }

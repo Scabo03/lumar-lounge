@@ -202,4 +202,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-111](D-111.md) — Il repo è pubblico: la root è un insieme chiuso e nulla di riservato passa il commit
 - [D-112](D-112.md) — Rimessa in strada degli strumenti (Xcode 27.2, Ruby 4.0.10, fastlane 2.242.0) e linea di base
 - [D-113](D-113.md) — La documentazione persistente si divide per momento d'uso: ciò che serve sempre, ciò che serve lavorando su un modulo, ciò che si consulta
+- [D-114](D-114.md) — Il banco di test: sessioni vere con VoiceOver acceso, giudicate anche dalla traccia; due livelli; una prova si fa sull'effetto
 <!-- END GENERATED INDEX -->

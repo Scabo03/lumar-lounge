@@ -43,6 +43,7 @@ final class DecisionHandoffTests: XCTestCase {
     /// is being shown the hand they are being asked about. Runs under main-actor
     /// contention, which is what made the race land nearly half the time.
     func testATurnIsNeverOfferedOverAHandThePlayerHasNotBeenShown() async throws {
+        try extendedTier("the D-106 reproduction harness: hundreds of live decisions under main-actor contention")
         var offers = 0
         var stale = 0
 
@@ -168,6 +169,7 @@ final class DecisionHandoffTests: XCTestCase {
     /// The clock is injected, so this measures the DISTINCTION rather than
     /// sleeping and hoping.
     func testABouncedPressDrawsNoCardAndARealSecondPressDoes() async throws {
+        try extendedTier("the D-106 reproduction harness: hundreds of live decisions under main-actor contention")
         var clock: TimeInterval = 1000
         var found: BlackjackTableViewModel?
         var runner: Task<Void, Never>?
@@ -250,6 +252,7 @@ final class DecisionHandoffTests: XCTestCase {
     /// ordinary, separated decisions must all be honoured and the interface must
     /// keep advancing after each one.
     func testEveryLegitimateDecisionIsHonouredAndTheInterfaceKeepsAdvancing() async throws {
+        try extendedTier("the D-106 reproduction harness: hundreds of live decisions under main-actor contention")
         let name = "d106.responsive.\(UUID().uuidString)"
         let store = UserDefaults(suiteName: name)!
         let model = BlackjackTableViewModel(seed: 4242, fastMode: true,
