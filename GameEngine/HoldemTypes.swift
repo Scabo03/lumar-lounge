@@ -6,7 +6,7 @@
 //
 // Foundation only. These types know about chips, bets and turns — but nothing
 // about players-as-people, bots, UI, audio or timers (those live in GameWorld /
-// UI / Audio). See ../CLAUDE.md and CONVENTIONS.md.
+// UI / Audio). See ../CLAUDE.md and ../docs/conventions/architettura.md.
 
 import Foundation
 

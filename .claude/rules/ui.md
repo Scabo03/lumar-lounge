@@ -1,0 +1,84 @@
+---
+paths:
+  - "UI/**"
+  - "App/**"
+  - "Tests/UITests/**"
+  - "LumarLoungeUITests/**"
+---
+
+# Regole per `UI` — l'esperienza VoiceOver
+
+Ogni voce qui è costata almeno un test sul telefono. Prima di cambiare un comportamento
+elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
+
+## Il canale parlato
+
+- **Nessuna chiamata diretta a `UIAccessibility.post`.** Posta solo `AnnouncementQueue`:
+  annunci, `.screenChanged`, `.layoutChanged`. Un test statico scandisce `UI/*.swift`. (D-032)
+- **Chi parla lo decide la mappa** (`SpeechMap` e le sorelle di ogni gioco): per ogni evento
+  una sola sorgente; mai `synthesis` e `croupierFallback` con lo stesso testo; la **priorità**
+  di una riga sta nella mappa, non nel punto di consegna. (D-029, D-051, D-094)
+- Il `SpeechConductor` possiede mp3 del croupier e sintesi e li suona uno alla volta. Un
+  suono il cui significato dipende dall'ordine (vittoria, sconfitta) si passa come
+  `trailing:` della riga a cui si riferisce: non può anticiparla. (D-085)
+- **Il budget è del canale intero** (`SpeechConductor.channelBudget`, conductor + coda) e
+  scarta dal basso. **Una riga `.high` non si scarta mai**: le proprie carte, il proprio
+  turno, il proprio esito. Se il canale è saturo non si alza il budget: si cambia l'ordine di
+  cedimento. (D-085, D-094, D-108)
+- **La fine di un annuncio è un segnale da verificare.** Quando VoiceOver è occupato iOS
+  scarta il post e lo dichiara finito all'istante: la coda lo riconosce (`wasSuccessful`,
+  durata implausibile) e ripubblica le righe `.high`, con attesa crescente e un tetto. (D-108)
+- **Tempi e soglie della pipeline vocale** (`AnnouncementQueue`, `SpeechConductor`,
+  `ConsumerHandoff`, `SpokenChannelPacing`, i ritardi del Blackjack) **non si ritoccano senza
+  una traccia diagnostica che lo giustifichi.** Sono tarati su misure fatte sul telefono.
+
+## Ritmo e input
+
+- Il consumatore aspetta il canale parlato **quando qualcuno ascolta**:
+  `mode.isEnabled || announcements.isVoiceOverRunning`. Chi guarda e basta non subisce pause
+  pensate per l'orecchio. (D-034, D-097, D-108)
+- **Ogni attesa ha un tetto** (`SpokenChannelPacing`), dimensionato su quanto il canale
+  dichiara di dovere ancora. La possibilità di agire batte la perfezione della sintesi.
+  (D-056, D-085)
+- Il ciclo che consuma il flusso **non offre una decisione finché non ha raggiunto il
+  produttore**: dopo ogni `await` si ri-verifica con `ConsumerHandoff.isCaughtUp`. (D-106)
+- **Ogni intento che impegna il giocatore passa dalla cintura**: `decisionIsShown` (ciò che è
+  sullo schermo è ciò su cui si decide) e `InputReadiness` (soglia misurata dall'azione
+  precedente, non dalla comparsa del turno). Un input rifiutato suona `ui_cancel`. (D-106)
+- `.screenChanged` **interrompe** il parlato, `.layoutChanged` no. Una modale che atterra il
+  focus si apre solo a canale quieto. (D-092, D-096)
+
+## Focus e struttura
+
+- **Sottoalberi d'accessibilità stabili.** Uno stato si commuta con `opacity` o cambiando la
+  label, mai inserendo o togliendo viste: altrimenti VoiceOver ri-atterra. (D-046)
+- Niente modificatori d'accessibilità sul contenitore esterno; gli identifier vanno sui
+  leaf. (D-019)
+- Ogni schermata e ogni modale dichiara il primo elemento (`voiceOverFocusLanding()`). Ogni
+  elemento che scompare dichiara dove va il focus: token incrementato nel `didSet` e
+  `voiceOverFocusClaim(onChangeOf:)`. **Il bersaglio dev'essere sempre presente**: `onChange`
+  non scatta su una vista appena inserita. (D-057, D-092, D-110)
+- Un overlay modale nasconde all'accessibilità ciò che ha dietro. (D-027)
+- L'ordine di lettura di una schermata di gioco si dichiara con
+  `accessibilitySortPriority`, sui leaf. (D-096)
+
+## Cosa si dice
+
+- **Descrivere, mai consigliare.** (D-072, D-091)
+- Per primo ciò che serve più spesso; il dettaglio su elementi interrogabili. In un gioco
+  veloce l'annuncio è l'informazione minima per decidere. (D-083, D-091)
+- Non ripetere ciò che un pulsante dice da sé, né ciò che il giocatore sa per struttura del
+  gioco. (D-055, D-089)
+- Un numero detto ad alta voce è quello vero, o non si dice. (D-087)
+- Uno stallo dichiara la sua ragione; un pulsante bloccato resta agganciabile e spiega. (D-073)
+
+## Architettura del modulo
+
+- Stato e riduzione **puri** (`…TableState` / `…TableReducer`), fuori da SwiftUI. (D-017)
+- Nessuna stringa nel codice: `uiLocalized`. Le etichette d'accessibilità usano le chiavi
+  `.a11y`. (D-054)
+- La palette sonora è del **casinò** (`CasinoAudio`), non del gioco. (D-067)
+- La validità di una mossa si chiede al motore, non si ricalcola qui. (D-070)
+
+Riferimento completo: `docs/conventions/` — `accessibilita-principi`, `canale-parlato`,
+`annunci`, `stato-interrogabile`, `focus-e-struttura`, `ritmo`, `input`.

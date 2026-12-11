@@ -2,11 +2,23 @@
 
 App iOS / iPadOS di giochi di carte e da casinò, scritta in Swift e SwiftUI.
 
-> **Nuova sessione di Claude Code?** Parti da [`CLAUDE.md`](CLAUDE.md): è il
-> punto d'ingresso che dice cosa è fatto, dove sta la documentazione, quali
-> sono le convenzioni e qual è il prossimo passo. La sequenza dei mattoni è in
-> [`ROADMAP.md`](ROADMAP.md), le regole del progetto in
-> [`CONVENTIONS.md`](CONVENTIONS.md).
+> **Nuova sessione di Claude Code?** Parti da [`CLAUDE.md`](CLAUDE.md): è il punto
+> d'ingresso, breve, che dice cos'è il progetto, quali principi non si toccano e dove
+> trovare tutto il resto.
+
+## Mappa della documentazione
+
+| Documento | A cosa serve |
+|---|---|
+| [`CLAUDE.md`](CLAUDE.md) | Ingresso per le sessioni: architettura in breve, principi non negoziabili, comandi, stato |
+| [`ROADMAP.md`](ROADMAP.md) | Lavori aperti e indice dei mattoni chiusi |
+| [`CONVENTIONS.md`](CONVENTIONS.md) | Indice delle convenzioni; i capitoli sono in [`docs/conventions/`](docs/conventions/) |
+| [`docs/decisions/`](docs/decisions/README.md) | Il log delle decisioni, una per file, con indice e mappa per temi |
+| [`docs/reports/`](docs/reports/) | Analisi, misure e inventari, una cartella per sessione |
+| [`docs/audio/`](docs/audio/) | Cataloghi di produzione dei file audio, per casinò e per gioco |
+| [`docs/history/`](docs/history/) | Com'erano `CLAUDE.md` e `ROADMAP.md` fino ad agosto 2026 (congelati) |
+| `GameEngine/README.md`, `GameWorld/README.md`, `UI/README.md`, `Audio/README.md` | Filosofia e compito di ciascun modulo |
+| `.claude/rules/` | Regole per modulo, caricate da Claude Code solo lavorando su quei file |
 
 ## ⚠️ Modalità di sviluppo attualmente attive
 
@@ -323,12 +335,18 @@ compila.
 lumar-lounge/
 ├── Package.swift              # definisce i 4 moduli e il grafo delle dipendenze
 ├── GameEngine/                # regole pure dei giochi (solo Foundation, portabile)
-├── GameWorld/                 # giocatore, fiches, NPC, progressione (usa GameEngine)
-├── Audio/                     # suono + aptica, generico e trasversale
-├── UI/                        # tutte le viste SwiftUI (usa GameWorld, GameEngine, Audio)
-├── Resources/                 # file di localizzazione it / en
+├── GameWorld/                 # driver di sessione, casinò, gettoni, economia (usa GameEngine)
+├── Audio/                     # suono, generico e trasversale; registratore diagnostico
+├── UI/                        # viste SwiftUI e pipeline vocale (usa GameWorld, GameEngine, Audio)
+├── Resources/                 # localizzazione it / en e file audio
 ├── App/                       # shell dell'app: @main, Info.plist, Assets.xcassets
-└── LumarLounge.xcodeproj/     # progetto Xcode (target app `LumarLounge`)
+├── Tests/                     # test unitari dei quattro moduli (swift test)
+├── LumarLoungeUITests/        # test d'interfaccia (xcodebuild test)
+├── LumarLounge.xcodeproj/     # progetto Xcode (target app `LumarLounge`)
+├── fastlane/                  # firma e pubblicazione su TestFlight
+├── scripts/                   # guardia del repo, indice delle decisioni, tracce diagnostiche
+├── docs/                      # decisioni, convenzioni, rapporti, cataloghi audio, storia
+└── .claude/rules/             # regole per modulo per le sessioni di Claude Code
 ```
 
 ### Direzione delle dipendenze (regola architetturale rigida)
@@ -371,6 +389,18 @@ usano normalmente.
 > pulito). **Quei vincoli non si applicano più** e sono stati rimossi da questa
 > documentazione: restano qui solo come contesto.
 
+**Strumenti in uso** (dicembre 2026): Xcode 27.2, Swift 6.4, Ruby 4.0.10 con Bundler 4.1.2
+e fastlane 2.242.0. Versioni, cosa non è stato aggiornato e perché, e la procedura per
+installare i runtime dei simulatori precedenti a iOS 26 (che `xcodebuild -downloadPlatform`
+rifiuta) sono in
+[`docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md`](docs/reports/2026-12-rimessa-in-strada/fase-1-strumenti-e-linea-di-base.md).
+
+Una volta per clone, attivare la guardia del repo pubblico (D-111):
+
+```bash
+git config core.hooksPath .githooks
+```
+
 Per fissare la versione di Xcode (una tantum):
 
 ```bash
@@ -400,15 +430,19 @@ xcodebuild \
   clean build
 ```
 
-Build + esecuzione nel simulatore (verifica runtime):
+Build + esecuzione nel simulatore (verifica runtime). Da Xcode 27 l'app Simulator non
+esiste più (l'ha sostituita Device Hub): i simulatori si guidano con `xcrun simctl` e con
+le destinazioni di `xcodebuild`.
 
 ```bash
 xcodebuild \
   -project LumarLounge.xcodeproj -scheme LumarLounge -configuration Debug \
-  -sdk iphonesimulator26.5 SUPPORTS_MACCATALYST=NO CODE_SIGNING_ALLOWED=NO build
+  -destination 'platform=iOS Simulator,name=<simulatore>' \
+  -derivedDataPath build/dd build
 
-xcrun simctl install <SIMULATOR_UDID> <path-to>/LumarLounge.app
-xcrun simctl launch  <SIMULATOR_UDID> com.scabo.lumarlounge
+xcrun simctl boot    <simulatore>
+xcrun simctl install <simulatore> build/dd/Build/Products/Debug-iphonesimulator/LumarLounge.app
+xcrun simctl launch  <simulatore> com.scabo.lumarlounge
 ```
 
 ## Icona app
@@ -438,7 +472,7 @@ condiviso tra i progetti iOS:
 
 ```
 ~/Developer/private_keys/scabo_deploy.env      # MATCH_PASSWORD, key id/issuer, ecc.
-~/Developer/private_keys/AuthKey_MGW9GC97HV.p8 # App Store Connect API key (.p8)
+~/Developer/private_keys/AuthKey_<KEY_ID>.p8 # App Store Connect API key (.p8)
 ```
 
 Il flusso è: **sourcare** quel file e lanciare la lane. L'identità del progetto
@@ -494,9 +528,9 @@ sono invece **pinnate nel codice** e non vanno passate da env.
 
 | Chiave | A cosa serve | `setup_signing` | `testflight_upload` | Dove si trova |
 |---|---|:---:|:---:|---|
-| `APP_STORE_CONNECT_API_KEY_ID` | Key ID dell'API App Store Connect | ✓ | ✓ | App Store Connect → Users and Access → Integrations (`MGW9GC97HV`) |
-| `APP_STORE_CONNECT_API_KEY_ISSUER_ID` | Issuer ID dell'API | ✓ | ✓ | Stessa pagina (`eb059a17-…`) |
-| `APP_STORE_CONNECT_API_KEY_CONTENT` | Contenuto del `.p8` (PEM o base64) — alternativa al file | ○ | ○ | Il file `AuthKey_MGW9GC97HV.p8` |
+| `APP_STORE_CONNECT_API_KEY_ID` | Key ID dell'API App Store Connect | ✓ | ✓ | App Store Connect → Users and Access → Integrations (`<KEY_ID>`) |
+| `APP_STORE_CONNECT_API_KEY_ISSUER_ID` | Issuer ID dell'API | ✓ | ✓ | Stessa pagina (`<ISSUER_ID>`) |
+| `APP_STORE_CONNECT_API_KEY_CONTENT` | Contenuto del `.p8` (PEM o base64) — alternativa al file | ○ | ○ | Il file `AuthKey_<KEY_ID>.p8` |
 | `APPLE_TEAM_ID` | Apple Developer Team ID | ✓ | ✓ | `D2KQYQ8YU8` |
 | `APPLE_ID` | Apple ID dell'account | ✓ | ✓ | `scabo@icloud.com` |
 | `MATCH_PASSWORD` | Passphrase di cifratura dei certificati Match | ✓ | ✓ | `scabo_deploy.env` (condivisa con gli altri progetti) |

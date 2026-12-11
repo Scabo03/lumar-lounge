@@ -1,0 +1,131 @@
+# Il canale parlato: coda, conductor, priorità, budget
+
+Come una riga arriva all'orecchio: chi la posta, in che ordine, cosa cede sotto pressione.
+
+Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../../CONVENTIONS.md). Ogni voce cita la decisione da cui nasce: il testo completo della decisione sta in [`docs/decisions/`](../decisions/README.md).
+
+- Gli **annunci VoiceOver dinamici** usano `UIAccessibility.post(.announcement)`
+  avvolto in `#if canImport(UIKit)` (no-op sul host macOS, così il modulo `UI`
+  compila per `swift test`).
+
+- **Annuncio con priorità: passare `NSAttributedString`, non `AttributedString`
+  (lezione M-testing, D-027).** Per un annuncio interrompente si imposta
+  `accessibilitySpeechAnnouncementPriority = .high` su un `AttributedString`, **ma
+  l'argomento di `.announcement` va convertito con `NSAttributedString(...)`**:
+  passando l'`AttributedString` Swift grezzo iOS lo **scarta in silenzio** e non
+  si sente nulla (il bug che faceva pronunciare solo l'etichetta del bottone al
+  tap). Utile anche differire il post di un runloop (`asyncAfter +0.1s`) quando
+  parte dall'handler di un tap, mentre VoiceOver sta ancora processando
+  l'attivazione.
+
+- **Tutti gli annunci VoiceOver passano da una coda seriale con priorità e
+  coordinamento (D-032).** Nel codice applicativo **nessuna chiamata diretta a
+  `UIAccessibility.post`**: ogni annuncio passa dall'`AnnouncementQueue` (unico
+  punto che posta, verificato da un test statico che scandisce i sorgenti). La
+  coda **serializza senza troncare** (un annuncio iniziato finisce), assegna
+  **priorità** (alta = personale/critico, mai droppato; media = info avversari;
+  bassa = descrizione secondaria) e **droppa low/medium sotto backlog** per tenere
+  l'alta puntuale, e si **coordina** con le sorgenti audio pre-registrate
+  (`SpeechConductor`) come **un unico canale parlato** (la sintesi non parte mentre
+  suona il croupier e viceversa). È **trasversale**: riusabile da ogni gioco e ogni
+  parte parlata futura.
+
+- **Un annuncio non è consegnato finché VoiceOver non conferma di averlo
+  pronunciato (D-108).** Su device, quando VoiceOver è **occupato** (sta dicendo il
+  bottone appena attivato dal giocatore, o non si è assestato dopo la riga precedente
+  in una raffica) **scarta** il post e spara la notifica di fine **all'istante** con
+  `wasSuccessful == false`. La coda **non deve** prendere quella fine-immediata per
+  «parlato»: verifica `announcementWasSuccessfulUserInfoKey` (e, come cintura quando il
+  flag manca, un airtime implausibilmente breve) e **riposta** la riga dopo un settle,
+  con un tetto di retry — così la riga viene **davvero udita** invece di andare persa.
+  È un **DROP non voluto da iOS**, distinto dal drop **voluto** sotto budget (D-085);
+  confonderli fa perdere al giocatore i propri esiti (misurato: 42% delle righe del
+  blackjack, D-108). Regola pratica: la fine di un annuncio è un **segnale da
+  verificare**, non da credere.
+
+- **Più sorgenti vocali → per ogni evento UNA sola responsabile (D-029).** Quando
+  coesistono più sorgenti che parlano (voci pre-registrate, sintesi VoiceOver,
+  voci di caratteri), definisci una **mappatura autorevole** evento→sorgente come
+  **funzione pura testabile** (`SpeechMap`) che dice, per ogni evento, chi parla:
+  mp3 pre-registrato, sintesi, entrambi (mp3 **poi** sintesi per il contenuto non
+  pre-registrabile), o nessuno. **Mai due sorgenti che dicono la stessa cosa.** Un
+  unico **conduttore seriale** possiede le sorgenti parlanti e le riproduce una per
+  volta (mp3 con completion reale → poi sintesi), così non si sovrappongono; e
+  **de-duplica** le voci once-per-evento-logico (es. il pot: il produttore può
+  emettere più `potAwarded` per i side pot — la voce va detta **una volta sola**).
+
+- **Voci semanticamente uniche per mano → deduplicate via lista dichiarata, non
+  caso per caso (D-051).** La deduplicazione once-per-hand è una **regola generale**
+  del `SpeechConductor`: una **lista dichiarata in un solo punto**
+  (`SpeechConductor.oncePerHandVoices`) elenca le voci croupier che rappresentano un
+  momento **semanticamente unico** della mano (showdown, pot, split, squalifica
+  openers, mano decisiva, e ogni futura); il conductor le deduplica **automaticamente**
+  (una ripetizione sopprime il lead croupier/fallback; una sintesi che varia per
+  chiamata parla comunque). Per rendere una nuova voce once-per-hand la si **aggiunge
+  alla lista** — niente logica ad hoc per evento. Corollario: un evento che ha **una
+  sola** riga parlata dichiara croupier **+ fallback**, **non** anche una sintesi con
+  lo stesso testo (o le due parlerebbero due volte — il bug di D-051).
+
+- **Due sistemi audio parlanti → domini separati, mai concorrenti (D-028,
+  supera D-024).** Quando VoiceOver e voci pre-registrate (croupier/bot)
+  coesistono, **non farli competere sullo stesso evento** e **non risolvere
+  silenziandone uno** (fragile: `UIAccessibility.isVoiceOverRunning` all'avvio è
+  `false` per qualche ms, poi scatta e zittisce definitivamente — così il
+  croupier spariva a metà sessione). Assegna invece **domini di competenza
+  disgiunti**: le voci pre-registrate coprono gli eventi **istituzionali** (e
+  suonano sempre); VoiceOver copre il **personale del giocatore** e ciò che le
+  prime non dicono. Nessun evento è annunciato da entrambi. Se possono cadere
+  vicini nel tempo, **non sovrapporli**: una direzione sola (VoiceOver aspetta la
+  fine della voce in corso), con un residuo tempo esposto dallo strato audio
+  (`spokenAudioRemaining()`) e un ritardo puro/testabile (`SpeechCoordinator`).
+  L'audio **non è mai indispensabile**: VoiceOver da solo deve sempre bastare per
+  giocare (info coperte dal croupier restano leggibili on-demand dagli elementi
+  accessibili). Come per il parlato (M1.6), la **mappatura evento→suoni è una
+  funzione pura** separata dalla riproduzione; il modulo `Audio` resta neutro
+  (suoni opachi + categorie), e la mappatura vive dove si vedono sia gli eventi
+  sia `Audio` (cioè in `UI`), mai dentro `Audio`.
+
+- **Quando l'ORDINE fra canale audio e canale parlato porta informazione, va reso ESPLICITO —
+  mai affidato al tempo (principio permanente, D-085).** Un effetto sonoro che rivela un esito
+  (il colpo di vittoria/sconfitta, un jingle di fine partita) **non è missaggio: è informazione**.
+  Se lo suona un consumatore parallelo con orologio proprio mentre la riga che dice *cosa è
+  successo* è in coda, l'effetto **spoilera il risultato** — e nessuna taratura di volumi o ritardi
+  lo risolve, perché i due canali non sono ordinati fra loro. **Regola:** un cue il cui significato
+  dipende dall'ordine va **sequenziato sullo stesso canale** dell'annuncio a cui si riferisce (nel
+  progetto: `SpeechConductor.say(trailing:)`, che lo suona alla completion della riga), così
+  l'ordine è garantito **per costruzione**. Corollario: se la riga viene droppata, **il cue suona
+  comunque** — nessuno resta senza. Un cue puramente atmosferico (ambient, colore) non ha questo
+  vincolo e può restare parallelo.
+
+- **Chi governa una coda deve governarla DOVE il backlog si forma davvero (D-085).** Priorità e
+  drop su una coda servono a nulla se un anello **a monte** la alimenta un elemento alla volta: la
+  coda resta vuota, sembra sana, e l'accumulo avviene nell'anello a monte, invisibile e illimitato.
+  **Regola:** il budget si misura e si applica sul **canale intero** (tutti gli anelli in serie),
+  non sull'ultimo. E attenzione a **riusare la regola di drop di un anello in un altro senza
+  ricontrollarne l'INVARIANTE**: "non droppare mai la testa" è giusto dove la testa è l'elemento in
+  riproduzione, ed è **sbagliato** dove l'elemento in riproduzione è già stato rimosso — lì rende
+  quasi tutto non droppabile e il budget non morde (successo davvero, misurato).
+
+- **Il canale parlato ha un budget: aggiungere annunci a un canale saturo non aggiunge informazione,
+  la SCAMBIA (D-094).** Oltre il budget (D-085) il canale scarta per priorità, quindi una riga in più
+  ne fa cadere un'altra. Perciò, prima di arricchire la narrazione di un tavolo, **misurare il carico
+  attuale** in righe e secondi parlati per mano — e misurarlo **reso davvero** (D-093). Se il canale
+  è già oltre budget, la leva giusta non è il budget (tarato su misure reali sul device) né una nuova
+  riga, ma l'**ordine di cedimento**: dare priorità più bassa a ciò che è rumoroso, ripetitivo,
+  visibile a schermo e ri-derivabile, e più alta a ciò su cui il gioco si decide. È l'unico
+  intervento a **costo zero**: nessuna riga aggiunta, nessun secondo in più.
+
+- **La priorità di una riga la decide la MAPPA, non il punto di consegna (D-094).** La mappa
+  evento→voce è l'autorità (D-029); un `priority:` cablato al call site la scavalca in silenzio e
+  rende inerte ogni futura ricalibrazione. Se una riga ha bisogno di una priorità diversa, si cambia
+  nella mappa.
+
+- **Due canali che parlano nello stesso istante danno MENO di uno (D-096).** Ci sono tre modi di far
+  arrivare una parola: l'**annuncio** in coda, la **lettura dell'elemento su cui atterra il focus**, e
+  il **suono**. D-055 vietava già a un annuncio di duplicare un pulsante che parla da sé; la stessa
+  regola vale sull'asse del **tempo**: due canali che dicono cose **diverse** nello stesso istante non
+  danno due informazioni, la seconda **tronca** la prima. Quando si aggiunge un atterraggio di focus o
+  un annuncio, chiedersi sempre **cosa altro sta parlando in quel momento**. In particolare:
+  `.screenChanged` **interrompe** il parlato in corso, `.layoutChanged` no (D-092) — quindi una
+  modale che si apre con focus landing va aperta **solo a canale quieto**, o taglierà a metà frase
+  ciò che stava spiegando il momento precedente.

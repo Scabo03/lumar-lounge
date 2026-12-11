@@ -1,0 +1,79 @@
+# Audio, voci e palette dei casinò
+
+File mancanti, categorie di voce, identità sonora dei luoghi.
+
+Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../../CONVENTIONS.md). Ogni voce cita la decisione da cui nasce: il testo completo della decisione sta in [`docs/decisions/`](../decisions/README.md).
+
+- **mp3 previsto ma non ancora prodotto → fallback di sintesi dichiarato
+  (D-030).** Quando la mappatura chiede un mp3 non ancora nel bundle, il sistema
+  cade **automaticamente** su un **fallback di sintesi VoiceOver dichiarato nella
+  mappatura stessa**, invece di tacere. Quando il file arriva, viene rilevato e
+  usato, e il fallback si silenzia. Questo permette **produzione audio graduale**
+  (nuove voci di croupier, nuove personalità di bot) senza rompere l'esperienza.
+
+- **Due categorie di voce → fallback diverso: informativa→sintesi, ambientale→
+  silenzio (D-066).** Non tutte le voci sono uguali. Ogni voce parlata dichiara la
+  sua **categoria**, che ne decide il fallback quando l'mp3 non è ancora prodotto:
+  - **Informativa** (croupier: stato di gioco che il giocatore **deve** avere — turno,
+    street, showdown, pot, ruolo, poste): fallback a **sintesi VoiceOver**, perché
+    quell'informazione non può mancare.
+  - **Ambientale** (commenti di colore dei bot, `vob_`: atmosfera, **non** informazione):
+    fallback al **SILENZIO**, mai sintesi. Un colore mancante semplicemente non si sente;
+    sintetizzarlo lo trasformerebbe in un **annuncio intrusivo** che interrompe l'ascolto
+    del giocatore cieco. **Colore ≠ informazione.**
+  La regola vive **sulla categoria** (`SoundCategory.fallsBackToSynthesis`, true solo per
+  `.croupier`), così **ogni voce futura eredita il fallback giusto** dichiarando la sua
+  categoria; il `SpeechConductor` la consulta. Vale per ogni voce futura del progetto.
+
+- **L'identità di un LUOGO, per il non vedente, vive nell'audio → ogni luogo nuovo ha la
+  sua palette sonora PER COSTRUZIONE (D-067).** Il giocatore cieco l'identità di un casinò
+  non la **vede** (marmo, feltro, colori): la **sente** — la voce del croupier e l'aria del
+  posto. Perciò la **palette audio** (croupier + registro dei testi + ambient + colore dei
+  bot) è un attributo del **LUOGO** (il casinò), **non del gioco**: un casinò ha **un solo**
+  croupier, valido per **tutti** i suoi tavoli e ogni gioco futuro. Due luoghi diversi
+  **devono** suonare diversi — stesse regole, voce e aria diverse — altrimenti per il non
+  vedente sono lo stesso posto e la progressione narrativa svanisce ("nessuno perde niente"
+  applicato all'identità). Implementazione: una **palette per casinò** (`CasinoAudio`)
+  risolta **per dati** (registry per id, remap del croupier + fallback di registro + letti
+  ambient + `vob_`); il **luogo di partenza è la palette IDENTITÀ/DEFAULT** (remap e override
+  vuoti → comportamento invariato per costruzione, così la regressione è garantita), e un
+  **luogo nuovo si aggiunge come dato** senza toccare le SpeechMap, il conductor o i director.
+  Il croupier di un luogo nuovo cambia **voce E registro** (testi propri), non solo il file.
+
+- **Canale ambientale (colore dei bot) vs canale informativo: mai coprire l'informazione
+  (D-068).** Il colore dei bot (`vob_`, categoria `.botVoice`, ambientale) e l'informazione
+  di gioco (croupier + sintesi VoiceOver, informativa) sono **due cose diverse** e vanno
+  tenute separate:
+  - Il colore **non passa mai** dalla `AnnouncementQueue` come testo: è **audio**
+    (`audio.play(.botVoice)`), non un annuncio. Solo l'**attribuzione informativa** di
+    un'azione ("giocatore N rilancia") è annuncio.
+  - Il colore **non deve sovrapporsi né interrompere** l'informazione **quando il giocatore
+    sta ascoltando qualcosa che gli serve** (le proprie carte, il proprio turno, la
+    conclusione del pot). Un colore che copre l'annuncio delle proprie carte è un **difetto
+    grave di accessibilità**, non un dettaglio di missaggio. Il colore d'azione passa quindi
+    dal `SpeechConductor`, che via `beginExternalSpeech` **attende la fine di un annuncio in
+    corso** prima di suonare → serializzato con l'informazione, mai sopra.
+  Regola: una voce ambientale che si accende vicino a informazione critica **cede il passo**
+  (o tace); l'informazione non aspetta mai il colore.
+
+- **Le voci caratteriali dei bot si scelgono dallo stato ATTUALE del tavolo, mai da uno
+  snapshot congelato (D-058).** Le `vob_` (e ogni voce/reazione di un partecipante) sono
+  selezionate **a ogni scelta** consultando i posti realmente in gioco nella mano
+  corrente (`handBegan.seats`) e quelli bustati (`.playerBusted`), **non** una lista
+  calcolata all'inizio della sessione: `handEnded.chips` continua a elencare i bustati a
+  0, quindi un confronto con uno start stantio li farebbe "reagire" per sempre. **Un bot
+  bustato non emette più alcuna voce.**
+
+- **Il letto AMBIENTALE può dipendere dal CARICO COGNITIVO del gioco, non solo
+  dall'identità del luogo (regola permanente, D-073).** La palette sonora resta un
+  attributo del **casinò** (D-067), ma il **letto** può essere declinato **per gioco**
+  quando i giochi di uno stesso posto hanno carico cognitivo opposto. Motivazione
+  **funzionale, non estetica, e di accessibilità**: il giocatore non vedente gioca
+  **sul canale audio**, e un gioco di **lavoro cognitivo lungo e continuo** (comporre,
+  scorrere decine di carte, tenere a mente combinazioni — es. Machiavelli) usa
+  l'**ascolto** come strumento di gioco; una **musica strutturata** (sviluppo tematico,
+  variazione) sotto quel lavoro non è atmosfera ma **concorrenza diretta** sul canale
+  che sta usando. Un gioco di **attese brevi** (es. poker) invece la accoglie. Il letto
+  "cognitivo" giusto è **ambientale e ritmico** (dà presenza senza chiedere attenzione).
+  Implementazione: un **override per-gioco** della palette (`CasinoAudio.ambient(forGame:)`),
+  default = letto del casinò; i casinò che non lo dichiarano restano invariati.

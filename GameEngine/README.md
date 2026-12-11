@@ -220,7 +220,7 @@ ed è tenuto distinto da `HandRank`, che resta **valutazione-centrico**.
 `HoldemHand` conosce seat, stack, pot e turni perché è il *motore di svolgimento*
 della mano — ma continua a non sapere nulla di giocatori-persona, bot, timer, UI
 o audio: quelli vivono in `GameWorld`/`UI`/`Audio` (D-006). Vedi il log delle
-decisioni in [`../CLAUDE.md`](../CLAUDE.md).
+decisioni in [`../docs/decisions/`](../docs/decisions/README.md).
 
 ## Prossimo pezzo previsto
 

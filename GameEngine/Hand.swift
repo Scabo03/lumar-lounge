@@ -3,7 +3,7 @@
 // A player's hand *in progress*: the two hole cards a seat holds during a
 // single dealt hand of Texas Hold'em.
 //
-// This is deliberately DISTINCT from `HandRank` (see D-002 in ../CLAUDE.md):
+// This is deliberately DISTINCT from `HandRank` (see D-002 in ../docs/decisions/D-002.md):
 //   - `Hand`     is player-centric — "what this seat is holding right now".
 //   - `HandRank` is evaluation-centric — "how strong five chosen cards are".
 // The betting engine deals a `Hand` to each seat; at showdown it combines a

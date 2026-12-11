@@ -11,7 +11,7 @@
 // Scope (this brick): button/blinds, dealing, four streets, the six actions
 // with No Limit min-raise rules, exact stack/pot/side-pot arithmetic, showdown
 // and split. Out of scope by design: players-as-people, bots, timers, UI,
-// audio, cross-table economy — see ../CLAUDE.md.
+// audio, cross-table economy — see ../CLAUDE.md and ../docs/decisions/.
 //
 // Foundation only.
 

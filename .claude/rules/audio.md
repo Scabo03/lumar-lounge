@@ -1,0 +1,30 @@
+---
+paths:
+  - "Audio/**"
+  - "Tests/AudioTests/**"
+  - "Resources/Audio/**"
+  - "docs/audio/**"
+---
+
+# Regole per `Audio` e per i file audio
+
+- `Audio` **non conosce i giochi**: riproduce suoni opachi (`SoundID`) per categoria. La
+  mappatura evento→suono vive in `UI`, l'unico modulo che vede sia gli eventi sia `Audio`.
+  (D-023)
+- **Ogni `play(_:completion:)` fa scattare la completion, una volta sola**: dal delegate di
+  fine, dal ramo `play() == false`, o da un timeout pari alla durata più un margine. Chi
+  attende una sequenza non resta mai appeso a una callback persa. (D-056)
+- **File mancante:** una voce informativa (`.croupier`) ricade sulla sintesi, una d'atmosfera
+  (`.botVoice`) sul silenzio. La regola sta sulla categoria
+  (`SoundCategory.fallsBackToSynthesis`), non sul singolo suono. (D-030, D-066)
+- `Diagnostics` **non parla, non suona, non posta mai a VoiceOver**: scrive solo un file. Da
+  spento costa zero. Registra il testo reso davvero, mai le chiavi. (D-107)
+- **File audio nuovi:** nomi di catalogo; il riscontro fra catalogo e file consegnati si mostra
+  all'utente; un nome non riconducibile con certezza a uno slot **non si indovina**.
+  (D-025, D-068, D-080)
+- **Livelli:** i one-shot si normalizzano sul file; i letti di fondo si regolano col volume
+  del layer, come dato del casinò. (D-069, D-080)
+- Nessun cambio a file, volumi o mappature audio se la sessione non lo chiede: ogni scelta
+  qui è stata approvata all'ascolto.
+
+Riferimento completo: `docs/conventions/audio-e-voci.md`. Stato dei file: `docs/audio/`.

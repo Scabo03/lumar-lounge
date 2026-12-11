@@ -87,7 +87,7 @@ enum PotMath {
     ///
     /// The engine passes winners ordered clockwise from the seat left of the
     /// button, so the odd chip goes to the first such seat (the standard
-    /// house rule — see D-004 in ../CLAUDE.md).
+    /// house rule — see D-004 in ../docs/decisions/D-004.md).
     ///
     /// - Parameter ordered: winners in the order that should receive leftover
     ///   chips first.

@@ -41,9 +41,6 @@ ROOT_ALLOWED=(
   LumarLounge.xcodeproj Package.swift
   Gemfile Gemfile.lock fastlane scripts
   docs README.md CLAUDE.md CONVENTIONS.md ROADMAP.md
-  Blackjack_audio_catalog.md ClockTower_audio_catalog_ambient.md
-  ClockTower_audio_catalog_voices.md Roulette_audio_catalog.md
-  Skypool_audio_catalog.md
 )
 
 # ── 2. Paths that are never committed, whatever they contain ─────────────────
@@ -65,6 +62,8 @@ CONTENT_RULES=(
   "UUID (CoreDevice / simulator identifier, App Store Connect issuer)	(^|[^${H}-])[${H}]{8}-[${H}]{4}-[${H}]{4}-[${H}]{4}-[${H}]{12}([^${H}-]|\$)"
   "PEM private key	-----BEGIN [A-Z ]*PRIVATE KEY-----"
   "base64 PKCS#8 EC private key (an Apple .p8)	${P8_PREFIX}"
+  "App Store Connect key file name (it carries the Key ID)	AuthKey_[A-Z0-9]{10}([^A-Z0-9]|\$)"
+  "App Store Connect Key ID assigned in clear	API_KEY_ID[\"']?[[:space:]]*[=:][[:space:]]*[\"']?[A-Z0-9]{10}([^A-Z0-9]|\$)"
 )
 
 failures=0
@@ -133,6 +132,8 @@ self_test() {
     "id ${z8}-${z4}-${z4}-${z4}-${z12} end"
     "-----BEGIN PRIVATE$(printf ' ')KEY-----"
     "MIGTAgEAMBMGByq$(printf 'GSM49')AgEG"
+    "AuthKey_$(printf 'ABCDE')12345.p8"
+    "APP_STORE_CONNECT_API_KEY_ID=$(printf 'ABCDE')12345"
   )
   for rule in "${CONTENT_RULES[@]}"; do
     label="${rule%%	*}"; regex="${rule#*	}"; sample="${samples[$n]}"
@@ -149,6 +150,9 @@ self_test() {
     "commit f18be01 fixed it"
     "content.include?(\"BEGIN PRIVATE KEY\")"
     "13B07F961A680F5B00A75B9A /* LumarLounge.app */"
+    "APP_STORE_CONNECT_API_KEY_ID=<KEY_ID>"
+    "AuthKey_<KEY_ID>.p8"
+    "key_id = ENV[\"APP_STORE_CONNECT_API_KEY_ID\"]"
   )
   for sample in "${clean[@]}"; do
     for rule in "${CONTENT_RULES[@]}"; do
