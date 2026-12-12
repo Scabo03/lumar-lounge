@@ -125,8 +125,8 @@ xcodebuild build -project LumarLounge.xcodeproj -scheme LumarLounge \
 
 # Provare
 scripts/test-fast.sh                          # a ogni sessione e prima di un commit: ~20 s
-scripts/test-full.sh                          # prima di un rilascio: tutto, banco compreso
-scripts/bench.sh --ios 27                     # solo il banco end-to-end (VoiceOver acceso)
+scripts/test-full.sh --mute                   # prima di un rilascio: tutto, ~24 min
+scripts/bench.sh --ios 27 --mute              # solo il banco end-to-end (VoiceOver acceso)
 swift run trace-check <cartella>              # giudica una traccia diagnostica
 
 # Documentazione
@@ -159,8 +159,8 @@ da Xcode 27 l'app Simulator non esiste più.
 
 1. **Ascoltare sul telefono** le correzioni di agosto mai provate: ritmo del canale parlato
    (D-108), atterraggio del focus al Blackjack (D-110), affidabilità dell'input (D-106).
-2. **Il giro completo dei test**, rimandato: banco su iOS 18 e sul telefono, stabilità
-   misurata ripetendo.
+2. **Il banco sul telefono**: mai lanciato, per decisione dell'utente (sostituisce la build
+   di TestFlight).
 3. **Migrazione a iOS 18 e Swift 6**, non iniziata.
 4. **Ciò che il banco ha trovato** nell'esperienza VoiceOver, da decidere e correggere.
 5. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.

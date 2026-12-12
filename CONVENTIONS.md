@@ -186,3 +186,8 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Una soglia poggia solo su ciò che l'app promette (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
 - L'audit di accessibilità ha una politica dichiarata, non un elenco di eccezioni (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
 - I simulatori di altri progetti non si toccano (D-114) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Un gesto di prova deve essere il gesto vero, e va misurato (D-114, addendum) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Ciò che VoiceOver raggiunge si scopre esplorando (D-114, addendum) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Un difetto noto si osserva e si conta, non si fa fallire né si tace (D-114, addendum) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Una riga scartata a canale vuoto è un'informazione mai detta (D-114, addendum) → [test-e-misura](docs/conventions/test-e-misura.md)
+- I simulatori si avviano uno alla volta, e uno nuovo si prepara da solo (D-114, addendum) → [test-e-misura](docs/conventions/test-e-misura.md)

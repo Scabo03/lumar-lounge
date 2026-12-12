@@ -11,12 +11,20 @@
 # Usage:
 #   scripts/ui-tests.sh              # iOS 18 and iOS 27
 #   scripts/ui-tests.sh --ios 27
+#   scripts/ui-tests.sh --mute       # mute the Mac's speakers for the run
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 . scripts/lib/sim.sh
 
-IOS="18 27"
-[ "${1:-}" = "--ios" ] && IOS="${2:-27}"
+IOS="18 27"; MUTE="${LUMAR_MUTE:-0}"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --ios)  IOS="${2:-27}"; shift 2 ;;
+    --mute) MUTE=1; shift ;;
+    *) echo "ui-tests: unknown option $1" >&2; exit 2 ;;
+  esac
+done
+if [ "$MUTE" = 1 ]; then mac_quiet_begin; trap mac_quiet_end EXIT; fi
 
 CLASSES="TableAccessibilityUITests DrawTableUITests NavigationUITests StudTableUITests SkypoolUITests RaiseButtonLabelUITests SettingsUITests FreePlayUITests"
 OUT="build/ui-tests"; DD="build/bench/dd"; mkdir -p "$OUT"
@@ -37,15 +45,21 @@ for major in $IOS; do
     if [ $((i % 2)) = 0 ]; then a="$a -only-testing:LumarLoungeUITests/$cls"; else b="$b -only-testing:LumarLoungeUITests/$cls"; fi
     i=$((i + 1))
   done
+  # Both simulators exist, and have had their first boot, before either is used.
+  udid1="$(sim_ensure "$(sim_name "$version" 1)" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; continue; }
+  udid2="$(sim_ensure "$(sim_name "$version" 2)" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; continue; }
+  rm -f "$OUT"/ios"$version"-*.status
+  sim_boot_calmly "$udid1"; sim_boot_calmly "$udid2"
   n=1
   for only in "$a" "$b"; do
-    udid="$(sim_ensure "$(sim_name "$version" "$n")" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; continue; }
+    if [ "$n" = 1 ]; then udid="$udid1"; else udid="$udid2"; fi
     # shellcheck disable=SC2086
     ( xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "platform=iOS Simulator,id=$udid" $only \
         > "$OUT/ios$version-$n.log" 2>&1; echo $? > "$OUT/ios$version-$n.status" ) &
     n=$((n + 1))
   done
   wait
+  sim_shutdown "$udid1" "$udid2"
   for status in "$OUT"/ios"$version"-*.status; do
     log="${status%.status}.log"
     passed=$(grep -ac "^Test Case .* passed" "$log" || true); failed=$(grep -ac "^Test Case .* failed" "$log" || true)

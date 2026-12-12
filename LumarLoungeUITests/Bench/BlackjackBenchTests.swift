@@ -116,6 +116,11 @@ final class BlackjackBenchTests: BenchTestCase {
                       "after \(rounds) rounds the next wager was never offered")
         bench.expectUniqueIdentifiers("blackjack wager box")
         bench.audit("blackjack wager box")
+        if let leaked = bench.elementsReachableBehind("blackjack wager box", outside: [
+            "settings.button", "debug.freeplay.badge", "debug.diagnostics.badge", "table.leave",
+            "blackjack.hand", "blackjack.stakes", "action.hit", "action.stand"]) {
+            bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "wager box: \(leaked)")
+        }
         // Stand up in the middle of a round — and at a moment the app is WAITING for
         // the player, their own decision. Pressing "leave" while the game is moving
         // by itself races whatever the game opens next (a natural ends the round at

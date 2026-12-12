@@ -158,16 +158,33 @@ final class Bench {
         note("pressed \(what)")
     }
 
-    /// Two activations as close together as the system allows: a finger bounce.
+    /// Two activations as close together as the system allows.
+    ///
+    /// WITHOUT VoiceOver this is a true finger bounce: one double-tap gesture, two
+    /// touches about a tenth of a second apart, well inside the window the input
+    /// belt guards (D-106). Two separate `tap()` calls would NOT be one — XCUITest
+    /// waits for the app to settle after each, and the second lands a second or two
+    /// later, when it proves nothing.
+    ///
+    /// WITH VoiceOver an activation is itself a double tap, so two of them cannot be
+    /// closer than about a second and a half: this is then "two activations in a
+    /// row", a weaker thing, and the tests that use it say so. The true bounce is
+    /// what the same tests exercise where VoiceOver is off (iOS 18).
+    ///
+    /// Either way the gesture is made at a POINT of the screen, not on the element:
+    /// a finger bounces where it is, whatever is under it by then — the first press
+    /// may well have removed the control.
     func pressTwiceQuickly(_ element: XCUIElement, _ what: String) {
         guard element.exists else { XCTFail("cannot press \(what): it is not on screen"); return }
+        let point = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         if voiceOverOn {
-            element.tap(); usleep(350_000)
-            element.doubleTap(); element.doubleTap()
+            point.tap(); usleep(350_000)
+            point.doubleTap(); point.doubleTap()
+            note("pressed \(what) twice in a row (two VoiceOver activations)")
         } else {
-            element.tap(); element.tap()
+            point.doubleTap()
+            note("pressed \(what) twice in a row (a finger bounce)")
         }
-        note("pressed \(what) twice in a row")
     }
 
     // MARK: - Waiting (and listening while waiting)
@@ -214,6 +231,55 @@ final class Bench {
         guard let heard = try? XCUIDevice.shared.voiceOverService.moveForward().utterance else { return nil }
         if heard != lastHeard { lastHeard = heard; transcript.append((elapsed, heard)) }
         return heard
+    }
+
+    /// Walks VoiceOver through everything it can reach from where the cursor is:
+    /// back to the first element, then forward to the last. Returns what it read, in
+    /// reading order. This is the blind player exploring a screen by swipes — and the
+    /// only way to know what VoiceOver can REACH, which is not what XCUITest can see
+    /// (its hierarchy lists the elements hidden from accessibility too).
+    func voiceOverReach(limit: Int = 45) -> [String] {
+        guard voiceOverOn, #available(iOS 27.0, *) else { return [] }
+        let service = XCUIDevice.shared.voiceOverService
+        // At either end of a screen VoiceOver stays where it is and, after a pause,
+        // repeats the element it is on: a repeat that took long is the end.
+        func walk(_ step: () throws -> String?, _ limit: Int) -> [String] {
+            var read: [String] = []
+            for _ in 0..<limit {
+                let began = Date()
+                guard let heard = try? step(), !heard.isEmpty else { break }
+                if heard == read.last, Date().timeIntervalSince(began) > 1.2 { break }
+                read.append(heard)
+            }
+            return read
+        }
+        _ = walk({ try service.moveBackward().utterance }, 20)
+        var reached = walk({ try service.moveForward().utterance }, limit)
+        if let first = try? service.currentSpeech().utterance, reached.isEmpty { reached = [first] }
+        for heard in reached where heard != lastHeard { lastHeard = heard; transcript.append((elapsed, heard)) }
+        return reached
+    }
+
+    /// D-027: a modal box hides what is behind it. Explores the box the way a blind
+    /// player does and reports every element of the screen BEHIND it that VoiceOver
+    /// can still reach. `outside` are identifiers of elements that are not the box's.
+    /// Returns the labels that leaked — or nil where VoiceOver cannot run and
+    /// nothing was checked.
+    @discardableResult
+    func elementsReachableBehind(_ modal: String, outside identifiers: [String]) -> [String]? {
+        guard voiceOverOn else { return nil }
+        let behind = identifiers.map { element($0) }.filter(\.exists).map(\.label).filter { !$0.isEmpty }
+        let reached = voiceOverReach()
+        let leaked = behind.filter { label in reached.contains { Self.says($0, label) } }
+        note("VoiceOver reach inside \(modal): \(reached.count) element(s); from behind it: \(leaked.isEmpty ? "none" : "\(leaked)")")
+        return leaked
+    }
+
+    // MARK: - Known defects
+
+    /// Reports whether a KNOWN defect showed itself in this run. See `KnownDefect`.
+    func observe(_ defect: KnownDefect, manifested: Bool, _ detail: String = "") {
+        note("known-defect|\(defect.rawValue)|\(manifested ? "seen" : "not seen")|\(detail)")
     }
 
     /// The utterances first heard at or after `mark` seconds into the test.
@@ -402,6 +468,25 @@ final class Bench {
         XCTAssertTrue(wait(20) { self.element("\(casino).title").exists },
                       "leaving the table did not bring the \(casino) lobby back")
     }
+}
+
+/// A defect the bench can SEE, that the project knows about and has not yet decided
+/// to fix (each is in ROADMAP.md with its evidence). It is checked, counted and
+/// printed on every run — never silently tolerated — and it does not fail the run:
+/// a bench that is red for reasons everyone already knows teaches people to stop
+/// reading red. The day one is fixed, its `observe` becomes an ordinary assertion
+/// and its case is deleted from here.
+enum KnownDefect: String {
+    /// Machiavelli: the entry landing reads the hand header BEFORE the deal — the
+    /// player hears "0 carte" while holding thirteen.
+    case machiavelliLandingReadsStaleCount = "machiavelli-landing-reads-stale-count"
+    /// With a modal box open, VoiceOver can still swipe to elements of the screen
+    /// behind it (D-027 says a modal hides what is behind).
+    case modalLeaksToWhatIsBehind = "modal-leaks-to-what-is-behind"
+    /// Machiavelli: when the opponent only draws, the turn is back within a second —
+    /// before the player has heard what happened — so a second activation of Draw a
+    /// second and a half after the first draws a second card.
+    case machiavelliSecondPressDrawsAgain = "machiavelli-second-press-draws-again"
 }
 
 extension XCUIAccessibilityAuditType {

@@ -65,6 +65,8 @@ public enum Rule: String, Sendable, CaseIterable {
     case eventsWaitForTheEar = "events-wait-for-the-ear"
     /// The trace is a real run and not an empty one that passes by saying nothing.
     case runIsNotVacuous = "run-is-not-vacuous"
+    /// The budget sheds backlog; it must not silence a line that had nothing ahead of it.
+    case loneLineDropped = "lone-line-dropped-by-budget"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -157,7 +159,7 @@ public enum TraceRules {
         let lines = LineLedger(trace.records)
 
         findings += highLineDelivered(lines, trace: trace, e)
-        findings += lineDiedUnspoken(lines)
+        findings += lineDiedUnspoken(lines, trace.records)
         findings += retryRecovers(lines, trace: trace, e)
         findings += highNeverDropped(trace.records)
         findings += gameAdvances(trace.records, e)
@@ -168,6 +170,7 @@ public enum TraceRules {
         findings += focusNeverCutsHighLine(lines, trace.records)
         findings += eventsWaitForTheEar(lines, trace.records, e)
         findings += runIsNotVacuous(trace, lines, e)
+        findings += loneLineDropped(trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -209,14 +212,28 @@ public enum TraceRules {
     /// Lines VoiceOver reported finished without speaking. For a HIGH line this is
     /// already a failure above; here the lower priorities are REPORTED, because the
     /// app does not re-post them by design (D-108) and the player still lost them.
-    static func lineDiedUnspoken(_ ledger: LineLedger) -> [Finding] {
-        ledger.lines.compactMap { line in
+    static func lineDiedUnspoken(_ ledger: LineLedger, _ records: [TraceRecord] = []) -> [Finding] {
+        let landings = records.filter { $0.kind == "focus.screenChanged" || $0.kind == "focus.layoutChanged" }
+        return ledger.lines.compactMap { line in
             guard line.priority != "high", case .diedUnspoken = line.fate else { return nil }
-            let how: String
+            var how: String
             if line.wasCutShort, let airtime = line.diedAfter {
                 // Begun, then spoken over: the player heard its opening words only.
                 let whole = line.estimatedDuration.map { " of about \(fmt($0)) s" } ?? ""
                 how = "cut short after \(fmt(airtime)) s\(whole)"
+                // WHAT spoke over it. A focus landing the app posted just before, or
+                // during, the line reads an element and takes the voice. If the trace
+                // holds none, VoiceOver moved by itself: the element under its cursor
+                // went away (a subtree that is not stable).
+                if let start = line.startedAt, let end = line.endedAt,
+                   let landing = landings.last(where: { $0.t >= start - 1.0 && $0.t <= end }) {
+                    let kind = landing.kind == "focus.screenChanged" ? "screen-changed" : "layout-changed"
+                    how += landing.t <= start
+                        ? " by a \(kind) focus landing posted \(fmt(start - landing.t)) s before it started"
+                        : " by a \(kind) focus landing posted \(fmt(landing.t - start)) s into it"
+                } else {
+                    how += " with no focus landing in the trace (VoiceOver moved on its own)"
+                }
             } else {
                 // Never begun: iOS discarded the post because VoiceOver was busy.
                 how = "discarded at zero seconds"
@@ -417,8 +434,14 @@ public enum TraceRules {
             return total
         }
 
+        // The PLAYER may act over speech: that is their choice, and the event that
+        // presents their own action follows the press at once, whatever is still
+        // being said. Only an event the game presents on its own initiative counts.
+        let presses = records.filter { $0.kind == "ui.action" && $0.bool("accepted") == true }.map(\.t)
+        func followsAPress(_ t: Double) -> Bool { presses.contains { $0 <= t && t - $0 <= 0.6 } }
+
         var over: [(record: TraceRecord, owed: Double)] = []
-        for record in presents {
+        for record in presents where !followsAPress(record.t) {
             let owed = outstanding(at: record.t)
             if owed > e.presentOverSpeechTolerance { over.append((record, owed)) }
         }
@@ -436,6 +459,29 @@ public enum TraceRules {
             Finding(.warning, .eventsWaitForTheEar,
                 "an event was presented with \(fmt($0.owed)) s of speech still outstanding "
                 + "(\(String(($0.record.string("event") ?? "").prefix(60))))", t: $0.record.t)
+        }
+    }
+
+    // MARK: - The budget
+
+    /// The channel budget exists to shed BACKLOG (D-085): under a burst, low then
+    /// medium lines give way so the important ones stay timely. A line dropped
+    /// while the channel owed nothing else was not shed to make room for anything —
+    /// it was simply never said, for being long. That is what happens today to any
+    /// lower-priority line whose own estimate (croupier clip + synthesis) exceeds
+    /// the budget: at Machiavelli, an opponent's meld with a description longer than
+    /// about fifty characters is dropped the instant it is said, every time, and the
+    /// player never hears what was laid down.
+    ///
+    /// A defect of the app, and of the spoken pipeline — so it is REPORTED here, line
+    /// by line, and fixed only on a decision (ROADMAP.md).
+    static func loneLineDropped(_ records: [TraceRecord]) -> [Finding] {
+        records.compactMap { record in
+            guard record.kind == "c.drop", let owes = record.number("channelOwes"), owes < 0.05 else { return nil }
+            let priority = (record.string("prio") ?? "?").uppercased()
+            return Finding(.warning, .loneLineDropped,
+                "\(priority) line dropped by the channel budget with nothing else to say — never announced: «\(record.string("text") ?? "")»",
+                t: record.t)
         }
     }
 

@@ -19,6 +19,7 @@
 #   scripts/test-full.sh --no-bench   # stop before the end-to-end bench
 #   scripts/test-full.sh --no-ui      # unit tests only (steps 1–4)
 #   scripts/test-full.sh --device     # the bench ALSO on the connected iPhone
+#   scripts/test-full.sh --mute       # mute the Mac's speakers while simulators run
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
@@ -28,6 +29,7 @@ for arg in "$@"; do
     --no-bench) BENCH=0 ;;
     --no-ui)    UI=0; BENCH=0 ;;
     --device)   DEVICE="--device" ;;
+    --mute)     export LUMAR_MUTE=1 ;;     # mute the Mac's speakers while simulators run
     -h|--help)  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "test-full: unknown option $arg" >&2; exit 2 ;;
   esac

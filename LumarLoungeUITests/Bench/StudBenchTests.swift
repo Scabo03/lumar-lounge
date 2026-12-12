@@ -15,4 +15,10 @@ final class StudBenchTests: BenchTestCase {
         start("session")
         BettingTable(bench: bench, casino: "clocktower", table: "clocktower.table.stud").play()
     }
+
+    /// A finger bounce on check/call acts once (D-106).
+    func testDoublePressNeverActsTwice() {
+        start("doublePress")
+        BettingTable(bench: bench, casino: "clocktower", table: "clocktower.table.stud").bounceOnACall()
+    }
 }

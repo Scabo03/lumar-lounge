@@ -31,6 +31,10 @@ struct BettingTable {
     private var drawConfirm: XCUIElement { app.buttons["draw.confirm"] }
     private var endgame: XCUIElement { bench.element("endgame.message") }
 
+    /// What is on the table BEHIND any box: a box that is open must hide all of it.
+    static let behindABox = ["settings.button", "debug.freeplay.badge", "debug.diagnostics.badge",
+                             "table.leave", "hero.stack", "action.checkcall", "action.fold", "action.raise"]
+
     private var decisions: Int {
         ProcessInfo.processInfo.environment["BENCH_DECISIONS"].flatMap(Int.init) ?? 6
     }
@@ -133,8 +137,12 @@ struct BettingTable {
         bench.expectFocus(on: bench.element("raise.value"), "the raise amount when the box opens")
         bench.expectUniqueIdentifiers("\(table) raise box")
         bench.audit("\(table) raise box")
+        if let leaked = bench.elementsReachableBehind("\(table) raise box", outside: Self.behindABox) {
+            bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "raise box: \(leaked)")
+        }
 
         let plus = app.buttons["raise.plus"]
+        calibrateTheBounce(plus: plus)
         if plus.exists, plus.isEnabled { bench.press(plus, "raise +") }
         bench.listenFor(0.8)
         bench.press(confirm, "confirm raise")
@@ -146,6 +154,35 @@ struct BettingTable {
                           "the player's zone after the raise box closes")
     }
 
+    /// CALIBRATION of the bounce gesture, where VoiceOver is off. The double-press
+    /// tests are only worth something if `pressTwiceQuickly` really delivers two
+    /// touches — and on the controls they press, a second touch that changes nothing
+    /// looks exactly like a second touch that never arrived. So here it is made on a
+    /// control that stays LIVE, the "+" of the raise box, where a bounce must act
+    /// twice: two single steps down afterwards have to bring the amount back.
+    private func calibrateTheBounce(plus: XCUIElement) {
+        let minus = app.buttons["raise.minus"]
+        let value = bench.element("raise.value")
+        guard !bench.voiceOverOn, plus.exists, plus.isEnabled, minus.exists, value.exists else { return }
+        // The amount is the element's accessibility VALUE; its label is the box's name.
+        let amount = { (value.value as? String) ?? value.label }
+        let reference = amount()
+        bench.pressTwiceQuickly(plus, "raise + (calibration)")
+        guard bench.wait(3, { amount() != reference }) else {
+            XCTFail("the bounce gesture did nothing on a live control"); return
+        }
+        bench.listenFor(0.6)
+        let afterBounce = amount()
+        for step in 1...2 {
+            let before = amount()
+            bench.press(minus, "raise − (calibration, step \(step))")
+            _ = bench.wait(3, { amount() != before })
+        }
+        XCTAssertEqual(amount(), reference,
+                       "the bounce gesture did not act twice on a live control (\(reference) → \(afterBounce) → \(amount()) after two steps down): the double-press tests would prove nothing")
+        bench.note("bounce calibrated on a live control: \(reference) → \(afterBounce) → \(amount())")
+    }
+
     /// The Five-Card Draw exchange box.
     private func exchange(checkStability: Bool) {
         bench.expectFocus(on: bench.element("draw.box.title"), "the exchange box title when it opens")
@@ -155,6 +192,9 @@ struct BettingTable {
         if checkStability {
             bench.expectUniqueIdentifiers("draw exchange box")
             bench.audit("draw exchange box")
+            if let leaked = bench.elementsReachableBehind("draw exchange box", outside: Self.behindABox) {
+                bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "exchange box: \(leaked)")
+            }
 
             // D-046: selecting a card changes its LABEL and nothing else. The set and
             // order of the box's elements must be identical before and after.

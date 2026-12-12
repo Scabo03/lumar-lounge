@@ -17,4 +17,10 @@ final class DrawBenchTests: BenchTestCase {
         table.hasRaiseBox = false
         table.play()
     }
+
+    /// A finger bounce on check/call acts once (D-106).
+    func testDoublePressNeverActsTwice() {
+        start("doublePress")
+        BettingTable(bench: bench, casino: "riverwood", table: "riverwood.table.draw").bounceOnACall()
+    }
 }

@@ -47,6 +47,16 @@ paths:
 
 - Si preme come preme chi ascolta: `bench.press(_:_:)` — con VoiceOver è un tocco che porta
   il cursore e un doppio tocco che attiva. Mai `tap()` diretto su un controllo.
+- **Un rimbalzo del dito è un solo gesto** (`bench.pressTwiceQuickly`): due `tap()` distinti
+  arrivano a un secondo o due l'uno dall'altro, perché XCUITest attende l'app dopo ognuno, e
+  non provano nulla. Con VoiceOver acceso due attivazioni non possono essere più vicine di un
+  secondo e mezzo: il rimbalzo vero si prova dove VoiceOver è spento.
+- **Ciò che VoiceOver raggiunge si scopre esplorando** (`bench.voiceOverReach`,
+  `elementsReachableBehind`): la gerarchia di XCUITest elenca anche ciò che è nascosto
+  all'accessibilità, quindi non dice cosa il giocatore può toccare.
+- **Un difetto noto si osserva, non si fa fallire** (`bench.observe(.difetto, manifested:)`,
+  elenco in `KnownDefect`): è contato a ogni giro e sta in `ROADMAP.md`. Quando viene
+  corretto, il suo controllo diventa un'asserzione e la voce si cancella.
 - Si aspetta su una **condizione**, con un tempo massimo che è un allarme (`bench.wait`), mai
   con una pausa fissa usata come asserzione.
 - Si asserisce su ciò che **resta vero** (la mano ha una carta in più), non su uno stato di
@@ -69,6 +79,10 @@ paths:
 - Solo quelli chiamati «Lumar Bench · …», creati dagli script. **Mai** comandi che agiscono
   su tutti i simulatori (`shutdown all`, `erase all`, `delete unavailable`): sullo stesso Mac
   girano i simulatori di altri progetti.
+- **Si avviano uno alla volta** (`sim_boot_calmly`), e un simulatore nuovo fa il suo primo
+  avvio da solo (`sim_ensure`): quattro insieme portano la media di carico sopra 800 e i
+  primi test girano senza CPU. Chi li avvia li spegne (`sim_shutdown`), per UDID.
+- `--mute` silenzia gli altoparlanti del Mac per la durata di un giro e li ripristina.
 - Da Xcode 27 l'app Simulator non esiste: solo `xcrun simctl` e destinazioni di `xcodebuild`.
 - Le tracce restano in `build/bench/`, ignorata da git. Nel repo entra la loro analisi.
 

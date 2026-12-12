@@ -15,4 +15,10 @@ final class OmahaBenchTests: BenchTestCase {
         start("session")
         BettingTable(bench: bench, casino: "skypool", table: "skypool.table.marble").play()
     }
+
+    /// A finger bounce on check/call acts once (D-106).
+    func testDoublePressNeverActsTwice() {
+        start("doublePress")
+        BettingTable(bench: bench, casino: "skypool", table: "skypool.table.marble").bounceOnACall()
+    }
 }

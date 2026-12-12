@@ -19,6 +19,8 @@
 #   scripts/bench.sh --device             # ALSO the connected iPhone
 #   scripts/bench.sh --ios none --device  # ONLY the connected iPhone
 #   scripts/bench.sh --shards 2           # simulators per runtime (default 4)
+#   scripts/bench.sh --long               # the soak: many more hands per session
+#   scripts/bench.sh --mute               # mute the Mac's speakers for the run
 #   BENCH_SEED=123456 scripts/bench.sh    # deal the same cards as an earlier run
 #
 # Every run deals from a seed of its own, printed at the top and written in the
@@ -34,7 +36,7 @@ set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
-IOS="all"; DEVICE=0; ONLY=""; SHARDS=4; BUILD=1
+IOS="all"; DEVICE=0; ONLY=""; SHARDS=4; BUILD=1; MUTE="${LUMAR_MUTE:-0}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --ios)      IOS="${2:-all}"; shift 2 ;;
@@ -42,7 +44,13 @@ while [ $# -gt 0 ]; do
     --only)     ONLY="${2:-}"; shift 2 ;;
     --shards)   SHARDS="${2:-4}"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
-    -h|--help)  sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --mute)     MUTE=1; shift ;;
+    --long)     # The soak: sessions several times longer, to reach the rarer states —
+                # showdowns, split pots, an opponent going out, the end of a session.
+                export BENCH_DECISIONS="${BENCH_DECISIONS:-18}" BENCH_ROUNDS="${BENCH_ROUNDS:-10}" \
+                       BENCH_TURNS="${BENCH_TURNS:-8}" BENCH_SPINS="${BENCH_SPINS:-8}"
+                shift ;;
+    -h|--help)  sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "bench: unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -54,10 +62,10 @@ mkdir -p "$OUT/logs" "$OUT/traces"
 STARTED=$(date +%s)
 
 # game:TestClass:scenarios — heaviest first, so the shards come out even.
-ALL_GAMES="machiavelli:MachiavelliBenchTests:session
-stud:StudBenchTests:session
-draw:DrawBenchTests:session
-omaha:OmahaBenchTests:session
+ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
+stud:StudBenchTests:session,doublePress
+draw:DrawBenchTests:session,doublePress
+omaha:OmahaBenchTests:session,doublePress
 texas:TexasBenchTests:session,doublePress
 blackjack:BlackjackBenchTests:session,doublePress
 roulette:RouletteBenchTests:session,doublePress
@@ -76,6 +84,8 @@ say() { printf '%s\n' "$*"; }
 hr()  { say "────────────────────────────────────────────────────────────────"; }
 
 . scripts/lib/sim.sh
+
+if [ "$MUTE" = 1 ]; then mac_quiet_begin; trap mac_quiet_end EXIT; fi
 
 WANTED=""
 case "$IOS" in
@@ -145,14 +155,29 @@ for major in $WANTED; do
     for scenario in $(printf '%s' "$scenarios" | tr ',' ' '); do expects="$expects --expect $game|$scenario"; done
   done <<< "$GAMES"
 
+  # First every simulator exists and has had its first boot, one at a time; only
+  # then does anything run on any of them (see sim_ensure).
   udids=""
   n=0
   while [ "$n" -lt "$SHARDS" ]; do
-    eval "classes=\$SHARD_$n"
+    eval "classes=\$SHARD_$n"; eval "UDID_$n=''"
     if [ -n "${classes// /}" ]; then
       name="$(sim_name "$version" "$((n + 1))")"
-      udid="$(sim_ensure "$name" "$runtime")" || { say "bench: could not create simulator «$name»"; FAILED=1; n=$((n + 1)); continue; }
-      udids="$udids $udid"
+      if udid="$(sim_ensure "$name" "$runtime")"; then
+        eval "UDID_$n=\$udid"; udids="$udids $udid"
+      else
+        say "bench: could not create simulator «$name»"; FAILED=1
+      fi
+    fi
+    n=$((n + 1))
+  done
+  # …and every simulator is up, booted one at a time, before any test starts.
+  # shellcheck disable=SC2086
+  for udid in $udids; do sim_boot_calmly "$udid"; done
+  n=0
+  while [ "$n" -lt "$SHARDS" ]; do
+    eval "classes=\$SHARD_$n"; eval "udid=\$UDID_$n"
+    if [ -n "$udid" ]; then
       say "  simulator $((n + 1)):$classes"
       # shellcheck disable=SC2086
       run_shard "ios$version-$((n + 1))" "platform=iOS Simulator,id=$udid" "$XCTESTRUN" $classes &
@@ -160,6 +185,8 @@ for major in $WANTED; do
     n=$((n + 1))
   done
   wait
+  # shellcheck disable=SC2086
+  sim_shutdown $udids
 
   # The traces live in each app container, readable from disk whether or not the
   # simulator is still booted (xcodebuild shuts it down at the end of a run).
@@ -236,6 +263,15 @@ grep -E '\|audit-(fail|debt)\|' "$OUT/benchlog.txt" | sed -E 's/^.*\|audit-(fail
 say "  enforced kinds (element description, trait, hit region of controls): $(grep -c '^fail|' "$OUT/audit.txt" || true) finding(s)"
 say "  recorded as declared debt, distinct findings per kind:"
 grep '^debt|' "$OUT/audit.txt" | awk -F'|' '{ n[$3]++ } END { for (k in n) printf "    %-20s %d\n", k, n[k] }' | sort
+
+# ── Known defects: seen again, or not ─────────────────────────────────────────
+# Defects the project knows about and has not decided to fix (ROADMAP.md). Checked
+# on every run and printed here, so they are neither forgotten nor a red herring.
+if grep -q '|known-defect|' "$OUT/benchlog.txt"; then
+  hr; say "known defects (reported, not failed — see ROADMAP.md)"
+  grep '|known-defect|' "$OUT/benchlog.txt" | sed -E 's/^.*\|known-defect\|//' \
+    | awk -F'|' '{ total[$1]++; if ($2 == "seen") seen[$1]++ } END { for (k in total) printf "  %-42s seen in %d of %d check(s)\n", k, seen[k] + 0, total[k] }' | sort
+fi
 
 # ── Verdict 2: the traces ─────────────────────────────────────────────────────
 hr; say "traces"

@@ -97,3 +97,23 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   e perché (`BenchAudit`). Il debito è contato e riportato, mai taciuto.
 - **I simulatori di altri progetti non si toccano (D-114).** Gli script usano solo quelli che
   creano («Lumar Bench · …») e non lanciano mai comandi che agiscono su tutti i simulatori.
+- **Un gesto di prova deve essere il gesto vero, e va misurato (D-114, addendum).** Il primo
+  test di «doppia pressione» premeva con due gesti distinti e passava: ma nella traccia la
+  seconda pressione arrivava un secondo o due dopo la prima, a controllo già disattivo, e la
+  cintura di D-106 non veniva mai messa alla prova. Un test che passa senza esercitare ciò che
+  dichiara di verificare è peggio di un test che manca. Il rimbalzo è un solo gesto di doppio
+  tocco; e che lo sia davvero si controlla nella traccia, dai tempi delle due pressioni.
+- **Ciò che VoiceOver raggiunge si scopre esplorando (D-114, addendum).** La gerarchia che un
+  test d'interfaccia vede contiene anche gli elementi nascosti all'accessibilità. Per sapere
+  che cosa il giocatore può toccare — per esempio dietro un box modale — si fa ciò che fa lui:
+  si scorre, e si ascolta dove si arriva.
+- **Un difetto noto si osserva e si conta, non si fa fallire né si tace (D-114, addendum).** Un
+  banco rosso per ragioni che tutti conoscono insegna a non leggere più il rosso; un difetto
+  taciuto si dimentica. Ogni difetto noto ha un controllo che a ogni giro dice «visto» o «non
+  visto» e una voce in `ROADMAP.md`. Corretto il difetto, il controllo diventa un'asserzione.
+- **Una riga scartata a canale vuoto è un'informazione mai detta (D-114, addendum).** Il budget
+  del canale serve a smaltire un arretrato. Uno scarto registrato mentre il canale non doveva
+  nient'altro non ha fatto posto a nulla: il giudice lo riporta riga per riga.
+- **I simulatori si avviano uno alla volta, e uno nuovo si prepara da solo (D-114,
+  addendum).** Quattro avvii insieme saturano il Mac per minuti e fanno girare i primi test
+  senza CPU: una fonte di instabilità che non dipende né dal test né dall'app.

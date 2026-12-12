@@ -55,24 +55,18 @@ intorno all'11 marzo 2027.
 - **Tempi del Blackjack (D-097, D-100).** I ritardi prima della carta del banco e prima del
   box della puntata sono stime: vanno confermati o ritoccati dopo l'ascolto.
 
-### ⏭️ 2. Il giro completo dei test, rimandato
+### ⏭️ 2. Il banco sul telefono
 
-La rimessa in strada di dicembre è stata chiusa in anticipo, per decisione dell'utente,
-dopo la conferma dei test principali. Resta da fare, tutto con comandi già pronti:
+Il giro completo rimandato l'11 dicembre è stato fatto il 12: banco verde su iOS 18.6 e su
+iOS 27.2, livello esteso in una corsa sola, stabilità misurata ripetendo
+([rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md)). Resta una cosa
+sola, **lasciata di proposito alla decisione dell'utente**:
 
-- **`scripts/test-full.sh` da cima a fondo.** I suoi pezzi sono stati provati uno per uno,
-  mai tutti insieme in una corsa sola.
-- **Il banco su iOS 18** (`scripts/bench.sh --ios 18`). Il runtime iOS 18.6 era ancora in
-  scaricamento: va verificato che sia installato (Xcode → Impostazioni → Componenti).
-- **La stabilità, misurata ripetendo:** tre giri consecutivi del banco e dieci del livello
-  rapido, senza un fallimento. Nei giri fatti il giudice della traccia non ha mai bocciato
-  il codice dell'app; i tre fallimenti dei test erano corse dei test stessi, corrette.
-- **Il banco sul telefono** (`scripts/bench.sh --device`): mai provato. Accende VoiceOver
-  sul telefono, che parla per tutta la durata.
-- **Il runtime iOS 27.2**: scaricamento interrotto al 78% per dare banda a iOS 18.6. Il
-  banco ha girato su iOS 27.0.
-
-Dettagli in [`fase-3-banco-di-test.md`](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md).
+- **`scripts/bench.sh --device`**, mai lanciato. Installa sul telefono una build di sviluppo
+  **sopra quella di TestFlight** — che andrebbe poi reinstallata per l'ascolto — accende
+  VoiceOver e fa parlare il telefono per una decina di minuti. I gettoni e le impostazioni
+  del giocatore non vengono toccati. È l'unico modo per avere dal telefono le stesse misure
+  che oggi vengono dal simulatore.
 
 ### ⏭️ 3. Migrazione a iOS 18 e a Swift 6
 
@@ -103,16 +97,34 @@ iOS 17 come minimo e in modalità Swift 5. Da dove partire:
 
 ### ⏭️ 4. Trovato dal banco: da decidere, correggere e ascoltare
 
-Difetti e domande dell'esperienza VoiceOver che il banco ha colto e che la sessione di
-dicembre non doveva toccare. Prove e numeri nel
-[rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md), §8.2.
+Difetti e domande dell'esperienza VoiceOver che il banco ha colto e che la rimessa in strada
+non doveva toccare: ogni correzione qui cambia ciò che il giocatore sente, e va decisa e poi
+ascoltata sul telefono. Prove e numeri nel
+[rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md), §8.2. In ordine
+di peso.
 
+- **Una riga lunga non viene mai detta, nemmeno a canale vuoto.** Il budget del canale
+  (D-085) scarta una riga `.medium` o `.low` anche quando non c'è nient'altro da dire, se la
+  sua sola stima — clip del croupier più sintesi — supera i sei secondi. Così ai tavoli di
+  poker si perde spesso proprio «ha vinto lo Studente con doppia coppia, otto e sette, kicker
+  fante», e al Machiavelli ogni calata dell'avversario descritta in più di una cinquantina di
+  caratteri. Correzione proposta, di una riga: il budget non scarta mai l'unica riga dovuta,
+  come la coda già fa con la sua testa. Il giudice la conta (`lone-line-dropped-by-budget`).
 - **Machiavelli: la barra delle azioni esce dall'albero quando il turno passa**, VoiceOver
-  perde il cursore, ri-atterra su «Tavolo vuoto.» e tronca la riga dell'avversario (12 righe
-  perse su 19). Viola il principio dei sottoalberi stabili. Correzione proposta: tenere i
-  tre pulsanti nell'albero, disattivi; aggiungere al banco il controllo corrispondente.
+  perde il cursore, ri-atterra su «Tavolo vuoto.» e tronca la riga dell'avversario. Viola il
+  principio dei sottoalberi stabili. Correzione proposta: tenere i tre pulsanti nell'albero,
+  disattivi; aggiungere al banco il controllo corrispondente.
+- **Machiavelli: due attivazioni di «Pesca» a un secondo e mezzo pescano due carte.** Quando
+  l'avversario pesca soltanto — o la sua calata viene scartata dal budget — il turno torna in
+  meno di un secondo, prima che il giocatore abbia sentito che cosa è successo, e la seconda
+  attivazione è una decisione nuova, accettata. La cintura di D-106 lo permette; le due voci
+  qui sopra lo renderebbero molto più raro. *Difetto noto, contato a ogni giro.*
+- **Dietro un box modale la cornice resta raggiungibile.** Da tutti e sei i box VoiceOver
+  arriva, scorrendo, al pulsante delle Impostazioni e al distintivo di registrazione: D-027
+  vale per il tavolo ma non per la cornice. *Difetto noto, contato a ogni giro.*
 - **Machiavelli e Draw: la prima riga del tavolo è troncata dall'atterraggio del focus**,
-  sempre. Al Machiavelli l'atterraggio legge poi «La tua mano, 0 carte.».
+  sempre. Al Machiavelli l'atterraggio legge poi «La tua mano, 0 carte.» con tredici carte in
+  mano. *Quest'ultimo è un difetto noto, contato a ogni giro.*
 - **Poker: la prima azione di un avversario dopo la propria pressione muore a zero
   secondi**, circa una volta per sessione. È `.low` e per scelta non si ripubblica (D-108):
   va deciso se è accettabile.
@@ -123,8 +135,6 @@ dicembre non doveva toccare. Prove e numeri nel
   (recuperata).
 - **Blackjack: una puntata confermata entro mezzo secondo** fa arrivare tardi la lettura del
   totale, che tronca la riga del banco (recuperata).
-- **Dietro un box modale** il pulsante delle Impostazioni e i distintivi di debug restano
-  raggiungibili con lo scorrimento (da verificare sul telefono).
 - **Debito dell'audit di accessibilità:** Dynamic Type ai tavoli (geometria fissa),
   contrasto delle puntate esterne della Roulette e di «Lascia il tavolo» a Blackjack e
   Roulette. Contato a ogni giro del banco; rapporto, §9.

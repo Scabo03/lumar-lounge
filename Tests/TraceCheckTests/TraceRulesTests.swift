@@ -187,6 +187,21 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertEqual(metrics.linesCutShort, ["medium": 1])
     }
 
+    func testACutLineNamesTheFocusLandingThatSpokeOverIt() {
+        // The table's first line, posted as the entry landing starts to read.
+        var s = Script()
+        s.add(13.90, "focus.screenChanged")
+        s.enqueue(14.02, "Hai in mano 13 carte.", "medium"); s.start(14.02, "Hai in mano 13 carte.", "medium")
+        s.end(14.83, "Hai in mano 13 carte.", "medium", ok: false, dur: 0.81)
+        // A line cut with nothing in the trace to explain it: the cursor moved by itself.
+        s.enqueue(60.65, "lo Studente pesca dal tallone.", "medium"); s.start(60.65, "lo Studente pesca dal tallone.", "medium")
+        s.end(61.77, "lo Studente pesca dal tallone.", "medium", ok: false, dur: 1.12)
+        let found = warnings(s, .lineDiedUnspoken).map(\.message)
+        XCTAssertEqual(found.count, 2)
+        XCTAssertTrue(found[0].contains("by a screen-changed focus landing posted 0.12 s before it started"), found[0])
+        XCTAssertTrue(found[1].contains("with no focus landing in the trace"), found[1])
+    }
+
     func testAMediumLineDroppedByVoiceOverIsReportedAsAWarning() {
         var s = Script()
         s.enqueue(1.0, "Flop: asso, re, dieci.", "medium"); s.start(1.0, "Flop: asso, re, dieci.", "medium")
@@ -427,6 +442,46 @@ final class TraceRulesTests: XCTestCase {
         s.present(5.0, "handBegan", voRunning: false)
         s.end(6.8, "Il banco: 19. Perdi 20.", dur: 2.8)
         XCTAssertTrue(warnings(s, .eventsWaitForTheEar).isEmpty)
+    }
+
+    func testThePlayerActingOverSpeechIsNotTheGameFailingToWait() {
+        // The turn is open while a line is still being said, and the player presses:
+        // the event that presents THEIR action is theirs, not the game running ahead.
+        var s = Script()
+        s.enqueue(10.0, "lo Studente rilancia a cento.", "medium"); s.start(10.0, "lo Studente rilancia a cento.", "medium")
+        s.action(11.0, "call")
+        s.present(11.05, "playerActed(seatID: 0, action: call)")
+        s.end(12.6, "lo Studente rilancia a cento.", "medium", dur: 2.6)
+        XCTAssertTrue(warnings(s, .eventsWaitForTheEar).isEmpty)
+        // The same event with no press before it IS the game running ahead.
+        var t = Script()
+        t.enqueue(10.0, "lo Studente rilancia a cento.", "medium"); t.start(10.0, "lo Studente rilancia a cento.", "medium")
+        t.present(11.05, "playerActed(seatID: 2, action: call)")
+        t.end(12.6, "lo Studente rilancia a cento.", "medium", dur: 2.6)
+        XCTAssertEqual(warnings(t, .eventsWaitForTheEar).count, 1)
+    }
+
+    // MARK: - lone-line-dropped-by-budget
+
+    func testALineDroppedWithNothingElseToSayIsReported() {
+        // Machiavelli, as recorded: the opponent's meld is dropped on arrival, the
+        // channel empty, because its own estimate is above the budget.
+        var s = Script()
+        s.add(5.818, "c.say", ["reason": .string("opp-meld"), "prio": .string("medium"), "channelOwes": .number(0)])
+        s.add(5.818, "c.drop", ["reason": .string("opp-meld"), "prio": .string("medium"), "budget": .number(6),
+                                 "channelOwes": .number(0),
+                                 "text": .string("lo Studente cala scala di picche dal due al quattro.")])
+        let found = warnings(s, .loneLineDropped)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("scala di picche"), found[0].message)
+    }
+
+    func testALineShedUnderRealBacklogIsNotALoneDrop() {
+        // The budget doing its job: something else is still owed after the drop.
+        var s = Script()
+        s.add(40.0, "c.drop", ["reason": .string("opp-action"), "prio": .string("low"), "budget": .number(6),
+                                "channelOwes": .number(5.4), "text": .string("giocatore 2 chiama")])
+        XCTAssertTrue(warnings(s, .loneLineDropped).isEmpty)
     }
 
     // MARK: - run-is-not-vacuous
