@@ -17,7 +17,7 @@ enum BlackjackLocalizedStrings {
     static let italian: [String: String] = load()
 
     /// A `Localizer` that renders the real Italian text.
-    static func localizer() -> (String, [CVarArg]) -> String {
+    static func localizer() -> @Sendable (String, [CVarArg]) -> String {
         { key, args in
             guard let format = italian[key] else { return key }
             return args.isEmpty ? format : String(format: format, arguments: args)

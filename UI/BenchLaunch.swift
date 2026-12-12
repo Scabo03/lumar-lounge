@@ -34,7 +34,7 @@ public enum BenchLaunch {
     /// standard defaults. Under `-benchVoiceOverMode` it is a throwaway domain
     /// primed with the requested value, so a bench run on the player's own phone
     /// can never overwrite the preference they actually chose.
-    public static let voiceOverModeStore: UserDefaults = {
+    @MainActor public static let voiceOverModeStore: UserDefaults = {
         guard let requested = value(after: "-benchVoiceOverMode") else { return .standard }
         let domain = "lumar.bench.ephemeral"
         guard let store = UserDefaults(suiteName: domain) else { return .standard }

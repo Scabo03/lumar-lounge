@@ -124,22 +124,30 @@ final class StudSessionDriverTests: XCTestCase {
         let mine = await d.events(as: .player(0))
         let spectator = await d.events(as: .spectator)
 
-        var myPrivate = 0
-        var spectatorPrivate = 0
-        var myUpCards = 0
-        let collector = Task {
-            async let a: Void = { for await e in mine {
-                if case let .privateDownCards(seat, _) = e.payload { XCTAssertEqual(seat, 0); myPrivate += 1 }
-                if case .upCardDealt = e.payload { myUpCards += 1 }
-            } }()
-            async let b: Void = { for await e in spectator {
-                if case .privateDownCards = e.payload { spectatorPrivate += 1 }
-            } }()
-            _ = await (a, b)
+        // Each listener OWNS what it counts and hands it back: nothing is shared
+        // between the tasks (D-116).
+        let collector = Task { () -> (mine: (down: Int, up: Int), spectator: Int) in
+            async let a: (down: Int, up: Int) = {
+                var down = 0, up = 0
+                for await e in mine {
+                    if case let .privateDownCards(seat, _) = e.payload { XCTAssertEqual(seat, 0); down += 1 }
+                    if case .upCardDealt = e.payload { up += 1 }
+                }
+                return (down, up)
+            }()
+            async let b: Int = {
+                var seen = 0
+                for await e in spectator {
+                    if case .privateDownCards = e.payload { seen += 1 }
+                }
+                return seen
+            }()
+            return await (a, b)
         }
         _ = try await d.playHand()
         await d.endSession()
-        _ = await collector.result
+        let collected = await collector.value
+        let myPrivate = collected.mine.down, myUpCards = collected.mine.up, spectatorPrivate = collected.spectator
 
         XCTAssertGreaterThan(myPrivate, 0, "the player receives its own down cards")
         XCTAssertEqual(spectatorPrivate, 0, "a spectator never receives any private down cards")
@@ -151,8 +159,8 @@ final class StudSessionDriverTests: XCTestCase {
     func testHandEmitsAntesThirdStreetAndBringIn() async throws {
         let d = driver(seed: 11)
         let spectator = await d.events(as: .spectator)
-        var antes = 0, upThird = 0, bringIns = 0, holeDealt = 0
-        let collector = Task {
+        let collector = Task { () -> (antes: Int, upThird: Int, bringIns: Int, holeDealt: Int) in
+            var antes = 0, upThird = 0, bringIns = 0, holeDealt = 0
             for await e in spectator {
                 switch e.payload {
                 case .antePosted: antes += 1
@@ -162,10 +170,11 @@ final class StudSessionDriverTests: XCTestCase {
                 default: break
                 }
             }
+            return (antes, upThird, bringIns, holeDealt)
         }
         _ = try await d.playHand()
         await d.endSession()
-        _ = await collector.result
+        let (antes, upThird, bringIns, holeDealt) = await collector.value
         XCTAssertEqual(antes, 3, "three antes")
         XCTAssertEqual(upThird, 3, "three third-street up cards")
         XCTAssertEqual(bringIns, 1, "one forced bring-in")

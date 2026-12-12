@@ -80,7 +80,9 @@ public final class TableViewModel: ObservableObject {
     /// The end-of-game overlay's "return to <casino>" label — casino-specific (D-065).
     public let returnLabel: String
 
-    private let driver: SessionDriver
+    /// The session driver, kept here from the initializer until `run()` takes it
+    /// out and becomes its one owner (D-116, see `OwnedSlot`).
+    private let session: OwnedSlot<SessionDriver>
     private let human = HumanActionProvider()
     /// The project-wide serial announcement channel (D-032). Shared with the
     /// conductor so croupier voices and synthesis act as one spoken channel.
@@ -167,14 +169,17 @@ public final class TableViewModel: ObservableObject {
         let nameKeys = ["seat.name.novice", "seat.name.rock", "seat.name.aggressor"]
         let bots = zip(1...3, rules.personalities).map { (id: $0.0, personality: $0.1) }
         var assignments = [SeatAssignment(position: 0, playerID: 0, chips: startingChips, provider: human)]
-        assignments += bots.map { bot in
-            SeatAssignment(position: bot.id, playerID: bot.id, chips: startingChips,
-                           provider: BotActionProvider(HeuristicBot(personality: bot.personality,
-                                                                    seed: UInt64(bot.id) * 101 &+ rootSeed,
-                                                                    equitySamples: fastMode ? 30 : 120)))
+        // A loop, not `map`: a closure written here would be main-actor isolated and so
+        // would the seats it returned — and the driver built from them could not be
+        // handed over (D-116).
+        for bot in bots {
+            assignments.append(SeatAssignment(position: bot.id, playerID: bot.id, chips: startingChips,
+                                              provider: BotActionProvider(HeuristicBot(personality: bot.personality,
+                                                                                       seed: UInt64(bot.id) * 101 &+ rootSeed,
+                                                                                       equitySamples: fastMode ? 30 : 120))))
         }
-        self.driver = SessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
-                                    smallBlind: rules.smallBlind, bigBlind: rules.bigBlind, seed: seed)
+        self.session = OwnedSlot(SessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
+                                               smallBlind: rules.smallBlind, bigBlind: rules.bigBlind, seed: seed))
 
         var names = [0: uiLocalized("seat.name.you")]
         for (bot, key) in zip(bots, nameKeys) { names[bot.id] = uiLocalized(key) }
@@ -242,14 +247,18 @@ public final class TableViewModel: ObservableObject {
         // Two parallel subscribers to the same multicast flow: the display
         // (as the human player, to see its own cards) and the audio director
         // (as a spectator — audio needs no private cards).
+        guard let driver = session.take() else { return }   // a session runs once
         let display = await driver.events(as: .player(heroSeatID))
         let audioStream = await driver.events(as: .spectator)
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.relay(display) }
-            group.addTask { await self.produce() }
-            group.addTask { await self.consume() }
-            group.addTask { await self.audioDirector.run(audioStream) }
-        }
+        // The four parts of a session, side by side. They used to be the children of
+        // a task group; `async let` is the same structured concurrency — same tasks,
+        // same order, same cancellation — and it lets the driver, taken out of its
+        // slot just above, be HANDED to the producer: its one owner from here on (D-116).
+        async let relaying: Void = relay(display)
+        async let producing: Void = produce(driver)
+        async let consuming: Void = consume()
+        async let narrating: Void = audioDirector.run(audioStream)
+        _ = await (relaying, producing, consuming, narrating)
     }
 
     private func relay(_ stream: AsyncStream<SessionEvent>) async {
@@ -259,7 +268,7 @@ public final class TableViewModel: ObservableObject {
         streamFinished = true
     }
 
-    private func produce() async {
+    private func produce(_ driver: sending SessionDriver) async {
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }   // stood up between hands

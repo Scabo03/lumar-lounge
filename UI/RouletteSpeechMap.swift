@@ -23,7 +23,7 @@ import GameWorld
 
 public enum RouletteSpeechMap {
 
-    public typealias Localizer = (String, [CVarArg]) -> String
+    public typealias Localizer = @Sendable (String, [CVarArg]) -> String
     public static let standard: Localizer = { uiLocalizedList($0, $1) }
 
     /// The single compact outcome line for one settled spin.

@@ -28,64 +28,56 @@
 //    crash or a force-quit loses at most the last few records.
 
 import Foundation
+import Synchronization
 #if canImport(UIKit)
 import UIKit
 #endif
 
 /// The project-wide diagnostic trace recorder (D-107). A singleton so every layer
 /// writes to the same file; gated, so it is inert unless deliberately enabled.
-public final class Diagnostics {
+///
+/// `Sendable`, and checked (D-116): the on/off switch is an atomic, everything
+/// else lives behind one mutex. No `@unchecked` — the compiler verifies that
+/// nothing mutable escapes the lock.
+public final class Diagnostics: Sendable {
 
     public static let shared = Diagnostics()
 
-    /// Read WITHOUT the lock so a disabled recorder costs nothing on the hot path.
-    /// A benign race at the enable/disable boundary at most drops or adds one record.
-    public private(set) var isEnabled = false
+    /// Read WITHOUT the lock so a disabled recorder costs nothing on the hot path
+    /// (one atomic load). At the enable/disable boundary a record may be dropped or
+    /// added; nothing else can go wrong.
+    public var isEnabled: Bool { enabled.load(ordering: .relaxed) }
+    private let enabled = Atomic<Bool>(false)
 
-    private let lock = NSLock()
-    private var handle: FileHandle?
-    private var fileURL: URL?
-    private var seq = 0
-    private var startUptimeNanos: UInt64 = 0
-    private var writesSinceSync = 0
+    /// Everything the recorder mutates, behind `state`'s lock.
+    private struct State {
+        var handle: FileHandle?
+        var fileURL: URL?
+        var seq = 0
+        var startUptimeNanos: UInt64 = 0
+        var writesSinceSync = 0
+    }
+    private let state = Mutex(State())
 
     private init() {}
 
     /// The file currently being written, for export (nil if not recording).
-    public var currentFileURL: URL? { lock.lock(); defer { lock.unlock() }; return fileURL }
+    public var currentFileURL: URL? { state.withLock { $0.fileURL } }
 
     // MARK: - Lifecycle
 
     /// Begins recording to a fresh file. Safe to call more than once (the previous
     /// file is closed first). `label` names the session in the header record.
     ///
+    /// On the main actor: the header reads the device and VoiceOver state from
+    /// UIKit. Every caller is an app screen, already there.
+    ///
     /// - Parameter url: an explicit destination (used by the collaudo test). When
     ///   nil, a timestamped file under `Documents/LumarDiagnostics/` — the app's
     ///   own container, retrievable over the cable via Finder file sharing.
+    @MainActor
     @discardableResult
     public func enable(url: URL? = nil, label: String = "session") -> URL? {
-        lock.lock(); defer { lock.unlock() }
-        closeLocked()
-
-        let destination = url ?? Self.defaultURL()
-        do {
-            try FileManager.default.createDirectory(
-                at: destination.deletingLastPathComponent(),
-                withIntermediateDirectories: true)
-            FileManager.default.createFile(atPath: destination.path, contents: nil)
-            let h = try FileHandle(forWritingTo: destination)
-            handle = h
-            fileURL = destination
-            seq = 0
-            startUptimeNanos = DispatchTime.now().uptimeNanoseconds
-            writesSinceSync = 0
-            isEnabled = true
-        } catch {
-            handle = nil; fileURL = nil; isEnabled = false
-            print("[Diagnostics] could not open trace file: \(error)")
-            return nil
-        }
-
         // Header: everything needed to interpret the trace on its own.
         var header: [String: Any] = [
             "label": label,
@@ -99,50 +91,79 @@ public final class Diagnostics {
         #else
         header["device"] = "host"
         #endif
-        recordLocked("session.begin", header)
-        return fileURL
+
+        let destination = url ?? Self.defaultURL()
+        return state.withLock { state in
+            Self.close(&state)
+            do {
+                try FileManager.default.createDirectory(
+                    at: destination.deletingLastPathComponent(),
+                    withIntermediateDirectories: true)
+                FileManager.default.createFile(atPath: destination.path, contents: nil)
+                let h = try FileHandle(forWritingTo: destination)
+                state.handle = h
+                state.fileURL = destination
+                state.seq = 0
+                state.startUptimeNanos = DispatchTime.now().uptimeNanoseconds
+                state.writesSinceSync = 0
+                enabled.store(true, ordering: .relaxed)
+            } catch {
+                state.handle = nil; state.fileURL = nil
+                enabled.store(false, ordering: .relaxed)
+                print("[Diagnostics] could not open trace file: \(error)")
+                return nil
+            }
+            Self.write(&state, "session.begin", header)
+            return state.fileURL
+        }
     }
 
     /// Stops recording and flushes. Idempotent.
     public func disable() {
-        lock.lock(); defer { lock.unlock() }
-        if isEnabled { recordLocked("session.end", ["wallEnd": Date().timeIntervalSince1970]) }
-        closeLocked()
-        isEnabled = false
+        state.withLock { state in
+            if isEnabled { Self.write(&state, "session.end", ["wallEnd": Date().timeIntervalSince1970]) }
+            Self.close(&state)
+            enabled.store(false, ordering: .relaxed)
+        }
     }
 
-    private func closeLocked() {
-        try? handle?.synchronize()
-        try? handle?.close()
-        handle = nil
-        fileURL = nil
+    private static func close(_ state: inout State) {
+        try? state.handle?.synchronize()
+        try? state.handle?.close()
+        state.handle = nil
+        state.fileURL = nil
     }
 
     // MARK: - Recording
 
     /// Appends one record: `{seq, t (monotonic s), w (wall s), main (bool), k, …fields}`.
-    /// A no-op — one boolean read — when disabled. All field values must be JSON
+    /// A no-op — one atomic read — when disabled. All field values must be JSON
     /// scalars (String / Int / Double / Bool); anything else is stringified, and a
     /// non-finite Double is coerced to 0 so the line is always valid JSON.
     public func record(_ kind: String, _ fields: [String: Any] = [:]) {
         guard isEnabled else { return }
-        lock.lock(); defer { lock.unlock() }
-        recordLocked(kind, fields)
+        // Sanitised BEFORE the lock: only JSON scalars and strings cross into it.
+        var clean: [String: Any] = [:]
+        for (key, value) in fields { clean[key] = Self.sanitize(value) }
+        let onMain = Thread.isMainThread
+        state.withLock { state in Self.write(&state, kind, clean, onMain: onMain) }
     }
 
-    private func recordLocked(_ kind: String, _ fields: [String: Any]) {
-        guard let handle else { return }
-        seq += 1
-        let mono = Double(DispatchTime.now().uptimeNanoseconds &- startUptimeNanos) / 1_000_000_000
+    /// Writes one record. `fields` must already be sanitised (see `record`).
+    private static func write(_ state: inout State, _ kind: String, _ fields: [String: Any],
+                              onMain: Bool = Thread.isMainThread) {
+        guard let handle = state.handle else { return }
+        state.seq += 1
+        let mono = Double(DispatchTime.now().uptimeNanoseconds &- state.startUptimeNanos) / 1_000_000_000
 
         var object: [String: Any] = [
-            "seq": seq,
+            "seq": state.seq,
             "t": mono,
             "w": Date().timeIntervalSince1970,
-            "main": Thread.isMainThread,
+            "main": onMain,
             "k": kind,
         ]
-        for (key, value) in fields { object[key] = Self.sanitize(value) }
+        for (key, value) in fields { object[key] = sanitize(value) }
 
         let line: Data
         if JSONSerialization.isValidJSONObject(object),
@@ -150,14 +171,14 @@ public final class Diagnostics {
             line = data
         } else {
             // Last-resort fallback: never lose a record to an encoding edge case.
-            let fallback = "{\"seq\":\(seq),\"t\":\(mono),\"k\":\"\(kind)\",\"encodeError\":true}"
+            let fallback = "{\"seq\":\(state.seq),\"t\":\(mono),\"k\":\"\(kind)\",\"encodeError\":true}"
             line = Data(fallback.utf8)
         }
         handle.write(line)
         handle.write(Data([0x0A]))   // newline
 
-        writesSinceSync += 1
-        if writesSinceSync >= 20 { try? handle.synchronize(); writesSinceSync = 0 }
+        state.writesSinceSync += 1
+        if state.writesSinceSync >= 20 { try? handle.synchronize(); state.writesSinceSync = 0 }
     }
 
     private static func sanitize(_ value: Any) -> Any {

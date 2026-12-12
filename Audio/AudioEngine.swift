@@ -16,6 +16,7 @@
 import Foundation
 import AVFoundation
 
+@MainActor
 public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate {
 
     /// How many one-shot players are kept alive at once. Older ones (long
@@ -36,7 +37,7 @@ public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate 
     private var spokenPlayers: [AVAudioPlayer] = []
     /// Completion handlers keyed by player identity, with the player retained
     /// until it finishes so the callback is never lost to eviction.
-    private var completions: [ObjectIdentifier: () -> Void] = [:]
+    private var completions: [ObjectIdentifier: @MainActor () -> Void] = [:]
     private var completionPlayers: [ObjectIdentifier: AVAudioPlayer] = [:]
     /// Play id + monotonic start for the trace, so completion latency (the D-056
     /// failure mode) is captured per clip (D-107).
@@ -119,7 +120,7 @@ public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate 
         play(id, category: category, completion: nil)
     }
 
-    public func play(_ id: SoundID, category: SoundCategory, completion: (() -> Void)?) {
+    public func play(_ id: SoundID, category: SoundCategory, completion: (@MainActor () -> Void)?) {
         // Spoken cues are never gated by VoiceOver (D-028): they always play.
         guard !muted, let player = makePlayer(id) else {
             // Missing file or muted: nothing to play, but advance any sequence.

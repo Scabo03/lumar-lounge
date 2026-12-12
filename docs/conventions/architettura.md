@@ -146,3 +146,35 @@ Il primo gioco è **Texas Hold'em No Limit**. A seguire: **Omaha**, **Five-Card
 Draw**, **Seven-Card Stud**, poi **Blackjack** e **Roulette**. Temi trasversali
 e continui: avversari con **caratteri**, **progressione tra casinò**,
 accessibilità e localizzazione. Vedi [`ROADMAP.md`](../../ROADMAP.md).
+
+## Concorrenza (da D-116)
+
+- **Ogni modulo dichiara l'isolamento che ha, e nessuno lo eredita da un default (D-116).**
+  `GameEngine`: valori puri, `Sendable`. `GameWorld`: hub ed eventi su `actor`; i driver di
+  sessione sono classi non `Sendable` che girano fuori dal main actor. `Audio`:
+  `AudioServicing` è `@MainActor`. `UI`: `@MainActor` su modelli di vista, coda, conductor e
+  direttori; riduttori e mappe evento→voce restano non isolati. Niente isolamento predefinito
+  sul `MainActor`, niente `NonisolatedNonsendingByDefault`: il primo nasconde i confini veri,
+  il secondo porterebbe i driver sul thread principale.
+- **Nessuna scappatoia: niente `@unchecked Sendable`, `nonisolated(unsafe)`, `@preconcurrency`
+  (D-116).** Il progetto ne ha zero, e il compilatore verifica tutto. Se un giorno ne servisse
+  una, la motiva una decisione, una per una. Lo stato condiviso sta dietro `Mutex` o `Atomic`
+  della libreria `Synchronization`.
+- **Un driver di sessione ha un solo proprietario, e passa di mano una volta sola (D-116).**
+  Non si rende `Sendable` e non si trasforma in `actor`. Il modello di vista lo costruisce, lo
+  mette in un `OwnedSlot`, e `run()` lo tira fuori e lo consegna al compito produttore
+  (`sending`). Nei test vale lo stesso: il compito che gioca un driver lo possiede, e riferisce.
+- **Una chiusura scritta in un contesto del main actor è del main actor, e lo è ciò che
+  restituisce (D-116).** Un valore costruito con `map { … }` in un inizializzatore `@MainActor`
+  non può più essere consegnato altrove; costruito con un ciclo, sì. Quando il compilatore
+  dice che un valore appena creato «è del main actor», la prima cosa da cercare è una chiusura.
+- **Un `await` in più nella pipeline vocale è una modifica dei tempi (D-116).** Cambiare
+  l'isolamento di una funzione chiamata dalla coda, dal conductor o dal ciclo di consumo
+  aggiunge un punto di sospensione che il compilatore non segnala. Ogni modifica di questo
+  genere si verifica col banco, **con le stesse carte prima e dopo** (`BENCH_SEED`): devono
+  uscire gli stessi eventi e le stesse righe.
+- **`onChange` nella forma a due parametri vede lo stato corrente (D-115).** La forma
+  deprecata eseguiva la chiusura del render precedente: una chiusura che leggeva una proprietà
+  della vista leggeva il valore di prima. La sostituzione non è sempre neutra, e si controlla
+  punto per punto.
+

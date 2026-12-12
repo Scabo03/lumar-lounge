@@ -7,6 +7,9 @@ paths:
 # Regole per `GameWorld`
 
 - Importa `GameEngine`, **mai** `UI` né `Audio`.
+- **Un driver di sessione non è `Sendable` e non è un `actor`:** ha un solo proprietario, che
+  lo gioca una chiamata alla volta, e i suoi metodi asincroni girano **fuori dal main actor**
+  di proposito. Chi lo gioca lo possiede; chi vuole sapere qualcosa se lo fa riferire. (D-116)
 - Un driver di sessione è un **cliente puro del motore**: usa le sue API pubbliche e non lo
   modifica per farsi posto. (D-014)
 - **Gli eventi sono descrittivi, non prescrittivi.** Dicono cosa è successo, mai cosa suonare

@@ -90,7 +90,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
     public let heroSeatID = 0
     public let returnLabel: String
 
-    private let driver: MachiavelliSessionDriver
+    /// The session driver, kept here from the initializer until `run()` takes it
+    /// out and becomes its one owner (D-116, see `OwnedSlot`).
+    private let session: OwnedSlot<MachiavelliSessionDriver>
     private let human = HumanMachiavelliTurnProvider()
     private let announcements = AnnouncementQueue()
     private let gate = HandGate()
@@ -158,8 +160,8 @@ public final class MachiavelliTableViewModel: ObservableObject {
         }
         self.names = names
 
-        self.driver = MachiavelliSessionDriver(capacity: opponents.count + 1, seats: assignments,
-                                               handSize: rules.handSize, seed: seed)
+        self.session = OwnedSlot(MachiavelliSessionDriver(capacity: opponents.count + 1, seats: assignments,
+                                                          handSize: rules.handSize, seed: seed))
         // The Machiavelli bed is the casino's PER-GAME override (clockwork, D-073): a
         // long cognitive turn is played on the audio channel by the blind player, so a
         // developing classical bed would compete with the listening.
@@ -223,14 +225,18 @@ public final class MachiavelliTableViewModel: ObservableObject {
     // MARK: - Lifecycle
 
     public func run() async {
+        guard let driver = session.take() else { return }   // a session runs once
         let display = await driver.events(as: .player(heroSeatID))
         let audioStream = await driver.events(as: .spectator)
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.relay(display) }
-            group.addTask { await self.produce() }
-            group.addTask { await self.consume() }
-            group.addTask { await self.audioDirector.run(audioStream) }
-        }
+        // The four parts of a session, side by side. They used to be the children of
+        // a task group; `async let` is the same structured concurrency — same tasks,
+        // same order, same cancellation — and it lets the driver, taken out of its
+        // slot just above, be HANDED to the producer: its one owner from here on (D-116).
+        async let relaying: Void = relay(display)
+        async let producing: Void = produce(driver)
+        async let consuming: Void = consume()
+        async let narrating: Void = audioDirector.run(audioStream)
+        _ = await (relaying, producing, consuming, narrating)
     }
 
     private func relay(_ stream: AsyncStream<MachiavelliSessionEvent>) async {
@@ -238,7 +244,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
         streamFinished = true
     }
 
-    private func produce() async {
+    private func produce(_ driver: sending MachiavelliSessionDriver) async {
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }

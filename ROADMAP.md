@@ -68,34 +68,7 @@ sola, **lasciata di proposito alla decisione dell'utente**:
   del giocatore non vengono toccati. È l'unico modo per avere dal telefono le stesse misure
   che oggi vengono dal simulatore.
 
-### ⏭️ 3. Migrazione a iOS 18 e a Swift 6
-
-Era la quarta fase della rimessa in strada; **non è stata iniziata**. Il codice è ancora su
-iOS 17 come minimo e in modalità Swift 5. Da dove partire:
-
-- **Che cosa:** minimo iOS 18 nel progetto Xcode e in `Package.swift`; Swift 6 come versione
-  degli strumenti e come modalità del linguaggio in tutti i target; controllo completo della
-  concorrenza; zero avvisi.
-- **Il vincolo:** è una migrazione di linguaggio, non di comportamento. `AnnouncementQueue`,
-  `SpeechConductor`, `ConsumerHandoff`, la ripubblicazione di D-108, i timeout delle
-  continuation e l'atterraggio del focus di D-110 devono conservare ordine e tempi. Ogni
-  `@unchecked Sendable` e ogni `nonisolated(unsafe)` va giustificato uno per uno.
-- **La rete di sicurezza è il banco:** un giro prima e uno dopo, confrontando i numeri del
-  giudice (righe `.high` consegnate, ripubblicazioni, eventi sopra il parlato). Serve il
-  runtime di iOS 18.
-- **Linea di base degli avvisi, oggi:** 22 distinti con `swift build --build-tests`. Dodici
-  diventano errori in Swift 6: le costanti statiche di tipi `@MainActor` lette da contesti
-  non isolati (`maxRetries`, `settleYields`, `defaultSettle`, `defaultMaxWait`,
-  `defaultStep`), le variabili catturate e modificate nei test dei driver di Omaha e Stud, e
-  `SpeechTimer` in `PacingBench.swift`. Xcode ne aggiunge dodici per `onChange(of:perform:)`,
-  deprecato. Nessun controllo di disponibilità da togliere: nei sorgenti non ce ne sono.
-- **Dove serve una scelta d'isolamento:** nel modulo `UI` 31 dichiarazioni `@MainActor`
-  (modelli di vista, direttori audio, coda, conductor), 54 `Task {` e 14 continuation; in
-  `GameWorld` gli hub e i fornitori d'azione sono già `actor`, i sei driver di sessione e
-  `PlayerAccount` sono classi non isolate; in `Audio`, `AudioEngine` e `Diagnostics` non
-  sono isolati per scelta (`AudioServicing` si costruisce dagli `init` di SwiftUI).
-
-### ⏭️ 4. Trovato dal banco: da decidere, correggere e ascoltare
+### ⏭️ 3. Trovato dal banco: da decidere, correggere e ascoltare
 
 Difetti e domande dell'esperienza VoiceOver che il banco ha colto e che la rimessa in strada
 non doveva toccare: ogni correzione qui cambia ciò che il giocatore sente, e va decisa e poi
@@ -139,13 +112,13 @@ di peso.
   contrasto delle puntate esterne della Roulette e di «Lascia il tavolo» a Blackjack e
   Roulette. Contato a ogni giro del banco; rapporto, §9.
 
-### ⏭️ 5. Chiusura della fase di prova
+### ⏭️ 4. Chiusura della fase di prova
 
 Quando il punto 1 è confermato: una build con `DebugFlags.diagnostics = false`, poi la
 decisione su `DebugFlags.freePlay` (l'economia vera dei gettoni è costruita e testata col
 flag spento, ma non è mai stata giocata).
 
-### 🔭 6. Fonetica in attesa d'ascolto
+### 🔭 5. Fonetica in attesa d'ascolto
 
 Metodo in [`docs/conventions/fonetica.md`](docs/conventions/fonetica.md): non si cabla una
 resa che nessuno ha ascoltato.
@@ -160,7 +133,7 @@ resa che nessuno ha ascoltato.
   notazione IPA quando arriva da un'etichetta SwiftUI (D-060). Finché non lo è, si usano
   solo grafie piane.
 
-### 🔭 7. Calibrazioni da provare sul campo
+### 🔭 6. Calibrazioni da provare sul campo
 
 - **Curva di trattenimento all'abbandono (D-099):** le ancore 25 / 50 / 90 / 100% e il
   pavimento del 50% sono scelte di progetto, non misure.
@@ -170,7 +143,7 @@ resa che nessuno ha ascoltato.
 - **Riverwood ↔ Skypool:** calibrazione comparativa della difficoltà, dopo averli giocati
   entrambi. Il Riverwood non è mai stato ricalibrato.
 
-### 🔭 8. Audio ancora da produrre
+### 🔭 7. Audio ancora da produrre
 
 Ogni voce qui sotto oggi ricade sul suo ripiego: sintesi per le voci informative, silenzio
 per quelle d'atmosfera (D-030, D-066). Il gioco è completo anche senza. Cataloghi di
@@ -189,14 +162,14 @@ produzione in [`docs/audio/`](docs/audio/).
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
 
-### 🔭 9. Funzioni non ancora costruite
+### 🔭 8. Funzioni non ancora costruite
 
 - **Cassa** per ricaricare i gettoni quando finiscono.
 - **Personaggi ricorrenti** con nome, carattere e storia.
 - **Piscina e discoteca dello Skypool** come luoghi (oggi solo atmosfera).
 - **Feedback aptico.** Previsto nel piano originale insieme all'audio, mai costruito.
 
-### 🔭 10. Debiti noti
+### 🔭 9. Debiti noti
 
 - I letti ambientali del Texas e del Draw sono scelti con due criteri diversi (D-068). Non
   dà sorprese finché il Draw sta solo al Riverwood.
@@ -269,8 +242,10 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ Documentazione ristrutturata (D-113)
 - ✅ Banco di test end-to-end con VoiceOver, giudice della traccia, due livelli di test
   (D-114)
+- ✅ Minimo a iOS 18; Swift 6 in tutti i target, zero avvisi, nessuna scappatoia di
+  concorrenza (D-115, D-116)
 
 > **Nota sul piano originale.** La vecchia roadmap elencava ancora come futuri cinque
 > mattoni (M3.1, M3.2, M4.1, M4.2, M5.1: motore audio, colonna sonora, tavolo giocabile,
 > contorno minimo, primo TestFlight). Sono stati tutti realizzati sotto altri nomi — M1.7,
-> M1.8, M2.1 e il primo upload di D-026 — tranne il feedback aptico, che resta al punto 9.
+> M1.8, M2.1 e il primo upload di D-026 — tranne il feedback aptico, che resta al punto 8.

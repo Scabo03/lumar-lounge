@@ -69,9 +69,15 @@ public enum SoundCategory: String, CaseIterable, Sendable {
 }
 
 /// The generic audio interface the rest of the app depends on. Driven by opaque
-/// sounds; unaware of poker. In practice its callers (UI) are on the main actor,
-/// so implementations are effectively main-confined, but the protocol is left
-/// non-isolated to avoid friction constructing it from SwiftUI `init`s.
+/// sounds; unaware of poker.
+///
+/// ON THE MAIN ACTOR (D-116). Its callers always were — every one is in `UI` — and
+/// its real implementation always was too: `AVAudioPlayerDelegate` is main-actor
+/// isolated in the SDK, so `AudioEngine` was already inferred to be. The protocol
+/// used to be left non-isolated "to avoid friction constructing it from SwiftUI
+/// `init`s"; since SwiftUI's `View` is itself on the main actor that friction is
+/// gone, and saying so here is what lets the compiler check it instead of a comment.
+@MainActor
 public protocol AudioServicing: AnyObject {
     /// Starts (or replaces) the looping ambient bed.
     func startAmbient(_ id: SoundID)
@@ -80,7 +86,7 @@ public protocol AudioServicing: AnyObject {
     /// Plays a one-shot and calls `completion` when it finishes (immediately if the
     /// file is missing or muted). Lets a caller sequence one cue after another —
     /// e.g. the croupier line, THEN the VoiceOver synthesis (D-029).
-    func play(_ id: SoundID, category: SoundCategory, completion: (() -> Void)?)
+    func play(_ id: SoundID, category: SoundCategory, completion: (@MainActor () -> Void)?)
     /// Stops the ambient bed and all one-shots.
     func stopAll()
     /// Master volume 0…1 applied on top of per-category volumes.
@@ -120,7 +126,7 @@ public extension AudioServicing {
     func isAvailable(_ id: SoundID) -> Bool { true }
     func duration(of id: SoundID) -> TimeInterval? { nil }
     /// Default: forward to the plain play and report completion at once.
-    func play(_ id: SoundID, category: SoundCategory, completion: (() -> Void)?) {
+    func play(_ id: SoundID, category: SoundCategory, completion: (@MainActor () -> Void)?) {
         play(id, category: category)
         completion?()
     }
@@ -132,7 +138,9 @@ public extension AudioServicing {
 
 /// A do-nothing implementation for tests, previews, and platforms without audio.
 public final class NullAudioService: AudioServicing {
-    public init() {}
+    /// It holds nothing, so it can be made anywhere — including as the default
+    /// argument of an initializer that is not on the main actor.
+    nonisolated public init() {}
     public func startAmbient(_ id: SoundID) {}
     public func play(_ id: SoundID, category: SoundCategory) {}
     public func stopAll() {}

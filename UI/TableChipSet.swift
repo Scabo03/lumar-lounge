@@ -21,7 +21,7 @@ import Foundation
 import Audio
 import GameEngine
 
-public struct TableChipSet: Equatable {
+public struct TableChipSet: Equatable, Sendable {
 
     /// Stands in for `tbl_chips_single` (the light movement: a blind, a call).
     public let light: SoundID

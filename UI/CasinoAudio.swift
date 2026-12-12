@@ -145,7 +145,7 @@ public struct BotVoices: Equatable, Sendable {
 }
 
 /// The full audio palette of a casino.
-public struct CasinoAudio {
+public struct CasinoAudio: Sendable {
     public let id: String
     /// Remaps a DEFAULT (game-produced) croupier SoundID to THIS casino's SoundID.
     /// Empty for the default palette (identity).

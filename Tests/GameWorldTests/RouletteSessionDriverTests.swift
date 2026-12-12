@@ -80,21 +80,22 @@ final class RouletteSessionDriverTests: XCTestCase {
         await driver.endSession()
     }
 
+    @MainActor
     func testChipsAreConservedAcrossManyRoundsInTheWallet() async throws {
         // A full economic run with FREE PLAY OFF: buy in, play, cash out — the wallet
         // moves by exactly the session's net.
-        let acct = await account(5000)
+        let acct = account(5000)
         let buyIn = RouletteTableRules.riverwood.buyIn
-        _ = await MainActor.run { acct.buyIn(buyIn) }
-        let startWalletAfterBuyIn = await MainActor.run { acct.chips }   // 5000 - 1000
+        _ = acct.buyIn(buyIn)
+        let startWalletAfterBuyIn = acct.chips   // 5000 - 1000
 
         let provider = ScriptedRouletteActionProvider(Array(repeating: [.red: 10, .black: 10], count: 20))
         let driver = RouletteSessionDriver(chips: buyIn, rules: .riverwood, provider: provider, seed: 77)
         _ = try await driver.run(maxRounds: 20)
         await driver.endSession()
 
-        await MainActor.run { acct.cashOut(driver.chips) }
-        let finalWallet = await MainActor.run { acct.chips }
+        acct.cashOut(driver.chips)
+        let finalWallet = acct.chips
         // Betting red AND black each round: one always wins (+10), the other loses (−10),
         // net 0 — UNLESS zero hits, which refunds both (still net 0). So the table stack
         // returns intact and the wallet is exactly back to where it started.

@@ -236,7 +236,7 @@ private struct RouletteBettingSurface: View {
 /// the EYE scans; testable without SwiftUI (D-017).
 public enum RouletteSurfaceLayout {
 
-    public struct Subgroup {
+    public struct Subgroup: Sendable {
         public let id: String
         public let bets: [RouletteBet]
     }

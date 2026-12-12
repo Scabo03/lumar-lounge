@@ -22,7 +22,7 @@ import GameEngine
 
 enum BlackjackReadout {
 
-    typealias Localizer = (String, [CVarArg]) -> String
+    typealias Localizer = @Sendable (String, [CVarArg]) -> String
     private static let standard: Localizer = { uiLocalizedList($0, $1) }
 
     /// A card in full — rank AND suit — rendered through the seam.

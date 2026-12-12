@@ -89,7 +89,7 @@ final class OmahaBotTests: XCTestCase {
         let tweaked = Personality(name: "x", tightness: 0.5, aggression: 0.5, bluffFrequency: 0.3,
                                   riskTolerance: 0.4, positionAwareness: 0.5, rationality: 0.7,
                                   tiltReactivity: 0.3, omahaCoordination: 1.0, omahaNuttiness: 1.0)
-        var dhand = FiveCardDrawHand(seats: [DrawSeat(id: 0, stack: 1000), DrawSeat(id: 1, stack: 1000)],
+        let dhand = FiveCardDrawHand(seats: [DrawSeat(id: 0, stack: 1000), DrawSeat(id: 1, stack: 1000)],
                                      buttonIndex: 0, ante: 5, smallBet: 10, bigBet: 20, seed: 55)
         let ctx = DrawBotContext(actingIn: dhand)!
         let a = HeuristicDrawBot(personality: base, seed: 9).decideAction(ctx)

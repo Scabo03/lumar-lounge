@@ -6,11 +6,12 @@
 
 import XCTest
 
+@MainActor
 final class SettingsUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        await UITestEnvironment.ensureVoiceOverOff()
+        UITestEnvironment.ensureVoiceOverOff()
     }
 
     func testSettingsButtonOpensScreenTogglesSwitchAndKeepsItsState() {

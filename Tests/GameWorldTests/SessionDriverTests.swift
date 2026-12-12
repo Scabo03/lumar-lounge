@@ -141,7 +141,7 @@ final class SessionDriverTests: XCTestCase {
 
     // MARK: - Human suspend / resume
 
-    func testHumanActionSuspendsAndResumesAndBlocksJoins() async throws {
+    func testHumanActionSuspendsAndResumes() async throws {
         let human = HumanActionProvider()
         let driver = SessionDriver(capacity: 3, seats: [
             SeatAssignment(position: 0, playerID: 0, chips: 1000, provider: human),
@@ -149,7 +149,13 @@ final class SessionDriverTests: XCTestCase {
         ], buttonPosition: 0, smallBlind: 5, bigBlind: 10, seed: 8)
 
         // Player 0 (the human) is the heads-up button/small blind and acts first.
-        let handTask = Task { try await driver.playHand() }
+        // The hand runs in its own task, which OWNS the driver from here on and
+        // reports back what the test needs: the test itself only ever talks to the
+        // human provider, an actor (D-116).
+        let handTask = Task { () -> (outcome: HandOutcome, chips0: Int?, chips1: Int?, stillInProgress: Bool) in
+            let outcome = try await driver.playHand()
+            return (outcome, driver.chips(of: 0), driver.chips(of: 1), driver.isHandInProgress)
+        }
 
         // Wait until the driver is suspended awaiting the human.
         var spins = 0
@@ -159,20 +165,46 @@ final class SessionDriverTests: XCTestCase {
             if spins > 1_000_000 { XCTFail("The human was never asked to act"); break }
         }
 
-        // The hand is genuinely in progress and structural changes are blocked.
-        XCTAssertTrue(driver.isHandInProgress)
-        XCTAssertThrowsError(try driver.addPlayer(id: 2, chips: 500, at: 2, provider: human)) { error in
-            XCTAssertEqual(error as? SessionError, .handInProgress)
-        }
-
         // The human folds; the driver resumes and the hand completes.
         await human.submit(.fold)
-        let outcome = try await handTask.value
+        let hand = try await handTask.value
 
-        XCTAssertFalse(outcome.result.wentToShowdown, "A fold ends the hand without a showdown")
-        XCTAssertEqual(driver.chips(of: 1), 1005, "The bot (BB) wins the small blind")
-        XCTAssertEqual(driver.chips(of: 0), 995)
+        XCTAssertFalse(hand.outcome.result.wentToShowdown, "A fold ends the hand without a showdown")
+        XCTAssertEqual(hand.chips1, 1005, "The bot (BB) wins the small blind")
+        XCTAssertEqual(hand.chips0, 995)
+        XCTAssertFalse(hand.stillInProgress)
+    }
+
+    /// While a hand is in progress the table's structure is frozen. The guard is
+    /// probed from INSIDE the hand — by the seat whose turn it is, on the driver's
+    /// own task — which is the only place a driver may be touched while it plays.
+    func testStructuralChangesAreBlockedWhileAHandIsInProgress() async throws {
+        final class Probe: ActionProvider {
+            var driver: SessionDriver?
+            var sawHandInProgress: Bool?
+            var joinError: SessionError?
+
+            func provideAction(for context: BotContext) async -> Action {
+                guard let driver else { return .fold }
+                sawHandInProgress = driver.isHandInProgress
+                do { try driver.addPlayer(id: 2, chips: 500, at: 2, provider: self) }
+                catch { joinError = error as? SessionError }
+                return .fold
+            }
+        }
+        let probe = Probe()
+        let driver = SessionDriver(capacity: 3, seats: [
+            SeatAssignment(position: 0, playerID: 0, chips: 1000, provider: probe),
+            SeatAssignment(position: 1, playerID: 1, chips: 1000, provider: bot(.conservativeRock, seed: 1)),
+        ], buttonPosition: 0, smallBlind: 5, bigBlind: 10, seed: 8)
+        probe.driver = driver
+
+        _ = try await driver.playHand()
+
+        XCTAssertEqual(probe.sawHandInProgress, true, "The hand is genuinely in progress when the seat is asked to act")
+        XCTAssertEqual(probe.joinError, .handInProgress, "A join during a hand is refused")
         XCTAssertFalse(driver.isHandInProgress)
+        probe.driver = nil      // the probe and the driver hold each other
     }
 
     // MARK: - Guards

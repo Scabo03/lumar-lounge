@@ -9,11 +9,19 @@
 //   #endif
 
 import Foundation
+#if DEBUG
+import Synchronization
+#endif
 
 public enum SpokenLog {
     #if DEBUG
     /// Master switch. Set true to print every audio-spoken event with a timestamp.
-    public static var enabled = false
+    /// Backed by an atomic, so it is safe to flip and to read from anywhere (D-116).
+    public static var enabled: Bool {
+        get { flag.load(ordering: .relaxed) }
+        set { flag.store(newValue, ordering: .relaxed) }
+    }
+    private static let flag = Atomic<Bool>(false)
 
     public static func log(_ message: @autoclosure () -> String) {
         guard enabled else { return }

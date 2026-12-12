@@ -74,6 +74,15 @@ paths:
 - Un test instabile non si tollera: o diventa deterministico, o va in quarantena con la
   ragione scritta.
 
+## Concorrenza nei test (Swift 6)
+
+- **Chi gioca un driver lo possiede.** Un raccoglitore di eventi restituisce ciò che ha
+  raccolto (`Task { () -> [Evento] in … }`), non scrive in variabili del test; il compito che
+  gioca una mano riferisce i risultati. Per guardare dentro un driver mentre gioca, lo si fa
+  dall'interno della mano, con un fornitore d'azione di prova. (D-116)
+- Le classi di test che toccano XCUITest, `AudioEngine` o un modello di vista sono
+  `@MainActor`; `setUp` e `tearDown` nella forma `async throws`.
+
 ## Simulatori
 
 - Solo quelli chiamati «Lumar Bench · …», creati dagli script. **Mai** comandi che agiscono

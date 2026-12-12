@@ -176,7 +176,12 @@ final class Bench {
     /// may well have removed the control.
     func pressTwiceQuickly(_ element: XCUIElement, _ what: String) {
         guard element.exists else { XCTFail("cannot press \(what): it is not on screen"); return }
-        let point = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        // An ABSOLUTE point of the screen, worked out once. A coordinate tied to the
+        // element is looked up again at every gesture — and the lookup fails when the
+        // first press has taken the element away, which is exactly the case to test.
+        let frame = element.frame
+        let point = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.midX, dy: frame.midY))
         if voiceOverOn {
             point.tap(); usleep(350_000)
             point.doubleTap(); point.doubleTap()

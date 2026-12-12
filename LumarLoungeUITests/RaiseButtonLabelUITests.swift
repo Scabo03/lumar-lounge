@@ -9,11 +9,12 @@
 
 import XCTest
 
+@MainActor
 final class RaiseButtonLabelUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        await UITestEnvironment.ensureVoiceOverOff()
+        UITestEnvironment.ensureVoiceOverOff()
     }
 
     private func enter(_ tableIdentifier: String) -> XCUIApplication {

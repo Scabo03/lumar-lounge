@@ -158,7 +158,7 @@ struct SettingsView: View {
                         Toggle(uiLocalized("settings.diagnostics.label"), isOn: $recording)
                             .accessibilityIdentifier("settings.diagnostics.switch")
                             .accessibilityLabel(Text(uiLocalized("settings.diagnostics.a11y")))
-                            .onChange(of: recording) { on in
+                            .onChange(of: recording) { _, on in
                                 if on { Diagnostics.shared.enable(label: "recording") }
                                 else { Diagnostics.shared.disable() }
                             }

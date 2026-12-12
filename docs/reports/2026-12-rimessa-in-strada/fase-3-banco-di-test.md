@@ -344,7 +344,7 @@ il posto dove l'instabilità nasce. Nessuno di questi era un difetto intermitten
 | Draw: «il focus non è sullo stack» | il cursore era sulle carte, che sono la stessa zona | il test accetta la zona del giocatore e scrive quale elemento |
 | Draw: «alzarsi non ha riportato all'atrio» | il test premeva «Lascia il tavolo» mentre il gioco apriva da sé il box dello scambio | ci si alza solo nel proprio turno, quando l'app aspetta |
 | Machiavelli: «pescare non ha chiuso il turno» | se l'avversario pesca soltanto, il turno torna in un secondo e un controllo a intervalli non vede il pulsante disattivo | si verifica ciò che resta vero: la mano ha una carta in più |
-| Machiavelli: il secondo tocco «non trova il pulsante» | dopo la prima pressione il pulsante non è più nell'albero | il rimbalzo si fa su un punto dello schermo, non sull'elemento |
+| Machiavelli: il secondo tocco «non trova il pulsante» | dopo la prima pressione il pulsante non è più nell'albero; e una coordinata ancorata all'elemento viene ricercata a ogni gesto | il rimbalzo si fa su un punto **assoluto** dello schermo, calcolato una volta |
 | il giudice bocciava il Machiavelli una volta su tre | pretendeva almeno una riga pronunciata, ma lì tutte le righe sono `.medium` e possono morire tutte | la soglia poggia solo su ciò che l'app promette (§3.3) |
 | su iOS 18 il giudice avvisava di eventi presentati sopra il parlato | era il giocatore che premeva mentre una riga finiva | l'evento che presenta l'azione del giocatore non conta |
 | identificativi «duplicati» sulle righe degli atri | SwiftUI chiama le immagini SF Symbol col nome del simbolo | il controllo guarda solo i nostri spazi dei nomi |
@@ -410,7 +410,7 @@ Nessuna cambia ciò che il giocatore sente.
 
 Sono difetti — o domande — dell'esperienza VoiceOver. La rimessa in strada non doveva
 cambiare il comportamento dell'app, e una correzione di questo genere va decisa e poi
-ascoltata sul telefono. Ognuno è in `ROADMAP.md`, punto 4. In ordine di peso.
+ascoltata sul telefono. Ognuno è in `ROADMAP.md`, punto 3. In ordine di peso.
 
 **Difetti.**
 

@@ -165,7 +165,7 @@ public enum BlackjackSpeechMap {
     /// the load measurement render the REAL Italian text, which matters because
     /// `uiLocalized` falls back to the key when the bundle is absent under
     /// `swift test`, and a measurement of key lengths would be worthless.
-    public typealias Localizer = (String, [CVarArg]) -> String
+    public typealias Localizer = @Sendable (String, [CVarArg]) -> String
     public static let standard: Localizer = { uiLocalizedList($0, $1) }
 
     /// A card as blackjack speaks it: THE RANK ONLY.

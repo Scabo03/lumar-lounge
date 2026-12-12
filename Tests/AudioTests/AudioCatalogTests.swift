@@ -2,6 +2,7 @@ import XCTest
 @testable import Audio
 import AVFoundation
 
+@MainActor
 final class AudioCatalogTests: XCTestCase {
 
     // MARK: - Catalog well-formedness

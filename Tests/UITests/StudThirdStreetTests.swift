@@ -65,11 +65,12 @@ final class StudThirdStreetTests: XCTestCase {
     @MainActor
     func testARealThirdStreetProducesOneLineCarryingThreeCards() async throws {
         let rules = StudTableRules.clockTower
-        let seats = (0..<3).map { index in
-            StudSeatAssignment(position: index, playerID: index, chips: 3000,
-                               provider: StudBotActionProvider(
-                                HeuristicStudBot(personality: rules.personalities[index % rules.personalities.count],
-                                                 seed: UInt64(index) &+ 77)))
+        var seats: [StudSeatAssignment] = []
+        for index in (0..<3) {
+            seats.append(StudSeatAssignment(position: index, playerID: index, chips: 3000,
+                                            provider: StudBotActionProvider(
+                                             HeuristicStudBot(personality: rules.personalities[index % rules.personalities.count],
+                                                              seed: UInt64(index) &+ 77))))
         }
         let driver = StudSessionDriver(capacity: 3, seats: seats,
                                        ante: rules.ante, bringIn: rules.bringIn, bet: rules.bet,

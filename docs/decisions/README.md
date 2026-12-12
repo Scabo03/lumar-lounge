@@ -204,4 +204,6 @@ file. Una decisione può comparire sotto più temi.
 - [D-113](D-113.md) — La documentazione persistente si divide per momento d'uso: ciò che serve sempre, ciò che serve lavorando su un modulo, ciò che si consulta
 - [D-114](D-114.md) — Il banco di test: sessioni vere con VoiceOver acceso, giudicate anche dalla traccia; due livelli; una prova si fa sull'effetto
   - ↳ D-114 (addendum) — Il giro completo: iOS 18, la doppia pressione vera, i difetti noti contati, i simulatori avviati uno alla volta
+- [D-115](D-115.md) — Il minimo è iOS 18; `onChange` a due parametri, e la ruota che al primo giro non girava
+- [D-116](D-116.md) — Swift 6: ogni modulo dichiara l'isolamento che aveva già, e un driver passa di mano una volta sola
 <!-- END GENERATED INDEX -->

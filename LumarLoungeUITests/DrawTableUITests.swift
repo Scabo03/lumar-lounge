@@ -10,11 +10,12 @@
 
 import XCTest
 
+@MainActor
 final class DrawTableUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        await UITestEnvironment.ensureVoiceOverOff()
+        UITestEnvironment.ensureVoiceOverOff()
     }
 
     private func launchAtDrawTable() -> XCUIApplication {

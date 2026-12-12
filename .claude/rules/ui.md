@@ -72,6 +72,21 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - Un numero detto ad alta voce è quello vero, o non si dice. (D-087)
 - Uno stallo dichiara la sua ragione; un pulsante bloccato resta agganciabile e spiega. (D-073)
 
+## Concorrenza (Swift 6)
+
+- **Zero scappatoie:** niente `@unchecked Sendable`, `nonisolated(unsafe)`, `@preconcurrency`.
+  Stato condiviso dietro `Mutex` o `Atomic`. (D-116)
+- **Il driver di sessione passa di mano una volta:** `OwnedSlot` nell'inizializzatore,
+  `session.take()` in `run()`, poi `produce(driver)` via `async let`. Non tenerlo in una
+  proprietà, non renderlo `Sendable`. (D-116)
+- **Una chiusura scritta in un contesto `@MainActor` è del main actor, e lo è ciò che
+  restituisce:** i posti e il driver si costruiscono con un ciclo, non con `map`. (D-116)
+- **Un `await` in più nella coda, nel conductor o nel ciclo di consumo sposta i tempi** senza
+  che il compilatore lo dica. Si verifica col banco, stesse carte prima e dopo
+  (`BENCH_SEED`). (D-116)
+- `onChange(of:)` nella forma a due parametri: la chiusura vede lo stato **corrente** della
+  vista, non quello di prima. (D-115)
+
 ## Architettura del modulo
 
 - Stato e riduzione **puri** (`…TableState` / `…TableReducer`), fuori da SwiftUI. (D-017)

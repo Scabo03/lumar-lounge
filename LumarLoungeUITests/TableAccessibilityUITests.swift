@@ -11,11 +11,12 @@
 
 import XCTest
 
+@MainActor
 final class TableAccessibilityUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        await UITestEnvironment.ensureVoiceOverOff()
+        UITestEnvironment.ensureVoiceOverOff()
     }
 
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {

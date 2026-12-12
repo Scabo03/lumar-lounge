@@ -10,6 +10,7 @@
 // keeps the normal English spelling.
 
 import Foundation
+import Synchronization
 import GameEngine
 
 /// A replaceable string table for the whole UI module (D-093).
@@ -22,7 +23,14 @@ import GameEngine
 /// and hand describer, a measurement injects the shipped `it.lproj` here once and the
 /// entire module renders real text. Unset in the app, where the bundle is the truth.
 public enum UIStrings {
-    public static var override: [String: String]?
+    /// The injected table, or nil. Kept behind a lock (D-116): it is global state
+    /// read on every string lookup, from wherever a string is built, and written by
+    /// a test. Uncontended in the app, where nothing ever sets it.
+    public static var override: [String: String]? {
+        get { table.withLock { $0 } }
+        set { table.withLock { $0 = newValue } }
+    }
+    private static let table = Mutex<[String: String]?>(nil)
 
     static func lookup(_ key: String) -> String {
         if let table = override { return table[key] ?? key }

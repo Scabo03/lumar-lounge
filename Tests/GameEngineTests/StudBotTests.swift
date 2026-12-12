@@ -11,7 +11,7 @@ final class StudBotTests: XCTestCase {
     // MARK: - Honest information (D-009)
 
     func testContextExposesOpponentUpCardsButNeverDownCards() {
-        var hand = StudHand(seats: (0..<3).map { StudSeat(id: $0, stack: 3000) },
+        let hand = StudHand(seats: (0..<3).map { StudSeat(id: $0, stack: 3000) },
                             ante: 25, bringIn: 25, bet: 50, seed: 9)
         let ctx = StudBotContext(actingIn: hand)!
         // The hero sees its own down + up cards.
@@ -46,7 +46,7 @@ final class StudBotTests: XCTestCase {
 
     func testDeterministicDecision() {
         let bot = HeuristicStudBot(personality: .conservativeRock, seed: 123)
-        var hand = StudHand(seats: (0..<3).map { StudSeat(id: $0, stack: 3000) },
+        let hand = StudHand(seats: (0..<3).map { StudSeat(id: $0, stack: 3000) },
                             ante: 25, bringIn: 25, bet: 50, seed: 8)
         let ctx = StudBotContext(actingIn: hand)!
         XCTAssertEqual(bot.decide(ctx), bot.decide(ctx), "same bot + same situation → same action")

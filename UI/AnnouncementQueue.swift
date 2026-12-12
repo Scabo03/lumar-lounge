@@ -52,7 +52,7 @@ public final class AnnouncementQueue {
     /// activated, or not yet settled after the previous line in a rapid burst — and
     /// reports it "finished" instantly. Retries with a GROWING settle recover the line
     /// once VoiceOver is free; the cap stops a runaway loop.
-    static let maxRetries = 6
+    nonisolated static let maxRetries = 6
     /// BASE delay before re-posting a dropped announcement (D-108). The effective delay
     /// grows exponentially with consecutive channel drops (`retryDelay · 2^n`, capped),
     /// because when VoiceOver is FLOODED it rejects everything for a while and re-posting
@@ -81,7 +81,17 @@ public final class AnnouncementQueue {
     private var currentSpeakStart: UInt64 = 0
     private var externalSpeechActive = false
     private var idleWaiters: [CheckedContinuation<Void, Never>] = []
-    private var observer: NSObjectProtocol?
+    /// The registration with NotificationCenter. Held in an object of its own so
+    /// that it is that object's deinit — not this actor-isolated class's, which is
+    /// not allowed to touch isolated state — that removes it, at the same moment
+    /// as before: when the queue goes away (D-116).
+    private var observer: Registration?
+
+    private final class Registration {
+        let token: NSObjectProtocol
+        init(_ token: NSObjectProtocol) { self.token = token }
+        deinit { NotificationCenter.default.removeObserver(token) }
+    }
 
     /// Max estimated backlog (seconds of speech) kept for non-high items; beyond
     /// this, low then medium are dropped so high stays timely (Strategy C).
@@ -142,7 +152,7 @@ public final class AnnouncementQueue {
 
     public init() {
         #if canImport(UIKit)
-        observer = NotificationCenter.default.addObserver(
+        observer = Registration(NotificationCenter.default.addObserver(
             forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main
         ) { [weak self] note in
             // D-108: iOS reports whether the announcement was ACTUALLY spoken. When
@@ -150,11 +160,9 @@ public final class AnnouncementQueue {
             // the line was dropped, not spoken. Carry the flag so the queue can retry.
             let ok = note.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool
             Task { @MainActor [weak self] in self?.announcementFinished(wasSuccessful: ok) }
-        }
+        })
         #endif
     }
-
-    deinit { if let observer { NotificationCenter.default.removeObserver(observer) } }
 
     public var isVoiceOverRunning: Bool {
         if let voiceOverOverride { return voiceOverOverride }

@@ -33,7 +33,9 @@ public final class BlackjackTableViewModel: ObservableObject {
     public let minimumBet: Int
     public let maximumBet: Int
 
-    private let driver: BlackjackSessionDriver
+    /// The session driver, kept here from the initializer until `run()` takes it
+    /// out and becomes its one owner (D-116, see `OwnedSlot`).
+    private let session: OwnedSlot<BlackjackSessionDriver>
     private let human = HumanBlackjackActionProvider()
     // Internal (not private) so a measurement can observe the spoken channel — the
     // one thing that cannot be checked any other way (D-098).
@@ -101,10 +103,10 @@ public final class BlackjackTableViewModel: ObservableObject {
         self.minimumBet = rules.minimumBet
         self.maximumBet = rules.maximumBet
 
-        self.driver = BlackjackSessionDriver(chips: rules.buyIn,
-                                             rules: rules,
-                                             provider: human,
-                                             seed: seed)
+        self.session = OwnedSlot(BlackjackSessionDriver(chips: rules.buyIn,
+                                                        rules: rules,
+                                                        provider: human,
+                                                        seed: seed))
         self.audioDirector = BlackjackAudioDirector(audio: audio,
                                                     fastMode: fastMode,
                                                     seed: rootSeed,
@@ -121,14 +123,18 @@ public final class BlackjackTableViewModel: ObservableObject {
     // MARK: - Lifecycle
 
     public func run() async {
+        guard let driver = session.take() else { return }   // a session runs once
         let display = await driver.events(as: .spectator)
         let audioStream = await driver.events(as: .spectator)
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.relay(display) }
-            group.addTask { await self.produce() }
-            group.addTask { await self.consume() }
-            group.addTask { await self.audioDirector.run(audioStream) }
-        }
+        // The four parts of a session, side by side. They used to be the children of
+        // a task group; `async let` is the same structured concurrency — same tasks,
+        // same order, same cancellation — and it lets the driver, taken out of its
+        // slot just above, be HANDED to the producer: its one owner from here on (D-116).
+        async let relaying: Void = relay(display)
+        async let producing: Void = produce(driver)
+        async let consuming: Void = consume()
+        async let narrating: Void = audioDirector.run(audioStream)
+        _ = await (relaying, producing, consuming, narrating)
     }
 
     private func relay(_ stream: AsyncStream<BlackjackSessionEvent>) async {
@@ -138,7 +144,7 @@ public final class BlackjackTableViewModel: ObservableObject {
         streamFinished = true
     }
 
-    private func produce() async {
+    private func produce(_ driver: sending BlackjackSessionDriver) async {
         while !Task.isCancelled && driver.canDealNextRound {
             await gate.acquire()
             if Task.isCancelled || leaveRequested { break }

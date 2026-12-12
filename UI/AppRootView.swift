@@ -41,7 +41,7 @@ public struct AppRootView: View {
                 Diagnostics.shared.record("nav.screen", ["screen": Self.screenLabel(app.screen)])
                 applyAmbient()
             }
-            .onChange(of: app.screen) { screen in
+            .onChange(of: app.screen) { _, screen in
                 // Segments the trace per game: the player stands up (→ casino) then
                 // enters the next game (→ table:<id>), which is exactly this transition.
                 Diagnostics.shared.record("nav.screen", ["screen": Self.screenLabel(screen)])

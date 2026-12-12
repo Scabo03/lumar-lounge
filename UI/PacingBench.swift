@@ -18,6 +18,7 @@
 //   4. How often the adaptive-pacing safeguard would trip during that burst.
 
 import Foundation
+import Synchronization
 import Audio
 #if canImport(UIKit)
 import UIKit
@@ -93,32 +94,37 @@ public enum PacingBench {
     /// Speaks the line for real and times it end to end. `write(_:)` returns empty
     /// buffers on device in this context, so the honest measurement is to SPEAK it.
     private static func measureSynthesis(_ text: String) async -> TimeInterval {
-        let delegate = SpeechTimer()
+        let synth = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "it-IT")
+        let start = Date()
+        // Whoever gets there first — the synthesizer's callback or the timeout —
+        // resumes the continuation; the other finds it already taken.
+        let resumer = Resumer()
+        let timer = SpeechTimer { resumer.fire(Date().timeIntervalSince(start)) }
+        synth.delegate = timer          // weak: `timer` lives until this function returns
         return await withCheckedContinuation { (cont: CheckedContinuation<TimeInterval, Never>) in
-            let synth = AVSpeechSynthesizer()
-            synth.delegate = delegate
-            let utterance = AVSpeechUtterance(string: text)
-            utterance.voice = AVSpeechSynthesisVoice(language: "it-IT")
-            let start = Date()
-            var resumed = false
-            let finish: (TimeInterval) -> Void = { value in
-                guard !resumed else { return }
-                resumed = true
-                _ = synth              // keep alive until it has spoken
-                cont.resume(returning: value)
-            }
-            delegate.onFinish = { finish(Date().timeIntervalSince(start)) }
+            resumer.arm(cont)
             synth.speak(utterance)
             // Safeguard: every continuation waiting on an external callback gets a
             // timeout, always (the rule this whole session enforces).
-            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { finish(-1) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { resumer.fire(-1) }
         }
     }
 
+    /// Resumes a continuation exactly once, from whichever thread gets there first.
+    private final class Resumer: Sendable {
+        private let waiting = Mutex<CheckedContinuation<TimeInterval, Never>?>(nil)
+        func arm(_ continuation: CheckedContinuation<TimeInterval, Never>) { waiting.withLock { $0 = continuation } }
+        func fire(_ value: TimeInterval) { waiting.withLock { $0.take() }?.resume(returning: value) }
+    }
+
+    /// The synthesizer's delegate. Immutable, so it can be called from any thread.
     private final class SpeechTimer: NSObject, AVSpeechSynthesizerDelegate {
-        var onFinish: (() -> Void)?
-        func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { onFinish?() }
-        func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { onFinish?() }
+        private let onFinish: @Sendable () -> Void
+        init(onFinish: @escaping @Sendable () -> Void) { self.onFinish = onFinish }
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { onFinish() }
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { onFinish() }
     }
 
     // MARK: - 3. Combined channel backlog through a showdown burst

@@ -85,7 +85,9 @@ public final class OmahaTableViewModel: ObservableObject {
     public let heroSeatID = 0
     public let returnLabel: String
 
-    private let driver: OmahaSessionDriver
+    /// The session driver, kept here from the initializer until `run()` takes it
+    /// out and becomes its one owner (D-116, see `OwnedSlot`).
+    private let session: OwnedSlot<OmahaSessionDriver>
     private let human = HumanOmahaActionProvider()
     private let announcements = AnnouncementQueue()
     private let gate = HandGate()
@@ -144,14 +146,17 @@ public final class OmahaTableViewModel: ObservableObject {
         let nameKeys = ["seat.name.sky.novice", "seat.name.sky.rock", "seat.name.sky.aggressor"]
         let bots = zip(1...3, rules.personalities).map { (id: $0.0, personality: $0.1) }
         var assignments = [OmahaSeatAssignment(position: 0, playerID: 0, chips: startingChips, provider: human)]
-        assignments += bots.map { bot in
-            OmahaSeatAssignment(position: bot.id, playerID: bot.id, chips: startingChips,
-                                provider: OmahaBotActionProvider(HeuristicOmahaBot(personality: bot.personality,
-                                                                                   seed: UInt64(bot.id) * 101 &+ rootSeed)))
+        // A loop, not `map`: a closure written here would be main-actor isolated and so
+        // would the seats it returned — and the driver built from them could not be
+        // handed over (D-116).
+        for bot in bots {
+            assignments.append(OmahaSeatAssignment(position: bot.id, playerID: bot.id, chips: startingChips,
+                                                   provider: OmahaBotActionProvider(HeuristicOmahaBot(personality: bot.personality,
+                                                                                                      seed: UInt64(bot.id) * 101 &+ rootSeed))))
         }
-        self.driver = OmahaSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
-                                         smallBlind: rules.smallBlind, bigBlind: rules.bigBlind,
-                                         seed: seed, escalation: rules.escalation)
+        self.session = OwnedSlot(OmahaSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
+                                                    smallBlind: rules.smallBlind, bigBlind: rules.bigBlind,
+                                                    seed: seed, escalation: rules.escalation))
 
         var names = [0: uiLocalized("seat.name.you")]
         for (bot, key) in zip(bots, nameKeys) { names[bot.id] = uiLocalized(key) }
@@ -197,14 +202,18 @@ public final class OmahaTableViewModel: ObservableObject {
     // MARK: - Lifecycle
 
     public func run() async {
+        guard let driver = session.take() else { return }   // a session runs once
         let display = await driver.events(as: .player(heroSeatID))
         let audioStream = await driver.events(as: .spectator)
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.relay(display) }
-            group.addTask { await self.produce() }
-            group.addTask { await self.consume() }
-            group.addTask { await self.audioDirector.run(audioStream) }
-        }
+        // The four parts of a session, side by side. They used to be the children of
+        // a task group; `async let` is the same structured concurrency — same tasks,
+        // same order, same cancellation — and it lets the driver, taken out of its
+        // slot just above, be HANDED to the producer: its one owner from here on (D-116).
+        async let relaying: Void = relay(display)
+        async let producing: Void = produce(driver)
+        async let consuming: Void = consume()
+        async let narrating: Void = audioDirector.run(audioStream)
+        _ = await (relaying, producing, consuming, narrating)
     }
 
     private func relay(_ stream: AsyncStream<OmahaSessionEvent>) async {
@@ -212,7 +221,7 @@ public final class OmahaTableViewModel: ObservableObject {
         streamFinished = true
     }
 
-    private func produce() async {
+    private func produce(_ driver: sending OmahaSessionDriver) async {
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }

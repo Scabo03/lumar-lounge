@@ -306,8 +306,8 @@ possibile diventa un'interfaccia ferma, mai un'azione irreversibile al buio. **6
 | Repo certificati Match | https://github.com/Scabo03/lumar-lounge-certs.git |
 | Scheme Xcode | `LumarLounge` (condiviso) |
 | Percorso project | `LumarLounge.xcodeproj` (alla radice del repo) |
-| Linguaggi | Swift + SwiftUI |
-| Deployment target | iOS 17.0 |
+| Linguaggi | Swift 6 + SwiftUI (modalità Swift 6 in tutti i target, D-116) |
+| Deployment target | iOS 18.0 (D-115) |
 | Device family | iPhone + iPad (`1,2`) |
 | Lingue supportate | **Italiano** (principale), **Inglese** (seconda) |
 

@@ -19,6 +19,10 @@ paths:
   (`SoundCategory.fallsBackToSynthesis`), non sul singolo suono. (D-030, D-066)
 - `Diagnostics` **non parla, non suona, non posta mai a VoiceOver**: scrive solo un file. Da
   spento costa zero. Registra il testo reso davvero, mai le chiavi. (D-107)
+- **`AudioServicing` è `@MainActor`**, e le completion sono `@MainActor () -> Void`.
+  `Diagnostics` è `Sendable` e si può chiamare da ovunque: stato dietro un `Mutex`,
+  interruttore in un `Atomic`; solo `enable` è sul main actor. Niente `@unchecked Sendable`.
+  (D-116)
 - **File audio nuovi:** nomi di catalogo; il riscontro fra catalogo e file consegnati si mostra
   all'utente; un nome non riconducibile con certezza a uno slot **non si indovina**.
   (D-025, D-068, D-080)

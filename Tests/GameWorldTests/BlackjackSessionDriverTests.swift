@@ -109,16 +109,19 @@ final class BlackjackSessionDriverTests: XCTestCase {
 
     func testTheShoePersistsAcrossRoundsAndIsReshuffledAtTheCutCard() async throws {
         let d = driver(chips: 100_000, seed: 12, bet: 20)
-        var shuffles = 0
         let stream = await d.events()
-        let collector = Task {
+        // The collector OWNS what it counts and hands it back: nothing is shared
+        // between the two tasks (D-116).
+        let collector = Task { () -> Int in
+            var shuffles = 0
             for await event in stream {
                 if case .shoeShuffled = event.payload { shuffles += 1 }
             }
+            return shuffles
         }
         _ = try await d.run(maxRounds: 120)
         await d.endSession()
-        _ = await collector.value
+        let shuffles = await collector.value
 
         XCTAssertGreaterThan(shuffles, 0,
                              "Over a hundred rounds the cut card must have been reached.")
@@ -144,9 +147,9 @@ final class BlackjackSessionDriverTests: XCTestCase {
 
     func testTheRoundIsNarratedInTheOrderItHappens() async throws {
         let d = driver(chips: 1000, seed: 3, bet: 20)
-        var payloads: [String] = []
         let stream = await d.events()
-        let collector = Task {
+        let collector = Task { () -> [String] in
+            var payloads: [String] = []
             for await event in stream {
                 switch event.payload {
                 case .sessionBegan:  payloads.append("sessionBegan")
@@ -160,10 +163,11 @@ final class BlackjackSessionDriverTests: XCTestCase {
                 default: break
                 }
             }
+            return payloads
         }
         _ = try await d.playRound()
         await d.endSession()
-        _ = await collector.value
+        let payloads = await collector.value
 
         XCTAssertEqual(payloads.first, "sessionBegan")
         XCTAssertEqual(payloads.last, "roundEnded")
@@ -179,20 +183,21 @@ final class BlackjackSessionDriverTests: XCTestCase {
         // in both their cards and the dealer's up card at a glance, so the deal
         // is ONE fact, not a queue of four announcements.
         let d = driver(chips: 1000, seed: 3, bet: 20)
-        var dealEvents = 0
-        var playerCardCount = 0
         let stream = await d.events()
-        let collector = Task {
+        let collector = Task { () -> (dealEvents: Int, playerCardCount: Int) in
+            var dealEvents = 0
+            var playerCardCount = 0
             for await event in stream {
                 if case let .dealt(cards, _, _, _, _) = event.payload {
                     dealEvents += 1
                     playerCardCount = cards.count
                 }
             }
+            return (dealEvents, playerCardCount)
         }
         _ = try await d.playRound()
         await d.endSession()
-        _ = await collector.value
+        let (dealEvents, playerCardCount) = await collector.value
 
         XCTAssertEqual(dealEvents, 1)
         XCTAssertEqual(playerCardCount, 2, "Both player cards ride in the single deal event.")
@@ -204,14 +209,19 @@ final class BlackjackSessionDriverTests: XCTestCase {
         let human = HumanBlackjackActionProvider()
         let d = BlackjackSessionDriver(chips: 1000, rules: .riverwood, provider: human, seed: 4)
 
-        let playing = Task { try await d.run(maxRounds: 50) }
+        // The driver belongs to the task that plays it, which reports back what the
+        // test needs: nothing else touches it meanwhile (D-116).
+        let playing = Task { () -> (outcomes: [BlackjackRoundOutcome], chips: Int) in
+            let outcomes = try await d.run(maxRounds: 50)
+            return (outcomes, d.chips)
+        }
         // Let the driver reach the wager question, then walk away.
         try await Task.sleep(nanoseconds: 50_000_000)
         await human.abandon()
 
-        let outcomes = try await playing.value
-        XCTAssertTrue(outcomes.isEmpty, "Declining to wager ends the session immediately.")
-        XCTAssertEqual(d.chips, 1000, "Walking away before wagering costs nothing.")
+        let session = try await playing.value
+        XCTAssertTrue(session.outcomes.isEmpty, "Declining to wager ends the session immediately.")
+        XCTAssertEqual(session.chips, 1000, "Walking away before wagering costs nothing.")
     }
 
     // MARK: - Persistent gettoni, with the debug flag OFF

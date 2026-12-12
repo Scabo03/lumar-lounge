@@ -51,7 +51,7 @@ public final class SpeechConductor {
     /// held under this many seconds of estimated speech; beyond it, low then medium are
     /// dropped exactly as in the queue. High is never dropped, so the player never loses
     /// their own cards, their turn, or their result.
-    public static let channelBudget: TimeInterval = 6.0
+    nonisolated public static let channelBudget: TimeInterval = 6.0
 
     /// Test seam: observes every item dropped to stay inside the channel budget.
     public var dropObserver: ((String, AnnouncementPriority) -> Void)?
@@ -63,7 +63,7 @@ public final class SpeechConductor {
     /// per-event ad-hoc logic. On a repeat the croupier LEAD (its mp3, or the declared
     /// fallback) is suppressed; a per-call synthesis that legitimately differs each
     /// time (e.g. each player's hand read at showdown) still speaks.
-    public static let oncePerHandVoices: Set<SoundID> = [
+    nonisolated public static let oncePerHandVoices: Set<SoundID> = [
         SoundCatalog.voShowdown,
         SoundCatalog.voPotAwarded,
         SoundCatalog.voSplitPot,
@@ -76,7 +76,7 @@ public final class SpeechConductor {
         SoundCatalog.voTowerPotAwarded,       // ClockTower Stud pot (D-077/D-080)
         SoundCatalog.voTowerSplitPot,         // ClockTower Stud split pot (D-080)
     ]
-    private static let oncePerHand: Set<String> = Set(oncePerHandVoices.map { $0.rawValue })
+    nonisolated private static let oncePerHand: Set<String> = Set(oncePerHandVoices.map { $0.rawValue })
 
     public init(audio: AudioServicing, queue: AnnouncementQueue) {
         self.audio = audio

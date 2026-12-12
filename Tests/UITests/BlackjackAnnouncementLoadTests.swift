@@ -67,11 +67,12 @@ final class BlackjackAnnouncementLoadTests: XCTestCase {
     @MainActor
     private func measureStud(hands: Int, seed: UInt64) async throws -> Load {
         let rules = StudTableRules.clockTower
-        let bots = rules.personalities.enumerated().map { index, personality in
-            StudSeatAssignment(position: index, playerID: index, chips: 3000,
-                               provider: StudBotActionProvider(
-                                HeuristicStudBot(personality: personality,
-                                                 seed: UInt64(index) &+ seed)))
+        var bots: [StudSeatAssignment] = []
+        for (index, personality) in rules.personalities.enumerated() {
+            bots.append(StudSeatAssignment(position: index, playerID: index, chips: 3000,
+                                           provider: StudBotActionProvider(
+                                            HeuristicStudBot(personality: personality,
+                                                             seed: UInt64(index) &+ seed))))
         }
         let third = StudSeatAssignment(position: 2, playerID: 2, chips: 3000,
                                        provider: StudBotActionProvider(
@@ -82,7 +83,7 @@ final class BlackjackAnnouncementLoadTests: XCTestCase {
                                        seed: seed)
 
         var lines = 0
-        var seconds: TimeInterval = 0
+        let seconds: TimeInterval = 0
         let names = [0: "uno", 1: "due", 2: "tre"]
         let stream = await driver.events(as: EventViewer.player(0))
         let collector = Task { @MainActor in

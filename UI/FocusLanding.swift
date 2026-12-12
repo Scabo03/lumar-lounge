@@ -79,7 +79,7 @@ struct VoiceOverFocusToken<T: Equatable>: ViewModifier {
     func body(content: Content) -> some View {
         content
             .accessibilityFocused($focused)
-            .onChange(of: token) { _ in
+            .onChange(of: token) {
                 AnnouncementQueue.postLayoutChanged()
                 DispatchQueue.main.async { focused = true }
             }
@@ -95,7 +95,7 @@ struct VoiceOverFocusClaim: ViewModifier {
         content
             .accessibilityFocused($focused)
             .onAppear { if claim { land() } }
-            .onChange(of: claim) { now in if now { land() } }
+            .onChange(of: claim) { _, now in if now { land() } }
     }
 
     private func land() {

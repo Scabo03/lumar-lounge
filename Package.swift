@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 import PackageDescription
 
 // LumarKit groups the four "pure logic" layers of Lumar Lounge as separate
@@ -15,11 +15,13 @@ import PackageDescription
 let package = Package(
     name: "LumarKit",
     platforms: [
-        .iOS(.v17),
+        // iOS 18 is the minimum since D-115.
+        .iOS(.v18),
         // macOS is declared so the pure, portable layers (and their unit
         // tests) can be built and run on the host with `swift test`. The
-        // shipping app is still iOS; this only widens the minimum-OS floor.
-        .macOS(.v13)
+        // shipping app is still iOS; macOS 15 is the release that matches
+        // iOS 18, so the same APIs are available on both (D-115).
+        .macOS(.v15)
     ],
     products: [
         .library(name: "GameEngine", targets: ["GameEngine"]),
@@ -97,5 +99,6 @@ let package = Package(
             dependencies: ["Audio"],
             path: "Tests/AudioTests"
         ),
-    ]
+    ],
+    swiftLanguageModes: [.v6]
 )

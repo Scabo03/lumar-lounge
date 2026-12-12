@@ -49,7 +49,7 @@ UI ──▶ GameWorld ──▶ GameEngine        Audio: trasversale, non conos
 
 ## Principi non negoziabili
 
-Valgono in ogni sessione e in ogni modulo. Ognuno è costato almeno una caccia al difetto.
+Valgono in ogni sessione e in ogni modulo. Quasi tutti sono costati una caccia al difetto.
 
 1. **L'accessibilità è un vincolo di progetto, non una rifinitura: «nessuno perde niente».**
    Ogni scelta si giudica sull'esperienza di chi gioca con VoiceOver quanto su quella di chi
@@ -86,6 +86,8 @@ Valgono in ogni sessione e in ogni modulo. Ognuno è costato almeno una caccia a
 16. **Le uniche fiches che entrano in un tavolo sono i buy-in**, e ciò che dipende dalla
     durata scatta sul numero di mani giocate, mai su un cronometro.
 17. **Il repo è pubblico.** Niente chiavi, identificativi di dispositivi o tracce grezze.
+18. **Nessuna scappatoia di concorrenza.** Swift 6, zero avvisi, niente `@unchecked Sendable`
+    né `nonisolated(unsafe)`. Un driver di sessione ha un solo proprietario.
 
 ## Regole per le sessioni
 
@@ -149,11 +151,11 @@ da Xcode 27 l'app Simulator non esiste più.
 - **Fase:** prova sul dispositivo. I flag temporanei `DebugFlags.freePlay` (gettoni
   illimitati) e `DebugFlags.diagnostics` (registrazione della traccia) sono **accesi di
   proposito** e non vanno spenti senza richiesta.
-- **Strumenti:** Xcode 27.2, Swift 6.4, iOS 17 come minimo, linguaggio in modalità Swift 5.
-  La migrazione a iOS 18 e Swift 6 **non è iniziata**: è il punto 3 di `ROADMAP.md`.
+- **Strumenti:** Xcode 27.2, Swift 6.4. **iOS 18 come minimo, Swift 6 in tutti i target,
+  zero avvisi** (D-115, D-116).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
-- **Ultima decisione:** D-114.
+- **Ultima decisione:** D-116.
 
 ## Lavori aperti, in breve
 
@@ -161,8 +163,7 @@ da Xcode 27 l'app Simulator non esiste più.
    (D-108), atterraggio del focus al Blackjack (D-110), affidabilità dell'input (D-106).
 2. **Il banco sul telefono**: mai lanciato, per decisione dell'utente (sostituisce la build
    di TestFlight).
-3. **Migrazione a iOS 18 e Swift 6**, non iniziata.
-4. **Ciò che il banco ha trovato** nell'esperienza VoiceOver, da decidere e correggere.
-5. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
+3. **Ciò che il banco ha trovato** nell'esperienza VoiceOver, da decidere e correggere.
+4. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

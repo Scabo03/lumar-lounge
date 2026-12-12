@@ -56,7 +56,7 @@ final class BlackjackTests: XCTestCase {
 
     func testNaturalPaysThreeToTwo() throws {
         // Player: ace + king. Dealer: nine + five.
-        var r = round([card(.ace), card(.nine), card(.king), card(.five)], bet: 100)
+        let r = round([card(.ace), card(.nine), card(.king), card(.five)], bet: 100)
         XCTAssertTrue(r.isComplete, "A natural settles without the player acting.")
 
         let result = try XCTUnwrap(r.result)
@@ -81,7 +81,7 @@ final class BlackjackTests: XCTestCase {
 
     func testNaturalAgainstNaturalIsAPush() throws {
         // Both hold ace + ten.
-        var r = round([card(.ace), card(.ace, .hearts), card(.king), card(.queen)], bet: 100)
+        let r = round([card(.ace), card(.ace, .hearts), card(.king), card(.queen)], bet: 100)
         let result = try XCTUnwrap(r.result)
         XCTAssertEqual(result.hands[0].outcome, .push)
         XCTAssertEqual(result.hands[0].returned, 100, "The wager comes back untouched.")
@@ -91,7 +91,7 @@ final class BlackjackTests: XCTestCase {
 
     func testDealerNaturalEndsTheRoundImmediately() throws {
         // Dealer shows an ace over a king; the player holds a plain sixteen.
-        var r = round([card(.ten), card(.ace), card(.six), card(.king)], bet: 100)
+        let r = round([card(.ten), card(.ace), card(.six), card(.king)], bet: 100)
         XCTAssertTrue(r.isComplete, "The peek ends the round before the player commits more.")
 
         let result = try XCTUnwrap(r.result)
@@ -336,7 +336,7 @@ final class BlackjackTests: XCTestCase {
         // Not a behavioural test but a structural one: the action set is closed,
         // so a future session cannot quietly add a losing bet (D-090).
         let all: Set<BlackjackAction> = [.hit, .stand, .double, .split, .surrender]
-        var r = round([card(.ten), card(.ace), card(.six), card(.five)], bet: 100)
+        let r = round([card(.ten), card(.ace), card(.six), card(.five)], bet: 100)
         if let legal = r.legalActions() {
             XCTAssertTrue(legal.allowed.isSubset(of: all))
         }
@@ -403,7 +403,7 @@ final class BlackjackTests: XCTestCase {
     private func producedReturn(for outcome: BlackjackOutcome, bet: Int) -> Int {
         switch outcome {
         case .natural:
-            var r = round([card(.ace), card(.nine), card(.king), card(.five)], bet: bet)
+            let r = round([card(.ace), card(.nine), card(.king), card(.five)], bet: bet)
             return r.result?.hands[0].returned ?? -1
         case .win:
             var r = round([card(.ten), card(.nine), card(.nine), card(.seven), card(.ten, .clubs)], bet: bet)

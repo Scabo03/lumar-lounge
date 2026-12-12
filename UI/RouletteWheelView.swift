@@ -75,14 +75,22 @@ struct RouletteWheelView: View {
         .frame(width: diameter, height: diameter)
         .accessibilityHidden(true)
         .onAppear { if let pocket = restingPocket { rest(on: pocket) } }
-        .onChange(of: spinTarget) { target in
+        .onChange(of: spinTarget) { _, target in
             // Without motion (or with a near-zero test wait) nothing moves at spin
             // start: the result is presented when the spin RESOLVES, below — the
             // visual reveal must not anticipate the audible one (D-085).
+            //
+            // D-115: this closure now reads the view's CURRENT `spinDuration`. The
+            // deprecated one-parameter `onChange` ran the PREVIOUS render's closure,
+            // which still held the duration from before the spin was announced — zero,
+            // on the first spin of a session — so the first spin never animated
+            // (measured: identical frames throughout it). The view model has always
+            // published the duration before the target precisely so that it would be
+            // set here; with the two-parameter form it finally is.
             guard let target, !reduceMotion, spinDuration >= 0.3 else { return }
             spin(to: target)
         }
-        .onChange(of: restingPocket) { pocket in
+        .onChange(of: restingPocket) { _, pocket in
             guard let pocket, reduceMotion || spinDuration < 0.3 else { return }
             rest(on: pocket)
         }

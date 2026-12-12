@@ -29,18 +29,20 @@ final class DiagnosticsTests: XCTestCase {
 
     private var traceURL: URL!
 
-    override func setUp() {
-        super.setUp()
+    // The async forms: on a main-actor test class they run on the main actor, where
+    // this class's state lives (D-116).
+    override func setUp() async throws {
+        try await super.setUp()
         UIStrings.override = BlackjackLocalizedStrings.italian   // real Italian, off the disk (D-093)
         traceURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("diag-collaudo-\(UUID().uuidString).jsonl")
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         Diagnostics.shared.disable()
         UIStrings.override = nil
         try? FileManager.default.removeItem(at: traceURL)
-        super.tearDown()
+        try await super.tearDown()
     }
 
     // MARK: - The collaudo

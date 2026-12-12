@@ -49,7 +49,9 @@ public final class RouletteTableViewModel: ObservableObject {
     public let minimumBet: Int
     public let maximumBet: Int
 
-    private let driver: RouletteSessionDriver
+    /// The session driver, kept here from the initializer until `run()` takes it
+    /// out and becomes its one owner (D-116, see `OwnedSlot`).
+    private let session: OwnedSlot<RouletteSessionDriver>
     private let human = HumanRouletteActionProvider()
     private let announcements = AnnouncementQueue()
     private let fastMode: Bool
@@ -92,8 +94,8 @@ public final class RouletteTableViewModel: ObservableObject {
         self.minimumBet = rules.minimumBet
         self.maximumBet = rules.maximumBet
 
-        self.driver = RouletteSessionDriver(chips: rules.buyIn, rules: rules,
-                                            provider: human, seed: seed)
+        self.session = OwnedSlot(RouletteSessionDriver(chips: rules.buyIn, rules: rules,
+                                                       provider: human, seed: seed))
         // Seeded in tests, fresh per session in production (D-047).
         self.presence = TablePresence(repertoire: TablePresence.roulette,
                                       seed: seed ?? UInt64.random(in: .min ... .max))
@@ -107,14 +109,18 @@ public final class RouletteTableViewModel: ObservableObject {
     // MARK: - Lifecycle
 
     public func run() async {
+        guard let driver = session.take() else { return }   // a session runs once
         let stream = await driver.events(as: .spectator)
         let beds = casinoAudio.ambient(forGame: "roulette")
         audio.startAmbient(audio.isAvailable(beds.calm1) ? beds.calm1 : beds.calm1Fallback)
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.relay(stream) }
-            group.addTask { await self.produce() }
-            group.addTask { await self.consume() }
-        }
+        // The three parts of a session, side by side. They used to be the children of
+        // a task group; `async let` is the same structured concurrency — same tasks,
+        // same order, same cancellation — and it lets the driver, taken out of its
+        // slot just above, be HANDED to the producer: its one owner from here on (D-116).
+        async let relaying: Void = relay(stream)
+        async let producing: Void = produce(driver)
+        async let consuming: Void = consume()
+        _ = await (relaying, producing, consuming)
     }
 
     private func relay(_ stream: AsyncStream<RouletteSessionEvent>) async {
@@ -122,7 +128,7 @@ public final class RouletteTableViewModel: ObservableObject {
         streamFinished = true
     }
 
-    private func produce() async {
+    private func produce(_ driver: sending RouletteSessionDriver) async {
         while !Task.isCancelled && driver.canSpinAgain {
             if leaveRequested { break }
             guard let _ = try? await driver.playRound() else { break }

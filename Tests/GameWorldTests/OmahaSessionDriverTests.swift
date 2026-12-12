@@ -92,20 +92,28 @@ final class OmahaSessionDriverTests: XCTestCase {
         let mine = await d.events(as: .player(0))
         let spectator = await d.events(as: .spectator)
 
-        var myPrivate: [(Int, [Card])] = []
-        var spectatorPrivate = 0
-        let collector = Task {
-            async let a: Void = { for await e in mine {
-                if case let .privateHoleCards(seat, cards) = e.payload { myPrivate.append((seat, cards)) }
-            } }()
-            async let b: Void = { for await e in spectator {
-                if case .privateHoleCards = e.payload { spectatorPrivate += 1 }
-            } }()
-            _ = await (a, b)
+        // Each listener OWNS what it collects and hands it back: nothing is shared
+        // between the tasks (D-116).
+        let collector = Task { () -> (mine: [(Int, [Card])], spectator: Int) in
+            async let a: [(Int, [Card])] = {
+                var seen: [(Int, [Card])] = []
+                for await e in mine {
+                    if case let .privateHoleCards(seat, cards) = e.payload { seen.append((seat, cards)) }
+                }
+                return seen
+            }()
+            async let b: Int = {
+                var seen = 0
+                for await e in spectator {
+                    if case .privateHoleCards = e.payload { seen += 1 }
+                }
+                return seen
+            }()
+            return await (a, b)
         }
         _ = try await d.playHand()
         await d.endSession()
-        _ = await collector.result
+        let (myPrivate, spectatorPrivate) = await collector.value
 
         XCTAssertTrue(myPrivate.allSatisfy { $0.0 == 0 }, "a player only receives its OWN private cards")
         XCTAssertTrue(myPrivate.allSatisfy { $0.1.count == 4 }, "Omaha deals four hole cards")
