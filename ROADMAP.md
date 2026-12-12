@@ -39,10 +39,18 @@ sessione, `scripts/test-full.sh` prima di un rilascio.
 Correzioni fatte ad agosto e mai ascoltate, perché la build di allora è scaduta su
 TestFlight prima della prova. Sono la ragione per cui la registrazione è ancora accesa.
 
-**Dall'11 dicembre 2026 su TestFlight c'è una build nuova, la 1797004637**, con entrambi i
-flag accesi: è quella da ascoltare. Contiene il codice di agosto più le sole modifiche di
-D-114 (area di tocco di «Lascia il tavolo», identificativi). Scade dopo novanta giorni,
-intorno all'11 marzo 2027.
+**Su TestFlight ci sono due build, entrambe con i due flag accesi:**
+
+- **1797099602, del 12 dicembre 2026: è quella da ascoltare.** È il codice di oggi: minimo
+  iOS 18, Swift 6 (D-115, D-116). Per chi gioca è la build di agosto con tre differenze:
+  l'area di tocco di «Lascia il tavolo» (D-114), la ruota della Roulette che ora gira anche
+  al primo giro (D-115), e nient'altro che si debba sentire — il banco ha dato gli stessi
+  eventi e le stesse righe prima e dopo la migrazione.
+- **1797004637, dell'11 dicembre:** lo stesso gioco prima della migrazione a Swift 6. Resta
+  come riferimento: se nella build nuova qualcosa suonasse diverso, il confronto è con
+  questa.
+
+Scadono dopo novanta giorni, intorno all'11 marzo 2027.
 
 - **Ritmo del canale parlato (D-108 e le sue tre aggiunte).** Verificare che non ci siano
   più righe tagliate a zero secondi, ripetizioni ossessive, mani distribuite sopra l'esito

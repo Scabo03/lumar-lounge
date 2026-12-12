@@ -276,7 +276,7 @@ l'indirizzo dell'Apple ID in `Appfile` e nel README.
 |---|---|---|
 | iOS 27.2 (24B8117) | installato il 12 dicembre | `xcodebuild -downloadPlatform iOS -buildVersion 27.2`; è quello su cui gira il banco |
 | iOS 18.6 (22G86) | installato nella notte fra l'11 e il 12 | dal pannello Impostazioni → Componenti di Xcode, l'unica strada che Xcode 27.2 offre per i runtime precedenti a iOS 26 (D-112) |
-| iOS 27.0 (24A434) | installato | usato l'11 dicembre; i suoi quattro simulatori del banco restano, inutilizzati |
+| iOS 27.0 (24A434) | installato | usato l'11 dicembre; i suoi quattro simulatori del banco sono stati eliminati il 12, a giro finito |
 | iOS 26.5 (23F77) | installato | non usato |
 
 L'11 dicembre la connessione, veloce a inizio sessione, è scesa nel pomeriggio a circa
