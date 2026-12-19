@@ -8,6 +8,10 @@ import Audio
 @MainActor
 final class AnnouncementQueueTests: XCTestCase {
 
+    /// VoiceOver is one, so what it is busy with is shared by every queue (D-122): a test
+    /// that ran before this one, in the same process, may have left a landing on its way.
+    override func setUp() async throws { AnnouncementQueue.forgetLandings() }
+
     // MARK: - Serial, no truncation
 
     func testAnnouncementsSpeakInArrivalOrder() async {

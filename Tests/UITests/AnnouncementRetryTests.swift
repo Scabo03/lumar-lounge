@@ -20,6 +20,10 @@ import XCTest
 @MainActor
 final class AnnouncementRetryTests: XCTestCase {
 
+    /// VoiceOver is one, so what it is busy with is shared by every queue (D-122): a test
+    /// that ran before this one, in the same process, may have left a landing on its way.
+    override func setUp() async throws { AnnouncementQueue.forgetLandings() }
+
     private func makeQueue() -> AnnouncementQueue {
         let q = AnnouncementQueue()
         q.voiceOverOverride = true   // take the posting path (current + awaited token)

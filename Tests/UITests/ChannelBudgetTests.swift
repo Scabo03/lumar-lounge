@@ -21,6 +21,10 @@ import Audio
 @MainActor
 final class ChannelBudgetTests: XCTestCase {
 
+    /// VoiceOver is one, so what it is busy with is shared by every queue (D-122): a test
+    /// that ran before this one, in the same process, may have left a landing on its way.
+    override func setUp() async throws { AnnouncementQueue.forgetLandings() }
+
     /// A channel whose lines accumulate instead of being spoken at once, with every
     /// drop — from either stage — written down.
     @MainActor private final class Channel {

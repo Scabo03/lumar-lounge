@@ -12,6 +12,10 @@ import Audio
 @MainActor
 final class MachiavelliTurnTests: XCTestCase {
 
+    /// VoiceOver is one, so what it is busy with is shared by every queue (D-122): a test
+    /// that ran before this one, in the same process, may have left a landing on its way.
+    override func setUp() async throws { AnnouncementQueue.forgetLandings() }
+
     private func c(_ r: Rank, _ s: Suit) -> Card { Card(r, s) }
 
     private func dealt(_ hand: [Card]) -> MachiavelliTableState {
@@ -142,6 +146,7 @@ final class MachiavelliTurnTests: XCTestCase {
         XCTAssertEqual(said, Array(repeating: "machiavelli.blocked.turn", count: 3), "every blocked press is answered")
         XCTAssertNil(model.box, "a box must not open out of turn")
 
+        AnnouncementQueue.forgetLandings()      // not what this test is about: do not wait them out
         said.removeAll()
         let run = Task { await model.run() }
         defer { run.cancel() }
