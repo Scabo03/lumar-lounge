@@ -13,9 +13,10 @@
 //  • move focus onto THIS element via `@AccessibilityFocusState`, deferred one
 //    runloop so the element exists in the tree first (the same timing D-027 uses).
 //
-// `.screenChanged` fires before any queued content announcements (the queue is a
-// separate channel), so the two don't fight: the new screen is scanned, focus
-// lands, then any contextual announcements follow.
+// `.screenChanged` fires before any contextual announcement, and the queue holds those
+// back until VoiceOver has read the element it landed on (D-122): the new screen is
+// scanned, focus lands, and only then do the announcements follow. Left to themselves
+// the two did fight: the cursor arrives 0.8 s later and cuts whatever is being said.
 //
 // Apply `.voiceOverFocusLanding()` to the element that should receive focus.
 

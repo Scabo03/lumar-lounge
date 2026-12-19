@@ -39,7 +39,9 @@ paths:
   vera, al ritmo vero, con VoiceOver acceso dove il sistema lo consente
   (`XCUIDevice.voiceOverService`, da iOS 27). Non passa mai `-uiTesting`, che azzera le pause.
 - **Due verdetti:** le asserzioni dei test (focus, avanzamento, doppia pressione, sottoalberi,
-  audit) e il giudizio della traccia (`Tools/TraceCheck`, `swift run trace-check`).
+  audit) e il giudizio della traccia (`Tools/TraceCheck`, `swift run trace-check`). Fra le
+  regole che fanno fallire: `lone-line-dropped-by-budget` (D-117) e
+  `landing-never-cuts-a-line`, l'app che si parla addosso (D-122).
 - Ogni regola del giudice ha un test che la fa scattare e uno che non deve farla scattare
   (`Tests/TraceCheckTests`). Una regola che non può fallire non è un controllo.
 
@@ -52,11 +54,13 @@ paths:
   non provano nulla. Con VoiceOver acceso due attivazioni non possono essere più vicine di un
   secondo e mezzo: il rimbalzo vero si prova dove VoiceOver è spento.
 - **Ciò che VoiceOver raggiunge si scopre esplorando** (`bench.voiceOverReach`,
-  `elementsReachableBehind`): la gerarchia di XCUITest elenca anche ciò che è nascosto
+  `expectNothingReachable`): la gerarchia di XCUITest elenca anche ciò che è nascosto
   all'accessibilità, quindi non dice cosa il giocatore può toccare.
-- **Un difetto noto si osserva, non si fa fallire** (`bench.observe(.difetto, manifested:)`,
-  elenco in `KnownDefect`): è contato a ogni giro e sta in `ROADMAP.md`. Quando viene
-  corretto, il suo controllo diventa un'asserzione e la voce si cancella.
+- **Di chi è il turno al Machiavelli si guarda dal colore** (`bench.looksLit`): i tre pulsanti
+  ci sono sempre e non sono mai disabilitati, quindi l'albero non lo dice. (D-119)
+- **L'elenco dei difetti noti (`KnownDefect`) è vuoto, e deve restarlo.** Un difetto nuovo che
+  non si corregge subito vi entra con la sua prova e una riga in `ROADMAP.md`; corretto, il
+  suo controllo diventa un'asserzione e la voce si cancella.
 - Si aspetta su una **condizione**, con un tempo massimo che è un allarme (`bench.wait`), mai
   con una pausa fissa usata come asserzione.
 - Si asserisce su ciò che **resta vero** (la mano ha una carta in più), non su uno stato di
@@ -88,10 +92,13 @@ paths:
 - Solo quelli chiamati «Lumar Bench · …», creati dagli script. **Mai** comandi che agiscono
   su tutti i simulatori (`shutdown all`, `erase all`, `delete unavailable`): sullo stesso Mac
   girano i simulatori di altri progetti.
-- **Si avviano uno alla volta** (`sim_boot_calmly`), e un simulatore nuovo fa il suo primo
-  avvio da solo (`sim_ensure`): quattro insieme portano la media di carico sopra 800 e i
-  primi test girano senza CPU. Chi li avvia li spegne (`sim_shutdown`), per UDID.
-- `--mute` silenzia gli altoparlanti del Mac per la durata di un giro e li ripristina.
+- **Si avviano uno alla volta** (`sim_boot_calmly`), e il successivo solo se c'è posto
+  (`mac_has_room`: meno di tre accesi su tutto il Mac, di chiunque siano, metà della CPU
+  libera). Un simulatore nuovo fa il suo primo avvio da solo (`sim_ensure`). Chi li avvia li
+  spegne (`sim_shutdown`), per UDID. (D-124)
+- **Il carico si sorveglia fino alla fine** (`load_watch_begin`, `load.csv`): se sfugge il giro
+  si ferma da sé. Vale per ogni carico pesante, anche lanciato a mano. (D-124)
+- **Un giro è muto di serie** e rimette gli altoparlanti com'erano; `--sound` li lascia. (D-124)
 - Da Xcode 27 l'app Simulator non esiste: solo `xcrun simctl` e destinazioni di `xcodebuild`.
 - Le tracce restano in `build/bench/`, ignorata da git. Nel repo entra la loro analisi.
 

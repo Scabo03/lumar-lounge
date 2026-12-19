@@ -408,6 +408,12 @@ Nessuna cambia ciò che il giocatore sente.
 
 ### 8.2 Trovato e non corretto
 
+> **Aggiornamento, 19 dicembre 2026.** Tutte le voci qui sotto sono chiuse (D-117 … D-122), nel
+> [rapporto della sessione successiva](../2026-12-difetti-voiceover/README.md). Due diagnosi si
+> sono rivelate sbagliate: la 8 (non c'entra il pulsante premuto, ma il cursore che torna sulle
+> carte) e la 9 (il cursore non era sul tappeto: ce lo portava l'app in quell'istante). Il testo
+> resta com'era.
+
 Sono difetti — o domande — dell'esperienza VoiceOver. La rimessa in strada non doveva
 cambiare il comportamento dell'app, e una correzione di questo genere va decisa e poi
 ascoltata sul telefono. Ognuno è in `ROADMAP.md`, punto 3. In ordine di peso.
@@ -520,6 +526,12 @@ giro all'altro, perché dipendono da ciò che è sul tavolo in quel momento. Su 
 iOS 27.2 l'audit dà gli stessi tipi di rilievo.
 
 **Il debito vero**, tolto ciò che è voluto e ciò che è temporaneo:
+
+> **Aggiornamento, 19 dicembre 2026.** Guardando le schermate tre affermazioni di questa sezione non
+> reggono: il testo ai tavoli **cresce**, e li rompe; al Draw c'è testo tagliato a vista già alla
+> dimensione predefinita; e «Lascia il tavolo» non ha un problema di contrasto. Si veda il
+> [rapporto successivo](../2026-12-difetti-voiceover/README.md), §4, e la
+> [proposta su Dynamic Type](../2026-12-difetti-voiceover/dynamic-type.md).
 
 - **Dynamic Type.** Un giocatore ipovedente che alza la dimensione del testo non la vede
   crescere ai tavoli. È una limitazione reale, ed è un lavoro di progetto, non una

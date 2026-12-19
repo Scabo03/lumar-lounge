@@ -390,7 +390,7 @@ usano normalmente.
 > pulito). **Quei vincoli non si applicano più** e sono stati rimossi da questa
 > documentazione: restano qui solo come contesto.
 
-**Strumenti in uso** (dicembre 2026): Xcode 27.2, Swift 6.4, Ruby 4.0.10 con Bundler 4.1.2
+**Strumenti in uso** (dicembre 2026): Xcode 27.3, Swift 6.4, Ruby 4.0.10 con Bundler 4.1.2
 e fastlane 2.242.0. Versioni, cosa non è stato aggiornato e perché, e la procedura per
 installare i runtime dei simulatori precedenti a iOS 26 (che `xcodebuild -downloadPlatform`
 rifiuta) sono in
@@ -458,7 +458,8 @@ swift run trace-check <cartella>   # giudica una traccia diagnostica, anche del 
 ```
 
 Il banco gioca sessioni vere nell'app vera su simulatori suoi («Lumar Bench · …»), e ne fa
-giudicare la traccia. Che cosa prova e che cosa no, con i tempi misurati, è in
+giudicare la traccia. I giri sono **muti** (`--sound` lascia l'audio), aggiungono un simulatore
+solo se il Mac ha posto e si fermano da sé se il carico sfugge (D-124). Che cosa prova e che cosa no, con i tempi misurati, è in
 [`docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md`](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md).
 
 ## Icona app

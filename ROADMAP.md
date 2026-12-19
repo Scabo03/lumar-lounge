@@ -36,89 +36,75 @@ sessione, `scripts/test-full.sh` prima di un rilascio.
 
 ### ⏭️ 1. Da confermare all'orecchio, sul telefono
 
-Correzioni fatte ad agosto e mai ascoltate, perché la build di allora è scaduta su
-TestFlight prima della prova. Sono la ragione per cui la registrazione è ancora accesa.
+**La build da ascoltare è la 1797696071, del 19 dicembre 2026**, con i due flag accesi. Contiene le
+correzioni ai difetti VoiceOver (D-117 … D-122) e quelle di agosto mai provate. La lista di ciò
+che deve suonare diverso, tavolo per tavolo, è nel
+[rapporto](docs/reports/2026-12-difetti-voiceover/README.md), §7. Scade intorno al 19 marzo 2027.
 
-**Su TestFlight ci sono due build, entrambe con i due flag accesi:**
+Restano su TestFlight, come riferimento per un confronto, la **1797099602** del 12 dicembre (prima
+di queste correzioni) e la **1797004637** dell'11 (prima di Swift 6).
 
-- **1797099602, del 12 dicembre 2026: è quella da ascoltare.** È il codice di oggi: minimo
-  iOS 18, Swift 6 (D-115, D-116). Per chi gioca è la build di agosto con tre differenze:
-  l'area di tocco di «Lascia il tavolo» (D-114), la ruota della Roulette che ora gira anche
-  al primo giro (D-115), e nient'altro che si debba sentire — il banco ha dato gli stessi
-  eventi e le stesse righe prima e dopo la migrazione.
-- **1797004637, dell'11 dicembre:** lo stesso gioco prima della migrazione a Swift 6. Resta
-  come riferimento: se nella build nuova qualcosa suonasse diverso, il confronto è con
-  questa.
+Dalle correzioni di dicembre, in particolare:
 
-Scadono dopo novanta giorni, intorno all'11 marzo 2027.
+- **Dopo un rilancio** si deve sentire «le tue carte» e poi sempre la risposta degli avversari,
+  anche premendo molto in fretta; il cursore non deve mai finire in cima allo schermo.
+- **Le righe lunghe** (chi ha vinto e con che cosa) arrivano intere, e la mano dopo le aspetta.
+- **Al Machiavelli** il turno torna dopo la mossa dell'avversario, e i pulsanti fuori turno
+  spiegano.
+- **Alla Roulette** l'esito arriva al primo colpo.
+- **Dalla traccia**, se qualcosa suona male: `focus.landed` dice dove è andato il cursore e se
+  l'ha chiesto l'app; `q.wait.landing` quali righe hanno aspettato.
 
-- **Ritmo del canale parlato (D-108 e le sue tre aggiunte).** Verificare che non ci siano
-  più righe tagliate a zero secondi, ripetizioni ossessive, mani distribuite sopra l'esito
-  della precedente. Dalla traccia: `q.speak.end` con durate sane, `q.retry` che recupera.
-- **Atterraggio del focus al Blackjack (D-110).** A ogni distribuzione VoiceOver deve
-  posarsi sull'importo della mano. Dalla traccia: un `focus.layoutChanged` per ogni `.dealt`.
-- **Affidabilità dell'input (D-106).** Dopo ogni pressione l'interfaccia avanza e annuncia;
-  una doppia pressione rapida non pesca mai due carte; nessuna pressione legittima viene
-  ingoiata (nessun `ui_cancel` durante il gioco normale).
-- **Tempi del Blackjack (D-097, D-100).** I ritardi prima della carta del banco e prima del
-  box della puntata sono stime: vanno confermati o ritoccati dopo l'ascolto.
+Da agosto, mai ascoltate:
+
+- **Ritmo del canale parlato (D-108 e le sue tre aggiunte).** Nessuna riga tagliata a zero
+  secondi, nessuna ripetizione ossessiva, nessuna mano distribuita sopra l'esito della precedente.
+- **Atterraggio del focus al Blackjack (D-110).** A ogni distribuzione VoiceOver si posa
+  sull'importo della mano.
+- **Affidabilità dell'input (D-106).** Dopo ogni pressione l'interfaccia avanza e annuncia; una
+  doppia pressione rapida non pesca mai due carte; nessuna pressione legittima viene ingoiata.
+- **Tempi del Blackjack (D-097, D-100).** I ritardi prima della carta del banco e prima del box
+  della puntata sono stime: vanno confermati o ritoccati dopo l'ascolto.
 
 ### ⏭️ 2. Il banco sul telefono
 
-Il giro completo rimandato l'11 dicembre è stato fatto il 12: banco verde su iOS 18.6 e su
-iOS 27.2, livello esteso in una corsa sola, stabilità misurata ripetendo
-([rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md)). Resta una cosa
-sola, **lasciata di proposito alla decisione dell'utente**:
+**`scripts/bench.sh --device` non si lancia: il telefono riceve solo build TestFlight**, per
+decisione dell'utente (confermata il 19 dicembre 2026). Installerebbe una build di sviluppo
+**sopra quella di TestFlight**, accenderebbe VoiceOver e farebbe parlare il telefono per una
+decina di minuti. Resta scritto perché sarebbe l'unico modo per avere dal telefono le stesse
+misure che oggi vengono dal simulatore; finché non cambia la decisione, dal telefono arrivano
+l'ascolto e le tracce delle build vere.
 
-- **`scripts/bench.sh --device`**, mai lanciato. Installa sul telefono una build di sviluppo
-  **sopra quella di TestFlight** — che andrebbe poi reinstallata per l'ascolto — accende
-  VoiceOver e fa parlare il telefono per una decina di minuti. I gettoni e le impostazioni
-  del giocatore non vengono toccati. È l'unico modo per avere dal telefono le stesse misure
-  che oggi vengono dal simulatore.
+### ⏭️ 3. Dynamic Type: scegliere la strada
 
-### ⏭️ 3. Trovato dal banco: da decidere, correggere e ascoltare
+Gli ipovedenti sono metà del pubblico dell'app, e chi alza la dimensione del testo **rompe i
+tavoli**: già alla più grande delle dimensioni normali, al Draw il pulsante del rilancio e le
+fiche del giocatore escono dallo schermo. **Analizzato e non implementato**, per decisione
+dell'utente: schermate, punti che impediscono la crescita e tre strade con costi e rischi nella
+[proposta](docs/reports/2026-12-difetti-voiceover/dynamic-type.md). Si decide in chat. È l'unico
+debito vero rimasto dall'audit di accessibilità.
 
-Difetti e domande dell'esperienza VoiceOver che il banco ha colto e che la rimessa in strada
-non doveva toccare: ogni correzione qui cambia ciò che il giocatore sente, e va decisa e poi
-ascoltata sul telefono. Prove e numeri nel
-[rapporto](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md), §8.2. In ordine
-di peso.
+Un pezzo non aspetta la scelta: **al Draw le fiche del giocatore sono illeggibili già alla
+dimensione predefinita**, su un iPhone di misura normale. Vanno a capo cifra per cifra.
 
-- **Una riga lunga non viene mai detta, nemmeno a canale vuoto.** Il budget del canale
-  (D-085) scarta una riga `.medium` o `.low` anche quando non c'è nient'altro da dire, se la
-  sua sola stima — clip del croupier più sintesi — supera i sei secondi. Così ai tavoli di
-  poker si perde spesso proprio «ha vinto lo Studente con doppia coppia, otto e sette, kicker
-  fante», e al Machiavelli ogni calata dell'avversario descritta in più di una cinquantina di
-  caratteri. Correzione proposta, di una riga: il budget non scarta mai l'unica riga dovuta,
-  come la coda già fa con la sua testa. Il giudice la conta (`lone-line-dropped-by-budget`).
-- **Machiavelli: la barra delle azioni esce dall'albero quando il turno passa**, VoiceOver
-  perde il cursore, ri-atterra su «Tavolo vuoto.» e tronca la riga dell'avversario. Viola il
-  principio dei sottoalberi stabili. Correzione proposta: tenere i tre pulsanti nell'albero,
-  disattivi; aggiungere al banco il controllo corrispondente.
-- **Machiavelli: due attivazioni di «Pesca» a un secondo e mezzo pescano due carte.** Quando
-  l'avversario pesca soltanto — o la sua calata viene scartata dal budget — il turno torna in
-  meno di un secondo, prima che il giocatore abbia sentito che cosa è successo, e la seconda
-  attivazione è una decisione nuova, accettata. La cintura di D-106 lo permette; le due voci
-  qui sopra lo renderebbero molto più raro. *Difetto noto, contato a ogni giro.*
-- **Dietro un box modale la cornice resta raggiungibile.** Da tutti e sei i box VoiceOver
-  arriva, scorrendo, al pulsante delle Impostazioni e al distintivo di registrazione: D-027
-  vale per il tavolo ma non per la cornice. *Difetto noto, contato a ogni giro.*
-- **Machiavelli e Draw: la prima riga del tavolo è troncata dall'atterraggio del focus**,
-  sempre. Al Machiavelli l'atterraggio legge poi «La tua mano, 0 carte.» con tredici carte in
-  mano. *Quest'ultimo è un difetto noto, contato a ogni giro.*
-- **Poker: la prima azione di un avversario dopo la propria pressione muore a zero
-  secondi**, circa una volta per sessione. È `.low` e per scelta non si ripubblica (D-108):
-  va deciso se è accettabile.
-- **Roulette: l'esito arriva sempre al secondo tentativo**, con più di un secondo di
-  ritardo: VoiceOver rilegge il tappeto nello stesso istante.
-- **Draw: all'ingresso il cursore può finire sulle carte invece che sullo stack**; alla
-  chiusura del box dello scambio la lettura del focus tronca «le tue nuove carte…»
-  (recuperata).
-- **Blackjack: una puntata confermata entro mezzo secondo** fa arrivare tardi la lettura del
-  totale, che tronca la riga del banco (recuperata).
-- **Debito dell'audit di accessibilità:** Dynamic Type ai tavoli (geometria fissa),
-  contrasto delle puntate esterne della Roulette e di «Lascia il tavolo» a Blackjack e
-  Roulette. Contato a ogni giro del banco; rapporto, §9.
+### ⏭️ 3-bis. Scelte aperte dopo la chiusura dei difetti VoiceOver
+
+I difetti trovati dal banco sono chiusi (D-117 … D-123,
+[rapporto](docs/reports/2026-12-difetti-voiceover/README.md)) e l'elenco dei difetti noti è
+**vuoto**. Quattro cose chiedono un parere, dopo l'ascolto:
+
+- **Tornando dal box il cursore dice solo «le tue carte».** Prima rileggeva tutta la mano. È
+  quello che serve a chi vuole sentire le risposte al rilancio; chi invece contava su quella
+  rilettura ora si sposta e torna.
+- **L'attesa copre solo gli atterraggi chiesti dall'app.** Se è il giocatore a esplorare mentre
+  arriva una riga, valgono le regole di prima: le `.high` si ripubblicano, le altre possono
+  cadere. Le tracce nuove registrano dove va il cursore (`focus.landed`), quindi la prossima
+  dirà quanto succede davvero.
+- **All'ingresso di Texas, Omaha e Stud due voci si sovrappongono:** la prima clip del croupier
+  parte mentre VoiceOver legge lo stack. Non si perde nulla ed era così anche prima.
+- **Roulette, una puntata piazzata in fretta:** il cursore resta sulla cella invece di andare al
+  totale, perché VoiceOver ignora le richieste dell'app per un secondo dopo ogni mossa (D-122).
+  Va deciso quale dei due comportamenti è quello giusto per chi piazza più puntate di seguito.
 
 ### ⏭️ 4. Chiusura della fase di prova
 
@@ -252,6 +238,13 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
   (D-114)
 - ✅ Minimo a iOS 18; Swift 6 in tutti i target, zero avvisi, nessuna scappatoia di
   concorrenza (D-115, D-116)
+
+**Difetti VoiceOver trovati dal banco, dicembre 2026**
+- ✅ Il budget del canale misura l'arretrato; box che nascondono anche la cornice; Machiavelli
+  stabile fuori turno (D-117…D-119)
+- ✅ La risposta degli avversari sempre detta, il turno che torna dopo averla sentita, nessun
+  valore vecchio, l'atterraggio del focus col suo turno di parola (D-120…D-122)
+- ✅ Contrasto della Roulette; giri automatici muti, graduali e sorvegliati (D-123, D-124)
 
 > **Nota sul piano originale.** La vecchia roadmap elencava ancora come futuri cinque
 > mattoni (M3.1, M3.2, M4.1, M4.2, M5.1: motore audio, colonna sonora, tavolo giocabile,

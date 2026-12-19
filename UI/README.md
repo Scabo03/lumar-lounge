@@ -51,8 +51,10 @@ progressiva** (D-020) sono le novità di M1.7.
 | `AudioScore` / `AudioDirector` | Layer **non parlato** (D-029): suoni fisici/effetti puri + ambient dinamico e reazioni di fine mano dei bot. |
 | `HandGate`, `SeatView`, `CardView`, `TablePalette`, `Localization` | Gate produttore/consumatore, sottoviste e helper (pronuncia fonetica). |
 
-Punti fermi: **ritmo umano nella UI**; **Dynamic Type** e **alto contrasto**
-ovunque; annunci VoiceOver affidabili (proprio turno, proprie carte, ogni
+Punti fermi: **ritmo umano nella UI**; **alto contrasto** ovunque (il testo usa gli
+stili di sistema, ma i tavoli **non reggono** ancora le dimensioni grandi di Dynamic
+Type: [proposta](../docs/reports/2026-12-difetti-voiceover/dynamic-type.md)); annunci
+VoiceOver affidabili (proprio turno, proprie carte, ogni
 `+/−` del box Raise con priorità interrompente); il box Raise è una **vera
 modale d'accessibilità** — sfondo intrappolato, focus dentro, +/− pulsanti
 navigabili che annunciano l'importo (D-027); accessibilità di prima classe
@@ -75,6 +77,10 @@ verifica). API pubblica (`@MainActor`):
 - `beginExternalSpeech() async` / `endExternalSpeech()` — coordinamento col croupier:
   mentre un mp3 suona la coda **tiene**, e aspetta la fine di un annuncio in corso
   prima che il croupier parta. Croupier + sintesi = **un unico canale parlato**.
+- `landingAsked()` — l'app sta per spostare il cursore di VoiceOver. La lettura
+  dell'elemento su cui atterra è la **terza voce** del canale (D-122): una riga aspetta
+  che sia finita. La posano da soli i modificatori di focus; un modello di vista la
+  chiama nel `didSet` dello stato che causerà l'atterraggio.
 
 Regole: nessun troncamento (un annuncio iniziato finisce); completamento reale via
 `announcementDidFinishNotification` con **tetto** stima+1 s di fallback; strategia di
@@ -330,3 +336,15 @@ slip), `RouletteConfirmButton` (al bordo, dichiara il totale). Elemento "feltro"
 centrale come ancora del focus + totale interrogabile. Attesa della ruota gestita
 col fallback (croupier sintesi + attesa `duration(wheel) ?? spinFloor`),
 predisposta per l'mp3 vero senza teardown. `RouletteSpeechMap` per l'esito compatto.
+
+## Focus, modali e promesse (D-117 … D-123)
+- **`ModalTrap`** — `.behindModal(_:)`: lo schermo dichiara che cosa sta dietro un box, e
+  `GameChrome` che lo avvolge si nasconde con lui. Sostituisce ogni `accessibilityHidden`
+  scritto a mano (D-118).
+- **`voiceOverHomecoming(onChangeOf:saying:label:)`** (`FocusLanding`) — il cursore torna a
+  casa quando un box si chiude, e dice **dove** è («le tue carte») invece di rileggere la
+  mano (D-122).
+- **`ReplyWatch`** — riconosce la prima azione di un avversario dopo quella del giocatore:
+  è la risposta del tavolo, ed è l'unica del chiacchiericcio a essere promessa (D-120).
+- **Machiavelli** — i tre pulsanti d'azione ci sono sempre; fuori turno spiegano perché sono
+  bloccati (`notYourTurnReason`, `drawBlockedReason`, `passBlockedReason`, D-119).

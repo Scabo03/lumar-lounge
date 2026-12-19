@@ -70,8 +70,9 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   Pattern riusabile `.voiceOverFocusLanding()`: `.screenChanged` per ri-scansionare +
   `@AccessibilityFocusState` per portare il focus (deferito un runloop). Il
   `.screenChanged` è **instradato dalla `AnnouncementQueue`** (unico punto che posta a
-  VoiceOver, D-032). Va **prima** degli eventuali annunci contestuali della coda (canale
-  separato: non competono). Il ri-atterraggio alla chiusura di un box usa un **token
+  VoiceOver, D-032). Va **prima** degli eventuali annunci contestuali: la coda li
+  trattiene finché l'elemento non è stato letto (D-122; fino ad allora si credeva che non
+  competessero, e si troncavano). Il ri-atterraggio alla chiusura di un box usa un **token
   edge-triggered** bumpato nel `didSet` del box (`focusReturnToken` +
   `voiceOverFocusClaim(onChangeOf:)`, D-092). **Ma un bersaglio di focus va DICHIARATO STABILE,
   non solo reclamato al momento giusto (D-110).** `onChange(of:)` **non scatta su una view

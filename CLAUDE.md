@@ -127,8 +127,8 @@ xcodebuild build -project LumarLounge.xcodeproj -scheme LumarLounge \
 
 # Provare
 scripts/test-fast.sh                          # a ogni sessione e prima di un commit: ~20 s
-scripts/test-full.sh --mute                   # prima di un rilascio: tutto, ~24 min
-scripts/bench.sh --ios 27 --mute              # solo il banco end-to-end (VoiceOver acceso)
+scripts/test-full.sh                          # prima di un rilascio: tutto (muto di serie)
+scripts/bench.sh --ios 27                     # solo il banco end-to-end (VoiceOver acceso)
 swift run trace-check <cartella>              # giudica una traccia diagnostica
 
 # Documentazione
@@ -142,7 +142,9 @@ source ~/Developer/private_keys/scabo_deploy.env && bundle exec fastlane testfli
 ```
 
 I simulatori si guidano solo con `xcrun simctl` e con le destinazioni di `xcodebuild`:
-da Xcode 27 l'app Simulator non esiste più.
+da Xcode 27 l'app Simulator non esiste più. **Questo Mac è l'unico computer dell'utente e altri
+agenti ci lavorano:** ogni carico pesante parte in silenzio, per gradi, e si sorveglia fino alla
+fine (D-124).
 
 ## Stato attuale
 
@@ -151,19 +153,21 @@ da Xcode 27 l'app Simulator non esiste più.
 - **Fase:** prova sul dispositivo. I flag temporanei `DebugFlags.freePlay` (gettoni
   illimitati) e `DebugFlags.diagnostics` (registrazione della traccia) sono **accesi di
   proposito** e non vanno spenti senza richiesta.
-- **Strumenti:** Xcode 27.2, Swift 6.4. **iOS 18 come minimo, Swift 6 in tutti i target,
+- **Strumenti:** Xcode 27.3, Swift 6.4. **iOS 18 come minimo, Swift 6 in tutti i target,
   zero avvisi** (D-115, D-116).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
-- **Ultima decisione:** D-116.
+  **L'elenco dei difetti noti è vuoto** (D-117…D-123).
+- **Ultima decisione:** D-124.
 
 ## Lavori aperti, in breve
 
-1. **Ascoltare sul telefono** le correzioni di agosto mai provate: ritmo del canale parlato
-   (D-108), atterraggio del focus al Blackjack (D-110), affidabilità dell'input (D-106).
-2. **Il banco sul telefono**: mai lanciato, per decisione dell'utente (sostituisce la build
-   di TestFlight).
-3. **Ciò che il banco ha trovato** nell'esperienza VoiceOver, da decidere e correggere.
+1. **Ascoltare sul telefono** le correzioni di dicembre ai difetti VoiceOver (D-117…D-122) e
+   quelle di agosto mai provate (D-106, D-108, D-110).
+2. **Dynamic Type ai tavoli:** analizzato, tre strade proposte, da scegliere con l'utente prima
+   di scrivere codice.
+3. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
+   sviluppo, e il banco (`--device`) lì non si lancia.
 4. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

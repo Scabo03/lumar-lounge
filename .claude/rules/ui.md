@@ -24,7 +24,15 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - **Il budget è del canale intero** (`SpeechConductor.channelBudget`, conductor + coda) e
   scarta dal basso. **Una riga `.high` non si scarta mai**: le proprie carte, il proprio
   turno, il proprio esito. Se il canale è saturo non si alza il budget: si cambia l'ordine di
-  cedimento. (D-085, D-094, D-108)
+  cedimento. Il budget misura l'**arretrato**: l'unica riga dovuta va in onda, per quanto
+  lunga. (D-085, D-094, D-108, D-117)
+- **L'atterraggio del focus è una voce del canale.** Il cursore arriva circa 0,8 s dopo la
+  richiesta e tronca ciò che si sta dicendo; la coda trattiene le righe finché l'elemento non
+  è stato letto. Chi cambia uno stato che **causerà** un atterraggio lo dichiara subito, nel
+  `didSet`: `AnnouncementQueue.landingAsked()`. (D-122)
+- **Si promette (`.high`) solo ciò a cui il giocatore reagisce**: la prima azione di un
+  avversario dopo la propria (`ReplyWatch`), la mossa dell'avversario al Machiavelli. Il
+  resto del chiacchiericcio può cadere. (D-120)
 - **La fine di un annuncio è un segnale da verificare.** Quando VoiceOver è occupato iOS
   scarta il post e lo dichiara finito all'istante: la coda lo riconosce (`wasSuccessful`,
   durata implausibile) e ripubblica le righe `.high`, con attesa crescente e un tetto. (D-108)
@@ -45,20 +53,30 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - **Ogni intento che impegna il giocatore passa dalla cintura**: `decisionIsShown` (ciò che è
   sullo schermo è ciò su cui si decide) e `InputReadiness` (soglia misurata dall'azione
   precedente, non dalla comparsa del turno). Un input rifiutato suona `ui_cancel`. (D-106)
-- `.screenChanged` **interrompe** il parlato, `.layoutChanged` no. Una modale che atterra il
-  focus si apre solo a canale quieto. (D-092, D-096)
+- Una modale che atterra il focus si apre solo a canale quieto. (D-096)
+- **Il turno torna al giocatore quando ha sentito che cosa è successo**, non quando il canale
+  tace: la riga che lo precede dev'essere fra quelle promesse. (D-120)
 
 ## Focus e struttura
 
 - **Sottoalberi d'accessibilità stabili.** Uno stato si commuta con `opacity` o cambiando la
-  label, mai inserendo o togliendo viste: altrimenti VoiceOver ri-atterra. (D-046)
+  label, mai inserendo o togliendo viste: altrimenti VoiceOver ri-atterra. **Un modificatore
+  applicato con un `if` è un'altra vista.** Cambiare etichetta, valore o suggerimento
+  dell'elemento sotto il cursore invece è innocuo: non viene riletto. (D-046, D-119)
 - Niente modificatori d'accessibilità sul contenitore esterno; gli identifier vanno sui
   leaf. (D-019)
 - Ogni schermata e ogni modale dichiara il primo elemento (`voiceOverFocusLanding()`). Ogni
   elemento che scompare dichiara dove va il focus: token incrementato nel `didSet` e
   `voiceOverFocusClaim(onChangeOf:)`. **Il bersaglio dev'essere sempre presente**: `onChange`
   non scatta su una vista appena inserita. (D-057, D-092, D-110)
-- Un overlay modale nasconde all'accessibilità ciò che ha dietro. (D-027)
+- Un overlay modale nasconde all'accessibilità ciò che ha dietro, **cornice compresa**: si usa
+  `.behindModal(_:)`, mai un `accessibilityHidden` scritto a mano. (D-027, D-118)
+- Alla chiusura di un box il cursore torna sulle carte e dice **dove** è, non rilegge la mano:
+  `voiceOverHomecoming(onChangeOf:saying:label:)`. Le carte sono un elemento solo, sempre
+  presente. (D-121, D-122)
+- **Per un secondo dopo una mossa del giocatore VoiceOver ignora le richieste di cursore.** Se
+  l'elemento premuto resta al suo posto, l'atterraggio si chiede più di un secondo dopo la
+  pressione, e solo se il giocatore non si è mosso. (D-122)
 - L'ordine di lettura di una schermata di gioco si dichiara con
   `accessibilitySortPriority`, sui leaf. (D-096)
 
@@ -69,8 +87,12 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   veloce l'annuncio è l'informazione minima per decidere. (D-083, D-091)
 - Non ripetere ciò che un pulsante dice da sé, né ciò che il giocatore sa per struttura del
   gioco. (D-055, D-089)
-- Un numero detto ad alta voce è quello vero, o non si dice. (D-087)
-- Uno stallo dichiara la sua ragione; un pulsante bloccato resta agganciabile e spiega. (D-073)
+- Un numero detto ad alta voce è quello vero, o non si dice: nemmeno un attimo prima della
+  distribuzione. (D-087, D-121)
+- Uno stallo dichiara la sua ragione; un pulsante bloccato resta al suo posto, agganciabile, e
+  spiega. (D-073, D-119)
+- Un testo dichiara sempre il proprio colore (senza, in aspetto chiaro è nero), e un contenuto
+  che scorre finisce dove comincia ciò che sta fisso. (D-123)
 
 ## Concorrenza (Swift 6)
 
