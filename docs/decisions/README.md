@@ -208,4 +208,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-116](D-116.md) — Swift 6: ogni modulo dichiara l'isolamento che aveva già, e un driver passa di mano una volta sola
 - [D-117](D-117.md) — Il budget del canale misura l'arretrato: l'unica riga dovuta non si scarta mai, per quanto lunga
 - [D-118](D-118.md) — Un box modale nasconde tutto ciò che ha dietro, cornice compresa
+- [D-119](D-119.md) — Machiavelli: i tre pulsanti restano al loro posto anche quando gioca l'avversario, e dicono perché sono bloccati
 <!-- END GENERATED INDEX -->

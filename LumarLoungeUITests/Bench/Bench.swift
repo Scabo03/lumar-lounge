@@ -212,6 +212,19 @@ final class Bench {
         wait(timeout) { element.exists && element.isEnabled && element.isHittable }
     }
 
+    /// Whether a button is drawn lit — as a sighted player sees it — rather than dimmed:
+    /// the average brightness of what is on screen where it stands.
+    func looksLit(_ element: XCUIElement) -> Bool {
+        guard let image = element.screenshot().image.cgImage else { return false }
+        var pixel = [UInt8](repeating: 0, count: 4)
+        guard let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        context.interpolationQuality = .medium
+        context.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))     // one pixel = the average
+        return (Int(pixel[0]) + Int(pixel[1]) + Int(pixel[2])) / 3 > 90
+    }
+
     /// Lets time pass while still listening.
     func listenFor(_ seconds: TimeInterval) { wait(seconds) { false } }
 

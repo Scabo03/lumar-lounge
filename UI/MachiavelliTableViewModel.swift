@@ -94,7 +94,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// out and becomes its one owner (D-116, see `OwnedSlot`).
     private let session: OwnedSlot<MachiavelliSessionDriver>
     private let human = HumanMachiavelliTurnProvider()
-    private let announcements = AnnouncementQueue()
+    // Internal (not private) so a test can observe the spoken channel, as at the other
+    // fast table (D-098).
+    let announcements = AnnouncementQueue()
     private let gate = HandGate()
     private let fastMode: Bool
     /// The safety belt (D-106). Zero settle under `-uiTesting`, where input
@@ -458,12 +460,39 @@ public final class MachiavelliTableViewModel: ObservableObject {
         }
     }
 
+    /// Why none of the three moves is available while the turn is someone else's, or `nil`
+    /// on the player's own turn (D-119). It names who is playing — what a sighted player
+    /// sees from the lit dot in the top band — and nothing more.
+    var notYourTurnReason: String? {
+        guard workspace == nil else { return nil }
+        guard let playing = state.activeSeatID, playing != heroSeatID, let who = names[playing] else {
+            return uiLocalized("machiavelli.blocked.turn")
+        }
+        return uiLocalized("machiavelli.blocked.turn.of", who)
+    }
+
+    /// Why Draw is blocked right now, or `nil` if it is available: not the player's turn,
+    /// or cards already laid in this one — a fact of the turn, never advice (D-073).
+    var drawBlockedReason: String? {
+        if let reason = notYourTurnReason { return reason }
+        return workspace?.mustDraw == false ? uiLocalized("machiavelli.draw.blocked") : nil
+    }
+
+    /// A press on a blocked button is answered, never swallowed (D-073/D-119): the
+    /// rejection cue, and the reason. It changes nothing — no move is ever made here.
+    private func explain(_ reason: String, blocked button: String) {
+        playUI(SoundCatalog.uiCancel)
+        diag("ui.blocked", ["name": button, "reason": reason])
+        announcements.announceLiveValue(reason)
+    }
+
     /// Why Pass is blocked right now, or `nil` if it is available — a DESCRIPTION of the
     /// table's state, never advice (D-073). When the table carries a broken combination,
     /// it NAMES that combination (the same thing the sighted player sees); it never says
     /// which card would repair it. This is what keeps a blind player from being stuck
     /// without knowing why or where.
     var passBlockedReason: String? {
+        if let reason = notYourTurnReason { return reason }
         guard let ws = workspace else { return nil }
         if ws.canPass { return nil }
         if ws.placedCount == 0 { return uiLocalized("machiavelli.pass.blocked.nothing") }
@@ -478,19 +507,15 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// blocked, it ANNOUNCES the reason (naming a broken combination) so a blind player
     /// is never stuck without information (D-073).
     public func passTurn() {
-        guard let ws = workspace else { return }
-        if ws.canPass {
-            playUI(SoundCatalog.uiConfirm)
-            submit(.meld)
-        } else if let reason = passBlockedReason {
-            playUI(SoundCatalog.uiCancel)
-            announcements.announceLiveValue(reason)
-        }
+        if let reason = passBlockedReason { explain(reason, blocked: "pass"); return }
+        playUI(SoundCatalog.uiConfirm)
+        submit(.meld)
     }
 
-    /// End the turn by drawing (legal only when nothing was placed on net).
+    /// End the turn by drawing (legal only when nothing was placed on net). Blocked, it
+    /// says why — like Pass, and for the same reason (D-073/D-119).
     public func drawTurn() {
-        guard workspace?.mustDraw == true else { return }
+        if let reason = drawBlockedReason { explain(reason, blocked: "draw"); return }
         playUI(SoundCatalog.uiButtonTap)
         submit(.draw)
     }
@@ -500,6 +525,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// Opens the composition box, built from the current workspace. Hypothetical: the
     /// table is untouched until a combination is confirmed (D-072).
     public func openBox() {
+        if let reason = notYourTurnReason { explain(reason, blocked: "piazza"); return }
         guard let ws = workspace else { return }
         let handCards = ws.handCards.map { MachiavelliChainCard(index: $0.index, card: $0.card, isHand: true) }
         let tableGroups = ws.tableEntries.map { group in

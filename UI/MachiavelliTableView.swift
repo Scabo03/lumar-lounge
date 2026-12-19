@@ -163,23 +163,25 @@ struct MachiavelliTableCentre: View {
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .strokeBorder(TablePalette.feltEdge.opacity(0.5), lineWidth: 2))
 
-            if columns.isEmpty && model.workspace == nil {
+            // "Tavolo vuoto" depends on the TABLE, not on whose turn it is (D-119). Tied to
+            // the turn, it came and went at every hand-over — and it was what VoiceOver
+            // fell on when the button under its cursor vanished.
+            if columns.isEmpty {
                 Text(verbatim: uiLocalized("machiavelli.table.empty"))
                     .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
                     .accessibilityIdentifier("machiavelli.table.empty")
-            } else {
-                ScrollView(.horizontal, showsIndicators: true) {
-                    HStack(alignment: .bottom, spacing: 10) {
-                        ForEach(columns) { column in
-                            MachiavelliColumn(model: model, column: column,
-                                              onExpand: { expandedColumn = column.id })
-                                .frame(maxHeight: .infinity)   // equal height → knobs align at the bottom
-                        }
-                        if model.workspace != nil { newCombinationDropZone }
+            }
+            ScrollView(.horizontal, showsIndicators: true) {
+                HStack(alignment: .bottom, spacing: 10) {
+                    ForEach(columns) { column in
+                        MachiavelliColumn(model: model, column: column,
+                                          onExpand: { expandedColumn = column.id })
+                            .frame(maxHeight: .infinity)   // equal height → knobs align at the bottom
                     }
-                    .padding(10)
-                    .frame(maxHeight: .infinity)
+                    if model.workspace != nil { newCombinationDropZone }
                 }
+                .padding(10)
+                .frame(maxHeight: .infinity)
             }
 
             // Sighted-only spread overlay for dragging cards out of a narrow column.
@@ -187,7 +189,8 @@ struct MachiavelliTableCentre: View {
                 expandOverlay(column)
             }
         }
-        .accessibilityIdentifier("machiavelli.table")
+        // No identifier on this container: it would be pushed down onto everything inside —
+        // the empty-table text and the scrolling row are both here at once (D-019).
     }
 
     /// A drop target for building a NEW combination by dragging (sighted path).
@@ -307,19 +310,17 @@ private func draggableCard<V: View>(_ view: V, index: Int?) -> some View {
     if let index { view.draggable(String(index)) } else { view }
 }
 
-/// Applies a drop destination to a meld block only during the human's turn (a group
-/// index is present), leaving the read-only view untouched.
+/// Makes a meld block a drop target, which accepts a card only during the human's turn (a
+/// group index is present). The modifier is ALWAYS applied and refuses out of turn,
+/// instead of being added and removed: an `if` here gave every column a new identity at
+/// each hand-over, and the knob under VoiceOver's cursor vanished with the old one (D-119).
 private struct GroupDropModifier: ViewModifier {
     @ObservedObject var model: MachiavelliTableViewModel
     let groupIndex: Int?
     func body(content: Content) -> some View {
-        if let g = groupIndex {
-            content.dropDestination(for: String.self) { items, _ in
-                guard let idx = items.first.flatMap({ Int($0) }) else { return false }
-                model.drop(cardIndex: idx, onGroup: g); return true
-            }
-        } else {
-            content
+        content.dropDestination(for: String.self) { items, _ in
+            guard let g = groupIndex, let idx = items.first.flatMap({ Int($0) }) else { return false }
+            model.drop(cardIndex: idx, onGroup: g); return true
         }
     }
 }
@@ -347,8 +348,8 @@ struct MachiavelliHandZone: View {
                 .voiceOverFocusClaim(onChangeOf: model.focusReturnToken)
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 5)], alignment: .leading, spacing: 5) {
-                    ForEach(Array(handEntries.enumerated()), id: \.offset) { _, entry in
-                        handCard(entry)
+                    ForEach(Array(handEntries.enumerated()), id: \.offset) { position, entry in
+                        handCard(entry, at: position)
                     }
                 }
             }
@@ -359,61 +360,52 @@ struct MachiavelliHandZone: View {
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(TablePalette.accent.opacity(0.5), lineWidth: 1)))
     }
 
-    @ViewBuilder
-    private func handCard(_ entry: (index: Int?, card: Card)) -> some View {
-        let view = CardView(face: .up(entry.card), size: .normal)
-        if let idx = entry.index {
-            view.draggable(String(idx))    // sighted drag; the blind path is the box
-                .accessibilityIdentifier("machiavelli.hand.card.\(idx)")
-        } else {
-            view
-        }
+    /// One card of the hand: the same view whoever's turn it is (D-119). It used to be
+    /// draggable — another view, to SwiftUI — only on the player's turn, so each hand-over
+    /// replaced all thirteen, including the one a player studying their hand during the
+    /// opponent's turn had the cursor on. Now only the payload changes: out of turn it
+    /// carries no card, and every drop target refuses it.
+    private func handCard(_ entry: (index: Int?, card: Card), at position: Int) -> some View {
+        CardView(face: .up(entry.card), size: .normal)
+            .draggable(entry.index.map(String.init) ?? "")   // sighted drag; the blind path is the box
+            .accessibilityIdentifier("machiavelli.hand.card.\(position)")
     }
 }
 
-// MARK: - Action bar: Piazza · Passa · Pesca (human turn only)
+// MARK: - Action bar: Piazza · Passa · Pesca (always there; live on the player's turn)
 
 struct MachiavelliActionBar: View {
     @ObservedObject var model: MachiavelliTableViewModel
 
+    /// THE SAME THREE BUTTONS, WHOEVER'S TURN IT IS (D-119, the rule of D-046). They used
+    /// to exist only on the player's turn, with a waiting text in their place the rest of
+    /// the time: the button just pressed vanished from under VoiceOver's cursor, VoiceOver
+    /// landed somewhere else by itself, read that, and spoke over the opponent's move.
+    ///
+    /// None is ever `disabled` (D-073): a blocked button stays reachable, its hint carries
+    /// the reason, and pressing it says the reason aloud. It looks dimmed, and that is the
+    /// only thing a blocked button changes: no view comes or goes.
     var body: some View {
         HStack(spacing: 10) {
-            if model.workspace != nil {
-                Button { model.openBox() } label: { label("machiavelli.action.piazza", primary: true) }
-                    .accessibilityIdentifier("machiavelli.action.piazza")
-                    .accessibilityHint(Text(uiLocalized("machiavelli.action.piazza.hint")))
-
-                // NOT disabled (D-073): a blind player who reaches a blocked Pass must
-                // learn WHY — so the button stays tappable and `passTurn()` declares the
-                // reason (a named broken combination), and the hint carries it too.
-                Button { model.passTurn() } label: {
-                    label("machiavelli.action.pass", primary: false, enabled: model.workspace?.canPass == true)
-                }
-                .accessibilityIdentifier("machiavelli.action.pass")
-                .accessibilityHint(Text(model.passBlockedReason ?? uiLocalized("machiavelli.action.pass.hint")))
-
-                Button { model.drawTurn() } label: {
-                    label("machiavelli.action.draw", primary: false, enabled: model.workspace?.mustDraw == true)
-                }
-                .disabled(model.workspace?.mustDraw != true)
-                .accessibilityIdentifier("machiavelli.action.draw")
-                .accessibilityHint(Text(uiLocalized("machiavelli.action.draw.hint")))
-            } else {
-                Text(verbatim: model.state.activeSeatID == nil ? "" : uiLocalized("machiavelli.waiting"))
-                    .font(.caption).foregroundStyle(TablePalette.secondaryText)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .accessibilityIdentifier("machiavelli.waiting")
-            }
+            button("machiavelli.action.piazza", primary: true, blocked: model.notYourTurnReason) { model.openBox() }
+            button("machiavelli.action.pass", blocked: model.passBlockedReason) { model.passTurn() }
+            button("machiavelli.action.draw", blocked: model.drawBlockedReason) { model.drawTurn() }
         }
         .frame(height: 52)
     }
 
-    private func label(_ key: String, primary: Bool, enabled: Bool = true) -> some View {
-        Text(verbatim: uiLocalized(key))
-            .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 46)
-            .foregroundStyle(primary ? .black : (enabled ? TablePalette.primaryText : TablePalette.foldedDim))
-            .background(RoundedRectangle(cornerRadius: 10)
-                .fill(primary ? TablePalette.accent : Color.white.opacity(enabled ? 0.14 : 0.05)))
+    private func button(_ key: String, primary: Bool = false, blocked reason: String?,
+                        action: @escaping () -> Void) -> some View {
+        let enabled = reason == nil
+        return Button(action: action) {
+            Text(verbatim: uiLocalized(key))
+                .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 46)
+                .foregroundStyle(enabled ? (primary ? Color.black : TablePalette.primaryText) : TablePalette.foldedDim)
+                .background(RoundedRectangle(cornerRadius: 10)
+                    .fill(primary && enabled ? TablePalette.accent : Color.white.opacity(enabled ? 0.14 : 0.05)))
+        }
+        .accessibilityIdentifier(key)
+        .accessibilityHint(Text(reason ?? uiLocalized(key + ".hint")))
     }
 }
 

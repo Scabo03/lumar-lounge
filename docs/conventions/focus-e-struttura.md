@@ -47,6 +47,17 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   `accessibilityHidden` scritto a mano. Un involucro nuovo attorno ai tavoli ascolta la stessa
   preferenza (`ModalIsOpenKey`).
 
+- **Un controllo che non è il momento di usare resta dov'è, e risponde (D-119).** Fuori turno i pulsanti
+  d'azione non spariscono e non si disabilitano: si attenuano, il suggerimento porta la ragione, e
+  premerli la dice. È D-046 (niente viste che vanno e vengono) insieme a D-073 (un pulsante bloccato
+  spiega). Un suggerimento, un'etichetta o un valore che cambiano **sotto** il cursore non vengono
+  riletti: misurato, quindi si possono aggiornare senza timore.
+
+- **Un modificatore applicato con un `if` è un'altra vista (D-119).** `if trascinabile { carta.draggable(…) }
+  else { carta }` sembra un dettaglio e invece sostituisce l'elemento a ogni cambio della condizione, con
+  il cursore sopra. Il modificatore si applica sempre, e a variare è ciò che trasporta o ciò che
+  accetta. Sospettare ogni `@ViewBuilder` e ogni `ViewModifier` che si dirama sul turno o sulla fase.
+
 - **Ogni schermata e ogni modale dichiara il proprio primo elemento di focus VoiceOver
   (D-057).** A ogni cambio significativo di visualizzazione (schermata o modale/overlay)
   il focus VoiceOver **atterra esplicitamente** sul primo elemento, così non resta

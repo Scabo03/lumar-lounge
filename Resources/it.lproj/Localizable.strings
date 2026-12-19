@@ -506,7 +506,11 @@
 "machiavelli.action.pass.hint" = "Chiudi il turno avendo calato almeno una carta.";
 "machiavelli.action.draw" = "Pesca";
 "machiavelli.action.draw.hint" = "Chiudi il turno pescando una carta.";
-"machiavelli.waiting" = "In attesa…";
+
+/* Un pulsante bloccato dice perché: descrive, non consiglia (D-073, D-119) */
+"machiavelli.blocked.turn" = "Non è il tuo turno.";
+"machiavelli.blocked.turn.of" = "Non è il tuo turno: gioca %@.";
+"machiavelli.draw.blocked" = "Hai già calato delle carte.";
 
 /* Machiavelli — dichiarazione di combinazione rotta e Passa bloccato (D-073) */
 "machiavelli.broken.samerank" = "combinazione incompleta, %1$d carte di rango %2$@";

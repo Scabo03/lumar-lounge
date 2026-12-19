@@ -26,6 +26,9 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   che è **sullo schermo** deve essere ciò su cui si sta **decidendo**. Il vincolo di corrispondenza è
   derivato da stato pubblicato, così i **pulsanti** ci si agganciano e l'interfaccia resta onesta.
 
+- **Una pressione fuori tempo riceve una risposta, mai il silenzio (D-119).** `ui_cancel` e la ragione, e
+  nessun effetto. Vale per ogni pulsante che resta visibile quando non può agire.
+
 - **Nei giochi con azioni IRREVERSIBILI la protezione dalla doppia azione è un livello di sicurezza
   INDIPENDENTE dalla correttezza del flusso (D-106).** Non è un duplicato del fix: è la cintura che
   regge **il giorno in cui il difetto tornasse**. Con la cintura, il caso peggiore degrada da "una

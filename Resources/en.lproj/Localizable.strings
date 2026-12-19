@@ -487,7 +487,11 @@
 "machiavelli.action.pass.hint" = "End your turn having laid at least one card.";
 "machiavelli.action.draw" = "Draw";
 "machiavelli.action.draw.hint" = "End your turn by drawing a card.";
-"machiavelli.waiting" = "Waiting…";
+
+/* A blocked button says why: it describes, it never advises (D-073, D-119) */
+"machiavelli.blocked.turn" = "It is not your turn.";
+"machiavelli.blocked.turn.of" = "It is not your turn: %@ is playing.";
+"machiavelli.draw.blocked" = "You have already laid cards.";
 
 /* Machiavelli — broken-combination declaration and blocked Pass (D-073) */
 "machiavelli.broken.samerank" = "incomplete combination, %1$d cards of rank %2$@";

@@ -199,3 +199,6 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - `onChange` nella forma a due parametri vede lo stato corrente (D-115) → [architettura](docs/conventions/architettura.md)
 - Un budget misura l'ARRETRATO, e una riga sola non è un arretrato (D-117) → [canale-parlato](docs/conventions/canale-parlato.md)
 - «Dietro un box» comprende la cornice (D-118) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
+- Un controllo che non è il momento di usare resta dov'è, e risponde (D-119) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
+- Un modificatore applicato con un `if` è un'altra vista (D-119) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
+- Una pressione fuori tempo riceve una risposta, mai il silenzio (D-119) → [input](docs/conventions/input.md)

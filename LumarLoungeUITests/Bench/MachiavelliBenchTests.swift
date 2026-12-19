@@ -6,6 +6,8 @@
 //
 //  • the opponents' deliberation ends — however long a bot thinks, the turn comes
 //    back (a watchdog fails the test if it does not);
+//  • the three moves stay in the tree whoever's turn it is, and so do the hand and
+//    the table (D-119): nothing vanishes from under VoiceOver's cursor;
 //  • a blocked Pass SAYS why (D-073) instead of doing nothing in silence;
 //  • the box lands focus on its state line, and its ribbon does not restructure
 //    when a card is selected (D-074);
@@ -26,9 +28,16 @@ final class MachiavelliBenchTests: BenchTestCase {
     private let turnTimeout: TimeInterval = 240
 
     private var draw: XCUIElement { bench.app.buttons["machiavelli.action.draw"] }
+    private var piazza: XCUIElement { bench.app.buttons["machiavelli.action.piazza"] }
     private var endgame: XCUIElement { bench.element("endgame.message") }
 
-    private func myTurn() -> Bool { (draw.exists && draw.isEnabled) || endgame.exists }
+    /// The player's turn, told the way a sighted player tells it: the buttons LIGHT UP.
+    /// The hierarchy cannot say — the three are always there and never disabled (D-119),
+    /// which is the point — so the test looks at the colour of the first one: bright
+    /// accent when it is live, nearly black when it is blocked. Reading the colour also
+    /// checks that the state does change to the eye.
+    private func myTurn() -> Bool { (piazza.exists && bench.looksLit(piazza)) || endgame.exists }
+
 
     func testSessionAdvancesAndSpeaks() {
         start("session")
@@ -57,7 +66,11 @@ final class MachiavelliBenchTests: BenchTestCase {
             // one card longer. (Not on the Draw button going dead: when the opponent
             // only draws, the turn is back within a second and a poll can miss it.)
             let handBefore = header.label
+            let barBefore = bench.identifiers(startingWith: "machiavelli.action.")
+            XCTAssertEqual(Set(barBefore), ["machiavelli.action.piazza", "machiavelli.action.pass", "machiavelli.action.draw"],
+                           "turn \(turn): the action bar is not its three buttons")
             bench.press(draw, "draw (turn \(turn))")
+            watchTheBarThroughTheOpponentsTurn(expected: barBefore, turn: turn)
             XCTAssertTrue(bench.wait(15) { header.label != handBefore },
                           "turn \(turn): drawing did not change the hand (still «\(handBefore)»)")
         }
@@ -69,6 +82,25 @@ final class MachiavelliBenchTests: BenchTestCase {
             return
         }
         if !endgame.exists { bench.leaveTable(to: "clocktower") }
+    }
+
+    /// D-119: while the opponent plays, the three buttons are still there — the one just
+    /// pressed above all, because VoiceOver's cursor is on it. Looked at as often as the
+    /// test can, for as long as the opponent's turn lasts.
+    private func watchTheBarThroughTheOpponentsTurn(expected: [String], turn: Int) {
+        var looks = 0
+        var changed: [String]?
+        _ = bench.wait(turnTimeout) {
+            // The first look may come before the press has taken the turn away.
+            if self.myTurn() { return looks > 0 }
+            let now = self.bench.identifiers(startingWith: "machiavelli.action.")
+            looks += 1
+            if now != expected { changed = now; return true }
+            return looks >= 4
+        }
+        bench.note("the action bar was looked at \(looks) time(s) during the opponent's turn \(turn)")
+        XCTAssertNil(changed, "turn \(turn): during the opponent's turn the action bar became \(changed ?? [])")
+        XCTAssertGreaterThan(looks, 0, "turn \(turn): the opponent's turn went by without a single look at the bar")
     }
 
     /// A number spoken aloud is the true one, or it is not spoken (D-087). The
@@ -130,8 +162,7 @@ final class MachiavelliBenchTests: BenchTestCase {
         let mark = bench.now
         bench.press(pass, "pass (blocked: nothing laid down yet)")
         // The turn must still be the player's: a blocked Pass passes nothing.
-        XCTAssertTrue(bench.wait(4) { self.draw.exists && self.draw.isEnabled },
-                      "a blocked Pass ended the turn")
+        XCTAssertTrue(bench.wait(4) { self.myTurn() }, "a blocked Pass ended the turn")
         guard bench.voiceOverOn else { return }
         let label = Bench.normalise(pass.label)
         let explained = bench.wait(8) {
@@ -144,7 +175,7 @@ final class MachiavelliBenchTests: BenchTestCase {
 
     /// Opens the composition box, selects one card, and closes it again.
     private func composeAndClose() {
-        bench.press(bench.app.buttons["machiavelli.action.piazza"], "open the composition box")
+        bench.press(piazza, "open the composition box")
         let close = bench.app.buttons["machiavelli.box.close"]
         guard bench.wait(10, { close.exists }) else { XCTFail("the composition box did not open"); return }
         bench.expectFocus(on: bench.element("machiavelli.box.state"), "the box's state line when it opens")
