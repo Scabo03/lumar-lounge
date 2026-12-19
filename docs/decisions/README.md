@@ -212,4 +212,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-120](D-120.md) — Due promesse: la risposta degli avversari arriva sempre, e al Machiavelli il turno torna dopo averla sentita
 - [D-121](D-121.md) — Mai un valore vecchio, e una destinazione che non viene sostituita sotto il cursore
 - [D-122](D-122.md) — L'atterraggio del focus è la terza voce del canale parlato, e ha il suo turno
+- [D-123](D-123.md) — Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre
 <!-- END GENERATED INDEX -->

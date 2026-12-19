@@ -121,6 +121,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   banco sembravano cinque cause. Una sonda — un'app di prova con un pulsante, un'etichetta e un
   annuncio — ha misurato in mezz'ora quando arriva il cursore, che cosa tronca e che cosa no, e la causa
   era una. La sonda sta fuori dal repo; i suoi numeri stanno nel rapporto.
+- **Un rilievo dell'audit si chiude guardando (D-123).** L'audit dice che un contrasto è basso, non
+  perché. Due voci date per vere si sono rivelate un'altra cosa una volta aperta la schermata che il
+  banco allega a ogni audit: una era il tavolo dietro il velo di un box, l'altra una fascia
+  trasparente. Prima la schermata, poi la correzione. Ciò che il giocatore non può vedere il banco lo
+  conta ormai a parte («fuori vista»), e un rilievo chiuso diventa, dove si può, un controllo che fa
+  fallire.
 - **Il banco preme lentamente, e un giocatore no (D-122).** Con VoiceOver acceso XCUITest lascia quasi
   sempre cinque secondi fra il tocco che porta il cursore e quello che attiva; chi è pratico ne lascia
   mezzo. Un difetto che vive in quel mezzo secondo il banco non lo incontra: se il dubbio è lì, preme

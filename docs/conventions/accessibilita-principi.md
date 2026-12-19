@@ -14,6 +14,14 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   label. La **pronuncia italiana** per VoiceOver è curata tramite le
   accessibility label.
 
+- **Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre (D-123).** Un
+  testo senza colore prende quello del sistema: bianco in aspetto scuro, **nero in aspetto chiaro**, e
+  i tavoli sono scuri sempre. Il tappeto della Roulette è stato illeggibile per chi tiene l'iPhone in
+  aspetto chiaro, e nessuno se n'era accorto guardandolo in scuro: **ogni schermata si guarda in tutti
+  e due**. E una fascia fissa sopra un contenuto che scorre fa danno due volte: se è trasparente mescola due
+  testi, e se è piena nasconde l'elemento su cui VoiceOver si è appena posato. Il contenuto finisce dove la
+  fascia comincia. Gli ipovedenti sono metà del pubblico: guardano **e** ascoltano.
+
 - Approccio **audio-first:** il suono veicola informazione di gioco (non è
   decoro), a beneficio di tutti e in particolare di chi usa VoiceOver.
 

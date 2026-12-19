@@ -213,3 +213,5 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Ciò che il canale deve comprende la lettura che sta aspettando (D-122) → [ritmo](docs/conventions/ritmo.md)
 - Prima di correggere un difetto di ritmo si misura il fenomeno da solo (D-122) → [test-e-misura](docs/conventions/test-e-misura.md)
 - Il banco preme lentamente, e un giocatore no (D-122) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre (D-123) → [accessibilita-principi](docs/conventions/accessibilita-principi.md)
+- Un rilievo dell'audit si chiude guardando (D-123) → [test-e-misura](docs/conventions/test-e-misura.md)

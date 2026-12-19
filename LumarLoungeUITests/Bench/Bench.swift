@@ -460,8 +460,12 @@ final class Bench {
                 let identifier = issue.element?.identifier ?? ""
                 let label = issue.element?.label ?? ""
                 let subject = identifier.isEmpty ? label : identifier
-                let line = "\(issue.auditType.benchName)|\(subject)|\(issue.compactDescription)"
-                if BenchAudit.fails(issue) { failing.append(line) } else { debt.append(line) }
+                let contrast = issue.auditType == .contrast
+                let inSight = !contrast || self.isInSight(issue.element)
+                let temporary = contrast && self.isOnADebugBadge(issue.element)
+                let kind = issue.auditType.benchName + (inSight ? "" : " out of sight")
+                let line = "\(kind)|\(subject)|\(issue.compactDescription)"
+                if BenchAudit.fails(issue, on: screen, inSight: inSight, temporary: temporary) { failing.append(line) } else { debt.append(line) }
                 return true     // handled here: failures are reported once, below, all together
             }
         } catch {
@@ -473,6 +477,27 @@ final class Bench {
         XCTAssertTrue(failing.isEmpty,
                       "\(screen): the accessibility audit found \(failing.count) issue(s) of an enforced kind:\n  "
                       + failing.joined(separator: "\n  "), file: file, line: line)
+    }
+
+    /// Whether the player can SEE an element: nothing lies over it — a box's darkening
+    /// layer does — and it is not past the end of the area it scrolls in. The audit judges
+    /// the colours at the spot where the element would be, whether or not it shows there.
+    private func isInSight(_ element: XCUIElement?) -> Bool {
+        guard let element, element.exists else { return true }     // nothing to judge by: keep it
+        guard element.isHittable else { return false }
+        let centre = CGPoint(x: element.frame.midX, y: element.frame.midY)
+        let sameText = NSPredicate(format: "label == %@", element.label)
+        return app.scrollViews.allElementsBoundByIndex.allSatisfy { area in
+            area.frame.contains(centre)
+                || !area.descendants(matching: element.elementType).matching(sameText).firstMatch.exists
+        }
+    }
+
+    /// Whether an element is part of one of the two temporary debug badges.
+    private func isOnADebugBadge(_ element: XCUIElement?) -> Bool {
+        guard let element, element.exists else { return false }
+        return ["debug.diagnostics.badge", "debug.freeplay.badge"].map { self.element($0) }
+            .contains { $0.exists && $0.frame.insetBy(dx: -2, dy: -2).contains(element.frame) }
     }
 
     // MARK: - Getting to a table

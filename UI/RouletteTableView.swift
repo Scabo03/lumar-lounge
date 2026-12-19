@@ -46,23 +46,23 @@ struct RouletteTableScreen: View {
             VStack(spacing: 8) {
                 topBar
                 RouletteFeltView(model: model)
+                // The bets scroll in what space is left, and END where the pinned zone
+                // begins (D-123). They used to run on beneath it. Through the band's dark
+                // glass the cells were read TOGETHER with the bets — the symbol «R» over the
+                // split «4·5» made «R4·5» — and a cell VoiceOver reached down there was out
+                // of sight: a player who both listens and looks lost the cursor.
                 RouletteBettingSurface(model: model)
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 10).padding(.top, 6)
-            .behindModal(model.outcome != nil)
-
-            // The register band (left) and the confirm button (right), pinned to the
-            // very bottom — confirm at the trailing edge for the thumb.
-            VStack {
-                Spacer()
+                // The register band (left) and the confirm button (right), pinned to the
+                // very bottom — confirm at the trailing edge for the thumb. As tall empty as
+                // with bets in it, so placing the first one moves nothing above.
                 HStack(alignment: .bottom, spacing: 8) {
                     RouletteRegisterBand(model: model)
                     Spacer(minLength: 6)
                     RouletteConfirmButton(model: model)
                 }
-                .padding(.horizontal, 10).padding(.bottom, 6)
+                .frame(minHeight: 76, alignment: .bottom)
             }
+            .padding(.horizontal, 10).padding(.vertical, 6)
             .behindModal(model.outcome != nil)
 
             if let outcome = model.outcome {
@@ -182,7 +182,7 @@ private struct RouletteBettingSurface: View {
                     section(group)
                 }
             }
-            .padding(.bottom, 96)   // room above the pinned band / confirm
+            .padding(.bottom, 8)
         }
     }
 
@@ -283,6 +283,10 @@ private struct RouletteBetCell: View {
                               : RouletteSpeechMap.betName(bet)
         return Text(verbatim: display + (placed ? "\n\(amount)" : ""))
             .font((compact ? Font.caption2 : Font.footnote).weight(placed ? .bold : .regular))
+            // DECLARED (D-123). With no colour of its own the text took the system's: white
+            // in dark appearance, BLACK in light — on cells that are dark in both. 1.3 to 1
+            // on the outside bets, 1.04 to 1 on the black numbers: an empty felt.
+            .foregroundColor(TablePalette.primaryText)
             .multilineTextAlignment(.center)
             .lineLimit(2).minimumScaleFactor(0.5)
             .frame(maxWidth: .infinity, minHeight: compact ? 34 : 44)
@@ -373,6 +377,7 @@ private struct RouletteSymbol: View {
         VStack(spacing: 1) {
             Text(verbatim: shortName)
                 .font(.caption2.weight(.bold)).lineLimit(1).minimumScaleFactor(0.6)
+                .foregroundColor(TablePalette.primaryText)   // declared, like the cells (D-123)
             Text(verbatim: "\(amount)")
                 .font(.caption2).foregroundColor(TablePalette.accent)
         }

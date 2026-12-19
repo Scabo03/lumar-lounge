@@ -14,19 +14,29 @@
 //   • hit region, on CONTROLS: a button the player must press cannot be smaller
 //     than the 44-point target. (Found and fixed by this audit: the seven
 //     "leave table" buttons were 36 points tall or a bare line of text.)
+//   • contrast, on the roulette and the blackjack table while no box is open
+//     (D-123). Nothing there is dimmed on purpose but a disabled button, which the
+//     audit exempts by itself. The roulette's felt was black on black for anyone
+//     with the phone in light appearance; this is what keeps it from coming back.
 //
 // RECORDED AS DEBT — counted and logged, never silently dropped.
-//   • Dynamic Type, text clipped: the tables are fixed-geometry — cards, badges
-//     and the large numerals are sized to fit the screen (D-089, D-100) and do not
-//     grow across the whole range the audit tries. A real limitation for a
-//     low-vision player, and a design job, not a fix.
-//   • contrast: three different things the audit cannot tell apart — text dimmed
-//     ON PURPOSE to show an inactive state (a folded seat, a disabled button),
-//     the table seen through a modal's darkening layer, and secondary text that
-//     is genuinely borderline. Only the last is debt, but it needs eyes.
+//   • Dynamic Type, text clipped: the text grows and the tables do not — bands of a
+//     fixed height, rows that cannot wrap — so at the larger sizes buttons and
+//     numbers leave the screen. A real limitation for a low-vision player, and a
+//     design job, not a fix: docs/reports/2026-12-difetti-voiceover/dynamic-type.md.
+//   • contrast, elsewhere: text dimmed ON PURPOSE to show an inactive state (a
+//     folded seat, a blocked button that explains itself), and secondary text that
+//     is genuinely borderline. Only the second is debt, but telling them apart
+//     needs eyes.
 //   • hit region, on information: a badge or a read-out is not a control.
 //   • element detection: visible text deliberately kept out of VoiceOver because
 //     the element next to it already says it (a box title, a result caption).
+//
+// SET ASIDE — logged under a name of its own, and not debt.
+//   • contrast OUT OF SIGHT: text the player cannot see, because a box's darkening
+//     layer covers it or because it lies past the end of what scrolls. The audit
+//     samples the screen where the text would be, and does not find it there. It
+//     was more than half of the contrast findings, and hid the ones that mattered.
 //
 // The debt is not hidden: the bench log carries one `audit-debt` line per
 // finding, `scripts/bench.sh` totals them per kind, and the count is in the
@@ -36,11 +46,17 @@ import XCTest
 
 enum BenchAudit {
 
-    /// Whether a finding of this kind, on this element, fails the test.
+    /// The screens where every text in sight must have its contrast (see above).
+    static let contrastMustHold: Set<String> = ["roulette table", "blackjack table"]
+
+    /// Whether a finding of this kind, on this element, fails the test. `inSight`: the
+    /// player can see the element. `temporary`: it belongs to a debug badge, which goes
+    /// away with its flag.
     @MainActor
-    static func fails(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+    static func fails(_ issue: XCUIAccessibilityAuditIssue, on screen: String, inSight: Bool, temporary: Bool) -> Bool {
         let type = issue.auditType
         if type == .sufficientElementDescription || type == .trait { return true }
+        if type == .contrast { return inSight && !temporary && contrastMustHold.contains(screen) }
         if type == .hitRegion, let element = issue.element {
             switch element.elementType {
             case .button, .switch, .toggle, .slider, .stepper, .link, .textField, .segmentedControl:
