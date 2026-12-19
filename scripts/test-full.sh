@@ -19,8 +19,11 @@
 #   scripts/test-full.sh --no-bench   # stop before the end-to-end bench
 #   scripts/test-full.sh --no-ui      # unit tests only (steps 1–4)
 #   scripts/test-full.sh --device     # the bench ALSO on the connected iPhone
-#   scripts/test-full.sh --mute       # mute the Mac's speakers while simulators run
+#   scripts/test-full.sh --sound      # leave the Mac's speakers on: by default the steps
+#                                     # that use simulators mute them (D-124)
 set -uo pipefail
+{   # Read WHOLE before anything runs: bash reads a script as it goes, and one edited while
+    # it is running — by a person or by an agent — would break halfway through.
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
 BENCH=1; UI=1; DEVICE=""
@@ -29,8 +32,9 @@ for arg in "$@"; do
     --no-bench) BENCH=0 ;;
     --no-ui)    UI=0; BENCH=0 ;;
     --device)   DEVICE="--device" ;;
-    --mute)     export LUMAR_MUTE=1 ;;     # mute the Mac's speakers while simulators run
-    -h|--help)  sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --sound)    export LUMAR_MUTE=0 ;;
+    --mute)     export LUMAR_MUTE=1 ;;     # the default since D-124; still accepted
+    -h|--help)  sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "test-full: unknown option $arg" >&2; exit 2 ;;
   esac
 done
@@ -104,3 +108,4 @@ fi
 echo
 if [ "$FAILED" = 0 ]; then echo "test-full: PASSED in $(since "$STARTED")"; else echo "test-full: FAILED in $(since "$STARTED")"; fi
 exit "$FAILED"
+}

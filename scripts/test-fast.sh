@@ -18,6 +18,8 @@
 #
 # Usage:  scripts/test-fast.sh
 set -uo pipefail
+{   # Read WHOLE before anything runs: bash reads a script as it goes, and one edited while
+    # it is running — by a person or by an agent — would break halfway through.
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
 BUDGET_SECONDS="${FAST_TIER_BUDGET:-75}"       # the unit-test step, wall clock
@@ -63,3 +65,4 @@ fi
 echo "${took}s of a ${BUDGET_SECONDS}s budget"
 
 printf '\ntest-fast: PASSED in %ss\n' "$(( $(date +%s) - STARTED ))"
+}

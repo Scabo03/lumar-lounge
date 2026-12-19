@@ -215,3 +215,4 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Il banco preme lentamente, e un giocatore no (D-122) → [test-e-misura](docs/conventions/test-e-misura.md)
 - Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre (D-123) → [accessibilita-principi](docs/conventions/accessibilita-principi.md)
 - Un rilievo dell'audit si chiude guardando (D-123) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Il Mac è di chi lo usa: muto, per gradi, sorvegliato fino in fondo (D-124) → [test-e-misura](docs/conventions/test-e-misura.md)

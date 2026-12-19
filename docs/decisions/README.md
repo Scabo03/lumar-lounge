@@ -213,4 +213,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-121](D-121.md) — Mai un valore vecchio, e una destinazione che non viene sostituita sotto il cursore
 - [D-122](D-122.md) — L'atterraggio del focus è la terza voce del canale parlato, e ha il suo turno
 - [D-123](D-123.md) — Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre
+- [D-124](D-124.md) — Il Mac è di chi lo usa: un giro automatico è muto, sale per gradi e si sorveglia fino in fondo
 <!-- END GENERATED INDEX -->

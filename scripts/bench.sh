@@ -18,9 +18,9 @@
 #   scripts/bench.sh --only blackjack,texas
 #   scripts/bench.sh --device             # ALSO the connected iPhone
 #   scripts/bench.sh --ios none --device  # ONLY the connected iPhone
-#   scripts/bench.sh --shards 2           # simulators per runtime (default 4)
+#   scripts/bench.sh --shards 4           # at most this many simulators per runtime (default 2)
 #   scripts/bench.sh --long               # the soak: many more hands per session
-#   scripts/bench.sh --mute               # mute the Mac's speakers for the run
+#   scripts/bench.sh --sound              # leave the Mac's speakers on (the run mutes them)
 #   BENCH_SEED=123456 scripts/bench.sh    # deal the same cards as an earlier run
 #
 # Every run deals from a seed of its own, printed at the top and written in the
@@ -32,25 +32,35 @@
 # The simulators it uses are its own ("Lumar Bench · …"). It creates them if they
 # are missing and NEVER touches any other simulator: no `shutdown all`, no
 # `delete unavailable`. Other projects' simulators may be running tests of their own.
+#
+# Nor does it take the Mac over (D-124). Two simulators per runtime, because what weighs is
+# BOOTING one, not playing on it: two at play leave four fifths of the CPU free, while each
+# boot takes nearly all of it for a minute or two. They are added one at a time, each only
+# if there is room left for it; the tests start one simulator after another on the same
+# condition; the load is recorded for the whole run (load.csv) and, if it gets out of
+# hand, the run is stopped. The speakers are muted until the end.
 set -uo pipefail
+{   # Read WHOLE before anything runs: bash reads a script as it goes, and one edited while
+    # it is running — by a person or by an agent — would break halfway through.
 
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
-IOS="all"; DEVICE=0; ONLY=""; SHARDS=4; BUILD=1; MUTE="${LUMAR_MUTE:-0}"
+IOS="all"; DEVICE=0; ONLY=""; SHARDS=2; BUILD=1; MUTE="${LUMAR_MUTE:-1}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --ios)      IOS="${2:-all}"; shift 2 ;;
     --device)   DEVICE=1; shift ;;
     --only)     ONLY="${2:-}"; shift 2 ;;
-    --shards)   SHARDS="${2:-4}"; shift 2 ;;
+    --shards)   SHARDS="${2:-2}"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
-    --mute)     MUTE=1; shift ;;
+    --sound)    MUTE=0; shift ;;
+    --mute)     MUTE=1; shift ;;     # the default since D-124; still accepted
     --long)     # The soak: sessions several times longer, to reach the rarer states —
                 # showdowns, split pots, an opponent going out, the end of a session.
                 export BENCH_DECISIONS="${BENCH_DECISIONS:-18}" BENCH_ROUNDS="${BENCH_ROUNDS:-10}" \
                        BENCH_TURNS="${BENCH_TURNS:-8}" BENCH_SPINS="${BENCH_SPINS:-8}"
                 shift ;;
-    -h|--help)  sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)  sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "bench: unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -85,7 +95,14 @@ hr()  { say "──────────────────────�
 
 . scripts/lib/sim.sh
 
-if [ "$MUTE" = 1 ]; then mac_quiet_begin; trap mac_quiet_end EXIT; fi
+# Whatever way this ends — even stopped from outside — nothing of it is left behind: its
+# tests end with it, the watch stops, the simulators it booted are shut down, and the
+# speakers go back as they were.
+udids=""
+# shellcheck disable=SC2086
+trap 'pkill -f -- "-resultBundlePath $OUT/logs/"; load_watch_end > /dev/null 2>&1; sim_shutdown $udids; mac_quiet_end' EXIT
+trap 'exit 130' INT TERM
+if [ "$MUTE" = 1 ]; then mac_quiet_begin; fi
 
 WANTED=""
 case "$IOS" in
@@ -96,6 +113,7 @@ esac
 
 # ── Build once ────────────────────────────────────────────────────────────────
 if [ -n "$WANTED" ]; then
+  mac_wait_for_room
   if [ "$BUILD" = 1 ]; then
     say "building the app and the bench for the simulator…"
     XCTESTRUN="$(sim_build_for_testing "$DD" "$OUT/logs/build-simulator.log")" || {
@@ -135,6 +153,7 @@ run_shard() {   # label, destination spec, xctestrun, classes…
 }
 
 # ── Simulator runs, one runtime at a time ─────────────────────────────────────
+[ -n "$WANTED" ] && load_watch_begin "$OUT/load.csv" "-resultBundlePath $OUT/logs/"
 for major in $WANTED; do
   read -r version runtime <<< "$(sim_runtime_for "$major")"
   if [ -z "${runtime:-}" ]; then
@@ -143,55 +162,65 @@ for major in $WANTED; do
     FAILED=1
     continue
   fi
-  hr; say "iOS $version — $SHARDS simulator(s)"
-
-  # Distribute the classes round-robin over the shards.
-  i=0; n=0
-  while [ "$n" -lt "$SHARDS" ]; do eval "SHARD_$n=''"; n=$((n + 1)); done
-  expects=""
+  hr; say "iOS $version — up to $SHARDS simulator(s)"
+  expects=""; classes_left=0
   while IFS= read -r row; do
-    game="${row%%:*}"; rest="${row#*:}"; cls="${rest%%:*}"; scenarios="${rest#*:}"
-    slot=$((i % SHARDS)); eval "SHARD_$slot=\"\$SHARD_$slot $cls\""; i=$((i + 1))
-    for scenario in $(printf '%s' "$scenarios" | tr ',' ' '); do expects="$expects --expect $game|$scenario"; done
+    game="${row%%:*}"; rest="${row#*:}"; classes_left=$((classes_left + 1))
+    for scenario in $(printf '%s' "${rest#*:}" | tr ',' ' '); do expects="$expects --expect $game|$scenario"; done
   done <<< "$GAMES"
 
-  # First every simulator exists and has had its first boot, one at a time; only
-  # then does anything run on any of them (see sim_ensure).
-  udids=""
-  n=0
-  while [ "$n" -lt "$SHARDS" ]; do
-    eval "classes=\$SHARD_$n"; eval "UDID_$n=''"
-    if [ -n "${classes// /}" ]; then
-      name="$(sim_name "$version" "$((n + 1))")"
-      if udid="$(sim_ensure "$name" "$runtime")"; then
-        eval "UDID_$n=\$udid"; udids="$udids $udid"
-      else
-        say "bench: could not create simulator «$name»"; FAILED=1
-      fi
+  # Every simulator exists, has had its first boot, and is up BEFORE any test starts —
+  # one at a time, and the next one only while the Mac has room for it (see sim.sh).
+  udids=""; count=0
+  while [ "$count" -lt "$SHARDS" ] && [ "$count" -lt "$classes_left" ]; do
+    if [ "$count" -gt 0 ] && ! mac_has_room; then
+      say "  the Mac has no room for simulator $((count + 1)) ($(sim_booted_count) up on the whole Mac, $(sim_cpu_idle)% of the CPU idle, $(mac_memory_free)% of memory free): going on with $count"
+      break
     fi
-    n=$((n + 1))
+    name="$(sim_name "$version" "$((count + 1))")"
+    if udid="$(sim_ensure "$name" "$runtime")"; then
+      sim_boot_calmly "$udid"; eval "UDID_$count=\$udid"; udids="$udids $udid"; count=$((count + 1))
+    else
+      say "bench: could not create simulator «$name»"; FAILED=1; break
+    fi
   done
-  # …and every simulator is up, booted one at a time, before any test starts.
-  # shellcheck disable=SC2086
-  for udid in $udids; do sim_boot_calmly "$udid"; done
+  if [ "$count" = 0 ]; then FAILED=1; continue; fi
+
+  # Distribute the classes round-robin over the simulators there are.
+  i=0; n=0
+  while [ "$n" -lt "$count" ]; do eval "SHARD_$n=''"; n=$((n + 1)); done
+  while IFS= read -r row; do
+    rest="${row#*:}"; cls="${rest%%:*}"
+    slot=$((i % count)); eval "SHARD_$slot=\"\$SHARD_$slot $cls\""; i=$((i + 1))
+  done <<< "$GAMES"
+
+  # Start them one after another. A simulator that is testing costs much more than one
+  # that is merely up, so each start waits until the ones before it have shown what they
+  # leave free; with nothing to spare it waits for one of them to finish.
   n=0
-  while [ "$n" -lt "$SHARDS" ]; do
+  while [ "$n" -lt "$count" ]; do
     eval "classes=\$SHARD_$n"; eval "udid=\$UDID_$n"
-    if [ -n "$udid" ]; then
-      say "  simulator $((n + 1)):$classes"
-      # shellcheck disable=SC2086
-      run_shard "ios$version-$((n + 1))" "platform=iOS Simulator,id=$udid" "$XCTESTRUN" $classes &
+    if [ "$n" -gt 0 ]; then
+      sleep 12
+      while [ "$(sim_cpu_idle)" -lt 30 ] && [ "$(ls "$OUT/logs/ios$version-"*.status 2>/dev/null | wc -l)" -lt "$n" ]; do sleep 5; done
     fi
+    say "  simulator $((n + 1)):$classes"
+    # shellcheck disable=SC2086
+    run_shard "ios$version-$((n + 1))" "platform=iOS Simulator,id=$udid" "$XCTESTRUN" $classes &
+    SHARD_PIDS="${SHARD_PIDS:-} $!"
     n=$((n + 1))
   done
-  wait
+  # Not a bare `wait`: the load watch is a background job too, and never ends by itself.
+  # shellcheck disable=SC2086
+  wait $SHARD_PIDS; SHARD_PIDS=""
   # shellcheck disable=SC2086
   sim_shutdown $udids
+  used="$udids"; udids=""
 
   # The traces live in each app container, readable from disk whether or not the
   # simulator is still booted (xcodebuild shuts it down at the end of a run).
   tdir="$OUT/traces/ios$version"; mkdir -p "$tdir"
-  for udid in $udids; do
+  for udid in $used; do
     for trace in "$HOME"/Library/Developer/CoreSimulator/Devices/"$udid"/data/Containers/Data/Application/*/Documents/LumarDiagnostics/*.jsonl; do
       [ -f "$trace" ] || continue
       head -1 "$trace" | grep -qF "\"label\":\"$RUN_ID|" && cp "$trace" "$tdir/$(basename "$trace" .jsonl)-${udid:0:8}.jsonl"
@@ -240,6 +269,9 @@ iPhone (dispositivo)|$tdir|$expects"
   fi
 fi
 
+# ── What it cost the Mac ──────────────────────────────────────────────────────
+if [ -n "$WANTED" ]; then hr; say "load"; load_watch_end | tee "$OUT/load.txt"; [ "${PIPESTATUS[0]}" = 0 ] || FAILED=1; fi
+
 # ── Verdict 1: the UI tests ───────────────────────────────────────────────────
 hr; say "UI tests"
 grep -ah "BENCHLOG|$RUN_ID|" "$OUT"/logs/*.log 2>/dev/null | sed -E 's/^.*BENCHLOG\|//' > "$OUT/benchlog.txt"
@@ -271,6 +303,8 @@ if grep -q '|known-defect|' "$OUT/benchlog.txt"; then
   hr; say "known defects (reported, not failed — see ROADMAP.md)"
   grep '|known-defect|' "$OUT/benchlog.txt" | sed -E 's/^.*\|known-defect\|//' \
     | awk -F'|' '{ total[$1]++; if ($2 == "seen") seen[$1]++ } END { for (k in total) printf "  %-42s seen in %d of %d check(s)\n", k, seen[k] + 0, total[k] }' | sort
+else
+  hr; say "known defects: none on the list"
 fi
 
 # ── Verdict 2: the traces ─────────────────────────────────────────────────────
@@ -292,3 +326,4 @@ hr
 ELAPSED=$(( $(date +%s) - STARTED ))
 if [ "$FAILED" = 0 ]; then say "bench: PASSED in ${ELAPSED}s — $OUT"; else say "bench: FAILED in ${ELAPSED}s — $OUT"; fi
 exit "$FAILED"
+}

@@ -117,6 +117,10 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
 - **I simulatori si avviano uno alla volta, e uno nuovo si prepara da solo (D-114,
   addendum).** Quattro avvii insieme saturano il Mac per minuti e fanno girare i primi test
   senza CPU: una fonte di instabilità che non dipende né dal test né dall'app.
+- **Il Mac è di chi lo usa: muto, per gradi, sorvegliato fino in fondo (D-124).** È l'unico computer
+  dell'utente e altri agenti ci lavorano. Un giro automatico silenzia gli altoparlanti (`--sound` li
+  lascia), aggiunge un simulatore solo se c'è posto, registra il carico dall'inizio alla fine
+  (`load.csv`) e si ferma da sé se sfugge. Vale per ogni carico pesante, anche fuori da questi script.
 - **Prima di correggere un difetto di ritmo si misura il fenomeno da solo (D-122).** Cinque rilievi del
   banco sembravano cinque cause. Una sonda — un'app di prova con un pulsante, un'etichetta e un
   annuncio — ha misurato in mezz'ora quando arriva il cursore, che cosa tronca e che cosa no, e la causa

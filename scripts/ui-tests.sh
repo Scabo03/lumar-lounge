@@ -11,55 +11,71 @@
 # Usage:
 #   scripts/ui-tests.sh              # iOS 18 and iOS 27
 #   scripts/ui-tests.sh --ios 27
-#   scripts/ui-tests.sh --mute       # mute the Mac's speakers for the run
+#   scripts/ui-tests.sh --sound      # leave the Mac's speakers on (the run mutes them)
+#
+# Two simulators per runtime, the second only if the Mac has room for it; the load is
+# recorded for the whole run, which is stopped if it gets out of hand (D-124).
 set -uo pipefail
+{   # Read WHOLE before anything runs: bash reads a script as it goes, and one edited while
+    # it is running — by a person or by an agent — would break halfway through.
 cd "$(git rev-parse --show-toplevel)" || exit 2
 . scripts/lib/sim.sh
 
-IOS="18 27"; MUTE="${LUMAR_MUTE:-0}"
+IOS="18 27"; MUTE="${LUMAR_MUTE:-1}"
 while [ $# -gt 0 ]; do
   case "$1" in
-    --ios)  IOS="${2:-27}"; shift 2 ;;
-    --mute) MUTE=1; shift ;;
+    --ios)   IOS="${2:-27}"; shift 2 ;;
+    --sound) MUTE=0; shift ;;
+    --mute)  MUTE=1; shift ;;     # the default since D-124; still accepted
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "ui-tests: unknown option $1" >&2; exit 2 ;;
   esac
 done
-if [ "$MUTE" = 1 ]; then mac_quiet_begin; trap mac_quiet_end EXIT; fi
+UDIDS=(); OUT="build/ui-tests"; DD="build/bench/dd"
+trap 'pkill -f -- "-resultBundlePath $OUT/"; load_watch_end > /dev/null 2>&1; [ "${#UDIDS[@]}" = 0 ] || sim_shutdown "${UDIDS[@]}"; mac_quiet_end' EXIT
+trap 'exit 130' INT TERM
+if [ "$MUTE" = 1 ]; then mac_quiet_begin; fi
 
 CLASSES="TableAccessibilityUITests DrawTableUITests NavigationUITests StudTableUITests SkypoolUITests RaiseButtonLabelUITests SettingsUITests FreePlayUITests"
-OUT="build/ui-tests"; DD="build/bench/dd"; mkdir -p "$OUT"
+mkdir -p "$OUT"
 FAILED=0
 
+mac_wait_for_room
 XCTESTRUN="$(sim_build_for_testing "$DD" "$OUT/build.log")" || { echo "ui-tests: the build failed — see $OUT/build.log"; grep -E "error:" "$OUT/build.log" | head; exit 1; }
 [ -n "$XCTESTRUN" ] || { echo "ui-tests: no .xctestrun produced"; exit 1; }
 
+rm -rf "$OUT"/ios*.status "$OUT"/ios*.xcresult     # an earlier run's: xcodebuild refuses to write over them
+load_watch_begin "$OUT/load.csv" "-resultBundlePath $OUT/"
 for major in $IOS; do
   read -r version runtime <<< "$(sim_runtime_for "$major")"
   if [ -z "${runtime:-}" ]; then
     echo "ui-tests: no iOS $major simulator runtime is installed — skipped (see D-112 for how to install one)."
     FAILED=1; continue
   fi
-  # Two simulators per runtime, the classes dealt alternately.
-  a=""; b=""; i=0
-  for cls in $CLASSES; do
-    if [ $((i % 2)) = 0 ]; then a="$a -only-testing:LumarLoungeUITests/$cls"; else b="$b -only-testing:LumarLoungeUITests/$cls"; fi
-    i=$((i + 1))
+  # Up one at a time, the second only if there is room left for it.
+  UDIDS=()
+  for n in 1 2; do
+    if [ "$n" = 2 ] && ! mac_has_room; then echo "ui-tests: the Mac has no room for a second simulator: going on with one"; break; fi
+    udid="$(sim_ensure "$(sim_name "$version" "$n")" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; break; }
+    sim_boot_calmly "$udid"; UDIDS+=("$udid")
   done
-  # Both simulators exist, and have had their first boot, before either is used.
-  udid1="$(sim_ensure "$(sim_name "$version" 1)" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; continue; }
-  udid2="$(sim_ensure "$(sim_name "$version" 2)" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; continue; }
-  rm -f "$OUT"/ios"$version"-*.status
-  sim_boot_calmly "$udid1"; sim_boot_calmly "$udid2"
-  n=1
-  for only in "$a" "$b"; do
-    if [ "$n" = 1 ]; then udid="$udid1"; else udid="$udid2"; fi
-    # shellcheck disable=SC2086
-    ( xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "platform=iOS Simulator,id=$udid" $only \
-        > "$OUT/ios$version-$n.log" 2>&1; echo $? > "$OUT/ios$version-$n.status" ) &
-    n=$((n + 1))
+  [ "${#UDIDS[@]}" -gt 0 ] || continue
+
+  # The classes are dealt alternately over the simulators there are.
+  PIDS=()
+  for n in "${!UDIDS[@]}"; do
+    only=(); i=0
+    for cls in $CLASSES; do
+      [ $((i % ${#UDIDS[@]})) = "$n" ] && only+=("-only-testing:LumarLoungeUITests/$cls")
+      i=$((i + 1))
+    done
+    label="ios$version-$((n + 1))"
+    ( xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "platform=iOS Simulator,id=${UDIDS[$n]}" "${only[@]}" \
+        -resultBundlePath "$OUT/$label.xcresult" > "$OUT/$label.log" 2>&1; echo $? > "$OUT/$label.status" ) &
+    PIDS+=($!)
   done
-  wait
-  sim_shutdown "$udid1" "$udid2"
+  wait "${PIDS[@]}"          # not a bare `wait`: the load watch never ends by itself
+  sim_shutdown "${UDIDS[@]}"; UDIDS=()
   for status in "$OUT"/ios"$version"-*.status; do
     log="${status%.status}.log"
     passed=$(grep -ac "^Test Case .* passed" "$log" || true); failed=$(grep -ac "^Test Case .* failed" "$log" || true)
@@ -70,6 +86,8 @@ for major in $IOS; do
     fi
   done
 done
+load_watch_end || FAILED=1
 
 [ "$FAILED" = 0 ] && echo "ui-tests: PASSED" || echo "ui-tests: FAILED"
 exit "$FAILED"
+}

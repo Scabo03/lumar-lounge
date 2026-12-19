@@ -75,14 +75,103 @@ sim_settle() {   # [max seconds] [seconds to wait before the first look]
   return 0
 }
 
+# ── Room on the Mac, and its load watched for the whole run ──────────────────
+# This is its owner's only computer, and other agents work on it at the same time
+# (D-124). So: simulators are added one at a time and only while there is room for
+# another; and the load is watched until the run ENDS, not just while it starts. If
+# it gets out of hand the run is stopped first and looked into afterwards.
+
+MAC_CORES="$(sysctl -n hw.ncpu 2>/dev/null || echo 8)"
+
+# The one-minute load average, as a whole number.
+mac_load() { sysctl -n vm.loadavg 2>/dev/null | awk '{ gsub(",", ".", $2); print int($2 + 0.5) }'; }
+
+# How much memory is free for use, as a whole percentage.
+mac_memory_free() { memory_pressure -Q 2>/dev/null | awk -F': ' '/free percentage/ { gsub(/[^0-9]/, "", $2); print $2 + 0 }'; }
+
+# How many simulators are up on the whole Mac, whoever they belong to.
+sim_booted_count() { xcrun simctl list devices booted 2>/dev/null | grep -c '(Booted)' || true; }
+
+# Whether there is room for one more simulator: fewer than three up on the whole Mac —
+# another project's count too, and may be about to start its own tests — at least half of
+# the CPU idle, and a fifth of the memory free. The CPU that is idle NOW is what says so.
+# The load average does not: it carries the last simulator's boot for a minute after the
+# boot is over (measured: 54 with 82% of the CPU idle), so it only serves as a brake here,
+# at a level an ordinary boot does not reach.
+MAC_MAX_SIMULATORS="${MAC_MAX_SIMULATORS:-3}"
+mac_has_room() {
+  [ "$(sim_booted_count)" -lt "$MAC_MAX_SIMULATORS" ] && [ "$(sim_cpu_idle)" -ge 50 ] \
+    && [ "$(mac_memory_free)" -ge 20 ] && [ "$(mac_load)" -lt $((MAC_CORES * 6)) ]
+}
+
+# Waits until there is room to start at all: whoever else is using the Mac may be in the
+# middle of something heavy. Says so, and after <max seconds> goes ahead anyway — with the
+# one simulator a run cannot do without.
+mac_wait_for_room() {   # [max seconds, default 600]
+  mac_has_room && return 0
+  local max="${1:-600}" began; began=$(date +%s)
+  echo "  the Mac is busy ($(sim_booted_count) simulator(s) up, $(sim_cpu_idle)% of the CPU idle): waiting for room, $((max / 60)) minutes at most"
+  while [ $(( $(date +%s) - began )) -lt "$max" ]; do
+    sleep 8
+    mac_has_room && return 0
+  done
+  echo "  still busy: going ahead with one simulator"
+  return 0
+}
+
+# Starts watching. Writes one line every few seconds to <csv> until load_watch_end.
+# OUT OF HAND means: less than <3>% of the CPU idle AND a load average above eight per
+# core, on every look for about half a minute. Then every process whose command line
+# contains <pattern> — this run's own xcodebuilds — is stopped, and the csv says so.
+LOAD_WATCH_PID=""; LOAD_WATCH_CSV=""
+load_watch_begin() {   # csv file, pattern identifying this run's own processes
+  LOAD_WATCH_CSV="$1"
+  local pattern="$2" began; began=$(date +%s)
+  echo "seconds,load_average,cpu_idle_percent,memory_free_percent" > "$LOAD_WATCH_CSV"
+  (
+    bad=0
+    while :; do
+      idle="$(sim_cpu_idle)"; load="$(mac_load)"; memory="$(mac_memory_free)"
+      echo "$(( $(date +%s) - began )),$load,$idle,$memory" >> "$LOAD_WATCH_CSV"
+      if [ "${idle:-100}" -lt 3 ] && [ "${load:-0}" -gt $((MAC_CORES * 8)) ]; then bad=$((bad + 1)); else bad=0; fi
+      if [ "$bad" -ge 6 ]; then
+        echo "# STOPPED: load average $load, $idle% of the CPU idle for half a minute" >> "$LOAD_WATCH_CSV"
+        pkill -f -- "$pattern"
+        exit 0
+      fi
+      sleep 3
+    done
+  ) &
+  LOAD_WATCH_PID=$!
+}
+
+# Stops watching and says what the load was: at its peak, and at its ordinary level —
+# the median over the whole run, which is what the rest of the Mac had to live with.
+# Returns non-zero if the run had to be stopped.
+load_watch_end() {
+  [ -n "$LOAD_WATCH_PID" ] && { kill "$LOAD_WATCH_PID" 2>/dev/null; wait "$LOAD_WATCH_PID" 2>/dev/null; LOAD_WATCH_PID=""; }
+  [ -s "$LOAD_WATCH_CSV" ] || return 0
+  local n; n=$(grep -c '^[0-9]' "$LOAD_WATCH_CSV" || true)
+  [ "${n:-0}" -gt 0 ] || return 0
+  quantile() { grep '^[0-9]' "$LOAD_WATCH_CSV" | cut -d, -f"$1" | sort -n | awk -v q="$2" '{ v[NR] = $1 } END { i = int(NR * q); if (i < 1) i = 1; print v[i] }'; }
+  echo "  Mac load over the run ($n looks, $MAC_CORES cores): average $(quantile 2 0.5) at its ordinary level, $(quantile 2 0.9) nine times in ten, $(quantile 2 1) at the peak"
+  echo "  CPU left idle: $(quantile 3 0.5)% ordinarily, $(quantile 3 0.1)% at its busiest tenth · memory free: never below $(quantile 4 0.001)%"
+  if grep -q '^# STOPPED' "$LOAD_WATCH_CSV"; then
+    echo "  ✗ the run was STOPPED because the load got out of hand: $(grep '^# STOPPED' "$LOAD_WATCH_CSV" | sed 's/^# STOPPED: //')"
+    return 1
+  fi
+  return 0
+}
+
 # ── The Mac's speakers ────────────────────────────────────────────────────────
 # The simulators play the app's audio through the Mac's output: several games at
-# once during a run. `mac_quiet_begin` mutes the output for the length of a run
-# and `mac_quiet_end` puts it back exactly as it was. Opt-in (--mute, or
-# LUMAR_MUTE=1): a test script does not touch someone's volume unasked. Muting
-# changes nothing for the tests — VoiceOver is read through an API, not heard, and
-# every player keeps its timing. Safe to nest: an inner script finds the output
-# already muted and leaves it to the outer one to restore.
+# once during a run. So an automatic run is SILENT: `mac_quiet_begin` mutes the
+# output for its length and `mac_quiet_end` puts it back as it was. That is the
+# default since D-124 — nobody asked for that noise — and `--sound` (or LUMAR_MUTE=0)
+# turns it off. Muting changes nothing for the tests — VoiceOver is read through an
+# API, not heard, and every player keeps its timing. The volume level is not touched.
+# Safe to nest: an inner script finds the output already muted and leaves it to the
+# outer one to restore.
 MAC_WAS_MUTED=""
 mac_quiet_begin() {
   MAC_WAS_MUTED="$(osascript -e 'output muted of (get volume settings)' 2>/dev/null)"
