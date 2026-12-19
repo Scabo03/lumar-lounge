@@ -515,9 +515,13 @@ final class TraceRulesTests: XCTestCase {
             var s = Script()
             s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
             for t in [10.0, 20.0, 30.0] {
+                let card = "Hai pescato: \(Int(t)) di picche."       // the player's own, first (D-126)
                 s.action(t, "submit")
-                s.enqueue(t + 0.2, "lo Studente pesca dal tallone."); s.start(t + 0.2, "lo Studente pesca dal tallone.")
-                s.end(t + 1.3, "lo Studente pesca dal tallone.", ok: ok, dur: 1.1)
+                s.present(t + 0.1, "privateDraw(seatID: 0, card: …)")
+                s.add(t + 0.1, "c.say", ["reason": .string("own-draw"), "prio": .string("high"), "synthesis": .string(card)])
+                s.spoken(t + 0.1, card)
+                s.enqueue(t + 1.5, "lo Studente pesca dal tallone."); s.start(t + 1.5, "lo Studente pesca dal tallone.")
+                s.end(t + 2.6, "lo Studente pesca dal tallone.", ok: ok, dur: 1.1)
             }
             return TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
         }
@@ -626,6 +630,67 @@ final class TraceRulesTests: XCTestCase {
         var s = Script()
         s.add(5.0, "a.play"); s.add(4.0, "a.play")
         XCTAssertEqual(failures(s, .runIsNotVacuous).count, 1)
+    }
+
+    // MARK: - Machiavelli: the card, the reply, the turn (D-126)
+
+    /// A turn as it must be heard. Each part can be moved or left out to break it.
+    private func machiavelliTurn(cardSaid: Bool = true, cardPrio: String = "high",
+                                 replyClipAt: Double = 12.6, turnAt: Double = 18.0) -> Script {
+        var s = Script(label: "run|machiavelli|session|vo=1|mode=0")
+        let card = "Hai pescato: donna di cuori.", reply = "lo Studente cala tris di assi."
+        s.table(5)
+        s.suspend(8, "turn")
+        s.action(10, "submit"); s.action(10.4, "submit", accepted: false)
+        s.present(10.5, "playerDrew(seatID: 0, stockCount: 77)")
+        s.present(10.51, "privateDraw(seatID: 0, card: Q♥)")
+        if cardSaid {
+            s.add(10.52, "c.say", ["reason": .string("own-draw"), "prio": .string(cardPrio), "synthesis": .string(card)])
+            s.spoken(10.53, card, cardPrio, dur: 2.0)              // heard until 12.53
+        }
+        s.present(12.55, "turnEnded(seatID: 0)")
+        s.add(min(12.56, replyClipAt - 0.01), "c.say", ["reason": .string("opp-meld"), "prio": .string("high"), "synthesis": .string(reply)])
+        s.add(replyClipAt, "c.lead.start", ["reason": .string("opp-meld"), "id": .string("vo_it_clock_meld")])
+        s.spoken(15.0, reply, dur: 2.5)                            // heard until 17.5
+        s.add(min(17.6, turnAt - 0.01), "c.say", ["reason": .string("your-turn"), "prio": .string("high"), "fallback": .string("A te la mossa.")])
+        s.add(turnAt, "c.lead.start", ["reason": .string("your-turn"), "id": .string("vo_it_clock_your_turn")])
+        return s
+    }
+
+    func testTheCardThenTheReplyThenTheTurnIsTheRightOrder() {
+        XCTAssertEqual(failures(machiavelliTurn(), .drawnCardComesFirst), [])
+    }
+
+    /// What the table did before D-126: the hand grew in silence.
+    func testADrawnCardThatIsNeverAnnouncedFails() {
+        XCTAssertEqual(failures(machiavelliTurn(cardSaid: false), .drawnCardComesFirst).count, 1)
+    }
+
+    func testADrawnCardThatCouldBeLostFails() {
+        XCTAssertEqual(failures(machiavelliTurn(cardPrio: "medium"), .drawnCardComesFirst).count, 1)
+    }
+
+    func testAnOpponentHeardOverTheDrawnCardFails() {
+        let found = failures(machiavelliTurn(replyClipAt: 11.2), .drawnCardComesFirst)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found.first?.message.contains("lo Studente") ?? false)
+    }
+
+    func testATurnThatComesBackOverTheReplyFails() {
+        let found = failures(machiavelliTurn(turnAt: 16.0), .drawnCardComesFirst)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found.first?.message.contains("the turn came back") ?? false)
+    }
+
+    /// Standing up while the card is being said is the player's choice, not a fault.
+    func testATableLeftWhileTheCardIsBeingSaidIsNotJudged() {
+        var s = Script(label: "run|machiavelli|session|vo=1|mode=0")
+        s.table(5)
+        s.present(10.51, "privateDraw(seatID: 0, card: Q♥)")
+        s.add(10.52, "c.say", ["reason": .string("own-draw"), "prio": .string("high"), "synthesis": .string("Hai pescato: donna di cuori.")])
+        s.enqueue(10.53, "Hai pescato: donna di cuori."); s.start(10.53, "Hai pescato: donna di cuori.")
+        s.add(11.0, "nav.screen", ["screen": .string("casino:clocktower")])
+        XCTAssertEqual(failures(s, .drawnCardComesFirst), [])
     }
 
     // MARK: - Reading the file

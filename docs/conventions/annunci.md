@@ -59,3 +59,9 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   sente a ogni mano, pur restando visibile e interrogabile;
   *(d)* **misura, non stimare** (D-075/D-084), e tieni il risultato con un test che pinna sia il
   **rapporto** contro un gioco già esistente sia un **tetto assoluto**.
+
+- **Ciò che entra nella mano del giocatore si annuncia, sempre, e per primo (D-126).** Una carta ricevuta è
+  informazione sulle proprie carte: chi vede la vede arrivare. Al Machiavelli la pescata aggiornava la mano in
+  silenzio, e nessuno se n'era accorto perché non c'era nulla di sbagliato da sentire: **un silenzio non
+  compare in nessuna traccia**. Quando un evento cambia ciò che il giocatore possiede, la domanda da farsi è
+  quale riga lo dice. La riga è `.high`, e precede ciò che gli altri fanno dopo.

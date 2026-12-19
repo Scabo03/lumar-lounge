@@ -113,6 +113,15 @@ enum MachiavelliSpeechMap {
 
     static func opponentDrew(name: String) -> String { uiLocalized("machiavelli.say.opp.drew", name) }
 
+    /// The card the PLAYER has just drawn: "Hai pescato: sette di picche." (D-126). The card
+    /// is rendered by `CardText.spoken`, like every other card at this table.
+    static func youDrew(_ card: Card) -> String { uiLocalized("machiavelli.say.you.drew", CardText.spoken(card)) }
+
+    /// The player's own card is HIGH, like every line about their own cards (D-085): never
+    /// dropped, re-posted until heard. VoiceOver is at its busiest right after a press —
+    /// it is still reading the button — and discards what is said then (D-108).
+    static let ownDrawPriority: AnnouncementPriority = .high
+
     /// What an opponent did with their turn is HIGH: never dropped, re-posted until heard
     /// (D-120). At poker an opponent's action is chatter, one of many between two
     /// decisions; here there is ONE per opponent per turn, it changes the table the player
@@ -137,7 +146,7 @@ enum MachiavelliSpeechMap {
 
     /// The ClockTower speaker sound for a moment, with its register fallback KEY (spoken
     /// via synthesis until the mp3 exists, D-030). Character/gender undecided (D-072).
-    enum Cue { case handStart, yourTurn, meld, drew, passed, handEnd, matchEnd, opponentShift, playerShift }
+    enum Cue { case handStart, yourTurn, meld, drew, playerDrew, passed, handEnd, matchEnd, opponentShift, playerShift }
 
     static func voice(_ cue: Cue) -> (sound: SoundID, fallbackKey: String) {
         switch cue {
@@ -145,6 +154,9 @@ enum MachiavelliSpeechMap {
         case .yourTurn:  return (SoundCatalog.voClockYourTurn,  "machiavelli.voice.yourturn")
         case .meld:      return (SoundCatalog.voClockMeld,      "machiavelli.voice.meld")
         case .drew:      return (SoundCatalog.voClockDrew,      "machiavelli.voice.drew")
+        // The player's own draw (D-126). The clip is a flourish BEFORE the card, so it must
+        // be short: it is heard at every draw, and what the player wants is the card.
+        case .playerDrew: return (SoundCatalog.voClockPlayerDrew, "machiavelli.voice.playerdrew")
         case .passed:    return (SoundCatalog.voClockPassed,    "machiavelli.voice.passed")
         case .handEnd:   return (SoundCatalog.voClockHandEnd,   "machiavelli.voice.handend")
         case .matchEnd:  return (SoundCatalog.voClockMatchEnd,  "machiavelli.voice.matchend")

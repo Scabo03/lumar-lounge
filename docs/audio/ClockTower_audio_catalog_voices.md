@@ -12,6 +12,8 @@
 >   ClockTower è lo **Stud**, che usa e **cabla**: `new_hand` (inizio mano), `showdown`, `pot_awarded`,
 >   `split_pot`, `game_end` (fine sessione). **Riservati** a un futuro tavolo Texas (bundle, non cablati):
 >   `big_blind`, `small_blind`, `flop`, `turn`, `river`, `role_button`, `stakes_rise`.
+> - **Da produrre (D-126, dicembre 2026):** `player_drew` ("La tua carta.", sotto il secondo). Cablato; finché il
+>   file non c'è parla la sola sintesi, che dice già tutto.
 > - **Fallback attivi:** `vo_it_tower_your_turn` e `vo_it_tower_house_prize` (non prodotti) → **sintesi**
 >   (il "tuo turno" e il premio restano detti); apertura strada / all-in Stud → **silenzio** di registro
 >   (il contenuto — carte scoperte, "punta tutto" — parla comunque); colore bot `vob_clock_*` → **silenzio**.
@@ -69,12 +71,13 @@ per gli eventi generici (inizio mano, il tuo turno) l'mp3 **è** la battuta (col
 | 2 | `vo_it_clock_your_turn.mp3` | "A te la mossa." | Comincia il turno del giocatore umano. |
 | 3 | `vo_it_clock_meld.mp3` | "Una combinazione." | Stacco quando un avversario cala (la sintesi dice quali combinazioni). |
 | 4 | `vo_it_clock_drew.mp3` | "Pesca." | Stacco quando un avversario pesca dal tallone (la sintesi dice chi). |
+| 4 bis | `vo_it_clock_player_drew.mp3` | "La tua carta." | **DA PRODURRE (D-126).** Stacco quando pesca **il giocatore** (la sintesi dice quale carta: "Hai pescato: donna di cuori."). **Sotto il secondo:** precede a ogni pescata l'unica cosa che il giocatore vuole sentire. Se non viene corta, meglio lasciarla alla sola sintesi. |
 | 5 | `vo_it_clock_passed.mp3` | "Passa." | (Riservato) un giocatore passa senza calare. |
 | 6 | `vo_it_clock_hand_end.mp3` | "La mano si conclude." | Stacco a fine mano (la sintesi elenca i punteggi). |
 | 7 | `vo_it_clock_match_end.mp3` | "La partita è conclusa." | Stacco a fine partita (la sintesi dice chi ha vinto). |
 
 **Sintesi di contenuto (già in italiano nel codice, fallback finché mancano gli mp3):** "Hai in
-mano N carte."; "il Professore cala tris di assi."; "il Bibliotecario rimaneggia il tavolo e cala
+mano N carte."; "Hai pescato: donna di cuori." (D-126); "il Professore cala tris di assi."; "il Bibliotecario rimaneggia il tavolo e cala
 scala di picche dal cinque al dieci."; "lo Studente pesca dal tallone."; "Fine mano. Tu 24 punti,
 il Professore 15 punti."; "Hai vinto la partita." I **nomi** dei tre avversari sono **lo Studente**,
 **il Bibliotecario**, **il Professore** (persone della torre, non numeri).
@@ -127,7 +130,7 @@ mancante → **silenzio** (mai sintesi).
 ---
 
 ## Riepilogo
-- **Custode Machiavelli (informativo, ATTIVO):** 7 slot `vo_it_clock_*` → fallback a sintesi.
+- **Custode Machiavelli (informativo, ATTIVO):** 8 slot (l'ottavo, `player_drew`, da produrre) `vo_it_clock_*` → fallback a sintesi.
 - **Custode poker / Seven-Card Stud (informativo, ATTIVO, D-077):** 10 slot `vo_it_clock_poker_*` →
   fallback a sintesi (incluso il cue distintivo del **premio della Casa**).
 - **Colore bot Machiavelli (ambientale):** 6 slot `vob_clock_*` → fallback silenzio. (I due bot dello

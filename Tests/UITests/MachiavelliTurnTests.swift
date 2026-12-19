@@ -86,8 +86,21 @@ final class MachiavelliTurnTests: XCTestCase {
     }
 
     /// Plays to the player's first turn, then draws, and returns the opponent's line as it
-    /// is being spoken. Every line before it is let through at once.
+    /// is being spoken. Every line before it is let through at once — the player's own card,
+    /// which comes first, included.
     private func drawAndHearTheOpponent(_ model: MachiavelliTableViewModel, said: @escaping () -> [String]) async -> String? {
+        guard let card = await drawAndHearTheCard(model, said: said) else { return nil }
+        XCTAssertTrue(card.hasPrefix("machiavelli.say.you.drew"), "expected the player's own card, heard \(card)")
+        let before = said().count
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        model.announcements.announcementFinished(wasSuccessful: true)
+        guard await wait(40, for: { said().count > before }) else { XCTFail("the opponent's move was never announced"); return nil }
+        return said().last
+    }
+
+    /// Plays to the player's first turn, then draws, and returns the first line said after
+    /// the press, as it is being spoken.
+    private func drawAndHearTheCard(_ model: MachiavelliTableViewModel, said: @escaping () -> [String]) async -> String? {
         let pump = Task { @MainActor in      // lets every line through until the player's turn
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 420_000_000)
@@ -99,8 +112,59 @@ final class MachiavelliTurnTests: XCTestCase {
         guard arrived else { XCTFail("the player's turn never came"); return nil }
         let before = said().count
         model.drawTurn()
-        guard await wait(40, for: { said().count > before }) else { XCTFail("the opponent's move was never announced"); return nil }
-        return said().last
+        guard await wait(10, for: { said().count > before }) else { XCTFail("nothing was said after the draw"); return nil }
+        return said()[before]
+    }
+
+    // MARK: - The card the player draws (D-126)
+
+    /// The card is said first, it is said until it has been HEARD, and the opponent's turn
+    /// is not even shown before that: the card, then the opponent's move.
+    func testTheDrawnCardIsHeardBeforeTheOpponentPlays() async throws {
+        let model = table(seed: 1_047_628_763)
+        var said: [String] = []
+        model.announcements.synthesisObserver = { said.append($0) }
+        let run = Task { await model.run() }
+        defer { run.cancel() }
+
+        guard let card = await drawAndHearTheCard(model, said: { said }) else { return }
+        XCTAssertTrue(card.hasPrefix("machiavelli.say.you.drew"), "expected the player's own card, heard \(card)")
+        let drawn = said.count
+        let hand = try XCTUnwrap(model.state.heroHand)
+        XCTAssertEqual(hand.count, 14, "the card is in the hand as soon as it is named")
+
+        // While it is being said the game stands still: the opponent has played (bots run at
+        // code speed), and nothing of it is shown or said.
+        try await Task.sleep(nanoseconds: 450_000_000)
+        XCTAssertEqual(said.count, drawn, "something was said over the player's own card: \(said.suffix(2))")
+        XCTAssertGreaterThan(model.undeliveredCount, 0, "the opponent's turn was presented before the card was heard")
+
+        // VoiceOver drops it — it was still reading the button. It is posted again, and the
+        // opponent still waits: this is what makes it a line the player never loses.
+        model.announcements.announcementFinished(wasSuccessful: false)
+        let reposted = await wait(2) { said.count > drawn }
+        XCTAssertTrue(reposted, "a dropped card must be said again")
+        XCTAssertEqual(said.last, card)
+
+        try await Task.sleep(nanoseconds: 450_000_000)
+        model.announcements.announcementFinished(wasSuccessful: true)
+        let after = said.count
+        let answered = await wait(40) { said.count > after }
+        XCTAssertTrue(answered, "the opponent's move was never announced")
+        XCTAssertTrue(said.last?.hasPrefix("machiavelli.say.opp") ?? false, "after the card comes the opponent's move, heard \(said.last ?? "")")
+    }
+
+    /// The line that ships, in both languages: the card in full, rendered like every other
+    /// card at the table.
+    func testTheDrawnCardIsNamedInFull() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        defer { UIStrings.override = nil }
+        for (language, expected) in ["it": "Hai pescato: donna di cuori.", "en": "You drew the queen of hearts."] {
+            let url = root.appendingPathComponent("Resources/\(language).lproj/Localizable.strings")
+            UIStrings.override = try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String])
+            XCTAssertEqual(MachiavelliSpeechMap.youDrew(c(.queen, .hearts)), expected)
+        }
     }
 
     /// THE DECISION of D-120: the turn comes back only once what the opponent did has been

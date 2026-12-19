@@ -9,6 +9,8 @@
 //  • the three moves stay in the tree whoever's turn it is, and so do the hand and
 //    the table (D-119): nothing vanishes from under VoiceOver's cursor;
 //  • the hand is never counted before it is dealt (D-121);
+//  • the card just drawn is HEARD, and before what the opponent does with their turn
+//    (D-126) — here from what VoiceOver says, and in the trace by the judge;
 //  • two activations of Draw draw ONE card: the turn comes back only after the
 //    opponent's move has been said (D-120);
 //  • a blocked Pass SAYS why (D-073) instead of doing nothing in silence;
@@ -69,11 +71,14 @@ final class MachiavelliBenchTests: BenchTestCase {
             // one card longer. (Not on the Draw button going dead: when the opponent
             // only draws, the turn is back within a second and a poll can miss it.)
             let handBefore = header.label
+            let cardsBefore = handCards()
             let barBefore = bench.identifiers(startingWith: "machiavelli.action.")
             XCTAssertEqual(Set(barBefore), ["machiavelli.action.piazza", "machiavelli.action.pass", "machiavelli.action.draw"],
                            "turn \(turn): the action bar is not its three buttons")
+            let mark = bench.now
             bench.press(draw, "draw (turn \(turn))")
             watchTheBarThroughTheOpponentsTurn(expected: barBefore, turn: turn)
+            hearTheDrawnCard(since: mark, cardsBefore: cardsBefore, turn: turn)
             XCTAssertTrue(bench.wait(15) { header.label != handBefore },
                           "turn \(turn): drawing did not change the hand (still «\(handBefore)»)")
         }
@@ -85,6 +90,46 @@ final class MachiavelliBenchTests: BenchTestCase {
             return
         }
         if !endgame.exists { bench.leaveTable(to: "clocktower") }
+    }
+
+    /// The cards in the hand, as VoiceOver names them.
+    private func handCards() -> [String] {
+        bench.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'machiavelli.hand.card.'"))
+            .allElementsBoundByIndex.map(\.label)
+    }
+
+    /// D-126: the player hears WHICH card they drew, and hears it before anything the
+    /// opponents do. The card is worked out from the hand — the one that was not there
+    /// before — and the opponents' names from their own elements: no text is written here.
+    private func hearTheDrawnCard(since mark: TimeInterval, cardsBefore: [String], turn: Int) {
+        guard bench.voiceOverOn else { return }      // the judge checks the order on the trace
+        var card: String?
+        func drawn() -> String? {
+            var left = handCards()
+            for old in cardsBefore { if let index = left.firstIndex(of: old) { left.remove(at: index) } }
+            return left.count == 1 ? left[0] : nil
+        }
+        func firstMention(of name: String) -> Int? {
+            bench.heard(since: mark).firstIndex { Bench.normalise($0).contains(Bench.normalise(name)) }
+        }
+        let heard = bench.wait(20) {
+            if card == nil { card = drawn() }
+            return card.map { firstMention(of: $0) != nil } ?? false
+        }
+        guard heard, let card, let said = firstMention(of: card) else {
+            XCTFail("turn \(turn): the card drawn (\(card ?? "not found in the hand")) was never heard; VoiceOver said \(bench.heard(since: mark))")
+            return
+        }
+        let opponents = ["opponent.1", "opponent.2"].map { bench.element($0) }.filter(\.exists)
+            .compactMap { $0.label.components(separatedBy: ",").first }
+        XCTAssertFalse(opponents.isEmpty, "turn \(turn): no opponent found, so the order was not checked")
+        for name in opponents {
+            if let move = firstMention(of: name) {
+                XCTAssertGreaterThan(move, said, "turn \(turn): «\(name)» was heard before the player's own card: \(bench.heard(since: mark))")
+            }
+        }
+        bench.note("turn \(turn): the card drawn was heard: «\(card)»")
     }
 
     /// D-119: while the opponent plays, the three buttons are still there — the one just

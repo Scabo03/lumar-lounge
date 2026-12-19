@@ -70,6 +70,9 @@ public enum Rule: String, Sendable, CaseIterable {
     /// The app never talks over itself: no line is cut because the app moved VoiceOver's
     /// cursor while it was being said (D-122).
     case landingNeverCutsALine = "landing-never-cuts-a-line"
+    /// At Machiavelli the card the player drew is heard first, then what the opponents did,
+    /// then the turn coming back (D-120, D-126).
+    case drawnCardComesFirst = "drawn-card-comes-first"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -106,6 +109,8 @@ public struct Expectations: Sendable, Equatable {
     public var checksDealFocus: Bool = false
     /// Minimum blackjack wagers confirmed within half a second of their box opening.
     public var minQuickWagers: Int = 0
+    /// Minimum cards the player must have drawn at Machiavelli.
+    public var minOwnDraws: Int = 0
 
     public init() {}
 
@@ -114,6 +119,8 @@ public struct Expectations: Sendable, Equatable {
         var e = Expectations()
         guard let label else { return e }
         e.checksDealFocus = label.game == "blackjack"
+        // Every Machiavelli scenario draws: without a draw the order rule has nothing to judge.
+        if label.game == "machiavelli" { e.minOwnDraws = 1 }
         switch label.scenario {
         case "session":
             e.minAcceptedActions = 2
@@ -179,6 +186,7 @@ public enum TraceRules {
         findings += runIsNotVacuous(trace, lines, e)
         findings += loneLineDropped(trace.records)
         findings += landingNeverCutsALine(trace.records)
+        findings += drawnCardComesFirst(lines, trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -449,6 +457,66 @@ public enum TraceRules {
         }
     }
 
+    /// THE ORDER OF A MACHIAVELLI TURN, AS HEARD (D-120, D-126): the card the player has just
+    /// drawn, then what the opponents did, then "your move". Judged on the voice itself —
+    /// when each line or clip really started and ended — not on the order in which the app
+    /// handed them over.
+    ///
+    /// A turn the player walked away from, or that the recording cuts short, is judged only
+    /// as far as it goes.
+    static func drawnCardComesFirst(_ ledger: LineLedger, _ records: [TraceRecord]) -> [Finding] {
+        let draws = records.indices.filter {
+            records[$0].kind == "ui.present" && (records[$0].string("event") ?? "").hasPrefix("privateDraw(")
+        }
+        var out: [Finding] = []
+        for (n, start) in draws.enumerated() {
+            let next = n + 1 < draws.count ? draws[n + 1] : records.endIndex
+            let turn = records[start..<next].prefix { $0.kind != "nav.screen" }
+            let at = records[start].t
+
+            // Said by the event that shows it, and before any other event is shown.
+            let shownAlone = turn.dropFirst().prefix { $0.kind != "ui.present" }
+            guard let card = shownAlone.first(where: { $0.kind == "c.say" && $0.string("reason") == "own-draw" }) else {
+                out.append(Finding(.failure, .drawnCardComesFirst, "the player drew a card and it was never announced", t: at))
+                continue
+            }
+            let text = card.string("synthesis") ?? ""
+            if card.string("prio") != "high" {
+                out.append(Finding(.failure, .drawnCardComesFirst,
+                    "the player's own card was announced as \((card.string("prio") ?? "?").uppercased()), not HIGH: «\(text)»", t: card.t))
+            }
+            guard let line = ledger.lines.first(where: { $0.text == text && $0.enqueuedAt >= card.t }),
+                  line.fate == .spoken, let cardHeard = line.endedAt else { continue }   // never heard: another rule's business
+
+            // When something handed over in this turn was first HEARD: its clip, or its line.
+            func firstHeard(_ said: TraceRecord) -> Double? {
+                let words = [said.string("synthesis"), said.string("fallback")].compactMap { $0 }.filter { !$0.isEmpty }
+                return turn.first {
+                    guard $0.t >= said.t else { return false }
+                    if $0.kind == "c.lead.start" { return $0.string("reason") == said.string("reason") }
+                    return $0.kind == "q.speak.start" && words.contains($0.string("text") ?? "")
+                }?.t
+            }
+            let replies = turn.filter { $0.kind == "c.say" && ($0.string("reason") ?? "").hasPrefix("opp-") }
+            for reply in replies {
+                guard let heard = firstHeard(reply), heard < cardHeard - 0.05 else { continue }
+                out.append(Finding(.failure, .drawnCardComesFirst,
+                    "an opponent's move was heard \(fmt(cardHeard - heard)) s before the player's own card had been said: "
+                    + "«\(reply.string("synthesis") ?? "")» over «\(text)»", t: heard))
+            }
+            guard let back = turn.first(where: { $0.kind == "c.say" && $0.string("reason") == "your-turn" }),
+                  let turnHeard = firstHeard(back) else { continue }
+            let spoken = replies.compactMap { reply in
+                ledger.lines.first { $0.text == reply.string("synthesis") && $0.enqueuedAt >= reply.t && $0.fate == .spoken }?.endedAt
+            }
+            if let last = ([cardHeard] + spoken).max(), turnHeard < last - 0.05 {
+                out.append(Finding(.failure, .drawnCardComesFirst,
+                    "the turn came back \(fmt(last - turnHeard)) s before everything that led to it had been said", t: turnHeard))
+            }
+        }
+        return out
+    }
+
     /// While someone is listening, the consumer waits for the spoken channel before
     /// presenting the next event (D-108): otherwise the next hand is dealt over the
     /// result of the previous one. The measure is the speech REALLY outstanding at
@@ -550,6 +618,11 @@ public enum TraceRules {
         if quick < e.minQuickWagers {
             out.append(Finding(.failure, .runIsNotVacuous,
                 "only \(quick) wager(s) were confirmed within half a second of the box opening; the run expected at least \(e.minQuickWagers)"))
+        }
+        let draws = trace.records.filter { $0.kind == "ui.present" && ($0.string("event") ?? "").hasPrefix("privateDraw(") }.count
+        if draws < e.minOwnDraws {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "the player drew \(draws) card(s); the run expected at least \(e.minOwnDraws)"))
         }
         if ledger.lines.count < e.minLinesEnqueued {
             out.append(Finding(.failure, .runIsNotVacuous,

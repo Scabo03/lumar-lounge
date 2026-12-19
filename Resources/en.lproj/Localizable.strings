@@ -440,6 +440,7 @@
 "machiavelli.voice.yourturn" = "Your move.";
 "machiavelli.voice.meld" = "A combination.";
 "machiavelli.voice.drew" = "Draws.";
+"machiavelli.voice.playerdrew" = "Your card.";
 "machiavelli.voice.passed" = "Passes.";
 "machiavelli.voice.handend" = "Hand over.";
 "machiavelli.voice.matchend" = "The match is decided.";
@@ -448,6 +449,7 @@
 
 "machiavelli.say.newhand" = "You hold %d cards.";
 "machiavelli.say.you.shift" = "You reworked the table.";
+"machiavelli.say.you.drew" = "You drew the %@.";
 "machiavelli.say.opp.melded" = "%1$@ lays %2$@.";
 "machiavelli.say.opp.recomposed" = "%1$@ reworks the table and lays %2$@.";
 "machiavelli.say.opp.placed" = "%1$@ lays %2$d cards.";

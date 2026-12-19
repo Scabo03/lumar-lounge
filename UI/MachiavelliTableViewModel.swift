@@ -327,6 +327,20 @@ public final class MachiavelliTableViewModel: ObservableObject {
             }
             await pace(0.5, spoke: spoke)
 
+        case let .privateDraw(seatID, card):
+            // THE CARD THE PLAYER HAS JUST DRAWN, said at once (D-126): a sighted player sees
+            // it enter the hand. And said BEFORE what comes next: the consumer waits for the
+            // line to have been heard before it presents the opponent's turn, so the order in
+            // the ear is always this card, then the opponent's move, then the turn (D-120).
+            state = MachiavelliTableReducer.reduce(state, payload)
+            let own = seatID == heroSeatID
+            if own {
+                let v = MachiavelliSpeechMap.voice(.playerDrew)
+                conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.youDrew(card),
+                              priority: MachiavelliSpeechMap.ownDrawPriority, reason: "own-draw")
+            }
+            await pace(0.12, spoke: own)
+
         case .handEnded:
             state = MachiavelliTableReducer.reduce(state, payload)
             speakHandEnd(payload)
@@ -348,7 +362,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             state = MachiavelliTableReducer.reduce(state, payload)
             finishSession()
 
-        case .botThinkingBegan, .botThinkingEnded, .turnBegan, .turnEnded, .privateHand, .privateDraw,
+        case .botThinkingBegan, .botThinkingEnded, .turnBegan, .turnEnded, .privateHand,
              .handDealt, .playerWentOut, .sessionBegan:
             // Reflected in state (thinking flag, hand, active seat); the ambient director
             // fills the audible wait. No spoken line here.

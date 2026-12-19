@@ -51,7 +51,8 @@ final class ClockTowerAudioCablingTests: XCTestCase {
         // Lower ClockTower verbosity (D-080): these were intentionally not produced. They must
         // be ABSENT so the fallback (synthesis for the turn/prize, silence for the rest) runs.
         for id in [SoundCatalog.voTowerYourTurn, SoundCatalog.voTowerHousePrize,
-                   SoundCatalog.voClockHandStart, SoundCatalog.voClockDrew, SoundCatalog.voClockPassed] {
+                   SoundCatalog.voClockHandStart, SoundCatalog.voClockDrew, SoundCatalog.voClockPlayerDrew,
+                   SoundCatalog.voClockPassed] {
             XCTAssertFalse(exists(id), "\(id.rawValue) should be absent (fallback), but a file was cabled")
         }
         // The bot colour voices (vob_clock_*) were not produced → silence fallback (D-066).

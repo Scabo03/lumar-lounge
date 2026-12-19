@@ -174,6 +174,7 @@ public enum SoundCatalog {
     public static let voClockYourTurn = SoundID("vo_it_clock_your_turn")      // delivered (D-080)
     public static let voClockMeld = SoundID("vo_it_clock_meld")               // delivered (D-080, ex "combination")
     public static let voClockDrew = SoundID("vo_it_clock_drew")               // not delivered → content synth
+    public static let voClockPlayerDrew = SoundID("vo_it_clock_player_drew")  // not delivered → content synth (D-126)
     public static let voClockPassed = SoundID("vo_it_clock_passed")           // not delivered (unused)
     public static let voClockHandEnd = SoundID("vo_it_clock_hand_end")        // not delivered → scores synth
     public static let voClockMatchEnd = SoundID("vo_it_clock_match_end")      // delivered (D-080, ex "game_end")
@@ -301,7 +302,7 @@ public enum SoundCatalog {
         (voSkyActionAllIn, .croupier), (voSkyPotAwarded, .croupier), (voSkySplitPot, .croupier),
         (voSkyPotLimit, .croupier), (voSkyStakesUp, .croupier),
         (voClockHandStart, .croupier), (voClockYourTurn, .croupier), (voClockMeld, .croupier),
-        (voClockDrew, .croupier), (voClockPassed, .croupier), (voClockHandEnd, .croupier), (voClockMatchEnd, .croupier),
+        (voClockDrew, .croupier), (voClockPlayerDrew, .croupier), (voClockPassed, .croupier), (voClockHandEnd, .croupier), (voClockMatchEnd, .croupier),
         (voClockOpponentShift, .croupier), (voClockPlayerShift, .croupier),
         (voTowerNewHand, .croupier), (voTowerShowdown, .croupier), (voTowerPotAwarded, .croupier),
         (voTowerSplitPot, .croupier), (voTowerGameEnd, .croupier),

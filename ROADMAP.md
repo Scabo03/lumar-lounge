@@ -128,7 +128,8 @@ produzione in [`docs/audio/`](docs/audio/).
 - **Croupier del Draw:** `vo_it_ante`, `vo_it_draw_phase`, `vo_it_pass_and_out`,
   `vo_it_carried_pot`, `vo_it_openers_disqualified`, `vo_it_high_stakes_draw`.
 - **Skypool:** `vo_it_sky_hand_start`, `vo_it_sky_pot_limit`.
-- **ClockTower:** `vo_it_tower_your_turn`, `vo_it_tower_house_prize`, le voci di colore
+- **ClockTower:** `vo_it_clock_player_drew` (sotto il secondo, D-126), `vo_it_tower_your_turn`,
+  `vo_it_tower_house_prize`, le voci di colore
   `vob_clock_*`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
   tavolo che le usi.
 - **Blackjack:** nessun file prodotto (voce del rimescolo, presenza degli avventori).

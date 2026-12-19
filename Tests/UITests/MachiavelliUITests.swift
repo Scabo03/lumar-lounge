@@ -312,7 +312,7 @@ final class MachiavelliUITests: XCTestCase {
             "machiavelli.prep.al", "machiavelli.prep.al.vowel", "machiavelli.prep.al.fem",
             "machiavelli.sel.none", "machiavelli.sel.valid", "machiavelli.sel.samerank",
             "machiavelli.sel.samesuit", "machiavelli.sel.samesuit.run", "machiavelli.sel.loose",
-            "machiavelli.voice.yourturn", "machiavelli.say.opp.melded", "machiavelli.say.handend",
+            "machiavelli.voice.yourturn", "machiavelli.voice.playerdrew", "machiavelli.say.you.drew", "machiavelli.say.opp.melded", "machiavelli.say.handend",
             "machiavelli.box.pool", "machiavelli.box.chain", "machiavelli.box.tabledivider",
             "machiavelli.box.confirm", "machiavelli.action.piazza", "machiavelli.action.pass",
             "machiavelli.action.draw", "machiavelli.knob.card", "machiavelli.card.a11y.selected",
