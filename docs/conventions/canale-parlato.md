@@ -106,6 +106,14 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   riproduzione, ed è **sbagliato** dove l'elemento in riproduzione è già stato rimosso — lì rende
   quasi tutto non droppabile e il budget non morde (successo davvero, misurato).
 
+- **Un budget misura l'ARRETRATO, e una riga sola non è un arretrato (D-117).** La riga che si sta
+  dicendo — o che sta per partire, se il canale tace — non si conta e non si scarta, per quanto lunga
+  sia; e non si addebita a quelle che la seguono. È la regola che la coda applica alla propria testa da
+  D-032, e vale per il canale intero. Contarla faceva sparire **a canale vuoto** proprio le righe più
+  ricche: chi ha vinto e con che cosa, la propria mano allo showdown, ogni scala calata
+  dall'avversario. Il budget resta ciò per cui è nato (D-085): una raffica si smaltisce da sotto, le
+  `.low` e poi le `.medium`.
+
 - **Il canale parlato ha un budget: aggiungere annunci a un canale saturo non aggiunge informazione,
   la SCAMBIA (D-094).** Oltre il budget (D-085) il canale scarta per priorità, quindi una riga in più
   ne fa cadere un'altra. Perciò, prima di arricchire la narrazione di un tavolo, **misurare il carico

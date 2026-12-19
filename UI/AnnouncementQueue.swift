@@ -122,6 +122,28 @@ public final class AnnouncementQueue {
         (current.map { Self.speakTime($0.text) } ?? 0) + pending.reduce(0) { $0 + Self.speakTime($1.text) }
     }
 
+    /// Whether the first waiting item is this queue's HEAD: nothing is being spoken and no
+    /// croupier holds the channel, so it is the line that goes next — it is only waiting
+    /// out the settle gap. It is never dropped, like a line already started (D-117).
+    private var headIsWaiting: Bool { current == nil && !externalSpeechActive && !pending.isEmpty }
+
+    /// Estimated seconds of this queue's head — the line being spoken or, when nothing
+    /// is, the one that goes next — or nil when it has neither. The conductor takes it
+    /// off what the channel owes to know how much is BACKLOG (D-117).
+    var headEstimate: TimeInterval? {
+        if let current { return Self.speakTime(current.text) }
+        return headIsWaiting ? pending.first.map { Self.speakTime($0.text) } : nil
+    }
+
+    /// How many items wait behind this queue's head.
+    var waitingBehindHead: Int { pending.count - (headIsWaiting ? 1 : 0) }
+
+    /// The waiting items the channel budget may drop, oldest first: never a high one,
+    /// never the head.
+    private var droppableForTheBudget: [(offset: Int, element: Item)] {
+        pending.enumerated().dropFirst(headIsWaiting ? 1 : 0).filter { $0.element.priority != .high }
+    }
+
     /// Test seam: the currently queued (not-yet-started) items.
     public func pendingSnapshot() -> [(String, AnnouncementPriority)] { pending.map { ($0.text, $0.priority) } }
 
@@ -131,7 +153,7 @@ public final class AnnouncementQueue {
     /// is measured across both stages but was being ENFORCED per-stage, so a valuable
     /// item arriving at the conductor was dropped while lower-priority chatter sat here.
     public func lowestPendingPriority() -> AnnouncementPriority? {
-        pending.filter { $0.priority != .high }.map { $0.priority }.min()
+        droppableForTheBudget.map { $0.element.priority }.min()
     }
 
     /// Drops this queue's single lowest-priority (oldest among ties) non-high pending
@@ -139,8 +161,9 @@ public final class AnnouncementQueue {
     /// Returns true if one was dropped. Called by the conductor's channel-budget pass.
     @discardableResult
     public func dropLowestPending() -> Bool {
-        guard let minPrio = pending.filter({ $0.priority != .high }).map({ $0.priority }).min(),
-              let idx = pending.firstIndex(where: { $0.priority == minPrio }) else { return false }
+        guard let minPrio = lowestPendingPriority(),
+              let idx = droppableForTheBudget.first(where: { $0.element.priority == minPrio })?.offset
+        else { return false }
         let dropped = pending.remove(at: idx)
         SpokenLog.log("CHANNEL DROP (queue) [\(dropped.priority)] \(dropped.text)")
         Diagnostics.shared.record("q.drop",

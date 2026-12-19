@@ -206,4 +206,5 @@ file. Una decisione può comparire sotto più temi.
   - ↳ D-114 (addendum) — Il giro completo: iOS 18, la doppia pressione vera, i difetti noti contati, i simulatori avviati uno alla volta
 - [D-115](D-115.md) — Il minimo è iOS 18; `onChange` a due parametri, e la ruota che al primo giro non girava
 - [D-116](D-116.md) — Swift 6: ogni modulo dichiara l'isolamento che aveva già, e un driver passa di mano una volta sola
+- [D-117](D-117.md) — Il budget del canale misura l'arretrato: l'unica riga dovuta non si scarta mai, per quanto lunga
 <!-- END GENERATED INDEX -->

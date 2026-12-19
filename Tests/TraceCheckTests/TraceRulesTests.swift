@@ -463,25 +463,38 @@ final class TraceRulesTests: XCTestCase {
 
     // MARK: - lone-line-dropped-by-budget
 
-    func testALineDroppedWithNothingElseToSayIsReported() {
-        // Machiavelli, as recorded: the opponent's meld is dropped on arrival, the
-        // channel empty, because its own estimate is above the budget.
+    /// Since D-117 the budget never drops the only line owed: one that does is a
+    /// regression, and fails the run.
+    func testALineDroppedWithNothingElseToSayFails() {
+        // Machiavelli, as recorded before the fix: the opponent's meld is dropped on
+        // arrival, the channel empty, because its own estimate is above the budget.
         var s = Script()
         s.add(5.818, "c.say", ["reason": .string("opp-meld"), "prio": .string("medium"), "channelOwes": .number(0)])
         s.add(5.818, "c.drop", ["reason": .string("opp-meld"), "prio": .string("medium"), "budget": .number(6),
                                  "channelOwes": .number(0),
                                  "text": .string("lo Studente cala scala di picche dal due al quattro.")])
-        let found = warnings(s, .loneLineDropped)
+        let found = failures(s, .loneLineDropped)
         XCTAssertEqual(found.count, 1)
         XCTAssertTrue(found[0].message.contains("scala di picche"), found[0].message)
     }
 
+    /// The same defect with another line still being said: the dropped one was the only
+    /// one WAITING, so nothing was made room for. `backlog` tells it apart.
+    func testALineDroppedWhileAnotherFinishesIsStillALoneDrop() {
+        var s = Script()
+        s.add(40.0, "c.drop", ["reason": .string("pot"), "prio": .string("medium"), "budget": .number(6),
+                                "channelOwes": .number(1.7), "backlog": .number(0),
+                                "text": .string("ha vinto il Professore con doppia coppia, assi e re, kicker dieci")])
+        XCTAssertEqual(failures(s, .loneLineDropped).count, 1)
+    }
+
     func testALineShedUnderRealBacklogIsNotALoneDrop() {
-        // The budget doing its job: something else is still owed after the drop.
+        // The budget doing its job: something else is still waiting after the drop.
         var s = Script()
         s.add(40.0, "c.drop", ["reason": .string("opp-action"), "prio": .string("low"), "budget": .number(6),
-                                "channelOwes": .number(5.4), "text": .string("giocatore 2 chiama")])
-        XCTAssertTrue(warnings(s, .loneLineDropped).isEmpty)
+                                "channelOwes": .number(7.1), "backlog": .number(5.4),
+                                "text": .string("giocatore 2 chiama")])
+        XCTAssertTrue(failures(s, .loneLineDropped).isEmpty)
     }
 
     // MARK: - run-is-not-vacuous

@@ -197,3 +197,4 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Una chiusura scritta in un contesto del main actor è del main actor, e lo è ciò che restituisce (D-116) → [architettura](docs/conventions/architettura.md)
 - Un `await` in più nella pipeline vocale è una modifica dei tempi (D-116) → [architettura](docs/conventions/architettura.md)
 - `onChange` nella forma a due parametri vede lo stato corrente (D-115) → [architettura](docs/conventions/architettura.md)
+- Un budget misura l'ARRETRATO, e una riga sola non è un arretrato (D-117) → [canale-parlato](docs/conventions/canale-parlato.md)

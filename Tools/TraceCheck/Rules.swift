@@ -465,22 +465,23 @@ public enum TraceRules {
     // MARK: - The budget
 
     /// The channel budget exists to shed BACKLOG (D-085): under a burst, low then
-    /// medium lines give way so the important ones stay timely. A line dropped
-    /// while the channel owed nothing else was not shed to make room for anything —
-    /// it was simply never said, for being long. That is what happens today to any
-    /// lower-priority line whose own estimate (croupier clip + synthesis) exceeds
-    /// the budget: at Machiavelli, an opponent's meld with a description longer than
-    /// about fifty characters is dropped the instant it is said, every time, and the
-    /// player never hears what was laid down.
+    /// medium lines give way so the important ones stay timely. A line dropped while
+    /// nothing else was waiting was not shed to make room for anything — it was simply
+    /// never said, for being long.
     ///
-    /// A defect of the app, and of the spoken pipeline — so it is REPORTED here, line
-    /// by line, and fixed only on a decision (ROADMAP.md).
+    /// That is what used to happen to any lower-priority line whose own estimate
+    /// (croupier clip + synthesis) exceeded the budget: "ha vinto lo Studente con doppia
+    /// coppia, otto e sette, kicker fante" was dropped the instant it was said. Since
+    /// D-117 the budget never drops the only line owed, so one here is a regression and
+    /// FAILS. Recorded since D-117, `backlog` is what still waited after the drop; an
+    /// older trace has only `channelOwes`, which then says the same thing.
     static func loneLineDropped(_ records: [TraceRecord]) -> [Finding] {
         records.compactMap { record in
-            guard record.kind == "c.drop", let owes = record.number("channelOwes"), owes < 0.05 else { return nil }
+            guard record.kind == "c.drop",
+                  let left = record.number("backlog") ?? record.number("channelOwes"), left < 0.05 else { return nil }
             let priority = (record.string("prio") ?? "?").uppercased()
-            return Finding(.warning, .loneLineDropped,
-                "\(priority) line dropped by the channel budget with nothing else to say — never announced: «\(record.string("text") ?? "")»",
+            return Finding(.failure, .loneLineDropped,
+                "\(priority) line dropped by the channel budget with nothing else waiting — never announced: «\(record.string("text") ?? "")»",
                 t: record.t)
         }
     }

@@ -47,10 +47,19 @@ public final class SpeechConductor {
     /// the queue's pending depth never exceeded 1. So all the backlog, and all the
     /// desync, accumulated HERE, invisible to the queue's priority/dropping.
     ///
-    /// The whole spoken channel (this pending list + what the queue still owes) is now
-    /// held under this many seconds of estimated speech; beyond it, low then medium are
-    /// dropped exactly as in the queue. High is never dropped, so the player never loses
-    /// their own cards, their turn, or their result.
+    /// The BACKLOG of the whole spoken channel (this pending list + what waits in the
+    /// queue) is now held under this many seconds of estimated speech; beyond it, low
+    /// then medium are dropped exactly as in the queue. High is never dropped, so the
+    /// player never loses their own cards, their turn, or their result.
+    ///
+    /// BACKLOG IS WHAT WAITS (D-117). The line being said — or, when nothing is, the one
+    /// that goes next — is not backlog: it is neither counted against the budget nor
+    /// ever dropped, however long it is. And ONE line waiting behind it is not a backlog
+    /// either. Before, everything counted: the budget ran before the line just handed
+    /// over could start, so a line whose own estimate exceeded these six seconds was
+    /// dropped the instant it arrived, with nothing else to say — at the poker tables,
+    /// who had won and with what. The queue has applied this rule to its own head since
+    /// D-032; now the whole channel does.
     nonisolated public static let channelBudget: TimeInterval = 6.0
 
     /// Test seam: observes every item dropped to stay inside the channel budget.
@@ -166,15 +175,41 @@ public final class SpeechConductor {
         pump()
     }
 
-    /// Holds the whole spoken channel under `channelBudget` seconds of estimated speech,
+    /// The HEAD of the spoken channel: the line being said or, when nothing is, the one
+    /// that goes next. Everything else is backlog (D-117).
+    ///
+    /// The order of the checks is the order in which the stages speak: the queue's own
+    /// head, then the item this conductor has in hand, then — on a channel that owes
+    /// nothing else — the first item waiting here, which is the one `pump()` is about
+    /// to take.
+    private var head: (estimate: TimeInterval, isFirstPending: Bool) {
+        if let spokenNow = queue.headEstimate { return (spokenNow, false) }
+        if isBusy { return (busyEstimate, false) }
+        return (pending.first.map(estimate) ?? 0, !pending.isEmpty)
+    }
+
+    /// Seconds of estimated speech waiting BEHIND the channel's head.
+    var backlog: TimeInterval { max(0, channelRemaining - head.estimate) }
+
+    /// How many lines wait behind the channel's head, across both stages. The item this
+    /// conductor has in hand is one of them while the queue is still speaking.
+    private var linesWaiting: Int {
+        let inHand = isBusy && queue.headEstimate != nil ? 1 : 0
+        return pending.count - (head.isFirstPending ? 1 : 0) + inHand + queue.waitingBehindHead
+    }
+
+    /// Holds the channel's backlog under `channelBudget` seconds of estimated speech,
     /// dropping the GLOBALLY lowest-priority waiting item first — across BOTH this
     /// conductor's pending AND the downstream announcement queue (D-108). The budget was
     /// always measured across both stages (D-085) but enforced only HERE, so a valuable
     /// item arriving at the conductor (the just-landed flop, MEDIUM) was dropped while
     /// lower-priority chatter (LOW) sat safely in the queue. Now the lower of the two
     /// stages' lowest droppable is dropped, so chatter always yields to the board.
+    ///
+    /// It sheds a BACKLOG, so it stops at the last waiting line: a single line is never
+    /// dropped for being long (D-117) — the queue's own rule, `pending.count > 1`.
     private func enforceChannelBudget() {
-        while channelRemaining > Self.channelBudget {
+        while backlog > Self.channelBudget, linesWaiting > 1 {
             let condIndex = lowestDroppableIndex()
             let condPrio = condIndex.map { pending[$0].priority }
             let queuePrio = queue.lowestPendingPriority()
@@ -194,7 +229,7 @@ public final class SpeechConductor {
                 Diagnostics.shared.record("c.drop",
                     ["reason": dropped.reason, "prio": "\(dropped.priority)",
                      "text": dropped.synthesis ?? dropped.fallback ?? "",
-                     "channelOwes": channelRemaining, "budget": Self.channelBudget])
+                     "channelOwes": channelRemaining, "backlog": backlog, "budget": Self.channelBudget])
                 dropObserver?(dropped.synthesis ?? dropped.fallback ?? dropped.reason, dropped.priority)
                 // A trailing cue is INFORMATION-ORDERED, never dropped silently.
                 if let trailing = dropped.trailing { audio.play(trailing, category: dropped.trailingCategory) }
@@ -202,17 +237,21 @@ public final class SpeechConductor {
         }
     }
 
-    /// The waiting item to drop first: lowest priority, oldest first; never a high one.
+    /// The waiting item to drop first: lowest priority, oldest first; never a high one,
+    /// and never the channel's head.
     ///
-    /// NOTE the difference from the queue's identical-looking rule (D-085): there,
-    /// index 0 is the item about to be SPOKEN and must never be dropped, so it skips
-    /// the head. Here `pump()` has ALREADY removed the in-flight item from `pending`,
-    /// so every element in this array is genuinely waiting and every one is droppable.
-    /// Copying the queue's `dropFirst()` across left almost nothing droppable (the list
-    /// rarely holds more than one item) and the budget silently never bit — measured:
-    /// the burst still took 18.26 s.
+    /// NOTE how this differs from the queue's identical-looking rule (D-085): there,
+    /// index 0 is always the item about to be SPOKEN, so it always skips the head. Here
+    /// `pump()` has normally ALREADY removed the in-flight item from `pending`, and
+    /// every element in this array is genuinely waiting. Copying the queue's
+    /// `dropFirst()` across left almost nothing droppable (the list rarely holds more
+    /// than one item) and the budget silently never bit — measured: the burst still
+    /// took 18.26 s. So index 0 is skipped in ONE case only: when nothing is being said
+    /// or held anywhere in the channel, and the item is therefore its head (D-117).
     private func lowestDroppableIndex() -> Int? {
-        let droppable = pending.enumerated().filter { $0.element.priority != .high }
+        let droppable = pending.enumerated()
+            .dropFirst(head.isFirstPending ? 1 : 0)
+            .filter { $0.element.priority != .high }
         guard let lowest = droppable.map({ $0.element.priority }).min() else { return nil }
         return droppable.first { $0.element.priority == lowest }?.offset
     }
