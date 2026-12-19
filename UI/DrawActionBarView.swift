@@ -14,10 +14,12 @@ import GameEngine
 
 struct DrawActionBarView: View {
     @ObservedObject var model: DrawTableViewModel
+    /// Four buttons, in a smaller type than at the other tables.
+    @ScaledMetric(relativeTo: .subheadline) private var narrowest: CGFloat = 66
 
     var body: some View {
         let turn = model.bettingTurn
-        HStack(spacing: 8) {
+        WrappingRow(minItemWidth: narrowest) {
             DrawActionButton(title: checkCallTitle(turn), a11yLabel: checkCallLabel(turn),
                              identifier: "action.checkcall", kind: .neutral,
                              enabled: turn != nil) { model.checkOrCall() }

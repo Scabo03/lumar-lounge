@@ -454,12 +454,14 @@ Due livelli (D-114):
 scripts/test-fast.sh        # a ogni sessione e prima di un commit: una ventina di secondi
 scripts/test-full.sh        # prima di un rilascio: tutto, banco end-to-end compreso
 scripts/bench.sh --ios 27   # solo il banco: i sette giochi giocati con VoiceOver acceso
+scripts/bench.sh --only textsize,textsizepoker,readingorder   # i tavoli a ogni dimensione del testo, e l'ordine di VoiceOver
 swift run trace-check <cartella>   # giudica una traccia diagnostica, anche del telefono
 ```
 
 Il banco gioca sessioni vere nell'app vera su simulatori suoi («Lumar Bench · …»), e ne fa
 giudicare la traccia. I giri sono **muti** (`--sound` lascia l'audio), aggiungono un simulatore
-solo se il Mac ha posto e si fermano da sé se il carico sfugge (D-124). Che cosa prova e che cosa no, con i tempi misurati, è in
+solo se il Mac ha posto e si fermano da sé se il carico sfugge (D-124). I risultati restano in
+`bench-runs/`, ignorata da git e mai toccata dalla pubblicazione (D-125). Che cosa prova e che cosa no, con i tempi misurati, è in
 [`docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md`](docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md).
 
 ## Icona app

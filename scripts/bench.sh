@@ -75,7 +75,8 @@ DD="build/bench/dd"                # derived data: a build product, so it does l
 mkdir -p "$OUT/logs" "$OUT/traces"
 STARTED=$(date +%s)
 
-# game:TestClass:scenarios — heaviest first, so the shards come out even.
+# game:TestClass:scenarios — heaviest first, so the shards come out even. The last three
+# play nothing: they walk the tables with VoiceOver, and look at them at every text size.
 ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
 draw:DrawBenchTests:session,doublePress
@@ -83,7 +84,10 @@ omaha:OmahaBenchTests:session,doublePress
 texas:TexasBenchTests:session,doublePress
 blackjack:BlackjackBenchTests:session,doublePress,quickWager
 roulette:RouletteBenchTests:session,doublePress
-screens:ScreensBenchTests:audit"
+screens:ScreensBenchTests:audit
+readingorder:ReadingOrderBenchTests:
+textsizepoker:PokerTextSizeBenchTests:
+textsize:TextSizeBenchTests:"
 
 GAMES=""
 while IFS= read -r row; do
@@ -294,7 +298,8 @@ done
 
 # ── The accessibility audit: what failed, and the declared debt ───────────────
 hr; say "accessibility audit"
-grep -E '\|audit-(fail|debt)\|' "$OUT/benchlog.txt" | sed -E 's/^.*\|audit-(fail|debt)\|/\1|/' | sort -u > "$OUT/audit.txt"
+# LC_ALL=C: in an Italian locale `sort -u` takes «8♠» and «8♥» for the same line.
+grep -E '\|audit-(fail|debt)\|' "$OUT/benchlog.txt" | sed -E 's/^.*\|audit-(fail|debt)\|/\1|/' | LC_ALL=C sort -u > "$OUT/audit.txt"
 # fields: fail-or-debt | screen | kind | element | description
 say "  enforced kinds (element description, trait, hit region of controls): $(grep -c '^fail|' "$OUT/audit.txt" || true) finding(s)"
 say "  recorded as declared debt, distinct findings per kind:"
@@ -318,6 +323,8 @@ swift build --product trace-check > "$OUT/logs/trace-check-build.log" 2>&1 || { 
 while IFS='|' read -r where tdir expects; do
   [ -n "${tdir:-}" ] || continue
   say "  $where"
+  # The classes that only look at the screen, or walk it, leave no session to judge.
+  if [ -z "${expects// /}" ]; then say "    nothing played in this run: no trace to judge"; continue; fi
   printf '\n### %s\n\n' "$where" >> "$OUT/traces.md"
   # shellcheck disable=SC2086
   if ! swift run --skip-build trace-check --run "$RUN_ID" $expects --markdown "$OUT/traces-part.md" "$tdir" > "$OUT/logs/trace-check.txt" 2>&1; then FAILED=1; fi

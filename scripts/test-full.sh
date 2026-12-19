@@ -12,8 +12,9 @@
 #      on both runtimes (scripts/bench.sh)
 #
 # Declared times on an M5 Pro, 15 cores, two simulators at a time (D-124): the unit
-# steps about 3 minutes together; the structural UI tests about 6; the bench about 10
-# minutes on iOS 18 and 18 on iOS 27. More when someone else is using the Mac: the runs
+# steps about 3 minutes together; the structural UI tests about 6; the bench about 13
+# minutes on iOS 18 and 25 on iOS 27 (since D-129 it also walks every table with VoiceOver
+# and looks at it at several text sizes). More when someone else is using the Mac: the runs
 # wait for room.
 #
 # Usage:
@@ -36,7 +37,7 @@ for arg in "$@"; do
     --device)   DEVICE="--device" ;;
     --sound)    export LUMAR_MUTE=0 ;;
     --mute)     export LUMAR_MUTE=1 ;;     # the default since D-124; still accepted
-    -h|--help)  sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "test-full: unknown option $arg" >&2; exit 2 ;;
   esac
 done

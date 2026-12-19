@@ -22,10 +22,11 @@ enum ClockPalette {
 
 struct StudActionBarView: View {
     @ObservedObject var model: StudTableViewModel
+    @ScaledMetric(relativeTo: .headline) private var narrowest = TableText.narrowestButton
 
     var body: some View {
         let turn = model.humanTurn
-        HStack(spacing: 10) {
+        WrappingRow(minItemWidth: narrowest, spacing: 10) {
             StudActionButton(title: checkCallTitle(turn), a11yLabel: checkCallLabel(turn),
                              identifier: "action.checkcall", kind: .neutral,
                              enabled: turn != nil) { model.checkOrCall() }
@@ -65,6 +66,7 @@ private struct StudActionButton: View {
         Button(action: action) {
             Text(verbatim: title)
                 .font(.headline).minimumScaleFactor(0.6).lineLimit(1)
+                .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity, minHeight: 52)
                 .foregroundStyle(enabled ? Color.white : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -106,6 +108,7 @@ struct StudRaiseBoxView: View {
 
                 Text(verbatim: "\(box.value)")
                     .font(.title.weight(.bold).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.5)
                     .foregroundStyle(ClockPalette.accent)
                     .frame(minWidth: 90)
                     .accessibilityElement()
@@ -175,6 +178,7 @@ struct StudRaiseBoxView: View {
         Button(action: action) {
             Text(verbatim: title)
                 .font(.title2.weight(.bold)).minimumScaleFactor(0.5).lineLimit(1)
+                .padding(.horizontal, wide ? 4 : 0)
                 .frame(minWidth: wide ? 72 : 52, minHeight: 52)
                 .foregroundStyle(enabled ? .white : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(enabled ? 0.16 : 0.05)))

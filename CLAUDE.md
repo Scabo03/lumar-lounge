@@ -158,14 +158,15 @@ fine (D-124).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-124.
+- **Ultima decisione:** D-129.
 
 ## Lavori aperti, in breve
 
-1. **Ascoltare sul telefono** le correzioni di dicembre ai difetti VoiceOver (D-117…D-122) e
-   quelle di agosto mai provate (D-106, D-108, D-110).
-2. **Dynamic Type ai tavoli:** analizzato, tre strade proposte, da scegliere con l'utente prima
-   di scrivere codice.
+1. **Provare sul telefono** la build di questa sessione: la carta pescata al Machiavelli (D-126), il
+   cursore alla Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129). Le
+   correzioni fino a D-124 sono **confermate**.
+2. **Dynamic Type ai tavoli:** la riparazione è fatta (D-129). La seconda disposizione, per i testi
+   più grandi, non è iniziata: si comincia solo su richiesta.
 3. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
    sviluppo, e il banco (`--device`) lì non si lancia.
 4. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.

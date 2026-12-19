@@ -161,3 +161,22 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   quando il conteggio sale; si lega invece al fatto preciso che lo giustifica: il simbolo sotto il dito non
   c'è più. Prima di aggiungere un `voiceOverFocusClaim` si chiede: se non lo facessi, il cursore sarebbe nel
   vuoto? Se no, non si fa.
+
+- **Un tavolo si divide in zone, non in percentuali (D-129).** L'altezza di una fascia è un **desiderio**
+  (`.tableZone(.band(height:))` dentro `ZoneColumn`): la ottiene finché c'è posto, non ha mai meno di ciò che
+  il suo contenuto chiede, e prima che qualcosa venga coperto si stringono le carte. Una `frame(height:)` su
+  una zona di un tavolo è un difetto: il contenuto cresce col testo, e finisce disegnato sui vicini.
+- **Una riga va a capo in base alla dimensione del testo, mai in base a ciò che c'è scritto (D-129).**
+  `WrappingRow` conta le colonne su una larghezza che segue il testo (`@ScaledMetric`). Se guardasse le
+  scritte, i pulsanti cambierebbero posto quando una puntata guadagna una cifra, sotto il dito.
+- **Un fattore di scala non è una misura (D-129).** `@ScaledMetric var scale = 1` viene arrotondato al pixel, cioè a un terzo
+  o a un mezzo: ciò che vi si moltiplica cresce a scatti, e diversamente su schermi di densità diversa. Per un fattore si
+  usa `@TextScale`. E dove testi e carte stanno nella stessa pila, i testi hanno `layoutPriority(1)`: le carte sono ciò
+  che cede.
+- **Le carte del giocatore non pagano per il testo più grande (D-129).** Sono ciò che si stringe quando manca
+  posto, e insieme ciò che conta di più: il tetto alla crescita (`TableText.largest(in:)`) è la dimensione più
+  grande alla quale non diventano **più piccole di quelle predefinite**, col tappeto pieno. Una schermata che
+  scorre non ha tetto.
+- **Se la disposizione cambia per l'occhio, l'ordine per l'orecchio si dichiara (D-129).** Le fiches sono
+  passate sopra le carte; VoiceOver legge ancora prima le carte. L'ordine di ogni tavolo è scritto in
+  `ReadingOrderBenchTests` e percorso davvero, alla dimensione predefinita e alla più grande.

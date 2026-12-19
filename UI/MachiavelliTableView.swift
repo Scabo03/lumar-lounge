@@ -35,15 +35,16 @@ struct MachiavelliTableScreen: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                VStack(spacing: 6) {
-                    leaveBar
+                ZoneColumn {
+                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
                     MachiavelliOpponentBand(state: model.state, names: model.names)
-                        .frame(height: geo.size.height * 0.10)
+                        .tableZone(.band(height: geo.size.height * 0.10))
                     MachiavelliTableCentre(model: model)
-                        .frame(maxHeight: .infinity)
+                        .frame(minHeight: 150, idealHeight: 150, maxHeight: .infinity)
+                        .tableZone(.filling)
                     MachiavelliActionBar(model: model)
-                    MachiavelliHandZone(model: model)
-                        .frame(height: geo.size.height * 0.28)
+                    MachiavelliHandZone(model: model, wished: geo.size.height * 0.28)
+                        .tableZone(.hugging, shrinks: true)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 8)
                 .behindModal(model.box != nil || model.outcome != nil)
@@ -60,27 +61,6 @@ struct MachiavelliTableScreen: View {
             }
         }
         .task { await model.run() }
-    }
-
-    private var leaveBar: some View {
-        HStack {
-            Button { model.requestLeave() } label: {
-                Label(uiLocalized("table.leave"), systemImage: "arrow.left.circle")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(TablePalette.primaryText)
-                    .padding(.horizontal, 10).frame(height: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
-            }
-            .disabled(model.pendingLeave)
-            .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
-            Spacer()
-            if model.pendingLeave {
-                Text(verbatim: uiLocalized("table.leave.pending"))
-                    .font(.caption).foregroundStyle(TablePalette.accent)
-                    .accessibilityIdentifier("table.leave.pending")
-            }
-        }
     }
 }
 
@@ -103,10 +83,11 @@ struct MachiavelliOpponentBand: View {
                 .fill(seat.isThinking ? TablePalette.accent : Color.white.opacity(0.25))
                 .frame(width: 12, height: 12)
             VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: names[seat.id] ?? "").font(.caption.weight(.semibold)).lineLimit(1)
+                Text(verbatim: names[seat.id] ?? "").font(.caption.weight(.semibold))
+                    .lineLimit(1).minimumScaleFactor(0.6)
                     .foregroundStyle(TablePalette.primaryText)
                 Text(verbatim: uiLocalized("machiavelli.dot.cards", seat.handCount))
-                    .font(.caption2.monospacedDigit()).foregroundStyle(TablePalette.secondaryText)
+                    .finePrint(digits: true).foregroundStyle(TablePalette.secondaryText)
             }
         }
         .padding(.horizontal, 8).padding(.vertical, 4)
@@ -142,6 +123,7 @@ private struct MachiavelliColumnModel: Identifiable {
 /// announcements (D-074): the blind player reaches the whole table overview at once.
 struct MachiavelliTableCentre: View {
     @ObservedObject var model: MachiavelliTableViewModel
+    @ScaledMetric(relativeTo: .caption) private var dropZoneWidth: CGFloat = 60
     /// The column a sighted player has tapped to expand for easy dragging (nil = none).
     @State private var expandedColumn: Int?
 
@@ -198,7 +180,7 @@ struct MachiavelliTableCentre: View {
         RoundedRectangle(cornerRadius: 10, style: .continuous)
             .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [6]))
             .foregroundStyle(TablePalette.accent.opacity(0.5))
-            .frame(width: 60).frame(maxHeight: .infinity)
+            .frame(width: dropZoneWidth).frame(maxHeight: .infinity)
             .overlay(Text(verbatim: uiLocalized("machiavelli.table.newcombo"))
                 .font(.caption2).foregroundStyle(TablePalette.secondaryText).padding(4))
             .dropDestination(for: String.self) { items, _ in
@@ -236,8 +218,16 @@ struct MachiavelliColumn: View {
     let onExpand: () -> Void
 
     private let cardsAreaMax: CGFloat = 200
-    private let slimW: CGFloat = 34
-    private let slimH: CGFloat = 46
+    /// The laid cards grow with the text (D-129): they are what the player works on.
+    @TextScale(relativeTo: .caption) private var scale
+    @ScaledMetric(relativeTo: .caption) private var glyph: CGFloat = 12
+    private var slimW: CGFloat { 34 * scale }
+    private var slimH: CGFloat { 46 * scale }
+    /// How far apart the cards of this column are fanned.
+    private var step: CGFloat {
+        let n = column.entries.count
+        return n > 1 ? min(slimH - 6, (cardsAreaMax - slimH) / CGFloat(n - 1)) : 0
+    }
 
     private var cards: [Card] { column.cards }
     /// Broken? Asked of the ENGINE predicate (D-073); transient during the human's turn.
@@ -260,7 +250,6 @@ struct MachiavelliColumn: View {
     /// The narrow cards fanned vertically, accessibilityHidden (blind uses the knob).
     private var fan: some View {
         let n = column.entries.count
-        let step = n > 1 ? Swift.min(slimH - 6, (cardsAreaMax - slimH) / CGFloat(n - 1)) : 0
         return ZStack(alignment: .top) {
             ForEach(Array(column.entries.enumerated()), id: \.offset) { i, entry in
                 draggableCard(slimCard(entry.card), index: entry.index)
@@ -278,7 +267,10 @@ struct MachiavelliColumn: View {
             .frame(width: slimW, height: slimH)
             .overlay(alignment: .top) {
                 Text(verbatim: CardText.symbol(card))
-                    .font(.caption.weight(.bold)).minimumScaleFactor(0.6)
+                    // In a long run only a strip of each card shows: the glyph grows as far
+                    // as the strip is tall, so the next card never hides it.
+                    .font(.system(size: column.entries.count > 1 ? min(glyph, step / 1.05) : glyph, weight: .bold))
+                    .minimumScaleFactor(0.6).lineLimit(1)
                     .foregroundStyle(TablePalette.suitColor(card.suit)).padding(.top, 2)
             }
             .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color.black.opacity(0.25), lineWidth: 0.5))
@@ -329,6 +321,15 @@ private struct GroupDropModifier: ViewModifier {
 
 struct MachiavelliHandZone: View {
     @ObservedObject var model: MachiavelliTableViewModel
+    /// The height of the zone at the ordinary text size, in points.
+    let wished: CGFloat
+
+    /// The grid follows the measure of its cards (D-129). It had columns of forty-four points
+    /// whatever the text size, and cards that grew in them: each covered the suit of the one
+    /// before it. A card is forty points wide, times this.
+    @TextScale(relativeTo: .title3) private var scale
+    /// Two rows of cards and the header, or what the zone has always had if that is more.
+    private var height: CGFloat { max(wished, 2 * 56 * scale + 5 + 20 + 24 * scale) }
 
     private var handEntries: [(index: Int?, card: Card)] {
         if let ws = model.workspace { return ws.handCards.map { (index: $0.index, card: $0.card) } }
@@ -347,6 +348,7 @@ struct MachiavelliHandZone: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(verbatim: header("machiavelli.hand.header"))
                 .font(.caption.weight(.semibold)).foregroundStyle(TablePalette.secondaryText)
+                .lineLimit(1)
                 .accessibilityIdentifier("machiavelli.hand.header")
                 .accessibilityLabel(Text(verbatim: header("machiavelli.hand.header.a11y")))
                 .voiceOverFocusLanding()
@@ -355,7 +357,7 @@ struct MachiavelliHandZone: View {
                 // was only accessibilityHidden, so nothing else would re-fire.
                 .voiceOverFocusClaim(onChangeOf: model.focusReturnToken)
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 5)], alignment: .leading, spacing: 5) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 40 * scale + 4), spacing: 5)], alignment: .leading, spacing: 5) {
                     ForEach(Array(handEntries.enumerated()), id: \.offset) { position, entry in
                         handCard(entry, at: position)
                     }
@@ -363,6 +365,7 @@ struct MachiavelliHandZone: View {
             }
         }
         .padding(10)
+        .frame(minHeight: 90, idealHeight: height, maxHeight: height, alignment: .top)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 14).fill(Color.black.opacity(0.35))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(TablePalette.accent.opacity(0.5), lineWidth: 1)))
@@ -384,6 +387,8 @@ struct MachiavelliHandZone: View {
 
 struct MachiavelliActionBar: View {
     @ObservedObject var model: MachiavelliTableViewModel
+    /// Three short words: side by side at every size a table reaches.
+    @ScaledMetric(relativeTo: .headline) private var narrowest: CGFloat = 66
 
     /// THE SAME THREE BUTTONS, WHOEVER'S TURN IT IS (D-119, the rule of D-046). They used
     /// to exist only on the player's turn, with a waiting text in their place the rest of
@@ -394,12 +399,12 @@ struct MachiavelliActionBar: View {
     /// the reason, and pressing it says the reason aloud. It looks dimmed, and that is the
     /// only thing a blocked button changes: no view comes or goes.
     var body: some View {
-        HStack(spacing: 10) {
+        WrappingRow(minItemWidth: narrowest, spacing: 10) {
             button("machiavelli.action.piazza", primary: true, blocked: model.notYourTurnReason) { model.openBox() }
             button("machiavelli.action.pass", blocked: model.passBlockedReason) { model.passTurn() }
             button("machiavelli.action.draw", blocked: model.drawBlockedReason) { model.drawTurn() }
         }
-        .frame(height: 52)
+        .padding(.vertical, 3)
     }
 
     private func button(_ key: String, primary: Bool = false, blocked reason: String?,
@@ -407,7 +412,8 @@ struct MachiavelliActionBar: View {
         let enabled = reason == nil
         return Button(action: action) {
             Text(verbatim: uiLocalized(key))
-                .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 46)
+                .font(.headline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity, minHeight: 46)
                 .foregroundStyle(enabled ? (primary ? Color.black : TablePalette.primaryText) : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 10)
                     .fill(primary && enabled ? TablePalette.accent : Color.white.opacity(enabled ? 0.14 : 0.05)))

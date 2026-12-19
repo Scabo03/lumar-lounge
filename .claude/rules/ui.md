@@ -100,6 +100,18 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - Un testo dichiara sempre il proprio colore (senza, in aspetto chiaro è nero), e un contenuto
   che scorre finisce dove comincia ciò che sta fisso. (D-123)
 
+## Dimensione del testo
+
+- **Nessuna altezza fissa su una zona di un tavolo:** `ZoneColumn` con `.tableZone(…)`. Righe di
+  pulsanti e avversari in `WrappingRow`; carte in `FittedCardRow` o `HandCardRow`. (D-129)
+- Un numero a misura fissa usa `@ScaledMetric`; un **fattore** usa `@TextScale`, perché iOS
+  arrotonda le misure al pixel. Accanto alle carte i testi hanno `layoutPriority(1)`. Una riga
+  sola con `minimumScaleFactor` solo dove va a capo il contenitore. (D-129)
+- **Il tetto** è `TableText.largest(in:)`, applicato da `GameChrome` ai soli tavoli: la misura più
+  grande alla quale le carte del giocatore non si rimpiccioliscono. (D-129)
+- Una modifica alla disposizione si guarda con `scripts/bench.sh --only textsize,textsizepoker` e si
+  controlla con `--only readingorder`: l'ordine di VoiceOver non cambia. (D-129)
+
 ## Concorrenza (Swift 6)
 
 - **Zero scappatoie:** niente `@unchecked Sendable`, `nonisolated(unsafe)`, `@preconcurrency`.

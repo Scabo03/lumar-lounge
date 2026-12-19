@@ -29,6 +29,9 @@ public struct GameChrome<Content: View>: View {
     /// The full-screen backdrop — themed per casino so each place has its own surround
     /// (D-066). Defaults to the app's dark base (Home / Riverwood, unchanged).
     let background: Color
+    /// How far the text may grow in here, or nil for the whole range (D-129). The Settings
+    /// sheet is not in here: it scrolls, and always takes the player's own size.
+    let largestText: DynamicTypeSize?
     @State private var showingSettings = false
     /// The screen inside has a modal overlay up: the frame is behind it too (D-118).
     @State private var modalIsOpen = false
@@ -36,11 +39,13 @@ public struct GameChrome<Content: View>: View {
 
     public init(voMode: AppVoiceOverMode, chips: Int? = nil, leading: ChromeAction? = nil,
                 background: Color = Color(red: 0.05, green: 0.06, blue: 0.08),   // = TablePalette.background
+                largestText: DynamicTypeSize? = nil,
                 @ViewBuilder content: () -> Content) {
         self.voMode = voMode
         self.chips = chips
         self.leading = leading
         self.background = background
+        self.largestText = largestText
         self.content = content()
     }
 
@@ -56,6 +61,7 @@ public struct GameChrome<Content: View>: View {
                 .accessibilityHidden(modalIsOpen)
                 content
             }
+            .textGrows(upTo: largestText)
         }
         .onPreferenceChange(ModalIsOpenKey.self) { modalIsOpen = $0 }
         .sheet(isPresented: $showingSettings) { SettingsView(voMode: voMode) }
@@ -100,7 +106,8 @@ public struct GameChrome<Content: View>: View {
     /// and VoiceOver-announceable ("Modalità test gioco libero attiva").
     private var freePlayBadge: some View {
         Text(verbatim: uiLocalized("debug.freeplay.badge"))
-            .font(.caption2.weight(.heavy))
+            .finePrint(.heavy)
+            .lineLimit(1).minimumScaleFactor(0.6)     // a temporary badge takes no height from a table (D-129)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Capsule().fill(Color.orange))
             .foregroundStyle(.black)
@@ -113,7 +120,8 @@ public struct GameChrome<Content: View>: View {
     /// speaks or plays; it only signals that a trace is being written.
     private var diagnosticsBadge: some View {
         Text(verbatim: uiLocalized("debug.diagnostics.badge"))
-            .font(.caption2.weight(.heavy))
+            .finePrint(.heavy)
+            .lineLimit(1).minimumScaleFactor(0.6)     // a temporary badge takes no height from a table (D-129)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Capsule().fill(Color.red))
             .foregroundStyle(.white)

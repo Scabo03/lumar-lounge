@@ -19,11 +19,25 @@ import GameEngine
 struct DrawBoxView: View {
     @ObservedObject var model: DrawTableViewModel
     let box: DrawBoxState
+    /// The width of the table the box stands on.
+    let room: CGFloat
+
+    /// The five cards grow with the text as far as the box is wide, and no further (D-129):
+    /// at the larger sizes the outer two used to leave the screen. A number, and not a row
+    /// that picks its own size: each card here is a button, and must stay the same view.
+    @TextScale(relativeTo: .title3) private var scale
+    private var card: CGSize {
+        let row = min(room, Self.widest) - 2 * Self.margin - 4 * Self.gap
+        let width = min(64 * scale, row / 5)
+        return CGSize(width: width, height: width * 92 / 64)
+    }
+    private static let widest: CGFloat = 420, margin: CGFloat = 20, gap: CGFloat = 8
 
     var body: some View {
         VStack(spacing: 16) {
             Text(verbatim: uiLocalized("draw.box.title"))
                 .font(.headline).foregroundStyle(TablePalette.primaryText)
+                .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityLabel(Text(verbatim: uiLocalized("draw.box.title.a11y", box.discardCount)))
                 // Land VoiceOver on the title (which reads the instruction + count) when
@@ -31,7 +45,7 @@ struct DrawBoxView: View {
                 .accessibilityIdentifier("draw.box.title")   // addressable by the bench (D-114)
                 .voiceOverFocusLanding()
 
-            HStack(spacing: 8) {
+            HStack(spacing: Self.gap) {
                 ForEach(Array(box.cards.enumerated()), id: \.offset) { index, card in
                     cardButton(card, index: index)
                 }
@@ -52,8 +66,8 @@ struct DrawBoxView: View {
             .accessibilityIdentifier("draw.confirm")
             .accessibilityLabel(Text(verbatim: confirmLabel))
         }
-        .padding(20)
-        .frame(maxWidth: 420)
+        .padding(Self.margin)
+        .frame(maxWidth: Self.widest)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(Color(red: 0.10, green: 0.09, blue: 0.07))
@@ -67,7 +81,7 @@ struct DrawBoxView: View {
         let selected = box.isSelected(card)
         return Button { model.toggleDrawCard(card) } label: {
             ZStack {
-                CardView(face: .up(card), size: .huge)
+                CardView(face: .up(card), size: .exact(self.card.width, self.card.height))
                 // Dark mark on the face (second selection signal, for low vision).
                 // ALWAYS present — toggled by opacity, never added/removed — so the
                 // button's accessibility subtree stays structurally stable across a

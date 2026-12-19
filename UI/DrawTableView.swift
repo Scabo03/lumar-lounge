@@ -31,18 +31,16 @@ struct DrawTableScreen: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                VStack(spacing: 6) {
-                    leaveBar
+                ZoneColumn {
+                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
+                        .padding(.horizontal, 2)
                     DrawOpponentBadgesView(state: model.state, names: model.names)
-                        .frame(height: geometry.size.height * 0.20)
-
+                        .tableZone(.band(height: geometry.size.height * 0.20))
                     DrawTableCenterView(state: model.state, names: model.names)
-                        .frame(maxHeight: .infinity)
-
+                        .tableZone(.filling)
                     DrawActionBarView(model: model)
-
                     DrawHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
-                        .frame(height: geometry.size.height * 0.30)
+                        .tableZone(.band(height: geometry.size.height * 0.30), shrinks: true)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -52,7 +50,7 @@ struct DrawTableScreen: View {
                     ZStack {
                         Color.black.opacity(0.55).ignoresSafeArea()
                             .accessibilityHidden(true)
-                        DrawBoxView(model: model, box: box)
+                        DrawBoxView(model: model, box: box, room: geometry.size.width)
                     }
                 }
 
@@ -64,29 +62,6 @@ struct DrawTableScreen: View {
         }
         .task { await model.run() }
     }
-
-    private var leaveBar: some View {
-        HStack {
-            Button { model.requestLeave() } label: {
-                Label(uiLocalized("table.leave"), systemImage: "arrow.left.circle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(TablePalette.primaryText)
-                    .padding(.horizontal, 10).frame(height: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
-            }
-            .disabled(model.pendingLeave)
-            .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
-            Spacer()
-            if model.pendingLeave {
-                Text(verbatim: uiLocalized("table.leave.pending"))
-                    .font(.caption).foregroundStyle(TablePalette.accent)
-                    .accessibilityIdentifier("table.leave.pending")
-            }
-        }
-        .padding(.horizontal, 2)
-    }
 }
 
 // MARK: - Centre: pot, progressive pot, button, phase
@@ -97,9 +72,7 @@ struct DrawTableCenterView: View {
 
     var body: some View {
         ZStack {
-            Ellipse()
-                .fill(TablePalette.felt)
-                .overlay(Ellipse().strokeBorder(TablePalette.feltEdge, lineWidth: 3))
+            TableFelt(cloth: TablePalette.felt, edge: TablePalette.feltEdge)
                 .accessibilityElement()
                 .accessibilityIdentifier("drawtable.container")
                 .accessibilityLabel(Text(verbatim: uiLocalized("draw.table.a11y")))
@@ -112,12 +85,14 @@ struct DrawTableCenterView: View {
                 if state.passedIn { passedBanner }
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 6)      // the felt's edge stays clear of what stands on it
         }
     }
 
     private var phaseIndicator: some View {
         Text(verbatim: phaseText)
             .font(.footnote.weight(.semibold))
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.secondaryText)
             .accessibilityIdentifier("drawtable.phase")
             .accessibilityLabel(Text(verbatim: phaseText))
@@ -126,6 +101,7 @@ struct DrawTableCenterView: View {
     private var buttonIndicator: some View {
         Text(verbatim: buttonText)
             .font(.footnote.weight(.semibold))
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.accent)
             .accessibilityIdentifier("drawtable.button")
             .accessibilityLabel(Text(verbatim: buttonA11y))
@@ -138,7 +114,7 @@ struct DrawTableCenterView: View {
                 .foregroundStyle(TablePalette.primaryText)
             if state.ante > 0 {
                 Text(verbatim: uiLocalized("draw.ante.label", state.ante))
-                    .font(.caption2.monospacedDigit())
+                    .finePrint(digits: true)
                     .foregroundStyle(TablePalette.secondaryText)
                     .accessibilityIdentifier("drawtable.ante")
             }
@@ -149,6 +125,7 @@ struct DrawTableCenterView: View {
                     .accessibilityIdentifier("drawtable.carried")
             }
         }
+        .lineLimit(1).minimumScaleFactor(0.6)
         .padding(.horizontal, 14).padding(.vertical, 6)
         .background(Capsule().fill(Color.black.opacity(0.4)))
         .overlay(Capsule().strokeBorder(TablePalette.accent.opacity(0.7), lineWidth: 1))
@@ -205,9 +182,10 @@ struct DrawTableCenterView: View {
 struct DrawOpponentBadgesView: View {
     let state: DrawTableState
     let names: [Int: String]
+    @ScaledMetric(relativeTo: .subheadline) private var narrowest = TableText.narrowestBadge
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        WrappingRow(minItemWidth: narrowest, alignment: .top) {
             ForEach(state.opponents, id: \.id) { seat in badge(for: seat) }
         }
         .frame(maxWidth: .infinity)
@@ -217,10 +195,11 @@ struct DrawOpponentBadgesView: View {
         let isActive = state.activeSeatID == seat.id
         return VStack(spacing: 3) {
             Text(verbatim: names[seat.id] ?? "")
-                .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.45)
                 .foregroundStyle(seat.isBusted ? TablePalette.foldedDim : TablePalette.primaryText)
             Text(verbatim: uiLocalized("seat.chips", seat.chips))
                 .font(.caption.monospacedDigit()).foregroundStyle(TablePalette.secondaryText)
+                .lineLimit(1).minimumScaleFactor(0.6)
             statusLine(seat)
         }
         .frame(maxWidth: .infinity)
@@ -237,9 +216,8 @@ struct DrawOpponentBadgesView: View {
         .accessibilityIdentifier("opponent.\(seat.id)")
     }
 
-    @ViewBuilder
     private func statusLine(_ seat: DrawSeatPresentation) -> some View {
-        HStack(spacing: 4) {
+        PillRow {
             if seat.isButton { pill(uiLocalized("badge.button"), TablePalette.accent, .black) }
             if seat.isOpener { pill(uiLocalized("draw.badge.opener"), TablePalette.accent.opacity(0.9), .black) }
             if let d = seat.discardCount { pill(uiLocalized("draw.badge.drew", d), .white.opacity(0.85), .black) }
@@ -248,11 +226,11 @@ struct DrawOpponentBadgesView: View {
             else if seat.isAllIn { pill(uiLocalized("badge.allIn"), TablePalette.redSuit, .white) }
             else if seat.isFolded { pill(uiLocalized("badge.folded"), Color.white.opacity(0.25), .white) }
         }
-        .accessibilityHidden(true)
     }
 
     private func pill(_ text: String, _ background: Color, _ foreground: Color) -> some View {
-        Text(verbatim: text).font(.caption2.weight(.bold))
+        Text(verbatim: text).finePrint(.bold)
+            .lineLimit(1).minimumScaleFactor(0.6)
             .padding(.horizontal, 5).padding(.vertical, 2)
             .background(Capsule().fill(background)).foregroundStyle(foreground)
     }
@@ -292,20 +270,14 @@ struct DrawHeroZoneView: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 6) {
+            HeroHeader(chips: heroSeat?.chips ?? 0, accent: TablePalette.accent, nameIsRead: true)
+                .layoutPriority(1)      // the texts take what they need, the cards the rest (D-129)
             cards
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(verbatim: uiLocalized("hero.you"))
-                    .font(.headline).foregroundStyle(TablePalette.primaryText)
-                Text(verbatim: uiLocalized("seat.chips", heroSeat?.chips ?? 0))
-                    .font(.title3.weight(.bold).monospacedDigit())
-                    .foregroundStyle(TablePalette.accent)
-                    .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
-                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
-                    .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
-            }
         }
+        // A container of its own, so the order declared inside it stays inside it (D-129).
+        // It is not an element, and has no name.
+        .accessibilityElement(children: .contain)
         .padding(.horizontal, 16).padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
@@ -322,19 +294,10 @@ struct DrawHeroZoneView: View {
     /// loses it. After a raise this is exactly where the cursor is.
     private var cards: some View {
         let hole = state.heroCards.flatMap { $0.count == 5 ? $0 : nil }
-        return HStack(spacing: 5) {
-            if let hole {
-                ForEach(Array(hole.enumerated()), id: \.offset) { _, card in
-                    CardView(face: .up(card), size: .medium)
-                }
-            } else {
-                Text(verbatim: uiLocalized("hero.nocards"))
-                    .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
-                    .frame(minHeight: 74)
-            }
-        }
+        return HStack(spacing: 0) { HandCardRow(cards: hole, card: CGSize(width: 52, height: 74)) }
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("hero.cards")
+        .accessibilitySortPriority(HeroHeader.cardsPriority)
         // Focus comes home here when a modal box closes (D-092): the button the player
         // pressed no longer exists, and this zone was never removed from the tree, so
         // nothing else would re-fire. It says where it is, not the whole hand (D-122).

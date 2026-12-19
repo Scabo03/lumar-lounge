@@ -41,18 +41,16 @@ struct TableScreen: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                VStack(spacing: 6) {
-                    leaveBar
+                ZoneColumn {
+                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
+                        .padding(.horizontal, 2)
                     OpponentBadgesView(state: model.state, names: model.names)
-                        .frame(height: geometry.size.height * 0.20)
-
+                        .tableZone(.band(height: geometry.size.height * 0.20))
                     TableCenterView(state: model.state, names: model.names)
-                        .frame(maxHeight: .infinity)
-
+                        .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
                     ActionBarView(model: model)
-
                     HeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
-                        .frame(height: geometry.size.height * 0.28)
+                        .tableZone(.band(height: geometry.size.height * 0.28), shrinks: true)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -80,30 +78,6 @@ struct TableScreen: View {
         }
         .task { await model.run() }
     }
-
-    /// The "Leave table" control (D-036): stand up at the end of the current hand.
-    private var leaveBar: some View {
-        HStack {
-            Button { model.requestLeave() } label: {
-                Label(uiLocalized("table.leave"), systemImage: "arrow.left.circle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(TablePalette.primaryText)
-                    .padding(.horizontal, 10).frame(height: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
-            }
-            .disabled(model.pendingLeave)
-            .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
-            Spacer()
-            if model.pendingLeave {
-                Text(verbatim: uiLocalized("table.leave.pending"))
-                    .font(.caption).foregroundStyle(TablePalette.accent)
-                    .accessibilityIdentifier("table.leave.pending")
-            }
-        }
-        .padding(.horizontal, 2)
-    }
 }
 
 // MARK: - Centre: the table itself (community cards, pot, button)
@@ -114,9 +88,7 @@ struct TableCenterView: View {
 
     var body: some View {
         ZStack {
-            Ellipse()
-                .fill(TablePalette.felt)
-                .overlay(Ellipse().strokeBorder(TablePalette.feltEdge, lineWidth: 3))
+            TableFelt(cloth: TablePalette.felt, edge: TablePalette.feltEdge)
                 .accessibilityElement()
                 .accessibilityIdentifier("table.container")
                 .accessibilityLabel(Text(verbatim: uiLocalized("table.a11y")))
@@ -127,12 +99,14 @@ struct TableCenterView: View {
                 pot
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 6)      // the felt's edge stays clear of what stands on it
         }
     }
 
     private var buttonIndicator: some View {
         Text(verbatim: buttonText)
             .font(.footnote.weight(.semibold))
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.accent)
             .accessibilityIdentifier("table.button")
             .accessibilityLabel(Text(verbatim: buttonA11y))
@@ -145,9 +119,8 @@ struct TableCenterView: View {
                     .font(.subheadline)
                     .foregroundStyle(TablePalette.secondaryText)
             } else {
-                ForEach(Array(state.board.enumerated()), id: \.offset) { _, card in
-                    CardView(face: .up(card))
-                }
+                FittedCardRow(faces: state.board.map { .up($0) }, spacing: 6, candidates: [40, 37, 34, 31, 28],
+                              axes: [.horizontal, .vertical])
             }
         }
         .padding(8)
@@ -160,6 +133,7 @@ struct TableCenterView: View {
     private var pot: some View {
         Text(verbatim: uiLocalized("pot.label", state.pot))
             .font(.headline.monospacedDigit())
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.primaryText)
             .padding(.horizontal, 14).padding(.vertical, 6)
             .background(Capsule().fill(Color.black.opacity(0.4)))

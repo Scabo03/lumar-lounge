@@ -170,17 +170,34 @@ load_watch_end() {
 # default since D-124 — nobody asked for that noise — and `--sound` (or LUMAR_MUTE=0)
 # turns it off. Muting changes nothing for the tests — VoiceOver is read through an
 # API, not heard, and every player keeps its timing. The volume level is not touched.
-# Safe to nest: an inner script finds the output already muted and leaves it to the
-# outer one to restore.
-MAC_WAS_MUTED=""
+# Safe to nest, and safe SIDE BY SIDE (D-125): every silent run signs in, the first one
+# writes down how the speakers were, and only the last to leave puts them back. Before, the
+# first to finish turned them on again over the others. A run that died without leaving is
+# not waited for, and what it had written down is not lost.
+MAC_QUIET_DIR="${TMPDIR:-/tmp}/lumar-quiet"; MAC_QUIET_MINE=""
+mac_quiet_others() {   # how many other silent runs are alive
+  local f n=0
+  for f in "$MAC_QUIET_DIR"/[0-9]*; do
+    [ -e "$f" ] || continue
+    [ "${f##*/}" = "$$" ] && continue
+    if kill -0 "${f##*/}" 2>/dev/null; then n=$((n + 1)); else rm -f "$f"; fi
+  done
+  echo "$n"
+}
 mac_quiet_begin() {
-  MAC_WAS_MUTED="$(osascript -e 'output muted of (get volume settings)' 2>/dev/null)"
-  [ "$MAC_WAS_MUTED" = "false" ] && osascript -e 'set volume with output muted' > /dev/null 2>&1
+  mkdir -p "$MAC_QUIET_DIR"
+  mac_quiet_others > /dev/null
+  [ -s "$MAC_QUIET_DIR/was-muted" ] || osascript -e 'output muted of (get volume settings)' > "$MAC_QUIET_DIR/was-muted" 2>/dev/null
+  : > "$MAC_QUIET_DIR/$$"; MAC_QUIET_MINE=1
+  osascript -e 'set volume with output muted' > /dev/null 2>&1
   return 0
 }
 mac_quiet_end() {
-  [ "$MAC_WAS_MUTED" = "false" ] && osascript -e 'set volume without output muted' > /dev/null 2>&1
-  MAC_WAS_MUTED=""
+  [ -n "$MAC_QUIET_MINE" ] || return 0
+  rm -f "$MAC_QUIET_DIR/$$"; MAC_QUIET_MINE=""
+  [ "$(mac_quiet_others)" = 0 ] || return 0
+  [ "$(cat "$MAC_QUIET_DIR/was-muted" 2>/dev/null)" = "false" ] && osascript -e 'set volume without output muted' > /dev/null 2>&1
+  rm -f "$MAC_QUIET_DIR/was-muted"
   return 0
 }
 

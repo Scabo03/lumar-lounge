@@ -39,18 +39,16 @@ struct StudTableScreen: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                VStack(spacing: 6) {
-                    leaveBar
+                ZoneColumn {
+                    LeaveTableBar(pending: model.pendingLeave, accent: ClockPalette.accent) { model.requestLeave() }
+                        .padding(.horizontal, 2)
                     StudOpponentBadgesView(state: model.state, names: model.names)
-                        .frame(height: geometry.size.height * 0.30)
-
+                        .tableZone(.band(height: geometry.size.height * 0.30))
                     StudTableCenterView(state: model.state)
-                        .frame(maxHeight: .infinity)
-
+                        .tableZone(.filling)
                     StudActionBarView(model: model)
-
                     StudHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
-                        .frame(height: geometry.size.height * 0.24)
+                        .tableZone(.band(height: geometry.size.height * 0.24), shrinks: true)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -73,29 +71,6 @@ struct StudTableScreen: View {
         }
         .task { await model.run() }
     }
-
-    private var leaveBar: some View {
-        HStack {
-            Button { model.requestLeave() } label: {
-                Label(uiLocalized("table.leave"), systemImage: "arrow.left.circle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(TablePalette.primaryText)
-                    .padding(.horizontal, 10).frame(height: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
-            }
-            .disabled(model.pendingLeave)
-            .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
-            Spacer()
-            if model.pendingLeave {
-                Text(verbatim: uiLocalized("table.leave.pending"))
-                    .font(.caption).foregroundStyle(ClockPalette.accent)
-                    .accessibilityIdentifier("table.leave.pending")
-            }
-        }
-        .padding(.horizontal, 2)
-    }
 }
 
 // MARK: - Centre: pot, stakes, street, House-Prize banner
@@ -105,16 +80,14 @@ struct StudTableCenterView: View {
 
     var body: some View {
         ZStack {
-            Ellipse()
-                .fill(ClockPalette.felt)
-                .overlay(Ellipse().strokeBorder(ClockPalette.feltEdge, lineWidth: 3))
+            TableFelt(cloth: ClockPalette.felt, edge: ClockPalette.feltEdge)
                 .accessibilityElement()
                 .accessibilityIdentifier("studtable.container")
                 .accessibilityLabel(Text(verbatim: uiLocalized("stud.table.a11y")))
 
             VStack(spacing: 8) {
                 Text(verbatim: uiLocalized("stud.potlimit.tag"))
-                    .font(.caption2.weight(.heavy))
+                    .finePrint(.heavy)
                     .padding(.horizontal, 8).padding(.vertical, 2)
                     .background(Capsule().fill(ClockPalette.accent.opacity(0.25)))
                     .foregroundStyle(ClockPalette.accent)
@@ -128,12 +101,14 @@ struct StudTableCenterView: View {
                 // — it is a cash-out reward for beating the whole table, not a per-hand event.
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 6)      // the felt's edge stays clear of what stands on it
         }
     }
 
     private var streetLabel: some View {
         Text(verbatim: streetText)
             .font(.footnote.weight(.semibold))
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(ClockPalette.accent)
             .accessibilityIdentifier("studtable.street")
             .accessibilityLabel(Text(verbatim: streetText))
@@ -142,6 +117,7 @@ struct StudTableCenterView: View {
     private var pot: some View {
         Text(verbatim: uiLocalized("pot.label", state.pot))
             .font(.headline.monospacedDigit())
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.primaryText)
             .padding(.horizontal, 14).padding(.vertical, 6)
             .background(Capsule().fill(Color.black.opacity(0.4)))
@@ -153,6 +129,7 @@ struct StudTableCenterView: View {
     private var stakesLabel: some View {
         Text(verbatim: uiLocalized("stud.stakes", state.ante, state.bringIn, state.bet))
             .font(.caption.monospacedDigit()).foregroundStyle(TablePalette.secondaryText)
+            .lineLimit(1).minimumScaleFactor(0.6)
             .accessibilityIdentifier("studtable.stakes")
             .accessibilityLabel(Text(verbatim: uiLocalized("stud.stakes.a11y", state.ante, state.bringIn, state.bet)))
     }
@@ -185,9 +162,11 @@ struct StudTableCenterView: View {
 struct StudOpponentBadgesView: View {
     let state: StudTableState
     let names: [Int: String]
+    /// Wider than at the other tables: a badge here holds up to four cards.
+    @ScaledMetric(relativeTo: .subheadline) private var narrowest: CGFloat = 100
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        WrappingRow(minItemWidth: narrowest, spacing: 10, alignment: .top) {
             ForEach(state.opponents, id: \.id) { seat in badge(for: seat) }
         }
         .frame(maxWidth: .infinity)
@@ -200,10 +179,11 @@ struct StudOpponentBadgesView: View {
             // element and deliberately sorted AFTER the board (D-083).
             VStack(spacing: 4) {
                 Text(verbatim: names[seat.id] ?? "")
-                    .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.45)
                     .foregroundStyle(seat.isBusted ? TablePalette.foldedDim : TablePalette.primaryText)
                 Text(verbatim: uiLocalized("seat.chips", seat.chips))
                     .font(.caption.monospacedDigit()).foregroundStyle(TablePalette.secondaryText)
+                    .lineLimit(1).minimumScaleFactor(0.6)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: identity(seat, isActive: isActive)))
@@ -246,25 +226,27 @@ struct StudOpponentBadgesView: View {
     private func cardsRow(_ seat: StudSeatPresentation) -> some View {
         if seat.isFolded || seat.isBusted {
             Text(verbatim: uiLocalized(seat.isBusted ? "badge.busted" : "badge.folded"))
-                .font(.caption2).foregroundStyle(TablePalette.foldedDim)
+                .finePrint().foregroundStyle(TablePalette.foldedDim)
                 .frame(minHeight: 46)
         } else {
             FittedCardRow(faces: seat.upCards.map { .up($0) })
                 .frame(minHeight: 46)
+                // Its whole height, whatever the badge would share out: left to it, the
+                // cards could be given less than they are tall and ride up on the fiches.
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    @ViewBuilder
     private func statusLine(_ seat: StudSeatPresentation) -> some View {
-        HStack(spacing: 4) {
+        PillRow {
             if seat.isBringIn && !seat.isFolded { pill(uiLocalized("stud.badge.bringin"), ClockPalette.accent, .black) }
             if seat.isAllIn && !seat.isBusted { pill(uiLocalized("badge.allIn"), TablePalette.redSuit, .white) }
         }
-        .accessibilityHidden(true)
     }
 
     private func pill(_ text: String, _ background: Color, _ foreground: Color) -> some View {
-        Text(verbatim: text).font(.caption2.weight(.bold))
+        Text(verbatim: text).finePrint(.bold)
+            .lineLimit(1).minimumScaleFactor(0.6)
             .padding(.horizontal, 5).padding(.vertical, 2)
             .background(Capsule().fill(background)).foregroundStyle(foreground)
     }
@@ -317,11 +299,13 @@ struct StudHeroZoneView: View {
                 Spacer(minLength: 8)
                 Text(verbatim: uiLocalized("seat.chips", heroSeat?.chips ?? 0))
                     .font(.title3.weight(.bold).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.6)
                     .foregroundStyle(ClockPalette.accent)
                     .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
                     .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
                     .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
             }
+            .layoutPriority(1)      // the texts take what they need, the cards the rest (D-129)
             cards
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
@@ -351,9 +335,9 @@ struct StudHeroZoneView: View {
                 if down.isEmpty {
                     Text(verbatim: uiLocalized("hero.nocards"))
                         .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
-                        .frame(minHeight: 74)
+                        .frame(minHeight: 28, idealHeight: 74, maxHeight: 74)
                 } else {
-                    FittedCardRow(faces: (down + up).map { .up($0) }, spacing: 4)
+                    FittedCardRow(faces: (down + up).map { .up($0) }, spacing: 4, axes: [.horizontal, .vertical])
                 }
             }
             .accessibilityElement(children: .ignore)
@@ -372,7 +356,7 @@ struct StudHeroZoneView: View {
             // element, reached on demand, mirroring the opponents' board (D-083).
             // Nothing is drawn while there is nothing to show; the element stays.
             Text(verbatim: down.isEmpty ? " " : uiLocalized("stud.hero.showing", up.count))
-                .font(.caption2).foregroundStyle(TablePalette.secondaryText)
+                .finePrint().foregroundStyle(TablePalette.secondaryText)
                 .accessibilityElement(children: .ignore)
                 .accessibilityIdentifier("hero.board")
                 .accessibilityLabel(Text(verbatim: up.isEmpty

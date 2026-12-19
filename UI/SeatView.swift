@@ -73,7 +73,7 @@ struct SeatView: View {
 
     private func badge(_ text: String, _ background: Color, _ foreground: Color) -> some View {
         Text(verbatim: text)
-            .font(.caption2.weight(.bold))
+            .finePrint(.bold)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
             .background(Capsule().fill(background))

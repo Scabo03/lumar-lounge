@@ -46,12 +46,14 @@ struct BlackjackTableScreen: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                VStack(spacing: 8) {
+                ZoneColumn(spacing: 8) {
                     leaveBar
                     BlackjackDealerZoneView(state: model.state)
-                        .frame(height: geometry.size.height * 0.26)
-                    Spacer(minLength: 0)
+                        .tableZone(.band(height: geometry.size.height * 0.26), shrinks: true)
+                    Color.clear.frame(minHeight: 0, idealHeight: 0, maxHeight: .infinity)
+                        .tableZone(.filling)
                     BlackjackHeroZoneView(state: model.state, dealFocusToken: model.dealFocusToken)
+                        .tableZone(.hugging, shrinks: true)
                     BlackjackActionBarView(model: model)
                 }
                 .padding(.horizontal, 12)
@@ -101,27 +103,32 @@ struct BlackjackTableScreen: View {
 
 // MARK: - The dealer
 
-private struct BlackjackDealerZoneView: View {
+struct BlackjackDealerZoneView: View {
     let state: BlackjackTableState
+    /// The numbers the player decides on are large by design (D-100); they grow with the
+    /// text too, so what stands around them no longer outgrows and covers them (D-129).
+    @ScaledMetric(relativeTo: .title) private var numeral: CGFloat = 46
 
     var body: some View {
         VStack(spacing: 4) {
             Text(verbatim: uiLocalized("blackjack.dealer.title"))
                 .font(.caption)
                 .foregroundColor(TablePalette.secondaryText)
+                .layoutPriority(1)      // the texts take what they need, the cards the rest (D-129)
                 .accessibilityHidden(true)
 
-            FittedCardRow(faces: dealerFaces)
-                .frame(minHeight: 46)
+            FittedCardRow(faces: dealerFaces, axes: [.horizontal, .vertical])
+                .frame(minHeight: 28)
 
             // The dealer's total, LARGE (D-100): it is half of what every decision
             // turns on, so it reads at a glance rather than as fine print.
             Text(verbatim: dealerCaption)
-                .font(.system(size: 46, weight: .heavy, design: .rounded).monospacedDigit())
+                .font(.system(size: numeral, weight: .heavy, design: .rounded).monospacedDigit())
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
                 .foregroundColor(TablePalette.primaryText)
                 .accessibilityHidden(true)
+                .layoutPriority(1)
         }
         .frame(maxWidth: .infinity)
         // One leaf, whose LABEL changes with the state — never a subtree that
@@ -153,11 +160,12 @@ private struct BlackjackDealerZoneView: View {
 
 // MARK: - The player
 
-private struct BlackjackHeroZoneView: View {
+struct BlackjackHeroZoneView: View {
     let state: BlackjackTableState
     /// Changes each deal so the hand total re-claims VoiceOver focus after the wager box
     /// is confirmed (D-109) — passed as a value, like the poker hero zones' focus token.
     var dealFocusToken: Int = 0
+    @ScaledMetric(relativeTo: .title) private var numeral: CGFloat = 50
 
     var body: some View {
         VStack(spacing: 6) {
@@ -181,6 +189,7 @@ private struct BlackjackHeroZoneView: View {
             Text(verbatim: BlackjackReadout.stakes(chips: state.chips, atStake: state.totalAtStake))
                 .font(.subheadline)
                 .foregroundColor(TablePalette.secondaryText)
+                .multilineTextAlignment(.center)
                 .accessibilityElement(children: .ignore)
                 .accessibilityIdentifier("blackjack.stakes")
                 .accessibilityLabel(Text(verbatim: BlackjackReadout.stakes(chips: state.chips,
@@ -204,7 +213,7 @@ private struct BlackjackHeroZoneView: View {
             // rounds (hand == nil) it shows a placeholder so the ELEMENT stays present —
             // the stability that makes the focus claim reliable (D-109).
             Text(verbatim: hand.map(totalText) ?? "—")
-                .font(.system(size: 50, weight: .heavy, design: .rounded).monospacedDigit())
+                .font(.system(size: numeral, weight: .heavy, design: .rounded).monospacedDigit())
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
                 .foregroundColor(state.activeHandIndex == index
@@ -223,6 +232,7 @@ private struct BlackjackHeroZoneView: View {
                 // claims (a split must not yank the cursor off a hand still in play), so
                 // split hands pass a constant that never changes.
                 .voiceOverFocusClaim(onChangeOf: index == 0 ? dealFocusToken : -1)
+                .layoutPriority(1)
 
             if let hand, let outcome = hand.outcome {
                 Text(verbatim: BlackjackTableView.outcomeCaption(outcome))
@@ -232,8 +242,8 @@ private struct BlackjackHeroZoneView: View {
             }
 
             if let hand {
-                FittedCardRow(faces: hand.cards.map { .up($0) })
-                    .frame(minHeight: 40)
+                FittedCardRow(faces: hand.cards.map { .up($0) }, axes: [.horizontal, .vertical])
+                    .frame(minHeight: 28)
                     .accessibilityElement(children: .ignore)
                     .accessibilityIdentifier(state.hasSplit ? "blackjack.hand.\(index).cards" : "blackjack.hand.cards")
                     .accessibilityLabel(Text(verbatim: BlackjackReadout.handCards(hand)))

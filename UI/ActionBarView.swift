@@ -15,10 +15,11 @@ import GameEngine
 
 struct ActionBarView: View {
     @ObservedObject var model: TableViewModel
+    @ScaledMetric(relativeTo: .headline) private var narrowest = TableText.narrowestButton
 
     var body: some View {
         let turn = model.humanTurn
-        HStack(spacing: 10) {
+        WrappingRow(minItemWidth: narrowest, spacing: 10) {
             ActionButton(title: checkCallTitle(turn),
                          a11yLabel: checkCallLabel(turn),
                          identifier: "action.checkcall",
@@ -71,6 +72,7 @@ private struct ActionButton: View {
                 .font(.headline)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
+                .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity, minHeight: 52)
                 .foregroundStyle(enabled ? foreground : TablePalette.foldedDim)
                 .background(
@@ -123,6 +125,7 @@ struct RaiseBoxView: View {
 
                 Text(verbatim: "\(box.value)")
                     .font(.title.weight(.bold).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.5)
                     .foregroundStyle(TablePalette.accent)
                     .frame(minWidth: 90)
                     .accessibilityElement()
@@ -188,7 +191,8 @@ struct RaiseBoxView: View {
                             enabled: Bool, wide: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(verbatim: title)
-                .font(.title2.weight(.bold))
+                .font(.title2.weight(.bold)).minimumScaleFactor(0.5).lineLimit(1)
+                .padding(.horizontal, wide ? 4 : 0)
                 .frame(minWidth: wide ? 72 : 52, minHeight: 52)
                 .foregroundStyle(enabled ? .white : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(enabled ? 0.16 : 0.05)))

@@ -58,6 +58,7 @@ private struct BlackjackActionButton: View {
 
 struct BlackjackActionBarView: View {
     @ObservedObject var model: BlackjackTableViewModel
+    @ScaledMetric(relativeTo: .headline) private var narrowest: CGFloat = 84
 
     private var turn: BlackjackTurnContext? { model.turn }
 
@@ -75,7 +76,7 @@ struct BlackjackActionBarView: View {
                                       enabled: model.decisionIsShown && (turn?.legal.canStand ?? false)) { model.stand() }
             }
 
-            HStack(spacing: 8) {
+            WrappingRow(minItemWidth: narrowest, lineSpacing: 6) {
                 BlackjackActionButton(title: uiLocalized("blackjack.action.double"),
                                       a11yLabel: uiLocalized("blackjack.action.double.a11y"),
                                       identifier: "action.double", sortPriority: 68, kind: .quiet,
@@ -100,6 +101,7 @@ struct BlackjackActionBarView: View {
 struct BlackjackBetBoxView: View {
     @ObservedObject var model: BlackjackTableViewModel
     let box: BlackjackBetBox
+    @ScaledMetric(relativeTo: .title) private var numeral: CGFloat = 40
 
     var body: some View {
         VStack(spacing: 14) {
@@ -109,7 +111,8 @@ struct BlackjackBetBoxView: View {
                 .accessibilityHidden(true)
 
             Text(verbatim: uiLocalized("blackjack.bet.display", box.value))
-                .font(.system(size: 40, weight: .bold, design: .rounded))
+                .font(.system(size: numeral, weight: .bold, design: .rounded))
+                .lineLimit(1).minimumScaleFactor(0.5)
                 .foregroundColor(TablePalette.accent)
                 .accessibilityElement(children: .ignore)
                 .accessibilityIdentifier("bet.value")

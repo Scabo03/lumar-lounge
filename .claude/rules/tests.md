@@ -44,6 +44,9 @@ paths:
   `landing-never-cuts-a-line`, l'app che si parla addosso (D-122);
   `drawn-card-comes-first`, al Machiavelli la carta, la risposta, il turno (D-126);
   `clip-waits-for-the-landing`, il croupier non parla sopra un atterraggio (D-128).
+- **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
+  tavolo a più dimensioni del testo e misurano che nulla esca dallo schermo, si sovrapponga o si
+  spezzi; `ReadingOrderBenchTests` percorre con VoiceOver l'ordine di lettura. (D-129)
 - Ogni regola del giudice ha un test che la fa scattare e uno che non deve farla scattare
   (`Tests/TraceCheckTests`). Una regola che non può fallire non è un controllo.
 
@@ -100,7 +103,10 @@ paths:
   spegne (`sim_shutdown`), per UDID. (D-124)
 - **Il carico si sorveglia fino alla fine** (`load_watch_begin`, `load.csv`): se sfugge il giro
   si ferma da sé. Vale per ogni carico pesante, anche lanciato a mano. (D-124)
-- **Un giro è muto di serie** e rimette gli altoparlanti com'erano; `--sound` li lascia. (D-124)
+- **Accanto a un banco con VoiceOver non si compila e non si lanciano test**: un rosso di tempo può
+  venire da lì. Si guarda `load.csv`, poi si rigiocano le stesse carte (`BENCH_SEED`) da sole. (D-124)
+- **Un giro è muto di serie** e rimette gli altoparlanti com'erano; `--sound` li lascia. Con più
+  giri affiancati (`--first-sim`) li rimette l'ultimo. (D-124, D-125)
 - Da Xcode 27 l'app Simulator non esiste: solo `xcrun simctl` e destinazioni di `xcodebuild`.
 - I giri del banco restano in `bench-runs/`, ignorata da git e mai toccata dalla pubblicazione,
   che svuota `build/`. Nel repo entra la loro analisi. (D-125)

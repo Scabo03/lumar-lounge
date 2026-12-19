@@ -121,6 +121,9 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   dell'utente e altri agenti ci lavorano. Un giro automatico silenzia gli altoparlanti (`--sound` li
   lascia), aggiunge un simulatore solo se c'è posto, registra il carico dall'inizio alla fine
   (`load.csv`) e si ferma da sé se sfugge. Vale per ogni carico pesante, anche fuori da questi script.
+- **Accanto a un banco con VoiceOver non si compila e non si lanciano test (D-124).** Le sue regole misurano decimi di
+  secondo: con la CPU al completo un atterraggio che arriva in 0,32 secondi ne ha impiegati 0,75, ed è parso un difetto
+  dell'app. Davanti a un rosso di tempo si guarda prima `load.csv` in quell'istante, poi si rigiocano le stesse carte da sole.
 - **Prima di correggere un difetto di ritmo si misura il fenomeno da solo (D-122).** Cinque rilievi del
   banco sembravano cinque cause. Una sonda — un'app di prova con un pulsante, un'etichetta e un
   annuncio — ha misurato in mezz'ora quando arriva il cursore, che cosa tronca e che cosa no, e la causa
@@ -141,3 +144,16 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   sono il «prima» della sessione successiva. Stavano in `build/`, che la pubblicazione cancella: ogni rilascio
   toglieva la base di misura a quello dopo. I giri del banco stanno in `bench-runs/`, le tracce del telefono
   in `diagnostics-traces/`; in `build/` solo ciò che si rifà da sé.
+- **Ciò che non si sente va guardato (D-129).** Pulsanti fuori dallo schermo e fiches spezzate non li aveva trovati
+  nessuno, perché VoiceOver leggeva tutto: un banco fatto di orecchie non vede. La prova delle dimensioni del testo
+  apre ogni tavolo e ogni box a più dimensioni, li fotografa, e misura ciò che si può misurare: dentro lo schermo,
+  niente sopra niente, fiches su una riga, carte del giocatore mai più piccole di prima. L'ultima regola ha trovato
+  un difetto il giorno in cui è stata scritta.
+- **Un ordine si registra prima di toccare ciò che lo produce (D-129).** L'ordine di lettura di un tavolo veniva dalla
+  geometria: per dimostrare che una disposizione nuova non lo cambia serve averlo percorso con VoiceOver **sulla
+  vecchia**. Ricostruirlo a tavolino dopo vuol dire indovinarlo.
+- **Uno strumento che risponde a un'altra domanda va usato in modo che risponda alla tua (D-129).** L'audit di Apple, con
+  un tetto alla crescita del testo, chiama «parziale» **ogni** testo del tavolo: quelli che seguono la dimensione e
+  quelli che non la seguono. Al testo dei tavoli si chiede quindi **senza** il tetto (`-benchTextCeiling off`), che è
+  la domanda giusta — questo testo, da solo, segue la dimensione scelta? — e il tetto si prova altrove, con le
+  fotografie. Il rapporto dice entrambi i numeri.

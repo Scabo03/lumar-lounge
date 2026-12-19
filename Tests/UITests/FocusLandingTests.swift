@@ -15,9 +15,8 @@ final class FocusLandingTests: XCTestCase {
             "UI/HomeView.swift": "Home",
             "UI/CasinoLobbyView.swift": "Casino lobby (Riverwood / Skypool)",
             "UI/GameChrome.swift": "Settings",
-            "UI/HeroZoneView.swift": "Texas table (hero)",
-            "UI/DrawTableView.swift": "Draw table (hero)",
-            "UI/OmahaTableView.swift": "Omaha table (hero)",
+            "UI/TableLayout.swift": "Texas, Draw and Omaha tables (the hero's fiches, HeroHeader)",
+            "UI/StudTableView.swift": "Stud table (hero)",
             "UI/ActionBarView.swift": "Raise box + end-of-game overlay",
             "UI/OmahaActionBarView.swift": "Omaha Pot-Limit raise box",
             "UI/DrawBoxView.swift": "Draw exchange box",
@@ -26,6 +25,11 @@ final class FocusLandingTests: XCTestCase {
             let src = try String(contentsOf: root.appendingPathComponent(rel), encoding: .utf8)
             XCTAssertTrue(src.contains("voiceOverFocusLanding()"),
                           "\(what) (\(rel)) must land VoiceOver focus on its first element (D-057)")
+        }
+        // Three tables share the element that lands (D-129): each must have it on screen.
+        for rel in ["UI/HeroZoneView.swift", "UI/DrawTableView.swift", "UI/OmahaTableView.swift"] {
+            let src = try String(contentsOf: root.appendingPathComponent(rel), encoding: .utf8)
+            XCTAssertTrue(src.contains("HeroHeader("), "\(rel) must show the hero's fiches, where focus lands (D-057)")
         }
     }
 }

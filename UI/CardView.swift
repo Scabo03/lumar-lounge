@@ -57,7 +57,8 @@ struct CardView: View {
         _scaledHeight = ScaledMetric(wrappedValue: h, relativeTo: .title3)
     }
 
-    private var big: Bool { size == .big || size == .huge }
+    /// A card this wide carries the large glyph, whoever sized it.
+    private var big: Bool { size == .big || size == .huge || (fixed?.width ?? 0) >= 60 }
 
     /// Below this width the rank glyph needs the smaller font to stay legible.
     private var tiny: Bool { (fixed?.width ?? 40) < 34 }
@@ -71,7 +72,9 @@ struct CardView: View {
             if case let .up(card) = face {
                 Text(CardText.symbol(card))
                     .font((big ? Font.largeTitle : (tiny ? Font.footnote : Font.title3)).weight(.bold))
-                    .minimumScaleFactor(0.5)
+                    // A card sized to its space can be small while the text is large: the glyph
+                    // follows the card, or it would be an ellipsis (D-129).
+                    .minimumScaleFactor(fixed == nil ? 0.5 : 0.3)
                     .foregroundStyle(TablePalette.suitColor(card.suit))
                     .padding(2)
             } else {

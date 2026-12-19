@@ -11,9 +11,10 @@ import GameEngine
 struct OpponentBadgesView: View {
     let state: TableState
     let names: [Int: String]
+    @ScaledMetric(relativeTo: .subheadline) private var narrowest = TableText.narrowestBadge
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        WrappingRow(minItemWidth: narrowest, alignment: .top) {
             ForEach(state.opponents, id: \.id) { seat in
                 badge(for: seat)
             }
@@ -29,10 +30,11 @@ struct OpponentBadgesView: View {
             Text(verbatim: names[seat.id] ?? "")
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(0.45)
                 .foregroundStyle(seat.isBusted ? TablePalette.foldedDim : TablePalette.primaryText)
             Text(verbatim: uiLocalized("seat.chips", seat.chips))
                 .font(.caption.monospacedDigit())
+                .lineLimit(1).minimumScaleFactor(0.6)
                 .foregroundStyle(TablePalette.secondaryText)
             statusLine(seat)
         }
@@ -54,9 +56,8 @@ struct OpponentBadgesView: View {
         .accessibilityIdentifier("opponent.\(seat.id)")
     }
 
-    @ViewBuilder
     private func statusLine(_ seat: SeatPresentation) -> some View {
-        HStack(spacing: 4) {
+        PillRow {
             if seat.isButton { pill(uiLocalized("badge.button"), TablePalette.accent, .black) }
             if state.smallBlindSeatID == seat.id { pill(uiLocalized("badge.smallBlind"), .white.opacity(0.9), .black) }
             if state.bigBlindSeatID == seat.id { pill(uiLocalized("badge.bigBlind"), .white.opacity(0.9), .black) }
@@ -64,12 +65,12 @@ struct OpponentBadgesView: View {
             else if seat.isAllIn { pill(uiLocalized("badge.allIn"), TablePalette.redSuit, .white) }
             else if seat.isFolded { pill(uiLocalized("badge.folded"), Color.white.opacity(0.25), .white) }
         }
-        .accessibilityHidden(true)
     }
 
     private func pill(_ text: String, _ background: Color, _ foreground: Color) -> some View {
         Text(verbatim: text)
-            .font(.caption2.weight(.bold))
+            .finePrint(.bold)
+            .lineLimit(1).minimumScaleFactor(0.6)
             .padding(.horizontal, 5).padding(.vertical, 2)
             .background(Capsule().fill(background))
             .foregroundStyle(foreground)

@@ -36,8 +36,13 @@ struct MachiavelliBoxView: View {
     @ObservedObject var model: MachiavelliTableViewModel
     let box: MachiavelliBoxState
 
-    private let columns = [GridItem(.adaptive(minimum: 46), spacing: 6)]
-    private let ribbonCardHeight: CGFloat = 74   // == CardView .medium height
+    /// Everything here is measured on the cards, which grow with the text (D-129): the grid
+    /// of the selection had columns narrower than its cards, and the ribbon a fixed height.
+    @TextScale(relativeTo: .title3) private var scale
+    private var columns: [GridItem] { [GridItem(.adaptive(minimum: 46 * scale), spacing: 6)] }
+    private var ribbonCardHeight: CGFloat { 74 * scale }   // == CardView .medium height
+    /// Below this the three buttons go on two lines instead of breaking their words.
+    @ScaledMetric(relativeTo: .headline) private var narrowest: CGFloat = 84
     /// The ribbon divider VoiceOver focus is on (0 = "tavolo", 1…n = combinations) —
     /// drives the JUMP gesture between combinations (D-075).
     @AccessibilityFocusState private var focusedDivider: Int?
@@ -190,10 +195,11 @@ struct MachiavelliBoxView: View {
     // MARK: - Buttons
 
     private var buttons: some View {
-        HStack(spacing: 10) {
+        WrappingRow(minItemWidth: narrowest, spacing: 10) {
             Button { model.closeBox() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.close"))
-                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 46)
+                    .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, minHeight: 46)
                     .foregroundStyle(TablePalette.primaryText)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.12)))
             }
@@ -201,7 +207,8 @@ struct MachiavelliBoxView: View {
 
             Button { model.restartTurn() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.restart"))
-                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 46)
+                    .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, minHeight: 46)
                     .foregroundStyle(TablePalette.primaryText)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.12)))
             }
@@ -210,7 +217,8 @@ struct MachiavelliBoxView: View {
 
             Button { model.confirmBox() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.confirm"))
-                    .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 46)
+                    .font(.headline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, minHeight: 46)
                     .foregroundStyle(.black)
                     .background(RoundedRectangle(cornerRadius: 10)
                         .fill(model.boxCanConfirm ? TablePalette.accent : TablePalette.foldedDim))

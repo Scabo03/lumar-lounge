@@ -20,10 +20,15 @@
 //     with the phone in light appearance; this is what keeps it from coming back.
 //
 // RECORDED AS DEBT — counted and logged, never silently dropped.
-//   • Dynamic Type, text clipped: the text grows and the tables do not — bands of a
-//     fixed height, rows that cannot wrap — so at the larger sizes buttons and
-//     numbers leave the screen. A real limitation for a low-vision player, and a
-//     design job, not a fix: docs/reports/2026-12-difetti-voiceover/dynamic-type.md.
+//   • Dynamic Type, text clipped: what is left after the tables were repaired (D-129).
+//     Nothing leaves the screen or is drawn over any more — the text-size bench measures
+//     that, and FAILS on it, which this audit cannot do: it judges each text alone.
+//     DYNAMIC TYPE ON A TABLE IS AUDITED WITH THE CEILING LIFTED, by the text-size bench.
+//     The question is whether each text follows the player's size; a table lets it, up to
+//     the largest size it can hold, and stops all of it there at once (`TableText.largest`).
+//     Asked with the ceiling on, the audit answers for the ceiling: it calls every text of
+//     every table partially unsupported, the ones that follow and the ones that do not, and
+//     a text with a fault of its own cannot be told from the rest.
 //   • contrast, elsewhere: text dimmed ON PURPOSE to show an inactive state (a
 //     folded seat, a blocked button that explains itself), and secondary text that
 //     is genuinely borderline. Only the second is debt, but telling them apart
@@ -48,6 +53,13 @@ enum BenchAudit {
 
     /// The screens where every text in sight must have its contrast (see above).
     static let contrastMustHold: Set<String> = ["roulette table", "blackjack table"]
+
+    /// What a session's audit looks for on a screen: everything, except that the text of a
+    /// table and of its boxes is asked about elsewhere, without the ceiling (see above).
+    static func kinds(inASessionOn screen: String) -> XCUIAccessibilityAuditType {
+        let underTheCeiling = screen.hasSuffix(" table") || screen.hasSuffix(" box")
+        return underTheCeiling ? XCUIAccessibilityAuditType.all.subtracting(.dynamicType) : .all
+    }
 
     /// Whether a finding of this kind, on this element, fails the test. `inSight`: the
     /// player can see the element. `temporary`: it belongs to a debug badge, which goes

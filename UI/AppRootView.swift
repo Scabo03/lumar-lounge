@@ -72,9 +72,14 @@ public struct AppRootView: View {
             }
         case let .table(table):
             let theme = CasinoTheme.theme(forTable: table.id)
-            GameChrome(voMode: voMode, background: theme.background) {
-                tableScreen(table)
-                    .id(table.id)   // a fresh session per sit-down
+            // A table does not scroll: its text grows up to the largest size that fits the
+            // space there is (D-129). The other screens scroll, and take the whole range.
+            GeometryReader { space in
+                GameChrome(voMode: voMode, background: theme.background,
+                           largestText: TableText.largest(in: space.size)) {
+                    tableScreen(table)
+                        .id(table.id)   // a fresh session per sit-down
+                }
             }
         }
     }

@@ -41,18 +41,16 @@ struct OmahaTableScreen: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                VStack(spacing: 6) {
-                    leaveBar
+                ZoneColumn {
+                    LeaveTableBar(pending: model.pendingLeave, accent: MarblePalette.accent) { model.requestLeave() }
+                        .padding(.horizontal, 2)
                     OmahaOpponentBadgesView(state: model.state, names: model.names)
-                        .frame(height: geometry.size.height * 0.20)
-
+                        .tableZone(.band(height: geometry.size.height * 0.20))
                     OmahaTableCenterView(state: model.state, names: model.names)
-                        .frame(maxHeight: .infinity)
-
+                        .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
                     OmahaActionBarView(model: model)
-
                     OmahaHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
-                        .frame(height: geometry.size.height * 0.30)
+                        .tableZone(.band(height: geometry.size.height * 0.30), shrinks: true)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -75,29 +73,6 @@ struct OmahaTableScreen: View {
         }
         .task { await model.run() }
     }
-
-    private var leaveBar: some View {
-        HStack {
-            Button { model.requestLeave() } label: {
-                Label(uiLocalized("table.leave"), systemImage: "arrow.left.circle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(TablePalette.primaryText)
-                    .padding(.horizontal, 10).frame(height: 36)
-                    .background(Capsule().fill(Color.white.opacity(0.10)))
-                    .frame(minHeight: 44).contentShape(Rectangle())   // a 44 pt touch target around the 36 pt pill (accessibility audit, D-114)
-            }
-            .disabled(model.pendingLeave)
-            .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
-            Spacer()
-            if model.pendingLeave {
-                Text(verbatim: uiLocalized("table.leave.pending"))
-                    .font(.caption).foregroundStyle(MarblePalette.accent)
-                    .accessibilityIdentifier("table.leave.pending")
-            }
-        }
-        .padding(.horizontal, 2)
-    }
 }
 
 // MARK: - Centre: community cards, pot, button, Pot-Limit tag
@@ -108,9 +83,7 @@ struct OmahaTableCenterView: View {
 
     var body: some View {
         ZStack {
-            Ellipse()
-                .fill(MarblePalette.felt)
-                .overlay(Ellipse().strokeBorder(MarblePalette.feltEdge, lineWidth: 3))
+            TableFelt(cloth: MarblePalette.felt, edge: MarblePalette.feltEdge)
                 .accessibilityElement()
                 .accessibilityIdentifier("omahatable.container")
                 .accessibilityLabel(Text(verbatim: uiLocalized("omaha.table.a11y")))
@@ -123,12 +96,13 @@ struct OmahaTableCenterView: View {
                 if state.escalated { stakesBanner }
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 6)      // the felt's edge stays clear of what stands on it
         }
     }
 
     private var potLimitTag: some View {
         Text(verbatim: uiLocalized("omaha.potlimit.tag"))
-            .font(.caption2.weight(.heavy))
+            .finePrint(.heavy)
             .padding(.horizontal, 8).padding(.vertical, 2)
             .background(Capsule().fill(MarblePalette.accent.opacity(0.25)))
             .foregroundStyle(MarblePalette.accent)
@@ -138,6 +112,7 @@ struct OmahaTableCenterView: View {
     private var buttonIndicator: some View {
         Text(verbatim: buttonText)
             .font(.footnote.weight(.semibold))
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(MarblePalette.accent)
             .accessibilityIdentifier("omahatable.button")
             .accessibilityLabel(Text(verbatim: buttonA11y))
@@ -149,9 +124,8 @@ struct OmahaTableCenterView: View {
                 Text(verbatim: uiLocalized("board.empty"))
                     .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
             } else {
-                ForEach(Array(state.board.enumerated()), id: \.offset) { _, card in
-                    CardView(face: .up(card))
-                }
+                FittedCardRow(faces: state.board.map { .up($0) }, spacing: 6, candidates: [40, 37, 34, 31, 28],
+                              axes: [.horizontal, .vertical])
             }
         }
         .padding(8)
@@ -164,6 +138,7 @@ struct OmahaTableCenterView: View {
     private var pot: some View {
         Text(verbatim: uiLocalized("pot.label", state.pot))
             .font(.headline.monospacedDigit())
+            .lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(TablePalette.primaryText)
             .padding(.horizontal, 14).padding(.vertical, 6)
             .background(Capsule().fill(Color.black.opacity(0.4)))
@@ -199,9 +174,10 @@ struct OmahaTableCenterView: View {
 struct OmahaOpponentBadgesView: View {
     let state: OmahaTableState
     let names: [Int: String]
+    @ScaledMetric(relativeTo: .subheadline) private var narrowest = TableText.narrowestBadge
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        WrappingRow(minItemWidth: narrowest, alignment: .top) {
             ForEach(state.opponents, id: \.id) { seat in badge(for: seat) }
         }
         .frame(maxWidth: .infinity)
@@ -211,10 +187,11 @@ struct OmahaOpponentBadgesView: View {
         let isActive = state.activeSeatID == seat.id
         return VStack(spacing: 3) {
             Text(verbatim: names[seat.id] ?? "")
-                .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.45)
                 .foregroundStyle(seat.isBusted ? TablePalette.foldedDim : TablePalette.primaryText)
             Text(verbatim: uiLocalized("seat.chips", seat.chips))
                 .font(.caption.monospacedDigit()).foregroundStyle(TablePalette.secondaryText)
+                .lineLimit(1).minimumScaleFactor(0.6)
             statusLine(seat)
         }
         .frame(maxWidth: .infinity)
@@ -231,19 +208,18 @@ struct OmahaOpponentBadgesView: View {
         .accessibilityIdentifier("opponent.\(seat.id)")
     }
 
-    @ViewBuilder
     private func statusLine(_ seat: OmahaSeatPresentation) -> some View {
-        HStack(spacing: 4) {
+        PillRow {
             if seat.isButton { pill(uiLocalized("badge.button"), MarblePalette.accent, .black) }
             if seat.isBusted { pill(uiLocalized("badge.busted"), TablePalette.foldedDim, .black) }
             else if seat.isAllIn { pill(uiLocalized("badge.allIn"), TablePalette.redSuit, .white) }
             else if seat.isFolded { pill(uiLocalized("badge.folded"), Color.white.opacity(0.25), .white) }
         }
-        .accessibilityHidden(true)
     }
 
     private func pill(_ text: String, _ background: Color, _ foreground: Color) -> some View {
-        Text(verbatim: text).font(.caption2.weight(.bold))
+        Text(verbatim: text).finePrint(.bold)
+            .lineLimit(1).minimumScaleFactor(0.6)
             .padding(.horizontal, 5).padding(.vertical, 2)
             .background(Capsule().fill(background)).foregroundStyle(foreground)
     }
@@ -272,20 +248,14 @@ struct OmahaHeroZoneView: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 6) {
+            HeroHeader(chips: heroSeat?.chips ?? 0, accent: MarblePalette.accent)
+                .layoutPriority(1)      // the texts take what they need, the cards the rest (D-129)
             cards
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(verbatim: uiLocalized("hero.you"))
-                    .font(.headline).foregroundStyle(TablePalette.primaryText)
-                Text(verbatim: uiLocalized("seat.chips", heroSeat?.chips ?? 0))
-                    .font(.title3.weight(.bold).monospacedDigit())
-                    .foregroundStyle(MarblePalette.accent)
-                    .accessibilityLabel(Text(verbatim: uiLocalized("hero.stack.a11y", heroSeat?.chips ?? 0)))
-                    .accessibilityIdentifier("hero.stack")   // addressable by the bench (D-114)
-                    .voiceOverFocusLanding()   // land VoiceOver on the hero on table entry (D-057)
-            }
         }
+        // A container of its own, so the order declared inside it stays inside it (D-129).
+        // It is not an element, and has no name.
+        .accessibilityElement(children: .contain)
         .padding(.horizontal, 16).padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
@@ -302,19 +272,10 @@ struct OmahaHeroZoneView: View {
     /// loses it. After a raise this is exactly where the cursor is.
     private var cards: some View {
         let hole = state.heroCards.flatMap { $0.count == 4 ? $0 : nil }
-        return HStack(spacing: 5) {
-            if let hole {
-                ForEach(Array(hole.enumerated()), id: \.offset) { _, card in
-                    CardView(face: .up(card), size: .medium)
-                }
-            } else {
-                Text(verbatim: uiLocalized("hero.nocards"))
-                    .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
-                    .frame(minHeight: 74)
-            }
-        }
+        return HStack(spacing: 0) { HandCardRow(cards: hole, card: CGSize(width: 52, height: 74)) }
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("hero.cards")
+        .accessibilitySortPriority(HeroHeader.cardsPriority)
         // Focus comes home here when a modal box closes (D-092): the button the player
         // pressed no longer exists, and this zone was never removed from the tree, so
         // nothing else would re-fire. It says where it is, not the whole hand (D-122).

@@ -53,17 +53,17 @@ file. Una decisione può comparire sotto più temi.
 
 **Interfaccia (`UI`)**
 - Struttura delle schermate e layout: D-017, D-019, D-022, D-033, D-044, D-074, D-089,
-  D-103, D-105
+  D-103, D-105, D-129
 - Canale parlato — coda, conductor, priorità, budget: D-016, D-024, D-028, D-029, D-031,
-  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122
+  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128
 - Cosa si dice e cosa si tace: D-045, D-055, D-087, D-089, D-091, D-096, D-098, D-120,
-  D-121
+  D-121, D-126
 - Ritmo e sincronizzazione col gioco: D-018, D-021, D-034, D-056, D-085, D-096, D-097,
   D-100, D-106, D-108, D-120, D-122
 - Focus e stabilità del sottoalbero: D-019, D-027, D-046, D-057, D-092, D-109, D-110,
-  D-118, D-119, D-121, D-122
+  D-118, D-119, D-121, D-122, D-127
 - Input del giocatore: D-020, D-106, D-119, D-120
-- Colore, contrasto, ciò che si vede: D-123
+- Colore, contrasto, dimensione del testo, ciò che si vede: D-123, D-129
 - Stato interrogabile, descrivere senza consigliare: D-072, D-073, D-078, D-083, D-091,
   D-102
 - Fonetica: D-016, D-049, D-054, D-059, D-060, D-088, D-095
@@ -73,10 +73,10 @@ file. Una decisione può comparire sotto più temi.
 - Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104
 
 **Misurare prima di decidere**
-- D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122
+- D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125
 
 **Strumenti, rilascio, repo**
-- D-001, D-026, D-050, D-111, D-112, D-113, D-115, D-116, D-124
+- D-001, D-026, D-050, D-111, D-112, D-113, D-115, D-116, D-124, D-125
 - Banco di test e giudice della traccia: D-114
 
 ## Indice
@@ -219,7 +219,9 @@ file. Una decisione può comparire sotto più temi.
 - [D-123](D-123.md) — Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre
 - [D-124](D-124.md) — Il Mac è di chi lo usa: un giro automatico è muto, sale per gradi e si sorveglia fino in fondo
 - [D-125](D-125.md) — Le tracce del banco vivono fuori da `build/`: pubblicare non le cancella più
+  - ↳ D-125 (addendum) — Con due giri affiancati, gli altoparlanti li riaccende l'ultimo
 - [D-126](D-126.md) — Machiavelli: la carta pescata si sente, subito e prima di tutto il resto
 - [D-127](D-127.md) — Roulette: piazzare una puntata non sposta il cursore
 - [D-128](D-128.md) — Anche il croupier aspetta che VoiceOver abbia finito di leggere
+- [D-129](D-129.md) — Il testo cresce finché il tavolo sta in piedi: zone invece di percentuali, fiches sopra le carte, e un tetto
 <!-- END GENERATED INDEX -->

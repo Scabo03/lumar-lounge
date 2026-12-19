@@ -27,7 +27,10 @@ struct FittedCardRow: View {
     /// Candidate widths, largest first — the first that fits the offered space wins.
     var candidates: [CGFloat] = [44, 40, 36, 32, 28, 24, 22]
     /// Card aspect ratio, matching the fixed CardView sizes (40×56).
-    private let aspect: CGFloat = 56.0 / 40.0
+    var aspect: CGFloat = 56.0 / 40.0
+    /// Which way the row must fit. Across is always a must; a row that stands in a table
+    /// short of height gives way downwards too (D-129).
+    var axes: Axis.Set = .horizontal
 
     /// Dynamic Type must NOT be lost here (D-089). `.exact` opts out of scaling, so if
     /// the candidates were plain constants a low-vision player's cards would stop
@@ -37,18 +40,21 @@ struct FittedCardRow: View {
     /// still fits rather than running off screen. Dynamic Type is honoured up to the
     /// point where honouring it would push the hand out of sight, and staying on
     /// screen wins there — the same trade D-056 makes for pacing.
-    @ScaledMetric(relativeTo: .title3) private var scale: CGFloat = 1
+    @TextScale(relativeTo: .title3) private var scale
 
     /// The legibility floor for low-vision players: below ~20 pt the rank glyph stops
     /// being readable, so we would rather clip than go smaller.
     private static let absoluteFloor: CGFloat = 20
 
+    /// Largest first: the scaled sizes AND the plain ones, then the floor. With the plain ones
+    /// left out, a row that could not take the next scaled size fell below the size it has
+    /// for everybody else (D-129).
     private var sizes: [CGFloat] {
-        candidates.map { $0 * scale } + candidates.filter { $0 <= 32 } + [Self.absoluteFloor]
+        Set(candidates.map { $0 * scale } + candidates + [Self.absoluteFloor]).sorted(by: >)
     }
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
+        ViewThatFits(in: axes) {
             ForEach(Array(sizes.enumerated()), id: \.offset) { _, width in
                 row(cardWidth: width)
             }

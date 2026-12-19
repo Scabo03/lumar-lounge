@@ -48,6 +48,17 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
+### ⏭️ 1-bis. Da provare sul telefono: la build di dicembre, seconda
+
+**La build è la @@BUILD@@**, con i due flag accesi. Che cosa cambia all'orecchio e alla vista, tavolo per
+tavolo, è nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6. In breve:
+
+- **Machiavelli:** dopo «Pesca» si sente subito quale carta è arrivata, e solo dopo la mossa
+  dell'avversario (D-126).
+- **Roulette:** piazzata una puntata, il cursore resta sulla casella (D-127).
+- **Texas, Omaha e Stud, sedendosi:** prima lo stack, poi il croupier, mai insieme (D-128).
+- **Con il testo grande:** nessun tavolo si rompe, e le fiches stanno sopra le carte (D-129).
+
 ### ⏭️ 2. Il banco sul telefono
 
 **`scripts/bench.sh --device` non si lancia: il telefono riceve solo build TestFlight**, per
@@ -57,17 +68,21 @@ decina di minuti. Resta scritto perché sarebbe l'unico modo per avere dal telef
 misure che oggi vengono dal simulatore; finché non cambia la decisione, dal telefono arrivano
 l'ascolto e le tracce delle build vere.
 
-### ⏭️ 3. Dynamic Type: scegliere la strada
+### ⏭️ 3. Dynamic Type: la riparazione è fatta, la seconda disposizione no
 
-Gli ipovedenti sono metà del pubblico dell'app, e chi alza la dimensione del testo **rompe i
-tavoli**: già alla più grande delle dimensioni normali, al Draw il pulsante del rilancio e le
-fiche del giocatore escono dallo schermo. **Analizzato e non implementato**, per decisione
-dell'utente: schermate, punti che impediscono la crescita e tre strade con costi e rischi nella
-[proposta](docs/reports/2026-12-difetti-voiceover/dynamic-type.md). Si decide in chat. È l'unico
-debito vero rimasto dall'audit di accessibilità.
+Scelta dall'utente la **strada A** della
+[proposta](docs/reports/2026-12-difetti-voiceover/dynamic-type.md), ed è in D-129: nulla esce più
+dallo schermo, si sovrappone o si spezza, e il testo cresce fino alla misura più grande che un
+tavolo regge (su un iPhone in verticale la prima dimensione di accessibilità). Schermate prima e
+dopo e misure nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md). Restano:
 
-Un pezzo non aspetta la scelta: **al Draw le fiche del giocatore sono illeggibili già alla
-dimensione predefinita**, su un iPhone di misura normale. Vanno a capo cifra per cifra.
+- **La strada B**, una seconda disposizione che scorre, per chi usa le dimensioni più grandi. Non
+  iniziata, per decisione dell'utente. Da cominciare su un tavolo solo e provare con chi la userà.
+- **L'iPhone in orizzontale.** Un tavolo chiede più altezza di quanta ce n'è, già alla dimensione
+  predefinita: lì qualcosa è sempre stato coperto. O si disegna quella disposizione, o si toglie
+  l'orientamento.
+- **Guardarlo sul telefono con una persona ipovedente:** il banco misura se una cosa c'è, non se si
+  legge bene.
 
 ### ⏭️ 3-bis. Scelte aperte dopo la chiusura dei difetti VoiceOver
 
@@ -155,6 +170,10 @@ produzione in [`docs/audio/`](docs/audio/).
   restano: sono inerti senza argomenti, e il banco deve sopravvivere ai flag.
 - Venti file di guardie leggono il sorgente invece di osservare l'effetto (D-114): restano
   come barriera, ma ogni comportamento che sorvegliano andrebbe coperto dal banco.
+- **La prova della puntata veloce al Blackjack può contare due volte la stessa decisione**
+  (`testAWagerConfirmedAtOnceNeverCutsTheDealer`): se subito dopo «Stand» trova il pulsante ancora
+  acceso, gioca una mano in meno. Non nasconde difetti, ma sposta di due il conteggio delle righe fra
+  un giro e l'altro. Basta aspettare che il turno si chiuda prima di ricontare.
 - **Fuori dal codice:** l'aggiornamento a macOS 27.2.1 (richiede il riavvio), e la
   decisione se riscrivere la storia di git per togliere i due UDID e i due identificativi
   dell'account pubblicati per errore (D-111).

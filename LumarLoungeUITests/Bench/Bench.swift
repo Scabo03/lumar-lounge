@@ -64,9 +64,12 @@ final class Bench {
 
     /// Turns VoiceOver on where the system can, then launches the app into a
     /// recorded, labelled session at the player's real rhythm.
-    func launch(seed: UInt64? = nil, extraArguments: [String] = []) {
+    ///
+    /// - Parameter voiceOver: `false` for a test that only LOOKS at the screen: VoiceOver
+    ///   off, the app's own mode off, and no trace for the judge.
+    func launch(seed: UInt64? = nil, extraArguments: [String] = [], voiceOver: Bool = true) {
         let environment = ProcessInfo.processInfo.environment
-        if environment["BENCH_VOICEOVER"] != "0", #available(iOS 27.0, *) {
+        if voiceOver, environment["BENCH_VOICEOVER"] != "0", #available(iOS 27.0, *) {
             do {
                 try XCUIDevice.shared.voiceOverService.enable()
                 voiceOverOn = XCUIDevice.shared.voiceOverService.isEnabled
@@ -78,14 +81,16 @@ final class Bench {
             try? XCUIDevice.shared.voiceOverService.disable()
         }
 
-        var arguments = ["-resetWallet", "-benchLabel", label,
-                         "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
-        if !voiceOverOn { arguments += ["-benchVoiceOverMode", "on"] }
+        var arguments = ["-resetWallet", "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
+        if voiceOver { arguments += ["-benchLabel", label] }
+        if !voiceOverOn { arguments += ["-benchVoiceOverMode", voiceOver ? "on" : "off"] }
         // The deal. No seed is built in: every run plays different hands, so the
         // bench keeps meeting situations nobody scripted. But the seed it played is
         // always WRITTEN DOWN — the runner picks one per run, or it is picked here —
         // so a run that failed can be dealt again, card for card, with BENCH_SEED.
-        let dealt = environment["BENCH_SEED"].flatMap(UInt64.init) ?? seed
+        // A test that asks for a seed of its own gets it, whatever the run deals from: it
+        // compares what is on the table with something written down (the reading orders).
+        let dealt = seed ?? environment["BENCH_SEED"].flatMap(UInt64.init)
             ?? UInt64.random(in: 1...999_999_999)
         arguments += ["-benchSeed", String(dealt)]
         app.launchArguments += arguments + extraArguments
@@ -271,9 +276,9 @@ final class Bench {
             }
             return read
         }
-        _ = walk({ try service.moveBackward().utterance }, 20)
+        let first = walk({ try service.moveBackward().utterance }, 30).last
         var reached = walk({ try service.moveForward().utterance }, limit)
-        if let first = try? service.currentSpeech().utterance, reached.isEmpty { reached = [first] }
+        if let first, reached.first != first { reached.insert(first, at: 0) }     // where the walk starts from
         for heard in reached where heard != lastHeard { lastHeard = heard; transcript.append((elapsed, heard)) }
         return reached
     }
@@ -447,7 +452,11 @@ final class Bench {
     /// Runs Xcode's accessibility audit on the current screen, under the policy in
     /// `BenchAudit`: some kinds of finding FAIL the test, the others are recorded as
     /// declared debt and counted, so they are visible and cannot grow unnoticed.
-    func audit(_ screen: String, file: StaticString = #filePath, line: UInt = #line) {
+    ///
+    /// - Parameter kinds: what to look for; by default everything the policy asks of this
+    ///   screen in a session.
+    func audit(_ screen: String, kinds: XCUIAccessibilityAuditType? = nil,
+               file: StaticString = #filePath, line: UInt = #line) {
         var failing: [String] = []
         var debt: [String] = []
         // What the audit was looking at, kept with the test result.
@@ -456,7 +465,7 @@ final class Bench {
         shot.lifetime = .keepAlways
         XCTContext.runActivity(named: "audit \(screen)") { $0.add(shot) }
         do {
-            try app.performAccessibilityAudit(for: .all) { issue in
+            try app.performAccessibilityAudit(for: kinds ?? BenchAudit.kinds(inASessionOn: screen)) { issue in
                 let identifier = issue.element?.identifier ?? ""
                 let label = issue.element?.label ?? ""
                 let subject = identifier.isEmpty ? label : identifier
@@ -504,11 +513,19 @@ final class Bench {
 
     /// Home → casino → table, pressing as the listener would.
     func open(casino: String, table: String) {
+        // On screen as it stands, or past its end: at the largest text sizes Home and the
+        // lobbies are long, and the press scrolls to the row by itself. Either way the
+        // transition is over.
+        func ready(_ row: XCUIElement, _ timeout: TimeInterval) -> Bool {
+            guard wait(timeout, { row.exists && row.isEnabled }) else { return false }
+            _ = wait(2) { row.isHittable }
+            return true
+        }
         let entry = app.buttons["home.casino.\(casino)"]
-        XCTAssertTrue(waitUsable(entry, 30), "Home never showed the \(casino) casino")
+        XCTAssertTrue(ready(entry, 30), "Home never showed the \(casino) casino")
         press(entry, "casino \(casino)")
         let row = app.buttons[table]
-        XCTAssertTrue(waitUsable(row, 20), "the \(casino) lobby never showed table \(table)")
+        XCTAssertTrue(ready(row, 20), "the \(casino) lobby never showed table \(table)")
         press(row, "table \(table)")
     }
 
@@ -565,10 +582,10 @@ class BenchTestCase: XCTestCase {
     /// The game and scenario this class benches; subclasses override.
     class var game: String { "unknown" }
 
-    func start(_ scenario: String, seed: UInt64? = nil, extraArguments: [String] = []) {
+    func start(_ scenario: String, extraArguments: [String] = [], seed: UInt64? = nil, voiceOver: Bool = true) {
         continueAfterFailure = true
         bench = Bench(game: type(of: self).game, scenario: scenario)
-        bench.launch(seed: seed, extraArguments: extraArguments)
+        bench.launch(seed: seed, extraArguments: extraArguments, voiceOver: voiceOver)
     }
 
     override func tearDown() async throws {

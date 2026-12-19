@@ -30,7 +30,8 @@ in `GameEngine`/`GameWorld`). Consuma il flusso di eventi del `SessionDriver`
  opponents (badge: nome, stack, stato, "di turno")     ← fascia alta
  tavolo: carte comuni · pot · button                   ← centro
  Check/Call    Fold    Raise                            ← barra azioni
- 🂡 🂮   le tue carte + stack                            ← fascia bassa (hero)
+ Tu              1000 fiches                           ← fascia bassa (hero):
+ 🂡 🂮   le tue carte                                     le fiches sopra le carte (D-129)
 ```
 
 Quando tocca all'umano i tasti si accendono; la sua azione passa alla UI e poi
@@ -42,7 +43,8 @@ progressiva** (D-020) sono le novità di M1.7.
 |---|---|
 | `PokerTableView` / `TableScreen` / `TableCenterView` | La schermata stratificata; il centro mostra solo carte comuni, pot e button. `.id()` per il restart a fine partita. |
 | `OpponentBadgesView` | I tre bot in alto: badge con nome, stack, stato (di turno/folded/all-in/bustato). Nessuna carta coperta sul tavolo. |
-| `HeroZoneView` | La fascia bassa: le due carte del giocatore, grandi e scoperte, + il suo stack. Nessun bollino ridondante. |
+| `HeroZoneView` | La fascia bassa: lo stack del giocatore (`HeroHeader`) sopra le sue due carte, grandi e scoperte (`HandCardRow`). Nessun bollino ridondante. |
+| `TableLayout` | Come un tavolo si divide lo spazio quando il testo cresce (D-129): `ZoneColumn` (le zone), `WrappingRow` (righe che vanno a capo), `TableText.largest(in:)` (il tetto), e i pezzi comuni a più tavoli — `LeaveTableBar`, `HeroHeader`, `HandCardRow`, `TableFelt`. |
 | `ActionBarView` | I tasti Check/Call (testo dinamico), Fold, Raise — attivi solo al turno dell'umano; il box Raise; l'overlay di fine partita. |
 | `RaiseCurve` / `RaiseBoxState` | La **curva progressiva** del rilancio (pura, testabile): fine vicino al minimo, accelerazione verso l'all-in. |
 | `TableViewModel` | `@MainActor ObservableObject`: possiede la sessione (umano + 3 bot), consuma il flusso a ritmo umano, gestisce il turno umano e il box Raise, e l'esito (`won`/`lost`). |
@@ -337,7 +339,7 @@ centrale come ancora del focus + totale interrogabile. Attesa della ruota gestit
 col fallback (croupier sintesi + attesa `duration(wheel) ?? spinFloor`),
 predisposta per l'mp3 vero senza teardown. `RouletteSpeechMap` per l'esito compatto.
 
-## Focus, modali e promesse (D-117 … D-123)
+## Focus, modali e promesse (D-117 … D-128)
 - **`ModalTrap`** — `.behindModal(_:)`: lo schermo dichiara che cosa sta dietro un box, e
   `GameChrome` che lo avvolge si nasconde con lui. Sostituisce ogni `accessibilityHidden`
   scritto a mano (D-118).
@@ -348,3 +350,6 @@ predisposta per l'mp3 vero senza teardown. `RouletteSpeechMap` per l'esito compa
   è la risposta del tavolo, ed è l'unica del chiacchiericcio a essere promessa (D-120).
 - **Machiavelli** — i tre pulsanti d'azione ci sono sempre; fuori turno spiegano perché sono
   bloccati (`notYourTurnReason`, `drawBlockedReason`, `passBlockedReason`, D-119).
+  La carta pescata si annuncia subito, e prima della mossa dell'avversario (D-126).
+- **Le clip del croupier** aspettano la lettura di un atterraggio come le righe: la regola è nel
+  `SpeechConductor`, per tutte (D-128).

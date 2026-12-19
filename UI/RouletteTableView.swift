@@ -95,6 +95,8 @@ struct RouletteTableScreen: View {
 
 private struct RouletteFeltView: View {
     @ObservedObject var model: RouletteTableViewModel
+    /// The winning number is large by design, and grows with the text too (D-129).
+    @ScaledMetric(relativeTo: .title) private var numeral: CGFloat = 44
 
     var body: some View {
         HStack(spacing: 12) {
@@ -107,7 +109,8 @@ private struct RouletteFeltView: View {
             VStack(spacing: 4) {
                 // The big number face: dash while betting/spinning, the result after.
                 Text(verbatim: pocketText)
-                    .font(.system(size: 44, weight: .heavy, design: .rounded).monospacedDigit())
+                    .font(.system(size: numeral, weight: .heavy, design: .rounded).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.5)
                     .foregroundColor(pocketColor)
                 Text(verbatim: captionText)
                     .font(.footnote).foregroundColor(TablePalette.secondaryText)
@@ -170,6 +173,9 @@ private struct RouletteFeltView: View {
 private struct RouletteBettingSurface: View {
     @ObservedObject var model: RouletteTableViewModel
 
+    /// How much larger than ordinary the player's text is.
+    @TextScale(relativeTo: .footnote) private var textScale
+
     /// A global order index per bet, so sort priorities descend in frequency order.
     private static let order: [RouletteBet: Int] = {
         var map: [RouletteBet: Int] = [:]
@@ -214,15 +220,21 @@ private struct RouletteBettingSurface: View {
         }
     }
 
-    private func header(_ text: String, sub: Bool = false) -> some View {
-        Text(verbatim: text)
-            .font(sub ? .caption2.weight(.semibold) : .caption.weight(.semibold))
+    @ViewBuilder private func header(_ text: String, sub: Bool = false) -> some View {
+        Group {
+            if sub { Text(verbatim: text).finePrint(.semibold) }
+            else { Text(verbatim: text).font(.caption.weight(.semibold)) }
+        }
             .foregroundColor(sub ? TablePalette.secondaryText : TablePalette.accent)
             .accessibilityAddTraits(.isHeader)
     }
 
     private func grid(_ bets: [RouletteBet], columns: Int, compact: Bool) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: columns),
+        // Fewer to a row as the text grows, so it can grow (D-129). The numbers keep their
+        // three: they are short, and that is how a roulette table is laid out.
+        let perRow = columns == 3 && compact ? columns
+            : RouletteSurfaceLayout.columns(columns, slack: compact ? 1.5 : 2, scale: textScale)
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: perRow),
                   alignment: .leading, spacing: 4) {
             ForEach(bets, id: \.self) { bet in
                 RouletteBetCell(model: model, bet: bet, compact: compact,
@@ -253,6 +265,14 @@ public enum RouletteSurfaceLayout {
         Subgroup(id: "sixline", bets: RouletteBoard.insideMulti.filter { $0.kind == .sixLine }),
     ]
 
+    /// How many cells stand on a row: `preferred` at the ordinary text size, fewer as the text
+    /// grows past what a cell can take (D-129). `slack` is how many times wider than its
+    /// longest word a cell is at the ordinary size.
+    public static func columns(_ preferred: Int, slack: CGFloat, scale: CGFloat) -> Int {
+        guard scale > slack else { return preferred }
+        return max(1, Int(CGFloat(preferred) * slack / scale))
+    }
+
     /// The terse tag a compact cell shows — numbers, because under a kind header
     /// the numbers ARE the information. Never used as a VoiceOver label.
     public static func shortLabel(for bet: RouletteBet) -> String {
@@ -276,6 +296,9 @@ private struct RouletteBetCell: View {
     let bet: RouletteBet
     var compact: Bool = false
     let sortPriority: Double
+    /// The two sizes of a cell, following the player's text (see `finePrint`).
+    @ScaledMetric(relativeTo: .caption) private var finePrint: CGFloat = 11
+    @ScaledMetric(relativeTo: .footnote) private var footnote: CGFloat = 13
 
     private var amount: Int { model.slip.amount(on: bet) }
 
@@ -284,13 +307,15 @@ private struct RouletteBetCell: View {
         let display = compact ? RouletteSurfaceLayout.shortLabel(for: bet)
                               : RouletteSpeechMap.betName(bet)
         return Text(verbatim: display + (placed ? "\n\(amount)" : ""))
-            .font((compact ? Font.caption2 : Font.footnote).weight(placed ? .bold : .regular))
+            .font(.system(size: compact ? finePrint : footnote, weight: placed ? .bold : .regular))
             // DECLARED (D-123). With no colour of its own the text took the system's: white
             // in dark appearance, BLACK in light — on cells that are dark in both. 1.3 to 1
             // on the outside bets, 1.04 to 1 on the black numbers: an empty felt.
             .foregroundColor(TablePalette.primaryText)
             .multilineTextAlignment(.center)
-            .lineLimit(2).minimumScaleFactor(0.5)
+            // A name of two words goes on two lines rather than shrink; a tag of numbers has
+            // nowhere to break, and shrinks (D-129).
+            .lineLimit(compact ? 2 : 3).minimumScaleFactor(compact ? 0.5 : 0.8)
             .frame(maxWidth: .infinity, minHeight: compact ? 34 : 44)
             .padding(.vertical, compact ? 2 : 4).padding(.horizontal, 2)
             .background(RoundedRectangle(cornerRadius: 8).fill(cellColor(placed: placed)))
@@ -348,7 +373,7 @@ private struct RouletteRegisterBand: View {
 
             if model.slip.bets.isEmpty {
                 Text(verbatim: uiLocalized("roulette.register.empty"))
-                    .font(.caption2).foregroundColor(TablePalette.secondaryText)
+                    .finePrint().foregroundColor(TablePalette.secondaryText)
                     .accessibilityElement(children: .ignore)
                     .accessibilityIdentifier("roulette.register.empty")
                     .accessibilityLabel(Text(verbatim: uiLocalized("roulette.register.empty.a11y")))
@@ -378,10 +403,10 @@ private struct RouletteSymbol: View {
     var body: some View {
         VStack(spacing: 1) {
             Text(verbatim: shortName)
-                .font(.caption2.weight(.bold)).lineLimit(1).minimumScaleFactor(0.6)
+                .finePrint(.bold).lineLimit(1).minimumScaleFactor(0.6)
                 .foregroundColor(TablePalette.primaryText)   // declared, like the cells (D-123)
             Text(verbatim: "\(amount)")
-                .font(.caption2).foregroundColor(TablePalette.accent)
+                .finePrint().foregroundColor(TablePalette.accent)
         }
         .frame(minWidth: 42, minHeight: 40)
         .padding(.horizontal, 4)
@@ -423,7 +448,8 @@ private struct RouletteConfirmButton: View {
             Text(verbatim: uiLocalized("roulette.confirm"))
                 .font(.headline.weight(.bold))
                 .foregroundColor(model.canConfirm ? .black : TablePalette.foldedDim)
-                .frame(width: 96, height: 56)
+                .padding(.horizontal, 10)
+                .frame(minWidth: 96, minHeight: 56)
                 .background(RoundedRectangle(cornerRadius: 12)
                     .fill(model.canConfirm ? TablePalette.accent : Color.white.opacity(0.1)))
         }
