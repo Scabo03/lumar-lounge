@@ -73,7 +73,7 @@ dimensione predefinita**, su un iPhone di misura normale. Vanno a capo cifra per
 
 I difetti trovati dal banco sono chiusi (D-117 … D-123,
 [rapporto](docs/reports/2026-12-difetti-voiceover/README.md)) e l'elenco dei difetti noti è
-**vuoto**. Tre cose restano aperte:
+**vuoto**. Restano aperte:
 
 - **L'attesa copre solo gli atterraggi chiesti dall'app.** Se è il giocatore a esplorare mentre
   arriva una riga, valgono le regole di prima: le `.high` si ripubblicano, le altre possono
@@ -81,9 +81,12 @@ I difetti trovati dal banco sono chiusi (D-117 … D-123,
   dirà quanto succede davvero.
 - **All'ingresso di Texas, Omaha e Stud due voci si sovrappongono:** la prima clip del croupier
   parte mentre VoiceOver legge lo stack. Non si perde nulla ed era così anche prima.
-- **Roulette, una puntata piazzata in fretta:** il cursore resta sulla cella invece di andare al
-  totale, perché VoiceOver ignora le richieste dell'app per un secondo dopo ogni mossa (D-122).
-  Va deciso quale dei due comportamenti è quello giusto per chi piazza più puntate di seguito.
+- **Roulette, che cosa si sente piazzando una puntata:** il cursore ora resta sulla casella (D-127),
+  e al tocco si sente solo il suono della fiche. Aggiungere l'importo («rosso, 10 fiches») si può,
+  senza muovere il cursore: serve?
+- **Machiavelli, il tallone vuoto:** a tallone esaurito «Pesca» chiude il turno senza dare una carta, e
+  nessuno lo dice. È raro, ma ora che la carta pescata si sente (D-126) quel silenzio si nota. Serve
+  una riga nuova, e il testo lo sceglie l'utente.
 
 ### ⏭️ 4. Chiusura della fase di prova
 

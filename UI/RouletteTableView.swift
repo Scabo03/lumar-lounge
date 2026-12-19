@@ -22,7 +22,9 @@
 // SUBTREE STABILITY (D-052): the table's cells are a FIXED set (every bet always
 // has a cell; only its value changes), so composing never restructures the grid
 // and VoiceOver never re-lands. The band's symbols come and go with the bets, so
-// removing the focused symbol hands focus to the band total (D-092).
+// removing the focused symbol hands focus to the band total (D-092). ONLY that does:
+// placing a bet is not a change of context, and the cursor stays on the cell where the
+// player put it, ready to add fiches or to go on exploring (D-127).
 
 import SwiftUI
 import GameEngine
@@ -342,7 +344,7 @@ private struct RouletteRegisterBand: View {
                 .accessibilityIdentifier("roulette.register.total")
                 .accessibilityLabel(Text(verbatim: uiLocalized("roulette.register.total.a11y", model.slip.totalStaked)))
                 .accessibilitySortPriority(700)
-                .voiceOverFocusClaim(onChangeOf: model.slip.bets.count)
+                .voiceOverFocusClaim(onChangeOf: model.symbolRemovedToken)
 
             if model.slip.bets.isEmpty {
                 Text(verbatim: uiLocalized("roulette.register.empty"))
@@ -393,7 +395,7 @@ private struct RouletteSymbol: View {
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: model.increase(bet)
-            case .decrement: model.decrease(bet)   // to zero → removed; focus goes to the total
+            case .decrement: model.decreaseFromTheBand(bet)   // to zero → removed; focus goes to the total
             @unknown default: break
             }
         }

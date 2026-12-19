@@ -38,6 +38,11 @@ public final class RouletteTableViewModel: ObservableObject {
     @Published public private(set) var focusToken = 0 {
         didSet { AnnouncementQueue.landingAsked() }
     }
+    /// Bumped when a symbol of the register band ceases to exist under the player's finger,
+    /// so the band's total takes the cursor that was on it (D-092). Only then (D-127).
+    @Published public private(set) var symbolRemovedToken = 0 {
+        didSet { AnnouncementQueue.landingAsked() }
+    }
     @Published public private(set) var outcome: GameOutcome? {
         // The overlay lands VoiceOver on its message: the session's last line waits for it
         // to be read instead of being cut by it (D-122).
@@ -294,6 +299,14 @@ public final class RouletteTableViewModel: ObservableObject {
         let removing = slip.amount(on: bet) <= slip.minimumBet
         slip.decrease(bet)
         playUI(removing ? SoundCatalog.fxRouletteChipRemove : SoundCatalog.fxRouletteChipPlace)
+    }
+
+    /// The same swipe-down, made on the band's SYMBOL. At zero the symbol is gone, with the
+    /// cursor on it: the total takes it (D-092). On the felt's CELL nothing of the kind
+    /// happens — the cell stays where it is, and so does the player (D-127).
+    public func decreaseFromTheBand(_ bet: RouletteBet) {
+        decrease(bet)
+        if !slip.contains(bet) { symbolRemovedToken += 1 }
     }
 
     public func remove(_ bet: RouletteBet) {

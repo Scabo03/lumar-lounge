@@ -154,3 +154,10 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   schermata impostazioni vivono in un contenitore condiviso (`GameChrome`) che
   avvolge ogni schermata principale, non replicato per gioco/vista. La schermata
   impostazioni è una lista a sezioni pensata per **crescere**.
+
+- **Il cursore si sposta solo se ciò che ha sotto è sparito, o se il contesto è cambiato (D-127).** Piazzare una
+  puntata non è un cambio di contesto: il giocatore è ancora sulla sua casella, e da lì vuole aggiungere
+  fiches o proseguire. Un atterraggio legato a un **conteggio** («quante puntate ci sono») scatta anche
+  quando il conteggio sale; si lega invece al fatto preciso che lo giustifica: il simbolo sotto il dito non
+  c'è più. Prima di aggiungere un `voiceOverFocusClaim` si chiede: se non lo facessi, il cursore sarebbe nel
+  vuoto? Se no, non si fa.

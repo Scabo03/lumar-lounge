@@ -89,9 +89,29 @@ final class RouletteEndToEndTests: XCTestCase {
         XCTAssertTrue(src.contains("voiceOverFocusLanding()"), "focus lands on entry")
         XCTAssertTrue(src.contains("voiceOverFocusClaim(onChangeOf: model.focusToken)"),
                       "focus reclaims after confirm/outcome")
-        // Removing a symbol under the cursor hands focus to the band total.
-        XCTAssertTrue(src.contains("voiceOverFocusClaim(onChangeOf: model.slip.bets.count)"),
+        // Removing a symbol under the cursor hands focus to the band total — and nothing
+        // else does: not the number of bets, which changes when one is placed (D-127).
+        XCTAssertTrue(src.contains("voiceOverFocusClaim(onChangeOf: model.symbolRemovedToken)"),
                       "the band total reclaims focus when a symbol is removed")
+        XCTAssertFalse(src.contains("voiceOverFocusClaim(onChangeOf: model.slip"),
+                       "placing a bet must not move the cursor")
+    }
+
+    /// D-127: the cursor is asked for only when the element under it is gone — the band's
+    /// symbol, at zero. Placing, adding and removing on the felt's own cell leave it alone.
+    func testOnlyASymbolThatVanishesAsksForTheCursor() {
+        let m = model()
+        m.placeMinimum(.red); m.placeMinimum(.even); m.tapCell(.odd); m.increase(.red)
+        XCTAssertEqual(m.symbolRemovedToken, 0, "placing a bet is not a change of context")
+        m.decrease(.even)
+        XCTAssertFalse(m.slip.contains(.even))
+        XCTAssertEqual(m.symbolRemovedToken, 0, "the cell is still there, and so is the player")
+        m.decreaseFromTheBand(.red)
+        XCTAssertEqual(m.slip.amount(on: .red), m.minimumBet)
+        XCTAssertEqual(m.symbolRemovedToken, 0, "the symbol still has fiches on it")
+        m.decreaseFromTheBand(.red)
+        XCTAssertFalse(m.slip.contains(.red))
+        XCTAssertEqual(m.symbolRemovedToken, 1, "the symbol is gone: the total takes the cursor")
     }
 
     // MARK: - The cursor comes home while the wheel turns (D-122)

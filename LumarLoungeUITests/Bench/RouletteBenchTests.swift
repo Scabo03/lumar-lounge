@@ -7,6 +7,8 @@
 //  • the betting surface is a FIXED set of cells: placing a bet changes a value,
 //    never the tree (D-103);
 //  • the placed bet shows up in the register band;
+//  • placing it leaves the cursor on the cell: the player adds fiches or goes on
+//    exploring from there (D-127);
 //  • focus goes to the felt on entry and, after Confirm, WHILE THE WHEEL TURNS — so the
 //    cursor is never left on a button that has gone dead, and nothing is left to move
 //    at the instant of the result (D-122);
@@ -48,6 +50,24 @@ final class RouletteBenchTests: BenchTestCase {
         return false
     }
 
+    /// D-127: a bet has just been placed on red. The cursor is still there: the app has not
+    /// taken it to the total — which is never read — and the next swipe goes to the cell
+    /// that follows red, the first in the order of reading.
+    private func cursorStaysOnTheCell(since mark: TimeInterval) {
+        guard bench.voiceOverOn else { return }
+        bench.listenFor(2.5)                 // a landing takes 0.3 + 0.8 s to arrive
+        let total = bench.element("roulette.register.total").label
+        let black = bench.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'roulette.cell.black.'")).firstMatch.label
+        XCTAssertFalse(total.isEmpty || black.isEmpty, "the total or the black cell was not found: nothing was checked")
+        let heard = bench.heard(since: mark)
+        XCTAssertFalse(heard.contains { Bench.says($0, total) },
+                       "placing a bet moved the cursor to the total: heard \(heard)")
+        guard let next = bench.voiceOverNext() else { XCTFail("VoiceOver did not move on from the red cell"); return }
+        XCTAssertTrue(Bench.says(next, black), "after the bet the cursor was not on red: the next swipe read «\(next)», expected «\(black)»")
+        bench.note("after the bet VoiceOver said \(heard); the next swipe read «\(next)»")
+    }
+
     /// Waits for the spin to resolve: the felt leaves its "spinning" reading.
     private func awaitResult(spin: Int) -> Bool {
         let spinning = felt.label
@@ -78,9 +98,11 @@ final class RouletteBenchTests: BenchTestCase {
 
         for spin in 1...spins {
             let cellsBefore = spin == 1 ? bench.identifiers(startingWith: "roulette.cell.") : []
+            let mark = bench.now
             guard stakeOnRed(spin: spin) else { return }
 
             if spin == 1 {
+                cursorStaysOnTheCell(since: mark)
                 XCTAssertFalse(cellsBefore.isEmpty, "the betting surface has no cells")
                 XCTAssertEqual(bench.identifiers(startingWith: "roulette.cell."), cellsBefore,
                                "placing a bet restructured the betting surface's accessibility subtree")

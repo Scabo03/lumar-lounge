@@ -71,6 +71,8 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   elemento che scompare dichiara dove va il focus: token incrementato nel `didSet` e
   `voiceOverFocusClaim(onChangeOf:)`. **Il bersaglio dev'essere sempre presente**: `onChange`
   non scatta su una vista appena inserita. (D-057, D-092, D-110)
+- **Il cursore si sposta solo se ciò che ha sotto è sparito o il contesto è cambiato.** Piazzare
+  una puntata non lo è. (D-127)
 - Un overlay modale nasconde all'accessibilità ciò che ha dietro, **cornice compresa**: si usa
   `.behindModal(_:)`, mai un `accessibilityHidden` scritto a mano. (D-027, D-118)
 - Alla chiusura di un box il cursore torna sulle carte e dice **dove** è, non rilegge la mano:
