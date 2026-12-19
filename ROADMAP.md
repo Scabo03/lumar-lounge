@@ -34,37 +34,19 @@ sessione, `scripts/test-full.sh` prima di un rilascio.
 
 ## Lavori aperti
 
-### ⏭️ 1. Da confermare all'orecchio, sul telefono
+### ✅ 1. Confermato all'orecchio, sul telefono
 
-**La build da ascoltare è la 1797696071, del 19 dicembre 2026**, con i due flag accesi. Contiene le
-correzioni ai difetti VoiceOver (D-117 … D-122) e quelle di agosto mai provate. La lista di ciò
-che deve suonare diverso, tavolo per tavolo, è nel
-[rapporto](docs/reports/2026-12-difetti-voiceover/README.md), §7. Scade intorno al 19 marzo 2027.
+L'utente ha ascoltato la build **1797696071** (TestFlight, 19 dicembre 2026) e conferma che **tutto è a
+posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 
-Restano su TestFlight, come riferimento per un confronto, la **1797099602** del 12 dicembre (prima
-di queste correzioni) e la **1797004637** dell'11 (prima di Swift 6).
+- le correzioni ai difetti VoiceOver di dicembre, da **D-117 a D-124**;
+- quelle di agosto, mai ascoltate prima: il ritmo del canale parlato (**D-108** e le sue aggiunte),
+  l'affidabilità dell'input (**D-106**), l'atterraggio del focus al Blackjack (**D-110**);
+- tornando da un box, l'atterraggio **«le tue carte» basta**: la mano non va riletta. Non è più una
+  domanda aperta, è il comportamento voluto (D-122).
 
-Dalle correzioni di dicembre, in particolare:
-
-- **Dopo un rilancio** si deve sentire «le tue carte» e poi sempre la risposta degli avversari,
-  anche premendo molto in fretta; il cursore non deve mai finire in cima allo schermo.
-- **Le righe lunghe** (chi ha vinto e con che cosa) arrivano intere, e la mano dopo le aspetta.
-- **Al Machiavelli** il turno torna dopo la mossa dell'avversario, e i pulsanti fuori turno
-  spiegano.
-- **Alla Roulette** l'esito arriva al primo colpo.
-- **Dalla traccia**, se qualcosa suona male: `focus.landed` dice dove è andato il cursore e se
-  l'ha chiesto l'app; `q.wait.landing` quali righe hanno aspettato.
-
-Da agosto, mai ascoltate:
-
-- **Ritmo del canale parlato (D-108 e le sue tre aggiunte).** Nessuna riga tagliata a zero
-  secondi, nessuna ripetizione ossessiva, nessuna mano distribuita sopra l'esito della precedente.
-- **Atterraggio del focus al Blackjack (D-110).** A ogni distribuzione VoiceOver si posa
-  sull'importo della mano.
-- **Affidabilità dell'input (D-106).** Dopo ogni pressione l'interfaccia avanza e annuncia; una
-  doppia pressione rapida non pesca mai due carte; nessuna pressione legittima viene ingoiata.
-- **Tempi del Blackjack (D-097, D-100).** I ritardi prima della carta del banco e prima del box
-  della puntata sono stime: vanno confermati o ritoccati dopo l'ascolto.
+I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
+questo elenco come stime, non hanno avuto rilievi.
 
 ### ⏭️ 2. Il banco sul telefono
 
@@ -91,11 +73,8 @@ dimensione predefinita**, su un iPhone di misura normale. Vanno a capo cifra per
 
 I difetti trovati dal banco sono chiusi (D-117 … D-123,
 [rapporto](docs/reports/2026-12-difetti-voiceover/README.md)) e l'elenco dei difetti noti è
-**vuoto**. Quattro cose chiedono un parere, dopo l'ascolto:
+**vuoto**. Tre cose restano aperte:
 
-- **Tornando dal box il cursore dice solo «le tue carte».** Prima rileggeva tutta la mano. È
-  quello che serve a chi vuole sentire le risposte al rilancio; chi invece contava su quella
-  rilettura ora si sposta e torna.
 - **L'attesa copre solo gli atterraggi chiesti dall'app.** Se è il giocatore a esplorare mentre
   arriva una riga, valgono le regole di prima: le `.high` si ripubblicano, le altre possono
   cadere. Le tracce nuove registrano dove va il cursore (`focus.landed`), quindi la prossima

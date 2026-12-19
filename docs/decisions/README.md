@@ -218,4 +218,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-122](D-122.md) — L'atterraggio del focus è la terza voce del canale parlato, e ha il suo turno
 - [D-123](D-123.md) — Un testo dichiara sempre il proprio colore, e ciò che sta fisso non copre ciò che scorre
 - [D-124](D-124.md) — Il Mac è di chi lo usa: un giro automatico è muto, sale per gradi e si sorveglia fino in fondo
+- [D-125](D-125.md) — Le tracce del banco vivono fuori da `build/`: pubblicare non le cancella più
 <!-- END GENERATED INDEX -->

@@ -19,6 +19,8 @@
 #   scripts/bench.sh --device             # ALSO the connected iPhone
 #   scripts/bench.sh --ios none --device  # ONLY the connected iPhone
 #   scripts/bench.sh --shards 4           # at most this many simulators per runtime (default 2)
+#   scripts/bench.sh --first-sim 2        # use the simulators from number 2 on, so that another
+#                                         # run on the same runtime can go on beside this one
 #   scripts/bench.sh --long               # the soak: many more hands per session
 #   scripts/bench.sh --sound              # leave the Mac's speakers on (the run mutes them)
 #   BENCH_SEED=123456 scripts/bench.sh    # deal the same cards as an earlier run
@@ -26,8 +28,9 @@
 # Every run deals from a seed of its own, printed at the top and written in the
 # log, so a failure can be replayed with the cards it happened on. Any BENCH_*
 # variable in the environment reaches the tests (BENCH_ROUNDS, BENCH_DECISIONS,
-# BENCH_TURNS, …). Results land in build/bench/<run id>/, which is git-ignored: the
-# traces stay out of the repo, only their analysis goes in.
+# BENCH_TURNS, …). Results land in bench-runs/<run id>/, which is git-ignored: the
+# traces stay out of the repo, only their analysis goes in. NOT in build/: publishing
+# empties that folder, and took the traces of every earlier run with it (D-125).
 #
 # The simulators it uses are its own ("Lumar Bench · …"). It creates them if they
 # are missing and NEVER touches any other simulator: no `shutdown all`, no
@@ -45,13 +48,14 @@ set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
-IOS="all"; DEVICE=0; ONLY=""; SHARDS=2; BUILD=1; MUTE="${LUMAR_MUTE:-1}"
+IOS="all"; DEVICE=0; ONLY=""; SHARDS=2; FIRST_SIM=1; BUILD=1; MUTE="${LUMAR_MUTE:-1}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --ios)      IOS="${2:-all}"; shift 2 ;;
     --device)   DEVICE=1; shift ;;
     --only)     ONLY="${2:-}"; shift 2 ;;
     --shards)   SHARDS="${2:-2}"; shift 2 ;;
+    --first-sim) FIRST_SIM="${2:-1}"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
     --sound)    MUTE=0; shift ;;
     --mute)     MUTE=1; shift ;;     # the default since D-124; still accepted
@@ -60,14 +64,14 @@ while [ $# -gt 0 ]; do
                 export BENCH_DECISIONS="${BENCH_DECISIONS:-18}" BENCH_ROUNDS="${BENCH_ROUNDS:-10}" \
                        BENCH_TURNS="${BENCH_TURNS:-8}" BENCH_SPINS="${BENCH_SPINS:-8}"
                 shift ;;
-    -h|--help)  sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)  sed -n '2,44p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "bench: unknown option $1" >&2; exit 2 ;;
   esac
 done
 
 RUN_ID="${BENCH_RUN_ID:-$(date +%Y%m%d-%H%M%S)}"
-OUT="build/bench/$RUN_ID"
-DD="build/bench/dd"
+OUT="bench-runs/$RUN_ID"
+DD="build/bench/dd"                # derived data: a build product, so it does live in build/
 mkdir -p "$OUT/logs" "$OUT/traces"
 STARTED=$(date +%s)
 
@@ -177,7 +181,7 @@ for major in $WANTED; do
       say "  the Mac has no room for simulator $((count + 1)) ($(sim_booted_count) up on the whole Mac, $(sim_cpu_idle)% of the CPU idle, $(mac_memory_free)% of memory free): going on with $count"
       break
     fi
-    name="$(sim_name "$version" "$((count + 1))")"
+    name="$(sim_name "$version" "$((count + FIRST_SIM))")"
     if udid="$(sim_ensure "$name" "$runtime")"; then
       sim_boot_calmly "$udid"; eval "UDID_$count=\$udid"; udids="$udids $udid"; count=$((count + 1))
     else
@@ -323,6 +327,8 @@ while IFS='|' read -r where tdir expects; do
 done <<< "$DESTINATIONS"
 
 hr
+# Runs are kept until a person deletes them, so the folder says how big it has grown.
+say "kept in bench-runs/: $(find bench-runs/ -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ') run(s), $(du -sh bench-runs/ | cut -f1 | tr -d ' ') — nothing deletes them by itself"
 ELAPSED=$(( $(date +%s) - STARTED ))
 if [ "$FAILED" = 0 ]; then say "bench: PASSED in ${ELAPSED}s — $OUT"; else say "bench: FAILED in ${ELAPSED}s — $OUT"; fi
 exit "$FAILED"

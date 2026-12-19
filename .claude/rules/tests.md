@@ -100,7 +100,8 @@ paths:
   si ferma da sé. Vale per ogni carico pesante, anche lanciato a mano. (D-124)
 - **Un giro è muto di serie** e rimette gli altoparlanti com'erano; `--sound` li lascia. (D-124)
 - Da Xcode 27 l'app Simulator non esiste: solo `xcrun simctl` e destinazioni di `xcodebuild`.
-- Le tracce restano in `build/bench/`, ignorata da git. Nel repo entra la loro analisi.
+- I giri del banco restano in `bench-runs/`, ignorata da git e mai toccata dalla pubblicazione,
+  che svuota `build/`. Nel repo entra la loro analisi. (D-125)
 
 Riferimento completo: `docs/conventions/test-e-misura.md`,
 `docs/reports/2026-12-rimessa-in-strada/fase-3-banco-di-test.md`.

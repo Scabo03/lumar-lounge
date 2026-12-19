@@ -137,3 +137,7 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   l'app a un ritardo esatto, e si controlla **nella traccia** che sia stata rapida davvero.
 - **L'elenco dei difetti noti è fatto per restare vuoto (D-117 … D-121).** Lo è da dicembre 2026. Una voce
   nuova è un debito con un nome e una data, non un'abitudine.
+- **Ciò che serve a un confronto non sta in una cartella che qualcuno svuota (D-125).** Le tracce di un giro
+  sono il «prima» della sessione successiva. Stavano in `build/`, che la pubblicazione cancella: ogni rilascio
+  toglieva la base di misura a quello dopo. I giri del banco stanno in `bench-runs/`, le tracce del telefono
+  in `diagnostics-traces/`; in `build/` solo ciò che si rifà da sé.

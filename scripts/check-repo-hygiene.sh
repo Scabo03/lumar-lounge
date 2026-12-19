@@ -46,7 +46,7 @@ ROOT_ALLOWED=(
 # ── 2. Paths that are never committed, whatever they contain ─────────────────
 # (.gitignore already covers most of these; a forced `git add -f` does not get
 # past this list.)
-FORBIDDEN_PATHS='(^|/)(diagnostics-traces|audio_incoming|DerivedData|\.build)/|\.(jsonl|xcresult|xcarchive|ipa|p8|p12|cer|mobileprovision|trace)$|(^|/)\.env($|\.)'
+FORBIDDEN_PATHS='(^|/)(diagnostics-traces|bench-runs|audio_incoming|DerivedData|\.build)/|\.(jsonl|xcresult|xcarchive|ipa|p8|p12|cer|mobileprovision|trace)$|(^|/)\.env($|\.)'
 FORBIDDEN_PATH_EXCEPTIONS='(^|/)\.env\.example$'
 
 # ── 3. Content that is never committed ───────────────────────────────────────

@@ -39,6 +39,8 @@ vendor/bundle/
 !.env.example
 audio_incoming/
 diagnostics-traces/
+# The bench's results, traces included. Outside build/, which publishing empties (D-125)
+bench-runs/
 
 # Raw diagnostic traces and test result bundles — the repo is public (D-111):
 # only the ANALYSIS of a trace is committed, never the trace itself.
