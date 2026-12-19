@@ -41,6 +41,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   all'utente deve restare agganciabile; si sistema l'annuncio, non si toglie il
   controllo.
 
+- **«Dietro un box» comprende la cornice (D-118).** Lo schermo che presenta un box non possiede tutto ciò
+  che sta dietro: lo avvolge `GameChrome`, con le Impostazioni e i distintivi. Si usa
+  `.behindModal(_:)`, che nasconde il contenuto **e** lo dice a chi lo avvolge, e non un
+  `accessibilityHidden` scritto a mano. Un involucro nuovo attorno ai tavoli ascolta la stessa
+  preferenza (`ModalIsOpenKey`).
+
 - **Ogni schermata e ogni modale dichiara il proprio primo elemento di focus VoiceOver
   (D-057).** A ogni cambio significativo di visualizzazione (schermata o modale/overlay)
   il focus VoiceOver **atterra esplicitamente** sul primo elemento, così non resta

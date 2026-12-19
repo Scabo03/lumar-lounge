@@ -137,9 +137,7 @@ struct BettingTable {
         bench.expectFocus(on: bench.element("raise.value"), "the raise amount when the box opens")
         bench.expectUniqueIdentifiers("\(table) raise box")
         bench.audit("\(table) raise box")
-        if let leaked = bench.elementsReachableBehind("\(table) raise box", outside: Self.behindABox) {
-            bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "raise box: \(leaked)")
-        }
+        bench.expectNothingReachable(behind: "\(table) raise box", outside: Self.behindABox, ownPrefix: "raise.")
 
         let plus = app.buttons["raise.plus"]
         calibrateTheBounce(plus: plus)
@@ -192,9 +190,7 @@ struct BettingTable {
         if checkStability {
             bench.expectUniqueIdentifiers("draw exchange box")
             bench.audit("draw exchange box")
-            if let leaked = bench.elementsReachableBehind("draw exchange box", outside: Self.behindABox) {
-                bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "exchange box: \(leaked)")
-            }
+            bench.expectNothingReachable(behind: "draw exchange box", outside: Self.behindABox, ownPrefix: "draw.")
 
             // D-046: selecting a card changes its LABEL and nothing else. The set and
             // order of the box's elements must be identical before and after.

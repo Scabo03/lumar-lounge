@@ -265,19 +265,30 @@ final class Bench {
         return reached
     }
 
-    /// D-027: a modal box hides what is behind it. Explores the box the way a blind
-    /// player does and reports every element of the screen BEHIND it that VoiceOver
-    /// can still reach. `outside` are identifiers of elements that are not the box's.
-    /// Returns the labels that leaked — or nil where VoiceOver cannot run and
-    /// nothing was checked.
-    @discardableResult
-    func elementsReachableBehind(_ modal: String, outside identifiers: [String]) -> [String]? {
-        guard voiceOverOn else { return nil }
+    /// D-027, D-118: a modal box hides EVERYTHING behind it, the frame around the table
+    /// included. Explores the box the way a blind player does and fails on every element
+    /// of the screen BEHIND it that VoiceOver can still reach. `outside` are identifiers
+    /// of elements that are not the box's. Where VoiceOver cannot run nothing is checked.
+    ///
+    /// `ownPrefix` is how the box's own identifiers begin. The box and what is behind it
+    /// may carry the same name — the amount in the raise box is called like the button
+    /// that opened it — and VoiceOver reading the box's own element is no leak.
+    func expectNothingReachable(behind modal: String, outside identifiers: [String], ownPrefix: String,
+                                file: StaticString = #filePath, line: UInt = #line) {
+        guard voiceOverOn else { return }
         let behind = identifiers.map { element($0) }.filter(\.exists).map(\.label).filter { !$0.isEmpty }
+        // The hierarchy XCUITest sees lists the hidden elements too: if none of them is
+        // there at all, the check below would pass by looking at nothing.
+        XCTAssertFalse(behind.isEmpty, "\(modal): none of the elements behind it was found, so nothing was checked",
+                       file: file, line: line)
+        let own = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", ownPrefix))
+            .allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
         let reached = voiceOverReach()
-        let leaked = behind.filter { label in reached.contains { Self.says($0, label) } }
+        XCTAssertFalse(reached.isEmpty, "\(modal): VoiceOver read nothing inside the box", file: file, line: line)
+        let foreign = reached.filter { heard in !own.contains { Self.says(heard, $0) } }
+        let leaked = behind.filter { label in foreign.contains { Self.says($0, label) } }
         note("VoiceOver reach inside \(modal): \(reached.count) element(s); from behind it: \(leaked.isEmpty ? "none" : "\(leaked)")")
-        return leaked
+        XCTAssertTrue(leaked.isEmpty, "\(modal): VoiceOver walks out of the box onto \(leaked)", file: file, line: line)
     }
 
     // MARK: - Known defects
@@ -485,9 +496,6 @@ enum KnownDefect: String {
     /// Machiavelli: the entry landing reads the hand header BEFORE the deal — the
     /// player hears "0 carte" while holding thirteen.
     case machiavelliLandingReadsStaleCount = "machiavelli-landing-reads-stale-count"
-    /// With a modal box open, VoiceOver can still swipe to elements of the screen
-    /// behind it (D-027 says a modal hides what is behind).
-    case modalLeaksToWhatIsBehind = "modal-leaks-to-what-is-behind"
     /// Machiavelli: when the opponent only draws, the turn is back within a second —
     /// before the player has heard what happened — so a second activation of Draw a
     /// second and a half after the first draws a second card.

@@ -30,6 +30,8 @@ public struct GameChrome<Content: View>: View {
     /// (D-066). Defaults to the app's dark base (Home / Riverwood, unchanged).
     let background: Color
     @State private var showingSettings = false
+    /// The screen inside has a modal overlay up: the frame is behind it too (D-118).
+    @State private var modalIsOpen = false
     private let content: Content
 
     public init(voMode: AppVoiceOverMode, chips: Int? = nil, leading: ChromeAction? = nil,
@@ -46,11 +48,16 @@ public struct GameChrome<Content: View>: View {
         ZStack(alignment: .top) {
             background.ignoresSafeArea()
             VStack(spacing: 0) {
-                topBar
-                if let chips { chipsBar(chips) }
+                VStack(spacing: 0) {
+                    topBar
+                    if let chips { chipsBar(chips) }
+                }
+                // Behind an open box the frame is as unreachable as the table (D-118).
+                .accessibilityHidden(modalIsOpen)
                 content
             }
         }
+        .onPreferenceChange(ModalIsOpenKey.self) { modalIsOpen = $0 }
         .sheet(isPresented: $showingSettings) { SettingsView(voMode: voMode) }
     }
 

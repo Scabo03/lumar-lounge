@@ -46,7 +46,7 @@ struct MachiavelliTableScreen: View {
                         .frame(height: geo.size.height * 0.28)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 8)
-                .accessibilityHidden(model.box != nil || model.outcome != nil)
+                .behindModal(model.box != nil || model.outcome != nil)
 
                 if let box = model.box {
                     ZStack {

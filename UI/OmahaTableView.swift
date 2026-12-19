@@ -56,7 +56,7 @@ struct OmahaTableScreen: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .accessibilityHidden(model.raiseBox != nil || model.outcome != nil)
+                .behindModal(model.raiseBox != nil || model.outcome != nil)
 
                 if let box = model.raiseBox {
                     ZStack {

@@ -198,3 +198,4 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Un `await` in più nella pipeline vocale è una modifica dei tempi (D-116) → [architettura](docs/conventions/architettura.md)
 - `onChange` nella forma a due parametri vede lo stato corrente (D-115) → [architettura](docs/conventions/architettura.md)
 - Un budget misura l'ARRETRATO, e una riga sola non è un arretrato (D-117) → [canale-parlato](docs/conventions/canale-parlato.md)
+- «Dietro un box» comprende la cornice (D-118) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)

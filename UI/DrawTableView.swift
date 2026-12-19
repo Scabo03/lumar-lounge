@@ -46,7 +46,7 @@ struct DrawTableScreen: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .accessibilityHidden(model.drawBox != nil || model.outcome != nil)
+                .behindModal(model.drawBox != nil || model.outcome != nil)
 
                 if let box = model.drawBox {
                     ZStack {

@@ -50,7 +50,7 @@ struct RouletteTableScreen: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 10).padding(.top, 6)
-            .accessibilityHidden(model.outcome != nil)
+            .behindModal(model.outcome != nil)
 
             // The register band (left) and the confirm button (right), pinned to the
             // very bottom — confirm at the trailing edge for the thumb.
@@ -63,7 +63,7 @@ struct RouletteTableScreen: View {
                 }
                 .padding(.horizontal, 10).padding(.bottom, 6)
             }
-            .accessibilityHidden(model.outcome != nil)
+            .behindModal(model.outcome != nil)
 
             if let outcome = model.outcome {
                 EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() },

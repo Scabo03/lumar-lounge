@@ -150,11 +150,10 @@ final class MachiavelliBenchTests: BenchTestCase {
         bench.expectFocus(on: bench.element("machiavelli.box.state"), "the box's state line when it opens")
         bench.expectUniqueIdentifiers("machiavelli box")
         bench.audit("machiavelli box")
-        if let leaked = bench.elementsReachableBehind("machiavelli box", outside: [
+        bench.expectNothingReachable(behind: "machiavelli box", outside: [
             "settings.button", "debug.freeplay.badge", "debug.diagnostics.badge", "table.leave",
-            "machiavelli.hand.header", "machiavelli.action.piazza", "machiavelli.action.pass", "machiavelli.action.draw"]) {
-            bench.observe(.modalLeaksToWhatIsBehind, manifested: !leaked.isEmpty, "composition box: \(leaked)")
-        }
+            "machiavelli.hand.header", "machiavelli.action.piazza", "machiavelli.action.pass", "machiavelli.action.draw"],
+            ownPrefix: "machiavelli.box.")
 
         // D-074: the ribbon is a fixed sequence for the life of the box. Selecting a
         // card moves it into the pool; it must not add, remove or reorder the ribbon.
