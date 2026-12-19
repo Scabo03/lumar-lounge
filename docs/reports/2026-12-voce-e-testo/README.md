@@ -15,7 +15,7 @@ battuta registrata del croupier o dell'arbitro. *Banco*: i test end-to-end di `L
 | | Che cosa | Decisione | Commit |
 |---|---|---|---|
 | 1 | Al Machiavelli si sente la carta pescata, prima della mossa dell'avversario | D-126 | `0c4c6ad` |
-| 2 | Il testo cresce finché il tavolo sta in piedi; nulla esce più dallo schermo | D-129 | @@C5@@ |
+| 2 | Il testo cresce finché il tavolo sta in piedi; nulla esce più dallo schermo | D-129 | `c95eea6` |
 | 3 | Alla Roulette piazzare una puntata non sposta il cursore | D-127 | `75d10e1` |
 | 4 | La clip del croupier aspetta che VoiceOver abbia letto | D-128 | `3ce3e7c` |
 | 5 | Le tracce del banco non spariscono più a ogni pubblicazione | D-125 | `a3b7950` |
@@ -193,7 +193,7 @@ elemento è nella sequenza scritta.
 
 ## 6. Che cosa cambia per chi gioca
 
-È la lista da provare sul telefono, nella build **@@BUILD@@**. Tutto è stato provato con VoiceOver vero, ma su simulatore:
+È la lista da provare sul telefono, nella build **1797713453**. Tutto è stato provato con VoiceOver vero, ma su simulatore:
 **da confermare sul dispositivo**.
 
 ### All'orecchio

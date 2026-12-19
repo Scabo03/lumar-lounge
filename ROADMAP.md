@@ -50,7 +50,7 @@ questo elenco come stime, non hanno avuto rilievi.
 
 ### ⏭️ 1-bis. Da provare sul telefono: la build di dicembre, seconda
 
-**La build è la @@BUILD@@**, con i due flag accesi. Che cosa cambia all'orecchio e alla vista, tavolo per
+**La build è la 1797713453**, con i due flag accesi. Che cosa cambia all'orecchio e alla vista, tavolo per
 tavolo, è nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6. In breve:
 
 - **Machiavelli:** dopo «Pesca» si sente subito quale carta è arrivata, e solo dopo la mossa
