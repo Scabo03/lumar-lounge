@@ -481,6 +481,9 @@
 "machiavelli.knob.card" = "card %1$d, %2$@";
 "machiavelli.hand.header" = "Your hand: %d cards";
 "machiavelli.hand.header.a11y" = "Your hand, %d cards.";
+/* Before the deal there is no true number to say (D-121) */
+"machiavelli.hand.header.undealt" = "Your hand";
+"machiavelli.hand.header.a11y.undealt" = "Your hand.";
 "machiavelli.action.piazza" = "Lay";
 "machiavelli.action.piazza.hint" = "Open the box to compose a combination.";
 "machiavelli.action.pass" = "Pass";

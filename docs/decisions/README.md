@@ -210,4 +210,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-118](D-118.md) — Un box modale nasconde tutto ciò che ha dietro, cornice compresa
 - [D-119](D-119.md) — Machiavelli: i tre pulsanti restano al loro posto anche quando gioca l'avversario, e dicono perché sono bloccati
 - [D-120](D-120.md) — Due promesse: la risposta degli avversari arriva sempre, e al Machiavelli il turno torna dopo averla sentita
+- [D-121](D-121.md) — Mai un valore vecchio, e una destinazione che non viene sostituita sotto il cursore
 <!-- END GENERATED INDEX -->

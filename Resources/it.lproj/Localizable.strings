@@ -500,6 +500,9 @@
 "machiavelli.knob.card" = "carta %1$d, %2$@";
 "machiavelli.hand.header" = "La tua mano: %d carte";
 "machiavelli.hand.header.a11y" = "La tua mano, %d carte.";
+/* Prima della distribuzione non c'è un numero vero da dire (D-121) */
+"machiavelli.hand.header.undealt" = "La tua mano";
+"machiavelli.hand.header.a11y.undealt" = "La tua mano.";
 "machiavelli.action.piazza" = "Piazza";
 "machiavelli.action.piazza.hint" = "Apri il riquadro per comporre una combinazione.";
 "machiavelli.action.pass" = "Passa";

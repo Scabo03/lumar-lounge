@@ -335,12 +335,20 @@ struct MachiavelliHandZone: View {
         return (model.state.heroHand ?? []).map { (index: nil, card: $0) }
     }
 
+    /// The header, with a count only once there IS a hand to count (D-121, the rule of
+    /// D-087). VoiceOver lands here as the table appears, before the deal, and used to say
+    /// "la tua mano, 0 carte" with thirteen on their way.
+    private func header(_ key: String) -> String {
+        guard model.workspace != nil || model.state.heroHand != nil else { return uiLocalized(key + ".undealt") }
+        return uiLocalized(key, handEntries.count)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: uiLocalized("machiavelli.hand.header", handEntries.count))
+            Text(verbatim: header("machiavelli.hand.header"))
                 .font(.caption.weight(.semibold)).foregroundStyle(TablePalette.secondaryText)
                 .accessibilityIdentifier("machiavelli.hand.header")
-                .accessibilityLabel(Text(verbatim: uiLocalized("machiavelli.hand.header.a11y", handEntries.count)))
+                .accessibilityLabel(Text(verbatim: header("machiavelli.hand.header.a11y")))
                 .voiceOverFocusLanding()
                 // …and comes home here when the composition box closes (D-092): the
                 // Confirm the player pressed no longer exists, and the table under it

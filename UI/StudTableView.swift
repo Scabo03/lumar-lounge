@@ -333,44 +333,51 @@ struct StudHeroZoneView: View {
                     .strokeBorder(ClockPalette.accent.opacity(0.6), lineWidth: 1.5)))
     }
 
-    @ViewBuilder
+    /// ONE element, dealt or not (D-121): the cards and the dash that stands in for them
+    /// are drawn inside it, and only its label changes. They used to be two elements that
+    /// replaced each other at every deal and every fold — and an element that appears
+    /// while VoiceOver is landing next to it can take the cursor, while one that vanishes
+    /// loses it. After a raise this is exactly where the cursor is.
     private var cards: some View {
-        if let down = state.heroDown, !down.isEmpty {
-            let up = heroSeat?.upCards ?? []
-            VStack(alignment: .leading, spacing: 4) {
-                // THE HAND — one element, read as ONE CONTINUOUS WHOLE (D-089). The old
-                // label split it in two ("your hole cards: … / showing, seen by all: …"),
-                // which both told the player something they already know — in Stud a card
-                // that is up is up — and broke a hand the sighted player takes in at a
-                // glance into two blocks with a preamble between them.
-                FittedCardRow(faces: (down + up).map { .up($0) }, spacing: 4)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityIdentifier("hero.cards")
-                    .accessibilityLabel(Text(verbatim: uiLocalized("stud.hero.cards.a11y",
-                                                                   CardText.spoken(down + up))))
-                    .accessibilitySortPriority(2)
-                    // Focus comes home here when a modal box closes (D-092): the
-                    // button the player pressed no longer exists, and this zone was
-                    // never removed from the tree, so nothing else would re-fire.
-                    .voiceOverFocusClaim(onChangeOf: focusReturnToken)
-
-                // The up/down split stays AVAILABLE, just no longer in the way: its own
-                // element, reached on demand, mirroring the opponents' board (D-083).
-                Text(verbatim: uiLocalized("stud.hero.showing", up.count))
-                    .font(.caption2).foregroundStyle(TablePalette.secondaryText)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityIdentifier("hero.board")
-                    .accessibilityLabel(Text(verbatim: up.isEmpty
-                        ? uiLocalized("stud.hero.board.none.a11y")
-                        : uiLocalized("stud.hero.board.a11y", CardText.spoken(up))))
-                    .accessibilitySortPriority(1)
+        let down = state.heroDown ?? []
+        let up = down.isEmpty ? [] : (heroSeat?.upCards ?? [])
+        return VStack(alignment: .leading, spacing: 4) {
+            // THE HAND — one element, read as ONE CONTINUOUS WHOLE (D-089). The old
+            // label split it in two ("your hole cards: … / showing, seen by all: …"),
+            // which both told the player something they already know — in Stud a card
+            // that is up is up — and broke a hand the sighted player takes in at a
+            // glance into two blocks with a preamble between them.
+            HStack(spacing: 0) {
+                if down.isEmpty {
+                    Text(verbatim: uiLocalized("hero.nocards"))
+                        .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
+                        .frame(minHeight: 74)
+                } else {
+                    FittedCardRow(faces: (down + up).map { .up($0) }, spacing: 4)
+                }
             }
-        } else {
-            Text(verbatim: uiLocalized("hero.nocards"))
-                .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
-                .frame(minHeight: 74)
-                .accessibilityIdentifier("hero.cards")
-                .accessibilityLabel(Text(verbatim: uiLocalized("stud.hero.nocards.a11y")))
+            .accessibilityElement(children: .ignore)
+            .accessibilityIdentifier("hero.cards")
+            .accessibilityLabel(Text(verbatim: down.isEmpty
+                ? uiLocalized("stud.hero.nocards.a11y")
+                : uiLocalized("stud.hero.cards.a11y", CardText.spoken(down + up))))
+            // Focus comes home here when a modal box closes (D-092): the button the
+            // player pressed no longer exists, and this zone was never removed from the
+            // tree, so nothing else would re-fire.
+            .voiceOverFocusClaim(onChangeOf: focusReturnToken)
+            .accessibilitySortPriority(2)
+
+            // The up/down split stays AVAILABLE, just no longer in the way: its own
+            // element, reached on demand, mirroring the opponents' board (D-083).
+            // Nothing is drawn while there is nothing to show; the element stays.
+            Text(verbatim: down.isEmpty ? " " : uiLocalized("stud.hero.showing", up.count))
+                .font(.caption2).foregroundStyle(TablePalette.secondaryText)
+                .accessibilityElement(children: .ignore)
+                .accessibilityIdentifier("hero.board")
+                .accessibilityLabel(Text(verbatim: up.isEmpty
+                    ? uiLocalized("stud.hero.board.none.a11y")
+                    : uiLocalized("stud.hero.board.a11y", CardText.spoken(up))))
+                .accessibilitySortPriority(1)
         }
     }
 }

@@ -117,3 +117,5 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
 - **I simulatori si avviano uno alla volta, e uno nuovo si prepara da solo (D-114,
   addendum).** Quattro avvii insieme saturano il Mac per minuti e fanno girare i primi test
   senza CPU: una fonte di instabilità che non dipende né dal test né dall'app.
+- **L'elenco dei difetti noti è fatto per restare vuoto (D-117 … D-121).** Lo è da dicembre 2026. Una voce
+  nuova è un debito con un nome e una data, non un'abitudine.

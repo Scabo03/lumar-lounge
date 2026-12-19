@@ -50,10 +50,10 @@ struct BettingTable {
         guard bench.wait(30, { stack.exists }) else {
             XCTFail("\(table): the table never appeared"); return false
         }
-        // The player's ZONE: the stack is the declared landing (D-057), and the cards
-        // beside it are just as much "home". Which of the two it was is logged.
-        bench.expectFocus(onAnyOf: [stack, bench.element("hero.cards")],
-                          "the player's zone on entering the table", within: 10)
+        // The STACK, the declared landing (D-057), and not the cards beside it: the
+        // cards' element used to replace a placeholder at the first deal and could take
+        // the cursor as it appeared. It is one stable element now (D-121).
+        bench.expectFocus(on: stack, "the player's stack on entering the table", within: 10)
         return true
     }
 

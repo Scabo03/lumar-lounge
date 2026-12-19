@@ -315,28 +315,32 @@ struct DrawHeroZoneView: View {
                     .strokeBorder(TablePalette.accent.opacity(0.6), lineWidth: 1.5)))
     }
 
-    @ViewBuilder
+    /// ONE element, dealt or not (D-121): the cards and the dash that stands in for them
+    /// are drawn inside it, and only its label changes. They used to be two elements that
+    /// replaced each other at every deal and every fold — and an element that appears
+    /// while VoiceOver is landing next to it can take the cursor, while one that vanishes
+    /// loses it. After a raise this is exactly where the cursor is.
     private var cards: some View {
-        if let hole = state.heroCards, hole.count == 5 {
-            HStack(spacing: 5) {
+        let hole = state.heroCards.flatMap { $0.count == 5 ? $0 : nil }
+        return HStack(spacing: 5) {
+            if let hole {
                 ForEach(Array(hole.enumerated()), id: \.offset) { _, card in
                     CardView(face: .up(card), size: .medium)
                 }
+            } else {
+                Text(verbatim: uiLocalized("hero.nocards"))
+                    .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
+                    .frame(minHeight: 74)
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityIdentifier("hero.cards")
-            .accessibilityLabel(Text(verbatim: uiLocalized("hero.cards.a11y", CardText.spoken(hole))))
-            // Focus comes home here when a modal box closes (D-092): the
-            // button the player pressed no longer exists, and this zone was
-            // never removed from the tree, so nothing else would re-fire.
-            .voiceOverFocusClaim(onChangeOf: focusReturnToken)
-        } else {
-            Text(verbatim: uiLocalized("hero.nocards"))
-                .font(.subheadline).foregroundStyle(TablePalette.secondaryText)
-                .frame(minHeight: 74)
-                .accessibilityIdentifier("hero.cards")
-                .accessibilityLabel(Text(verbatim: uiLocalized("hero.nocards.a11y")))
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("hero.cards")
+        .accessibilityLabel(Text(verbatim: hole.map { uiLocalized("hero.cards.a11y", CardText.spoken($0)) }
+                                           ?? uiLocalized("hero.nocards.a11y")))
+        // Focus comes home here when a modal box closes (D-092): the button the player
+        // pressed no longer exists, and this zone was never removed from the tree, so
+        // nothing else would re-fire.
+        .voiceOverFocusClaim(onChangeOf: focusReturnToken)
     }
 }
 

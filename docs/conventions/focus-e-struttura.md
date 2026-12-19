@@ -58,6 +58,11 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   il cursore sopra. Il modificatore si applica sempre, e a variare è ciò che trasporta o ciò che
   accetta. Sospettare ogni `@ViewBuilder` e ogni `ViewModifier` che si dirama sul turno o sulla fase.
 
+- **Le carte del giocatore sono un elemento solo, sempre presente (D-121).** Mano, segnaposto e «hai
+  passato» sono tre **etichette** dello stesso elemento, non tre viste. È D-110 esteso ai tavoli di
+  poker: lì si atterra dopo un box, e un elemento che viene sostituito alla distribuzione si prende il
+  cursore o lo perde.
+
 - **Ogni schermata e ogni modale dichiara il proprio primo elemento di focus VoiceOver
   (D-057).** A ogni cambio significativo di visualizzazione (schermata o modale/overlay)
   il focus VoiceOver **atterra esplicitamente** sul primo elemento, così non resta

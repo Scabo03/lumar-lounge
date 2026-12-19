@@ -308,7 +308,7 @@ final class Bench {
 
     /// Reports whether a KNOWN defect showed itself in this run. See `KnownDefect`.
     func observe(_ defect: KnownDefect, manifested: Bool, _ detail: String = "") {
-        note("known-defect|\(defect.rawValue)|\(manifested ? "seen" : "not seen")|\(detail)")
+        note("known-defect|\(defect.name)|\(manifested ? "seen" : "not seen")|\(detail)")
     }
 
     /// The utterances first heard at or after `mark` seconds into the test.
@@ -504,11 +504,17 @@ final class Bench {
 /// printed on every run — never silently tolerated — and it does not fail the run:
 /// a bench that is red for reasons everyone already knows teaches people to stop
 /// reading red. The day one is fixed, its `observe` becomes an ordinary assertion
-/// and its case is deleted from here.
-enum KnownDefect: String {
-    /// Machiavelli: the entry landing reads the hand header BEFORE the deal — the
-    /// player hears "0 carte" while holding thirteen.
-    case machiavelliLandingReadsStaleCount = "machiavelli-landing-reads-stale-count"
+/// and its entry is deleted from here.
+///
+/// THE LIST IS EMPTY. The three it was born with — the stale "0 carte" at Machiavelli,
+/// the frame reachable behind a modal box, the second Draw of a double press — were
+/// fixed in December 2026 (D-118…D-121) and are assertions now. To add one:
+///
+///     static let somethingSeen = KnownDefect(name: "game-what-happens")
+///
+/// with the evidence in its comment and a line in ROADMAP.md.
+struct KnownDefect {
+    let name: String
 }
 
 extension XCUIAccessibilityAuditType {

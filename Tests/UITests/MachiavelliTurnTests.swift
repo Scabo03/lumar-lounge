@@ -1,7 +1,7 @@
 // MachiavelliTurnTests.swift
 // =====================================================================
 // What the Machiavelli table shows and says when the turn is NOT the player's
-// (D-119).
+// (D-119), and the numbers it must never say before they are true.
 
 import XCTest
 @testable import UI
@@ -11,6 +11,52 @@ import Audio
 
 @MainActor
 final class MachiavelliTurnTests: XCTestCase {
+
+    private func c(_ r: Rank, _ s: Suit) -> Card { Card(r, s) }
+
+    private func dealt(_ hand: [Card]) -> MachiavelliTableState {
+        let seats = [MachiavelliSeatSnapshot(seatID: 0, position: 0, handCount: hand.count),
+                     MachiavelliSeatSnapshot(seatID: 1, position: 1, handCount: hand.count)]
+        var state = MachiavelliTableState(heroSeatID: 0)
+        for event: MachiavelliEventPayload in [
+            .sessionBegan(seats: seats, handSize: hand.count),
+            .handBegan(handNumber: 0, seats: seats, firstToActSeatID: 0, stockCount: 50),
+            .privateHand(seatID: 0, cards: hand),
+        ] { state = MachiavelliTableReducer.reduce(state, event) }
+        return state
+    }
+
+    // MARK: - The hand never shows what it no longer holds
+
+    /// The cards the player lays leave their hand at once. They used to stay in it —
+    /// shown, and counted aloud — until the player's next turn, because nothing took
+    /// them out when the table changed.
+    func testLaidCardsLeaveTheHandAtOnce() {
+        let run = [c(.five, .spades), c(.six, .spades), c(.seven, .spades)]
+        var state = dealt(run + [c(.king, .hearts), c(.two, .clubs)])
+        XCTAssertEqual(state.heroHand?.count, 5)
+        state = MachiavelliTableReducer.reduce(
+            state, .tableChanged(seatID: 0, table: [run], placed: run, rearrangedExisting: false))
+        XCTAssertEqual(state.heroHand.map(Set.init), [c(.king, .hearts), c(.two, .clubs)])
+    }
+
+    /// Two decks: laying ONE of two identical cards leaves the other in the hand.
+    func testLayingOneOfTwoIdenticalCardsKeepsTheOther() {
+        let run = [c(.five, .spades), c(.six, .spades), c(.seven, .spades)]
+        var state = dealt(run + [c(.five, .spades)])
+        state = MachiavelliTableReducer.reduce(
+            state, .tableChanged(seatID: 0, table: [run], placed: run, rearrangedExisting: false))
+        XCTAssertEqual(state.heroHand, [c(.five, .spades)])
+    }
+
+    /// An opponent's meld takes nothing from the player's hand, even a card they hold too.
+    func testAnOpponentsMeldLeavesTheHandAlone() {
+        let run = [c(.five, .spades), c(.six, .spades), c(.seven, .spades)]
+        var state = dealt(run)
+        state = MachiavelliTableReducer.reduce(
+            state, .tableChanged(seatID: 1, table: [run], placed: run, rearrangedExisting: false))
+        XCTAssertEqual(state.heroHand?.count, 3)
+    }
 
     // MARK: - A real match, driven from the outside
 
@@ -138,12 +184,15 @@ final class MachiavelliTurnTests: XCTestCase {
         for language in ["it", "en"] {
             let url = root.appendingPathComponent("Resources/\(language).lproj/Localizable.strings")
             let strings = try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String])
-            for key in ["machiavelli.blocked.turn", "machiavelli.blocked.turn.of", "machiavelli.draw.blocked"] {
+            for key in ["machiavelli.blocked.turn", "machiavelli.blocked.turn.of", "machiavelli.draw.blocked",
+                        "machiavelli.hand.header.undealt", "machiavelli.hand.header.a11y.undealt"] {
                 let text = try XCTUnwrap(strings[key], "\(language): missing \(key)")
                 for advice in ["conviene", "dovresti", "devi", "should", "you must"] {
                     XCTAssertFalse(text.lowercased().contains(advice), "\(key) advises: \(text)")
                 }
             }
+            // Before the deal there is no number to say — that is the whole point (D-121).
+            XCTAssertFalse(strings["machiavelli.hand.header.a11y.undealt"]?.contains("%") ?? true)
         }
     }
 }

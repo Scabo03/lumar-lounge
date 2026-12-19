@@ -122,8 +122,18 @@ public enum MachiavelliTableReducer {
         case let .botThinkingEnded(seatID):
             mutate(&next, seatID) { $0.isThinking = false }
 
-        case let .tableChanged(_, table, _, _):
+        case let .tableChanged(seatID, table, placed, _):
             next.melds = table
+            // What the player laid is on the table now, not in their hand. No event
+            // redeals the hand after a meld, so it used to go on showing — and counting
+            // aloud — the cards just laid, until the player's next turn (D-121). One
+            // instance per card: with two decks the other copy stays.
+            if seatID == next.heroSeatID, var hand = next.heroHand {
+                for card in placed {
+                    if let index = hand.firstIndex(of: card) { hand.remove(at: index) }
+                }
+                next.heroHand = hand
+            }
 
         case let .playerDrew(_, stockCount):
             next.stockCount = stockCount

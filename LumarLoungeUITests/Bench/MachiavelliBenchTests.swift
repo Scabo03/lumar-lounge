@@ -8,6 +8,7 @@
 //    back (a watchdog fails the test if it does not);
 //  • the three moves stay in the tree whoever's turn it is, and so do the hand and
 //    the table (D-119): nothing vanishes from under VoiceOver's cursor;
+//  • the hand is never counted before it is dealt (D-121);
 //  • two activations of Draw draw ONE card: the turn comes back only after the
 //    opponent's move has been said (D-120);
 //  • a blocked Pass SAYS why (D-073) instead of doing nothing in silence;
@@ -105,17 +106,20 @@ final class MachiavelliBenchTests: BenchTestCase {
         XCTAssertGreaterThan(looks, 0, "turn \(turn): the opponent's turn went by without a single look at the bar")
     }
 
-    /// A number spoken aloud is the true one, or it is not spoken (D-087). The
-    /// landing reads the hand header; what it read must be what the hand holds.
-    /// KNOWN DEFECT: the header is read before the deal, so the player hears
-    /// "0 carte" with thirteen in hand. Reported on every run, not failed.
+    /// A number spoken aloud is the true one, or it is not spoken (D-087, D-121). The
+    /// landing reads the hand header as the table appears, before the deal: it may name
+    /// the hand, but never count it wrong — it used to say "0 carte" with thirteen on
+    /// their way.
     private func landingReadsTheRealHand(_ header: XCUIElement) {
         guard bench.voiceOverOn, bench.wait(20, { self.myTurn() }) else { return }
         let truth = Bench.normalise(header.label)
         let opening = truth.split(separator: " ").prefix(3).joined(separator: " ")
-        guard let read = bench.heard(since: 0).map(Bench.normalise).first(where: { $0.hasPrefix(opening) }) else { return }
-        bench.observe(.machiavelliLandingReadsStaleCount, manifested: !read.hasPrefix(truth),
-                      "the landing read «\(read)», the hand is «\(truth)»")
+        let readings = bench.heard(since: 0).map(Bench.normalise).filter { $0.hasPrefix(opening) }
+        XCTAssertFalse(readings.isEmpty, "the hand header was never heard: nothing was checked")
+        for read in readings {
+            XCTAssertTrue(read.hasPrefix(truth) || read == opening,
+                          "the hand was read as «\(read)» while it is «\(truth)»")
+        }
     }
 
     /// Two activations of Draw draw ONE card (D-106, D-120).
