@@ -70,6 +70,9 @@ public enum Rule: String, Sendable, CaseIterable {
     /// The app never talks over itself: no line is cut because the app moved VoiceOver's
     /// cursor while it was being said (D-122).
     case landingNeverCutsALine = "landing-never-cuts-a-line"
+    /// Nor does the croupier talk over it: no clip starts while VoiceOver is still to read,
+    /// or is reading, the element the app has put under its cursor (D-128).
+    case clipWaitsForTheLanding = "clip-waits-for-the-landing"
     /// At Machiavelli the card the player drew is heard first, then what the opponents did,
     /// then the turn coming back (D-120, D-126).
     case drawnCardComesFirst = "drawn-card-comes-first"
@@ -186,6 +189,7 @@ public enum TraceRules {
         findings += runIsNotVacuous(trace, lines, e)
         findings += loneLineDropped(trace.records)
         findings += landingNeverCutsALine(trace.records)
+        findings += clipWaitsForTheLanding(trace.records)
         findings += drawnCardComesFirst(lines, trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
@@ -454,6 +458,36 @@ public enum TraceRules {
             return Finding(.failure, .landingNeverCutsALine,
                 "\(priority) line cut by the app's own focus landing on «\(String((arrival.string("text") ?? "").prefix(40)))»"
                 + (record.kind == "q.retry" ? " (re-posted)" : "") + ": «\(record.string("text") ?? "")»", t: record.t)
+        }
+    }
+
+    /// A clip that starts between the moment the app asks for a landing and the moment
+    /// VoiceOver has finished reading it is a second voice over the first (D-128). Nothing is
+    /// cut — a clip cannot be — which is why no other rule sees it.
+    ///
+    /// The reading is taken at its bare estimate, without the margin the app gives it. If the
+    /// player moved the cursor meanwhile the reading was theirs to end. A landing that never
+    /// arrives within the app's own patience is not one.
+    static func clipWaitsForTheLanding(_ records: [TraceRecord]) -> [Finding] {
+        clipsOverLandings(records).map {
+            Finding(.failure, .clipWaitsForTheLanding,
+                "the clip \($0.clip) started \(fmt($0.overlap)) s before VoiceOver had finished reading "
+                + "«\(String($0.read.prefix(40)))», where the app had put its cursor", t: $0.t)
+        }
+    }
+
+    /// Every clip that started over an app-asked landing, and by how much.
+    static func clipsOverLandings(_ records: [TraceRecord]) -> [(t: Double, clip: String, reason: String, read: String, overlap: Double)] {
+        let asks = records.filter { $0.kind == "focus.screenChanged" || $0.kind == "focus.layoutChanged" }.map(\.t)
+        let arrivals = records.filter { $0.kind == "focus.landed" }
+        return records.filter { $0.kind == "c.lead.start" }.compactMap { clip in
+            guard let asked = asks.last(where: { $0 <= clip.t }),
+                  let landing = arrivals.first(where: { $0.t >= asked && $0.bool("ours") == true }),
+                  landing.t - asked <= 4.0 else { return nil }
+            let end = landing.t + (landing.number("estDur") ?? 0)
+            let movedOn = arrivals.contains { $0.t > landing.t && $0.t <= clip.t }
+            guard clip.t < end - 0.05, !movedOn else { return nil }
+            return (clip.t, clip.string("id") ?? "?", clip.string("reason") ?? "", landing.string("text") ?? "", end - clip.t)
         }
     }
 

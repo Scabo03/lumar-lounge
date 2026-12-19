@@ -79,8 +79,6 @@ I difetti trovati dal banco sono chiusi (D-117 … D-123,
   arriva una riga, valgono le regole di prima: le `.high` si ripubblicano, le altre possono
   cadere. Le tracce nuove registrano dove va il cursore (`focus.landed`), quindi la prossima
   dirà quanto succede davvero.
-- **All'ingresso di Texas, Omaha e Stud due voci si sovrappongono:** la prima clip del croupier
-  parte mentre VoiceOver legge lo stack. Non si perde nulla ed era così anche prima.
 - **Roulette, che cosa si sente piazzando una puntata:** il cursore ora resta sulla casella (D-127),
   e al tocco si sente solo il suono della fiche. Aggiungere l'importo («rosso, 10 fiches») si può,
   senza muovere il cursore: serve?

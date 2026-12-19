@@ -277,15 +277,43 @@ public final class SpeechConductor {
         isBusy = true
         let item = pending.removeFirst()
         busyEstimate = estimate(item)
-        Task { await self.process(item) }
+        guard let lead = item.lead, audio.isAvailable(lead) else {
+            Task { await self.process(item) }
+            return
+        }
+        let queue = queue
+        Task { [weak self] in
+            // Croupier/vob mp3: hold the announcement queue and let any in-progress
+            // announcement finish, then play, then resume (D-032).
+            await queue.beginExternalSpeech()
+            // And let VoiceOver finish reading what the app has just put under its cursor
+            // (D-128), as a line does (D-122). Where nothing is being read this costs not
+            // even a turn of the runloop. Held WEAKLY: a player who stands up meanwhile
+            // must not hear this table's croupier in the lobby.
+            if queue.voiceOwed > 0 { await Self.waitForTheReading(of: queue, before: item) { self == nil } }
+            await self?.process(item)
+        }
+    }
+
+    /// Waits, before a clip, until VoiceOver has read the focus landing in play. The queue's
+    /// own rule for a line (`speakWhenTheVoiceIsFree`), with its own cap: it looks again
+    /// every few hundredths of a second, because how long a reading takes is known only
+    /// once the cursor has arrived.
+    private static func waitForTheReading(of queue: AnnouncementQueue, before item: Item,
+                                          unless gone: () -> Bool) async {
+        let began = DispatchTime.now().uptimeNanoseconds
+        let cap = UInt64(AnnouncementQueue.longestHold * 1_000_000_000)
+        Diagnostics.shared.record("c.wait.landing",
+            ["id": item.lead?.rawValue ?? "", "reason": item.reason,
+             "arrived": !AnnouncementQueue.landingIsPending, "upTo": queue.voiceOwed])
+        while !gone(), queue.voiceOwed > 0, DispatchTime.now().uptimeNanoseconds &- began < cap {
+            try? await Task.sleep(nanoseconds: 40_000_000)
+        }
     }
 
     private func process(_ item: Item) async {
         if let lead = item.lead {
             if audio.isAvailable(lead) {
-                // Croupier/vob mp3: hold the announcement queue and let any
-                // in-progress announcement finish, then play, then resume (D-032).
-                await queue.beginExternalSpeech()
                 let nominal = audio.duration(of: lead) ?? -1
                 let started = DispatchTime.now().uptimeNanoseconds
                 Diagnostics.shared.record("c.lead.start",

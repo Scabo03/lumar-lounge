@@ -158,3 +158,10 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   L'esito della Roulette arrivava sempre al secondo tentativo perché l'app riportava il cursore sul
   tappeto nell'istante dell'esito. Spostare quell'atterraggio al momento in cui la ruota parte, quando
   nessuno parla, ha tolto il conflitto senza aggiungere un millisecondo.
+
+- **Anche il croupier aspetta che VoiceOver abbia letto dove l'app lo ha messo (D-128).** Una clip non viene
+  troncata, quindi sopra un atterraggio non si perde nulla, e per questo nessuna regola la vedeva: ma sono due
+  voci insieme, e la prima cosa che si sente sedendosi è proprio quella. La regola sta nel
+  `SpeechConductor`, in un punto solo, e vale per **ogni** clip: chi ne aggiunge una non deve ricordarsene.
+  Dove nessun atterraggio è in corso la clip parte quando partiva prima. Una clip in attesa muore col suo
+  tavolo: chi si alza non sente il croupier nella lobby.

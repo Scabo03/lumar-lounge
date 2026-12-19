@@ -42,7 +42,8 @@ paths:
   audit) e il giudizio della traccia (`Tools/TraceCheck`, `swift run trace-check`). Fra le
   regole che fanno fallire: `lone-line-dropped-by-budget` (D-117) e
   `landing-never-cuts-a-line`, l'app che si parla addosso (D-122);
-  `drawn-card-comes-first`, al Machiavelli la carta, la risposta, il turno (D-126).
+  `drawn-card-comes-first`, al Machiavelli la carta, la risposta, il turno (D-126);
+  `clip-waits-for-the-landing`, il croupier non parla sopra un atterraggio (D-128).
 - Ogni regola del giudice ha un test che la fa scattare e uno che non deve farla scattare
   (`Tests/TraceCheckTests`). Una regola che non può fallire non è un controllo.
 

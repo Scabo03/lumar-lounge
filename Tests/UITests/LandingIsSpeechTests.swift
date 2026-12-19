@@ -199,6 +199,84 @@ final class LandingIsSpeechTests: XCTestCase {
         XCTAssertTrue(played)
     }
 
+    // MARK: - The croupier waits too (D-128)
+
+    private func makeCroupier() -> (RecordingAudioService, AnnouncementQueue, SpeechConductor, () -> [String]) {
+        let (queue, spoken) = makeQueue()
+        let audio = RecordingAudioService()
+        return (audio, queue, SpeechConductor(audio: audio, queue: queue), spoken)
+    }
+
+    /// Entering a poker table: the first clip used to start a tenth of a second after the
+    /// landing was asked for, and VoiceOver read the stack over it. It waits like a line, and
+    /// what follows it waits behind it: the landing, the clip, the line.
+    func testAClipWaitsForTheLandingToBeRead() async {
+        let (audio, queue, conductor, spoken) = makeCroupier()
+        AnnouncementQueue.landingAsked()
+        conductor.say(lead: SoundCatalog.voHandStart, synthesis: "le tue carte: asso di picche, re di cuori", priority: .high)
+        await sleep(0.2)
+        XCTAssertTrue(audio.log.isEmpty, "the clip started before the cursor had even arrived")
+        XCTAssertFalse(conductor.isIdle, "a clip that waits still counts: the game must wait with it")
+        XCTAssertGreaterThan(conductor.channelRemaining, 1.5 + AnnouncementQueue.speakTime("le tue carte: asso di picche, re di cuori"),
+                             "what is owed must include the reading the clip waits for")
+        AnnouncementQueue.cursorArrived(on: "eco")           // 0.89 s with its margin
+        await sleep(0.4)
+        XCTAssertTrue(audio.log.isEmpty, "the clip started while the element was being read")
+        XCTAssertEqual(spoken(), [])
+        let played = await wait(1.5) { audio.log.map(\.id) == [SoundCatalog.voHandStart] }
+        XCTAssertTrue(played, "once the element has been read the clip must play")
+        let said = await wait(1) { spoken().count == 1 }
+        XCTAssertTrue(said, "and its line after it")
+        _ = queue
+    }
+
+    /// A channel with no landing in play plays its clip as promptly as it always did.
+    func testWithNoLandingInPlayAClipDoesNotWait() async {
+        let (audio, _, conductor, _) = makeCroupier()
+        AnnouncementQueue.cursorArrived(on: "una mossa del giocatore, che è sua")
+        conductor.say(lead: SoundCatalog.voYourTurn, priority: .high)
+        let played = await wait(0.1) { !audio.log.isEmpty }
+        XCTAssertTrue(played)
+    }
+
+    /// Who only watches is not slowed down: with VoiceOver off nobody reads the element.
+    func testWithVoiceOverOffAClipDoesNotWait() async {
+        let (audio, queue, conductor, _) = makeCroupier()
+        queue.voiceOverOverride = false
+        AnnouncementQueue.landingAsked()
+        conductor.say(lead: SoundCatalog.voYourTurn, priority: .high)
+        let played = await wait(0.1) { !audio.log.isEmpty }
+        XCTAssertTrue(played)
+    }
+
+    /// A landing that never arrives — the cursor was already there — has its ceiling here
+    /// as well (D-056).
+    func testALandingThatNeverArrivesDoesNotSilenceTheCroupier() async {
+        let (audio, _, conductor, _) = makeCroupier()
+        let cap = AnnouncementQueue.landingArrivalCap
+        AnnouncementQueue.landingArrivalCap = 0.25
+        defer { AnnouncementQueue.landingArrivalCap = cap }
+        AnnouncementQueue.landingAsked()
+        conductor.say(lead: SoundCatalog.voYourTurn, priority: .high)
+        let played = await wait(2) { !audio.log.isEmpty }
+        XCTAssertTrue(played, "a landing that never comes silenced the croupier")
+    }
+
+    /// The player stands up while the clip is waiting: the table is gone, and its croupier
+    /// is not heard in the lobby.
+    func testAClipThatWaitsDiesWithItsTable() async {
+        let (queue, _) = makeQueue()
+        let audio = RecordingAudioService()
+        var conductor: SpeechConductor? = SpeechConductor(audio: audio, queue: queue)
+        AnnouncementQueue.landingAsked()
+        conductor?.say(lead: SoundCatalog.voHandStart, priority: .high)
+        await sleep(0.1)
+        conductor = nil
+        AnnouncementQueue.forgetLandings()                   // the way is free: nothing holds it but the table
+        await sleep(0.3)
+        XCTAssertTrue(audio.log.isEmpty, "the croupier of a table that is gone was heard")
+    }
+
     /// The wait is not backlog: it never makes the budget drop a line (D-117).
     func testAWaitForALandingNeverDropsALine() async {
         let (queue, _) = makeQueue()

@@ -529,6 +529,39 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertFalse(session(ok: false).passed)
     }
 
+    // MARK: - clip-waits-for-the-landing (D-128)
+
+    /// A table's entry: the landing on the stack, and the croupier's first clip at `clipAt`.
+    private func entry(clipAt: Double, movedAt: Double? = nil) -> Script {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        s.add(13.69, "focus.screenChanged")
+        s.add(14.46, "focus.landed", ["text": .string("il tuo stack: 1000 fiches"), "ours": .bool(true), "estDur": .number(2.25)])
+        if let movedAt { s.add(movedAt, "focus.landed", ["text": .string("Fold"), "ours": .bool(false), "estDur": .number(0.78)]) }
+        s.add(clipAt, "c.lead.start", ["id": .string("vo_it_hand_start"), "reason": .string("hand-start")])
+        return s
+    }
+
+    /// As every poker table did until December 2026: the clip a tenth of a second after the
+    /// landing is asked for, then VoiceOver reading the stack on top of it.
+    func testAClipThatStartsBeforeTheLandingArrivesFails() {
+        let found = failures(entry(clipAt: 13.80), .clipWaitsForTheLanding)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("vo_it_hand_start"), found[0].message)
+    }
+
+    func testAClipThatStartsWhileTheElementIsBeingReadFails() {
+        XCTAssertEqual(failures(entry(clipAt: 15.5), .clipWaitsForTheLanding).count, 1)
+    }
+
+    func testAClipAfterTheReadingRaisesNothing() {
+        XCTAssertTrue(failures(entry(clipAt: 17.3), .clipWaitsForTheLanding).isEmpty)
+    }
+
+    /// The player swiped away from what was being read: the reading ended there.
+    func testAClipAfterThePlayerHasMovedOnRaisesNothing() {
+        XCTAssertTrue(failures(entry(clipAt: 16.0, movedAt: 15.1), .clipWaitsForTheLanding).isEmpty)
+    }
+
     // MARK: - landing-never-cuts-a-line
 
     /// The roulette result as the bench recorded it: the felt is claimed at the instant of

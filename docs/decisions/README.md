@@ -221,4 +221,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-125](D-125.md) — Le tracce del banco vivono fuori da `build/`: pubblicare non le cancella più
 - [D-126](D-126.md) — Machiavelli: la carta pescata si sente, subito e prima di tutto il resto
 - [D-127](D-127.md) — Roulette: piazzare una puntata non sposta il cursore
+- [D-128](D-128.md) — Anche il croupier aspetta che VoiceOver abbia finito di leggere
 <!-- END GENERATED INDEX -->

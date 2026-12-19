@@ -30,6 +30,8 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   richiesta e tronca ciò che si sta dicendo; la coda trattiene le righe finché l'elemento non
   è stato letto. Chi cambia uno stato che **causerà** un atterraggio lo dichiara subito, nel
   `didSet`: `AnnouncementQueue.landingAsked()`. (D-122)
+- **Anche le clip aspettano l'atterraggio**, tutte, nel `SpeechConductor`: il croupier non parla
+  sopra l'elemento che l'app ha appena messo sotto il cursore. (D-128)
 - **Si promette (`.high`) solo ciò a cui il giocatore reagisce**: la prima azione di un
   avversario dopo la propria (`ReplyWatch`), la mossa dell'avversario al Machiavelli. Il
   resto del chiacchiericcio può cadere. (D-120)
