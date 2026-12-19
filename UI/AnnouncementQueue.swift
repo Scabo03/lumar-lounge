@@ -219,12 +219,15 @@ public final class AnnouncementQueue {
         SpokenLog.log("live \(text)")
         // The live value is the ONE deliberate interruption: if something is being
         // spoken it truncates it. Record both so the trace shows the cut and its cause.
-        if let victim = current {
+        if let victim = current, awaitingFinishToken == currentToken {
             Diagnostics.shared.record("q.truncate",
                 ["victim": victim.text, "by": text, "cause": "liveValue"])
         }
         Diagnostics.shared.record("q.live", ["text": text])
         synthesisObserver?(text)
+        // It has the voice until it is over: a line of this queue waits for it (D-120).
+        // The one it cut, if it mattered, comes back after it rather than on top of it.
+        Self.liveValueEnds = Self.reading(text, from: Self.now)
         post(text, interrupting: true)
     }
 
@@ -274,6 +277,36 @@ public final class AnnouncementQueue {
         UIAccessibility.post(notification: .layoutChanged, argument: nil)
         #endif
     }
+
+    // MARK: - An explanation has the voice until it is over (D-120)
+
+    /// Until when a live value (`announceLiveValue`) has the voice. Whatever is posted while
+    /// it speaks is discarded at zero seconds, so a line waits for it. VoiceOver is one,
+    /// whatever queue is speaking, so this is shared by all of them.
+    private static var liveValueEnds: UInt64 = 0
+    /// How much longer than the estimate it is given. On the phone's traces VoiceOver takes
+    /// 1.09 times the estimate on the median and up to 1.38 at the ninetieth percentile; a
+    /// line posted a moment too early is discarded, one posted a moment late costs a breath.
+    static let landingReadMargin = 1.25
+    /// The longest one line is ever held for this, whatever keeps happening (D-056).
+    static var longestHold: TimeInterval = 10.0
+
+    private static var now: UInt64 { DispatchTime.now().uptimeNanoseconds }
+    private static func reading(_ text: String, from start: UInt64) -> UInt64 {
+        start &+ UInt64(speakTime(text) * landingReadMargin * 1_000_000_000)
+    }
+
+    /// Seconds for which a line posted now would meet VoiceOver saying something of ours.
+    static var voiceTaken: TimeInterval {
+        let now = now
+        return liveValueEnds > now ? Double(liveValueEnds - now) / 1_000_000_000 : 0
+    }
+
+    /// Test seam: forget whatever is in play, so one test cannot hold up the next.
+    static func forgetLandings() { liveValueEnds = 0 }
+
+    /// What that adds to this queue's account. Nothing when VoiceOver is off.
+    var voiceOwed: TimeInterval { isVoiceOverRunning ? Self.voiceTaken : 0 }
 
     // MARK: - Croupier coordination (one spoken channel)
 
@@ -332,8 +365,30 @@ public final class AnnouncementQueue {
         let item = pending.removeFirst()
         current = item
         currentToken += 1
-        currentSpeakStart = DispatchTime.now().uptimeNanoseconds
         let token = currentToken
+        // An explanation is being said: this line is next, and waits its turn (D-120). It
+        // already counts as the line in progress, so a croupier clip waits for it and
+        // nothing overtakes it.
+        if voiceOwed > 0 { speakWhenTheVoiceIsFree(token); return }
+        speak(item, token: token)
+    }
+
+    /// Holds the current line until the explanation is over, then speaks it. Looks again every
+    /// few hundredths of a second, because another may follow meanwhile.
+    private func speakWhenTheVoiceIsFree(_ token: Int) {
+        let giveUp = Self.now &+ UInt64(Self.longestHold * 1_000_000_000)
+        Task { [weak self] in
+            while let queue = self, queue.currentToken == token, queue.voiceOwed > 0, Self.now < giveUp {
+                try? await Task.sleep(nanoseconds: 40_000_000)
+            }
+            guard let self, self.currentToken == token, let item = self.current else { return }
+            self.speak(item, token: token)
+        }
+    }
+
+    /// Posts the current line to VoiceOver — or, with nobody listening, times it.
+    private func speak(_ item: Item, token: Int) {
+        currentSpeakStart = DispatchTime.now().uptimeNanoseconds
         synthesisObserver?(item.text)
         SpokenLog.log("SPEAK [\(item.priority)] \(item.text)")
         Diagnostics.shared.record("q.speak.start",

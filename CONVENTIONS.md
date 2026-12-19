@@ -202,3 +202,5 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Un controllo che non è il momento di usare resta dov'è, e risponde (D-119) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
 - Un modificatore applicato con un `if` è un'altra vista (D-119) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
 - Una pressione fuori tempo riceve una risposta, mai il silenzio (D-119) → [input](docs/conventions/input.md)
+- Una riga promessa è `.high`, e se ne promettono poche (D-120) → [canale-parlato](docs/conventions/canale-parlato.md)
+- Il turno torna al giocatore quando ha SENTITO che cosa è successo, non quando il canale tace (D-120) → [input](docs/conventions/input.md)

@@ -128,6 +128,13 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   rende inerte ogni futura ricalibrazione. Se una riga ha bisogno di una priorità diversa, si cambia
   nella mappa.
 
+- **Una riga promessa è `.high`, e se ne promettono poche (D-120).** Solo `.high` vuol dire «non si
+  scarta, e se VoiceOver la perde si ripubblica». Prima di usarla ci si chiede se il giocatore
+  **reagisce** a quell'informazione, e quante ce ne sono fra una sua decisione e la successiva. Al
+  poker le azioni degli avversari sono tante e restano in fondo alla scala; è promessa **la prima dopo
+  la propria**, che è la risposta del tavolo (`ReplyWatch`). Al Machiavelli la mossa dell'avversario è
+  una sola per turno e cambia il tavolo: è promessa sempre.
+
 - **Due canali che parlano nello stesso istante danno MENO di uno (D-096).** Ci sono tre modi di far
   arrivare una parola: l'**annuncio** in coda, la **lettura dell'elemento su cui atterra il focus**, e
   il **suono**. D-055 vietava già a un annuncio di duplicare un pulsante che parla da sé; la stessa

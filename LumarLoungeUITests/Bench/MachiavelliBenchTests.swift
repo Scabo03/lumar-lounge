@@ -8,6 +8,8 @@
 //    back (a watchdog fails the test if it does not);
 //  • the three moves stay in the tree whoever's turn it is, and so do the hand and
 //    the table (D-119): nothing vanishes from under VoiceOver's cursor;
+//  • two activations of Draw draw ONE card: the turn comes back only after the
+//    opponent's move has been said (D-120);
 //  • a blocked Pass SAYS why (D-073) instead of doing nothing in silence;
 //  • the box lands focus on its state line, and its ribbon does not restructure
 //    when a card is selected (D-074);
@@ -116,18 +118,15 @@ final class MachiavelliBenchTests: BenchTestCase {
                       "the landing read «\(read)», the hand is «\(truth)»")
     }
 
-    /// Two activations of Draw in a row (D-106).
+    /// Two activations of Draw draw ONE card (D-106, D-120).
     ///
-    /// What the app promises is one action per DECISION, and the trace judge holds it
-    /// to exactly that (`no-double-action`). What this test adds is the count the
-    /// player ends up with. Under VoiceOver two activations cannot be closer than a
-    /// second and a half — each is a double tap — and at this table that is long
-    /// enough for the turn to have come BACK when the opponent merely draws: the
-    /// second activation is then a new decision, legitimately taken, and a second
-    /// card is drawn. The belt allows it; whether a player who pressed twice by
-    /// mistake should get two cards is a question for the project, so it is counted
-    /// as a known defect on every run rather than failed. More than two cards, or
-    /// none, is a failure outright.
+    /// Where VoiceOver is off this is a finger bounce, and the belt of D-106 refuses the
+    /// second. Where it is on, two activations cannot be closer than a second and a half
+    /// — each is a double tap — and that used to be long enough for the turn to have come
+    /// BACK: an opponent who merely drew took milliseconds, and the second activation was
+    /// a new decision, legitimately taken. Now the turn comes back only after the
+    /// opponent's move has been said, so the second activation finds the button blocked:
+    /// it explains itself and draws nothing.
     func testDoublePressNeverActsTwice() {
         start("doublePress")
         bench.open(casino: "clocktower", table: "clocktower.table.machiavelli")
@@ -148,11 +147,7 @@ final class MachiavelliBenchTests: BenchTestCase {
         }
         guard !endgame.exists else { return }
         bench.listenFor(1.5)
-        let after = cards()
-        XCTAssertTrue(after == before + 1 || after == before + 2,
-                      "two activations of Draw took the hand from \(before) cards to \(after)")
-        bench.observe(.machiavelliSecondPressDrawsAgain, manifested: after == before + 2,
-                      "hand \(before) → \(after) cards after two activations")
+        XCTAssertEqual(cards(), before + 1, "two activations of Draw must draw one card")
     }
 
     /// D-073: with nothing laid down, Pass is blocked — and must say so.

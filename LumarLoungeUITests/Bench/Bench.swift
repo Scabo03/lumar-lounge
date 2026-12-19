@@ -509,10 +509,6 @@ enum KnownDefect: String {
     /// Machiavelli: the entry landing reads the hand header BEFORE the deal — the
     /// player hears "0 carte" while holding thirteen.
     case machiavelliLandingReadsStaleCount = "machiavelli-landing-reads-stale-count"
-    /// Machiavelli: when the opponent only draws, the turn is back within a second —
-    /// before the player has heard what happened — so a second activation of Draw a
-    /// second and a half after the first draws a second card.
-    case machiavelliSecondPressDrawsAgain = "machiavelli-second-press-draws-again"
 }
 
 extension XCUIAccessibilityAuditType {

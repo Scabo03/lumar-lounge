@@ -313,7 +313,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             if spoke {
                 let v = MachiavelliSpeechMap.voice(.drew)
                 conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.opponentDrew(name: name(seatID)),
-                              priority: .medium, reason: "opp-drew")
+                              priority: MachiavelliSpeechMap.opponentMovePriority, reason: "opp-drew")
             }
             await pace(0.5, spoke: spoke)
 
@@ -392,7 +392,8 @@ public final class MachiavelliTableViewModel: ObservableObject {
         // A rearrangement of existing table combinations gets the "shift" cue; a plain new
         // combination the "meld" cue (D-081). The content already says which it is.
         let v = MachiavelliSpeechMap.voice(rearranged ? .opponentShift : .meld)
-        conductor.say(lead: v.sound, synthesis: line, priority: .medium, reason: "opp-meld")
+        conductor.say(lead: v.sound, synthesis: line,
+                      priority: MachiavelliSpeechMap.opponentMovePriority, reason: "opp-meld")
     }
 
     private func speakHandEnd(_ payload: MachiavelliEventPayload) {

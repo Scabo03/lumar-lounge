@@ -116,14 +116,11 @@ public struct Expectations: Sendable, Equatable {
             // A threshold may only rest on what the app PROMISES. It promises that a
             // HIGH line arrives (it is re-posted until it does, D-108); it promises
             // nothing for the lower priorities, which VoiceOver may drop and the app
-            // lets go. The Machiavelli table narrates at MEDIUM only — nothing there
-            // is marked as the player's own — so a whole session can lose every line
-            // and still be the app working as designed. That loss is REPORTED (see
-            // `line-died-unspoken`), not turned into a verdict that would flip from
-            // run to run. Every other table must get a HIGH line through.
-            let narratesAtMediumOnly = label.game == "machiavelli"
-            e.minLinesSpoken = narratesAtMediumOnly ? 0 : 1
-            e.minHighLinesSpoken = narratesAtMediumOnly ? 0 : 1
+            // lets go — that loss is REPORTED (see `line-died-unspoken`), not turned into
+            // a verdict that would flip from run to run. Every table must get a HIGH line
+            // through: at Machiavelli too, since an opponent's move is one (D-120).
+            e.minLinesSpoken = 1
+            e.minHighLinesSpoken = 1
         case "doublePress":
             e.expectsRefusals = true
             e.minAcceptedActions = 1

@@ -176,6 +176,15 @@ public enum StudSpeechMap {
         }
     }
 
+    /// The same, knowing the moment: the first opponent's action after the player's own
+    /// (`ReplyWatch`) is what the player reacts to, so it is PROMISED — HIGH, never
+    /// dropped and re-posted until it is heard (D-120). That one action, and no other:
+    /// the rest of the chatter stays where it is.
+    public static func priority(for line: StudSynthLine, answeringThePlayer: Bool) -> AnnouncementPriority {
+        if answeringThePlayer, case .opponentAction = line { return .high }
+        return priority(for: line)
+    }
+
     /// The announcement priority of a synthesis line (D-032). The hero's PERSONAL lines
     /// (own cards, own win, prize) are high; opponents' cards/actions medium; nothing low.
     public static func priority(for line: StudSynthLine) -> AnnouncementPriority {

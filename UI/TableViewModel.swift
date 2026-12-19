@@ -120,6 +120,8 @@ public final class TableViewModel: ObservableObject {
     /// Set when the HUMAN folds: the rest of the hand is fast-forwarded to the
     /// showdown instead of narrating betting rounds they are not part of (D-087).
     private var fastForward = false
+    /// Whether the player is still waiting for the table's answer to their action (D-120).
+    private var reply = ReplyWatch()
     /// Whether any player folded pre-flop this hand (feeds the boost, D-037).
     private var preflopFoldThisHand = false
     private var sawFlopThisHand = false
@@ -318,6 +320,7 @@ public final class TableViewModel: ObservableObject {
             potAnnounced = false
             heroChipsAtHandStart = state.seat(heroSeatID)?.chips ?? 0
             fastForward = false
+            reply.handBegan()
             preflopFoldThisHand = false
             sawFlopThisHand = false
             state = TableReducer.reduce(state, payload)
@@ -352,6 +355,7 @@ public final class TableViewModel: ObservableObject {
             if seatID != heroSeatID { await pause(mode.isEnabled ? 0.1 : 0.55) } // bot "thinking"
             state = TableReducer.reduce(state, payload)
             if case .folded = action, !sawFlopThisHand { preflopFoldThisHand = true } // for the boost (D-037)
+            if seatID == heroSeatID { reply.playerActed() }
             if !fastForward { speakAction(seatID: seatID, action: action) }  // (D-031/D-087)
             await pace(payload, human: 0.4)
             if state.activeSeatID == seatID { state.activeSeatID = nil }
@@ -498,16 +502,19 @@ public final class TableViewModel: ObservableObject {
         let plan = SpeechMap.plan(for: .playerActed(seatID: seatID, action: action),
                                   heroSeatID: heroSeatID, names: names)
         let synth = plan.synthesis.map(SpeechMap.text)
+        // Priority from the MAP, not hardcoded (the D-094 trap): opponent chatter is LOW,
+        // so the community board (medium) is not dropped in its favour (D-108) — and the
+        // one action that answers the player is promised (D-120).
+        let answers = seatID != heroSeatID && reply.opponentActed()
+        let level = plan.synthesis.map { SpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
         if plan.croupier != nil {                       // all-in (own or opponent)
             let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
             conductor.say(lead: lead, leadCategory: .croupier, synthesis: synth,
-                          fallback: fbKey.map(uiLocalized), priority: .medium, reason: "action-allin")
+                          fallback: fbKey.map(uiLocalized), priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {                // opponent ordinary action
-            // Priority from the MAP, not hardcoded (the D-094 trap): opponent chatter is
-            // LOW, so the community board (medium) is not dropped in its favour (D-108).
             let vob = botChatter.actionVoice(seat: seatID, action: action)
             conductor.say(lead: vob, leadCategory: .botVoice, synthesis: synth,
-                          priority: plan.synthesis.map(SpeechMap.priority) ?? .low, reason: "opp-action")
+                          priority: level, reason: "opp-action")
         }
     }
 

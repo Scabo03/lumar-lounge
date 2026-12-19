@@ -113,6 +113,14 @@ enum MachiavelliSpeechMap {
 
     static func opponentDrew(name: String) -> String { uiLocalized("machiavelli.say.opp.drew", name) }
 
+    /// What an opponent did with their turn is HIGH: never dropped, re-posted until heard
+    /// (D-120). At poker an opponent's action is chatter, one of many between two
+    /// decisions; here there is ONE per opponent per turn, it changes the table the player
+    /// must now work on, and the turn comes back only once it has been said. It used to be
+    /// medium, so when VoiceOver discarded it the player was handed a table that had
+    /// changed without a word.
+    static let opponentMovePriority: AnnouncementPriority = .high
+
     /// End-of-hand scores, in seat order: "fine mano. tu 24 punti, giocatore 2 15 punti."
     static func handScores(entries: [(name: String, points: Int)]) -> String {
         let parts = entries.map { uiLocalized("machiavelli.say.score.entry", $0.name, $0.points) }

@@ -507,38 +507,35 @@ final class TraceRulesTests: XCTestCase {
                        "the missing actions, the unused channel, the missing speech and the missing HIGH line must each be named")
     }
 
-    /// The Machiavelli table narrates at MEDIUM only, and the app does not re-post
-    /// a MEDIUM line VoiceOver drops (D-108). A session in which every one of them
-    /// died is the app working as designed: it is REPORTED, line by line, and must
-    /// not fail — a verdict resting on what the app never promised would flip from
-    /// run to run.
-    func testAMachiavelliSessionThatLostEveryMediumLineIsReportedNotFailed() {
-        var s = Script()
-        s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
-        for (index, t) in [10.0, 20.0, 30.0].enumerated() {
-            s.action(t, "submit")
-            s.enqueue(t + 0.2, "lo Studente pesca dal tallone.", "medium"); s.start(t + 0.2, "lo Studente pesca dal tallone.", "medium")
-            s.end(t + 1.3, "lo Studente pesca dal tallone.", "medium", ok: false, dur: 1.1)
-            _ = index
+    /// An opponent's move at Machiavelli is HIGH since D-120: the turn comes back only once
+    /// it has been said. A session in which every one of them died is a failure there too —
+    /// it used to be merely reported, because the table narrated at MEDIUM only.
+    func testAMachiavelliSessionThatLostEveryOpponentMoveFails() {
+        func session(ok: Bool) -> Verdict {
+            var s = Script()
+            s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
+            for t in [10.0, 20.0, 30.0] {
+                s.action(t, "submit")
+                s.enqueue(t + 0.2, "lo Studente pesca dal tallone."); s.start(t + 0.2, "lo Studente pesca dal tallone.")
+                s.end(t + 1.3, "lo Studente pesca dal tallone.", ok: ok, dur: 1.1)
+            }
+            return TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
         }
-        let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
-        XCTAssertTrue(verdict.passed, "\(verdict.failures.map(\.message))")
-        XCTAssertEqual(verdict.warnings.filter { $0.rule == Rule.lineDiedUnspoken.rawValue }.count, 3,
-                       "every lost line is still named")
+        XCTAssertTrue(session(ok: true).passed, "\(session(ok: true).failures.map(\.message))")
+        XCTAssertFalse(session(ok: false).passed)
     }
 
-    /// …but a Machiavelli session in which the app never used the spoken channel
-    /// at all is an empty run, and does fail.
+    /// A Machiavelli session in which the app never used the spoken channel at all is an
+    /// empty run, and fails for that and nothing else.
     func testAMachiavelliSessionThatNeverUsedTheSpokenChannelFails() {
         var s = Script()
         s.add(0.0, "session.begin", ["label": .string("run|machiavelli|session|vo=1|mode=0")])
         s.action(10, "submit"); s.action(20, "submit")
         let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
-        XCTAssertEqual(verdict.failures.map(\.rule), [Rule.runIsNotVacuous.rawValue])
+        XCTAssertEqual(Set(verdict.failures.map(\.rule)), [Rule.runIsNotVacuous.rawValue])
     }
 
-    /// At every other table the same loss of a HIGH line is a failure: there the
-    /// app does promise delivery.
+    /// A session that spoke, but got no HIGH line through, is a failure at any table.
     func testAtAPokerTableASessionWithNoHighLineSpokenStillFails() {
         var s = Script()
         s.add(0.0, "session.begin", ["label": .string("run|texas|session|vo=1|mode=0")])

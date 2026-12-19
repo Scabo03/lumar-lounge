@@ -112,6 +112,8 @@ public final class OmahaTableViewModel: ObservableObject {
     /// Set when the HUMAN folds: the rest of the hand is fast-forwarded to the
     /// showdown instead of narrating rounds they cannot act in (D-087).
     private var fastForward = false
+    /// Whether the player is still waiting for the table's answer to their action (D-120).
+    private var reply = ReplyWatch()
     private var eventQueue: [OmahaEventPayload] = []
     /// How much of what just happened the player has NOT been shown yet (D-106).
     var undeliveredCount: Int { eventQueue.count }
@@ -256,6 +258,7 @@ public final class OmahaTableViewModel: ObservableObject {
         switch payload {
         case let .handBegan(_, _, _, _, _, _, _, seats):
             fastForward = false      // a new hand: narrate it fully again (D-087)
+            reply.handBegan()
             conductor.handBegan()
             botChatter.handBegan(seats: seats)
             shownCategory.removeAll()
@@ -289,7 +292,8 @@ public final class OmahaTableViewModel: ObservableObject {
             state.activeSeatID = seatID
             if seatID != heroSeatID { await pause(mode.isEnabled ? 0.1 : 0.55) }
             state = OmahaTableReducer.reduce(state, payload)
-            speakAction(seatID: seatID, action: action)
+            if seatID == heroSeatID { reply.playerActed() }
+            if !fastForward { speakAction(seatID: seatID, action: action) }  // (D-087)
             await pace(payload, human: 0.4)
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
@@ -374,16 +378,20 @@ public final class OmahaTableViewModel: ObservableObject {
         let plan = OmahaSpeechMap.plan(for: .playerActed(seatID: seatID, action: action),
                                        heroSeatID: heroSeatID, names: names)
         let synth = plan.synthesis.map(OmahaSpeechMap.text)
+        // The map decides the priority (D-094): chatter is LOW, the one action that
+        // answers the player is promised (D-120).
+        let answers = seatID != heroSeatID && reply.opponentActed()
+        let level = plan.synthesis.map { OmahaSpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
         if plan.croupier != nil {
             let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
             conductor.say(lead: lead, leadCategory: .croupier, synthesis: synth,
-                          fallback: fbKey.map(uiLocalized), priority: .medium, reason: "action-allin")
+                          fallback: fbKey.map(uiLocalized), priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {
             // Skypool colour lead (AMBIENT: silent until produced, D-066), then the
             // informative attribution synthesis.
             let vob = botChatter.actionVoice(seat: seatID, action: action)
             conductor.say(lead: vob, leadCategory: .botVoice, synthesis: synth,
-                          priority: plan.synthesis.map(OmahaSpeechMap.priority) ?? .low, reason: "opp-action")
+                          priority: level, reason: "opp-action")
         }
     }
 

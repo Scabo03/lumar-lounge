@@ -26,6 +26,13 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   che è **sullo schermo** deve essere ciò su cui si sta **decidendo**. Il vincolo di corrispondenza è
   derivato da stato pubblicato, così i **pulsanti** ci si agganciano e l'interfaccia resta onesta.
 
+- **Il turno torna al giocatore quando ha SENTITO che cosa è successo, non quando il canale tace
+  (D-120).** Sono due cose diverse: una riga che VoiceOver scarta lascia il canale quieto senza che
+  nessuno l'abbia udita, e l'attesa del canale quieto riconsegnava il turno in pochi millisecondi. Una
+  seconda pressione, un secondo e mezzo dopo, diventava una decisione nuova presa al buio: al Machiavelli
+  pescava una seconda carta. La riga che precede il turno dev'essere fra quelle promesse (`.high`), così
+  l'attesa la copre fino in fondo. Il driver non c'entra e non si tocca.
+
 - **Una pressione fuori tempo riceve una risposta, mai il silenzio (D-119).** `ui_cancel` e la ragione, e
   nessun effetto. Vale per ogni pulsante che resta visibile quando non può agire.
 

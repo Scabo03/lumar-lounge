@@ -53,6 +53,36 @@ final class MachiavelliTurnTests: XCTestCase {
         return said().last
     }
 
+    /// THE DECISION of D-120: the turn comes back only once what the opponent did has been
+    /// SAID. When the opponent merely drew, their turn lasted milliseconds, and a second
+    /// activation of Draw a second and a half later drew a second card.
+    func testTheTurnComesBackOnlyAfterTheOpponentsMoveHasBeenSaid() async throws {
+        let model = table(seed: 1_047_628_763)
+        var said: [String] = []
+        model.announcements.synthesisObserver = { said.append($0) }
+        let run = Task { await model.run() }
+        defer { run.cancel() }
+
+        guard let line = await drawAndHearTheOpponent(model, said: { said }) else { return }
+        XCTAssertTrue(line.hasPrefix("machiavelli.say.opp"), "expected the opponent's move, heard \(line)")
+        XCTAssertNil(model.workspace, "the turn came back while the opponent's move was still being said")
+
+        // VoiceOver drops it — busy, or cut by something else. It is posted again, and
+        // the turn still waits: a dropped line has told the player nothing.
+        let posts = said.count
+        model.announcements.announcementFinished(wasSuccessful: false)
+        let reposted = await wait(2) { said.count > posts }
+        XCTAssertTrue(reposted, "a dropped opponent's move must be posted again")
+        XCTAssertEqual(said.last, line)
+        XCTAssertNil(model.workspace, "the turn came back on a line nobody heard")
+
+        // Said at last: now the turn is the player's.
+        try await Task.sleep(nanoseconds: 450_000_000)
+        model.announcements.announcementFinished(wasSuccessful: true)
+        let handedBack = await wait(5) { model.workspace != nil }
+        XCTAssertTrue(handedBack, "once the move has been said the turn must come back")
+    }
+
     /// D-119: out of turn the three buttons are there, they say why they are blocked, and
     /// they never act.
     func testABlockedButtonExplainsItselfAndNeverActs() async throws {

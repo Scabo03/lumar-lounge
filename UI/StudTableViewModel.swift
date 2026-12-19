@@ -108,6 +108,8 @@ public final class StudTableViewModel: ObservableObject {
     /// Set when the HUMAN folds: the rest of the hand is fast-forwarded to the
     /// showdown instead of narrating rounds they cannot act in (D-087).
     private var fastForward = false
+    /// Whether the player is still waiting for the table's answer to their action (D-120).
+    private var reply = ReplyWatch()
     private var eventQueue: [StudEventPayload] = []
     /// How much of what just happened the player has NOT been shown yet (D-106).
     var undeliveredCount: Int { eventQueue.count }
@@ -253,6 +255,7 @@ public final class StudTableViewModel: ObservableObject {
         switch payload {
         case .handBegan:
             fastForward = false      // a new hand: narrate it fully again (D-087)
+            reply.handBegan()
             pendingHeroDownCards = nil
             conductor.handBegan()
             shownCategory.removeAll()
@@ -305,7 +308,8 @@ public final class StudTableViewModel: ObservableObject {
             state.activeSeatID = seatID
             if seatID != heroSeatID { await pause(mode.isEnabled ? 0.1 : 0.5) }
             state = StudTableReducer.reduce(state, payload)
-            speakAction(seatID: seatID, action: action)
+            if seatID == heroSeatID { reply.playerActed() }
+            if !fastForward { speakAction(seatID: seatID, action: action) }  // (D-087)
             await pace(payload)
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
@@ -389,8 +393,11 @@ public final class StudTableViewModel: ObservableObject {
         // The priority comes from the MAP, which is the authority (D-029). It was
         // pinned to `.medium` here, which quietly overrode it — so the demotion of
         // opponent chatter below the up cards (D-094) would have had no effect at
-        // the one place it is delivered.
-        let level = priority(of: plan)
+        // the one place it is delivered. The one action that answers the player is
+        // promised (D-120).
+        let answers = seatID != heroSeatID && reply.opponentActed()
+        let level = plan.synthesis.map { StudSpeechMap.priority(for: $0, answeringThePlayer: answers) }
+            ?? priority(of: plan)
         if plan.croupier != nil {
             let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
             conductor.say(lead: lead, synthesis: synth,
