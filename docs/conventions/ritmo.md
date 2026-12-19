@@ -33,6 +33,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   fermo che l'attesa è un **backstop anti-freeze, non un budget di parlato**, e che **la
   possibilità di agire del giocatore batte la perfezione della sintesi**.
 
+- **Ciò che il canale deve comprende la lettura che sta aspettando (D-122).** Se una riga attende che
+  VoiceOver finisca di leggere un elemento, anche quel tempo è dovuto: lasciarlo fuori dalla stima
+  faceva scadere l'attesa un secondo prima della riga. E una riga lunga si aspetta **per intero**: ora che
+  il budget non la scarta più (D-117), sette o otto secondi sono parlato legittimo, e il tetto
+  dell'attesa cresce con la stima.
+
 - **L'attesa deve essere UDIBILE (D-070).** Se un bot può deliberare per secondi, per un
   cieco quel silenzio è indistinguibile da un gioco bloccato. Il motore/driver deve
   emettere un **evento esplicito** che dichiara che un bot **sta pensando** (e uno che ha

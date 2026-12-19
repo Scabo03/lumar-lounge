@@ -7,8 +7,10 @@
 //  • the betting surface is a FIXED set of cells: placing a bet changes a value,
 //    never the tree (D-103);
 //  • the placed bet shows up in the register band;
-//  • focus goes to the felt on entry and after Confirm, so the cursor is never
-//    left on a button that has gone dead;
+//  • focus goes to the felt on entry and, after Confirm, WHILE THE WHEEL TURNS — so the
+//    cursor is never left on a button that has gone dead, and nothing is left to move
+//    at the instant of the result (D-122);
+//  • the result is heard whole: the next bet is placed after it, as a player would;
 //  • a finger bounce on Confirm spins the wheel once.
 
 import XCTest
@@ -56,11 +58,23 @@ final class RouletteBenchTests: BenchTestCase {
         return true
     }
 
+    /// Waits until the table takes bets again, which it does once the result has been said:
+    /// the felt reads as it did on sitting down. A player hears how the spin ended before
+    /// touching the next bet — and a test that touched it sooner would cut the very line it
+    /// is here to check.
+    private func awaitBetting(_ opening: String, after spin: Int) -> Bool {
+        guard bench.wait(30, { self.felt.label == opening }) else {
+            XCTFail("spin \(spin): after the result the table never took bets again"); return false
+        }
+        return true
+    }
+
     func testSessionAdvancesAndSpeaks() {
         start("session")
         bench.open(casino: "riverwood", table: "riverwood.table.roulette")
         guard bench.wait(30, { self.felt.exists }) else { XCTFail("the roulette table never appeared"); return }
         bench.expectFocus(on: felt, "the felt on entering the table", within: 10)
+        let opening = felt.label
 
         for spin in 1...spins {
             let cellsBefore = spin == 1 ? bench.identifiers(startingWith: "roulette.cell.") : []
@@ -79,9 +93,10 @@ final class RouletteBenchTests: BenchTestCase {
 
             bench.press(confirm, "confirm the slip (spin \(spin))")
             XCTAssertTrue(bench.wait(10) { !self.confirm.isEnabled }, "spin \(spin): Confirm stayed live after confirming")
-            bench.expectFocus(on: felt, "the felt after confirming (spin \(spin))")
-            guard awaitResult(spin: spin) else { return }
-            bench.listenFor(1.5)
+            // Well before the wheel stops (it turns for six seconds): the cursor must be home
+            // while it turns, not be moved there by the result.
+            bench.expectFocus(on: felt, "the felt while the wheel turns (spin \(spin))", within: 3)
+            guard awaitResult(spin: spin), awaitBetting(opening, after: spin) else { return }
         }
 
         // Still alive: a fourth slip can be composed.
@@ -94,9 +109,10 @@ final class RouletteBenchTests: BenchTestCase {
         start("doublePress")
         bench.open(casino: "riverwood", table: "riverwood.table.roulette")
         guard bench.wait(30, { self.felt.exists }) else { XCTFail("the roulette table never appeared"); return }
+        let opening = felt.label
         guard stakeOnRed(spin: 1) else { return }
         bench.pressTwiceQuickly(confirm, "confirm")
-        guard awaitResult(spin: 1) else { return }
+        guard awaitResult(spin: 1), awaitBetting(opening, after: 1) else { return }
         // The table goes on: the next slip can be composed.
         _ = stakeOnRed(spin: 2)
         bench.listenFor(1)

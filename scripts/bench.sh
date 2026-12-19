@@ -67,7 +67,7 @@ stud:StudBenchTests:session,doublePress
 draw:DrawBenchTests:session,doublePress
 omaha:OmahaBenchTests:session,doublePress
 texas:TexasBenchTests:session,doublePress
-blackjack:BlackjackBenchTests:session,doublePress
+blackjack:BlackjackBenchTests:session,doublePress,quickWager
 roulette:RouletteBenchTests:session,doublePress
 screens:ScreensBenchTests:audit"
 

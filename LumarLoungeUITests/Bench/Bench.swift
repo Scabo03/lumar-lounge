@@ -64,7 +64,7 @@ final class Bench {
 
     /// Turns VoiceOver on where the system can, then launches the app into a
     /// recorded, labelled session at the player's real rhythm.
-    func launch(seed: UInt64? = nil) {
+    func launch(seed: UInt64? = nil, extraArguments: [String] = []) {
         let environment = ProcessInfo.processInfo.environment
         if environment["BENCH_VOICEOVER"] != "0", #available(iOS 27.0, *) {
             do {
@@ -88,7 +88,7 @@ final class Bench {
         let dealt = environment["BENCH_SEED"].flatMap(UInt64.init) ?? seed
             ?? UInt64.random(in: 1...999_999_999)
         arguments += ["-benchSeed", String(dealt)]
-        app.launchArguments += arguments
+        app.launchArguments += arguments + extraArguments
         app.launch()
         note("launched; voiceOver=\(voiceOverOn) seed=\(dealt) label=\(label)")
         if voiceOverOn { warmUpVoiceOver() }
@@ -540,10 +540,10 @@ class BenchTestCase: XCTestCase {
     /// The game and scenario this class benches; subclasses override.
     class var game: String { "unknown" }
 
-    func start(_ scenario: String, seed: UInt64? = nil) {
+    func start(_ scenario: String, seed: UInt64? = nil, extraArguments: [String] = []) {
         continueAfterFailure = true
         bench = Bench(game: type(of: self).game, scenario: scenario)
-        bench.launch(seed: seed)
+        bench.launch(seed: seed, extraArguments: extraArguments)
     }
 
     override func tearDown() async throws {

@@ -112,6 +112,8 @@
 "hero.you" = "You";
 "hero.stack.a11y" = "your stack: %d chips";
 "hero.cards.a11y" = "your cards: %@";
+/* The cursor coming home says where it is, it does not re-read the hand (D-122) */
+"hero.cards.home.a11y" = "your cards";
 "hero.nocards" = "—";
 "hero.nocards.a11y" = "no cards in hand";
 

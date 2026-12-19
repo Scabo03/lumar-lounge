@@ -112,6 +112,8 @@
 "hero.you" = "Tu";
 "hero.stack.a11y" = "il tuo stack: %d fiches";
 "hero.cards.a11y" = "le tue carte: %@";
+/* Il cursore che torna a casa dice dove è, non rilegge la mano (D-122) */
+"hero.cards.home.a11y" = "le tue carte";
 "hero.nocards" = "—";
 "hero.nocards.a11y" = "nessuna carta in mano";
 

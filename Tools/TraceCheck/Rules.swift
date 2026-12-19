@@ -67,6 +67,9 @@ public enum Rule: String, Sendable, CaseIterable {
     case runIsNotVacuous = "run-is-not-vacuous"
     /// The budget sheds backlog; it must not silence a line that had nothing ahead of it.
     case loneLineDropped = "lone-line-dropped-by-budget"
+    /// The app never talks over itself: no line is cut because the app moved VoiceOver's
+    /// cursor while it was being said (D-122).
+    case landingNeverCutsALine = "landing-never-cuts-a-line"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -101,6 +104,8 @@ public struct Expectations: Sendable, Equatable {
     public var expectsRefusals: Bool = false
     /// The run plays blackjack, so `focusFollowsDeal` applies.
     public var checksDealFocus: Bool = false
+    /// Minimum blackjack wagers confirmed within half a second of their box opening.
+    public var minQuickWagers: Int = 0
 
     public init() {}
 
@@ -124,6 +129,11 @@ public struct Expectations: Sendable, Equatable {
         case "doublePress":
             e.expectsRefusals = true
             e.minAcceptedActions = 1
+        case "quickWager":
+            // The scenario exists for the race of the first half second (D-122). A run whose
+            // confirmations came later proves nothing, however green.
+            e.minQuickWagers = 3
+            e.minHighLinesSpoken = 3
         default:
             break
         }
@@ -168,6 +178,7 @@ public enum TraceRules {
         findings += eventsWaitForTheEar(lines, trace.records, e)
         findings += runIsNotVacuous(trace, lines, e)
         findings += loneLineDropped(trace.records)
+        findings += landingNeverCutsALine(trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -211,6 +222,7 @@ public enum TraceRules {
     /// app does not re-post them by design (D-108) and the player still lost them.
     static func lineDiedUnspoken(_ ledger: LineLedger, _ records: [TraceRecord] = []) -> [Finding] {
         let landings = records.filter { $0.kind == "focus.screenChanged" || $0.kind == "focus.layoutChanged" }
+        let arrivals = records.filter { $0.kind == "focus.landed" }
         return ledger.lines.compactMap { line in
             guard line.priority != "high", case .diedUnspoken = line.fate else { return nil }
             var how: String
@@ -228,6 +240,9 @@ public enum TraceRules {
                     how += landing.t <= start
                         ? " by a \(kind) focus landing posted \(fmt(start - landing.t)) s before it started"
                         : " by a \(kind) focus landing posted \(fmt(landing.t - start)) s into it"
+                } else if let end = line.endedAt, let arrival = arrivals.first(where: { abs($0.t - end) <= 0.2 }) {
+                    // Recorded since D-122: where the cursor went. The app did not ask for it.
+                    how += " when the cursor moved to «\(String((arrival.string("text") ?? "").prefix(40)))», which the app had not asked for"
                 } else {
                     how += " with no focus landing in the trace (VoiceOver moved on its own)"
                 }
@@ -405,6 +420,35 @@ public enum TraceRules {
         return out
     }
 
+    /// A focus landing reads an element aloud, and the instant VoiceOver's cursor arrives
+    /// it cuts whatever announcement is in progress (D-122: measured, 0.77 s after the app
+    /// asks). When it is the APP that moved the cursor, the app has talked over itself.
+    ///
+    /// Any priority counts. A HIGH line cut this way is re-posted and does arrive, which is
+    /// why `high-line-delivered` cannot see it: the player hears its first words, then
+    /// something else, then the whole line again.
+    ///
+    /// A landing the PLAYER caused — they entered a screen, they opened the raise box — may
+    /// cut what was being said: they chose to move on. Traces recorded before D-122 carry
+    /// no arrivals, so this rule has nothing to say about them.
+    static func landingNeverCutsALine(_ records: [TraceRecord]) -> [Finding] {
+        let arrivals = records.filter { $0.kind == "focus.landed" && $0.bool("ours") == true }
+        guard !arrivals.isEmpty else { return [] }
+        return records.compactMap { record in
+            let cut = record.kind == "q.retry" || (record.kind == "q.speak.end" && record.bool("spokenOK") == false)
+            guard cut, let arrival = arrivals.first(where: { abs($0.t - record.t) <= 0.2 }) else { return nil }
+            let playerCaused = records.contains {
+                $0.t <= arrival.t && arrival.t - $0.t <= 1.8 &&
+                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && $0.string("kind") == "raiseBox"))
+            }
+            guard !playerCaused else { return nil }
+            let priority = (record.string("prio") ?? "?").uppercased()
+            return Finding(.failure, .landingNeverCutsALine,
+                "\(priority) line cut by the app's own focus landing on «\(String((arrival.string("text") ?? "").prefix(40)))»"
+                + (record.kind == "q.retry" ? " (re-posted)" : "") + ": «\(record.string("text") ?? "")»", t: record.t)
+        }
+    }
+
     /// While someone is listening, the consumer waits for the spoken channel before
     /// presenting the next event (D-108): otherwise the next hand is dealt over the
     /// result of the previous one. The measure is the speech REALLY outstanding at
@@ -497,6 +541,15 @@ public enum TraceRules {
         if accepted < e.minAcceptedActions {
             out.append(Finding(.failure, .runIsNotVacuous,
                 "only \(accepted) player action(s) were accepted; the run expected at least \(e.minAcceptedActions)"))
+        }
+        let opened = trace.records.filter { $0.kind == "ui.suspend" && $0.string("kind") == "bet.open" }.map(\.t)
+        let quick = trace.records.filter { record in
+            record.kind == "ui.action" && record.string("name") == "confirmBet" && record.bool("accepted") == true
+                && opened.contains { record.t >= $0 && record.t - $0 <= 0.5 }
+        }.count
+        if quick < e.minQuickWagers {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(quick) wager(s) were confirmed within half a second of the box opening; the run expected at least \(e.minQuickWagers)"))
         }
         if ledger.lines.count < e.minLinesEnqueued {
             out.append(Finding(.failure, .runIsNotVacuous,

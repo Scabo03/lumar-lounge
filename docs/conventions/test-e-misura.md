@@ -117,5 +117,13 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
 - **I simulatori si avviano uno alla volta, e uno nuovo si prepara da solo (D-114,
   addendum).** Quattro avvii insieme saturano il Mac per minuti e fanno girare i primi test
   senza CPU: una fonte di instabilità che non dipende né dal test né dall'app.
+- **Prima di correggere un difetto di ritmo si misura il fenomeno da solo (D-122).** Cinque rilievi del
+  banco sembravano cinque cause. Una sonda — un'app di prova con un pulsante, un'etichetta e un
+  annuncio — ha misurato in mezz'ora quando arriva il cursore, che cosa tronca e che cosa no, e la causa
+  era una. La sonda sta fuori dal repo; i suoi numeri stanno nel rapporto.
+- **Il banco preme lentamente, e un giocatore no (D-122).** Con VoiceOver acceso XCUITest lascia quasi
+  sempre cinque secondi fra il tocco che porta il cursore e quello che attiva; chi è pratico ne lascia
+  mezzo. Un difetto che vive in quel mezzo secondo il banco non lo incontra: se il dubbio è lì, preme
+  l'app a un ritardo esatto, e si controlla **nella traccia** che sia stata rapida davvero.
 - **L'elenco dei difetti noti è fatto per restare vuoto (D-117 … D-121).** Lo è da dicembre 2026. Una voce
   nuova è un debito con un nome e una data, non un'abitudine.

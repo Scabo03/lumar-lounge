@@ -21,13 +21,21 @@ public final class BlackjackTableViewModel: ObservableObject {
     @Published public private(set) var state: BlackjackTableState
     @Published public private(set) var turn: BlackjackTurnContext?
     @Published public private(set) var betBox: BlackjackBetBox?
-    @Published public private(set) var outcome: GameOutcome?
+    @Published public private(set) var outcome: GameOutcome? {
+        // The overlay lands VoiceOver on its message: the session's last line waits for it
+        // to be read instead of being cut by it (D-122).
+        didSet { if outcome != nil { AnnouncementQueue.landingAsked() } }
+    }
     /// Bumped as each round's hand is dealt, so VoiceOver focus lands on the hand's
     /// TOTAL element after the wager box is confirmed and vanishes (D-109). The hero
     /// zone of a poker table is always present, so a `focusReturnToken` on box-close
     /// suffices there; at blackjack the hand does not exist yet when the box closes, so
     /// the landing is tied to the DEAL — the moment the total exists — instead.
-    @Published public private(set) var dealFocusToken = 0
+    @Published public private(set) var dealFocusToken = 0 {
+        // The landing on the total is declared to the spoken channel as it is caused: the
+        // dealer's line waits for the one that really arrives, however late (D-122).
+        didSet { AnnouncementQueue.landingAsked() }
+    }
 
     public let returnLabel: String
     public let minimumBet: Int

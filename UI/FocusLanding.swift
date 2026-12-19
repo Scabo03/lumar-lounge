@@ -71,17 +71,77 @@ extension View {
     }
 }
 
+extension View {
+    /// `voiceOverFocusClaim(onChangeOf:)` for an element whose label is LONG: the cursor
+    /// comes home when a box closes, and what VoiceOver reads is only WHERE it is (D-122).
+    ///
+    /// The player's cards are the case. Coming home to them used to read the whole hand —
+    /// three seconds at Texas, eight at a full Stud hand — that the player already knew,
+    /// and on the phone everything said meanwhile was discarded: the opponents' answers to
+    /// the raise. After an exchange it read the hand over the line announcing the new one.
+    /// Now the landing says "le tue carte", and the cards are there as soon as it has:
+    /// a label that changes under the cursor is not read again (probed on iOS 27).
+    ///
+    /// - Parameters:
+    ///   - short: what the landing says, while it lands.
+    ///   - label: the element's label at every other moment.
+    func voiceOverHomecoming<T: Equatable>(onChangeOf token: T, saying short: String, label: String) -> some View {
+        modifier(VoiceOverHomecoming(token: token, short: short, label: label))
+    }
+}
+
+/// See `voiceOverHomecoming(onChangeOf:saying:label:)`.
+struct VoiceOverHomecoming<T: Equatable>: ViewModifier {
+    let token: T
+    let short: String
+    let label: String
+    /// Non-nil while a landing is on its way: the element says only where it is. A count,
+    /// so that a second box closed in quick succession restarts the wait of the first.
+    @State private var landing: Int?
+
+    func body(content: Content) -> some View {
+        content
+            .accessibilityLabel(Text(verbatim: landing == nil ? label : short))
+            .voiceOverFocusClaim(onChangeOf: token)
+            .onChange(of: token) { if AnnouncementQueue.isVoiceOverOn { landing = (landing ?? 0) + 1 } }
+            .task(id: landing) {
+                guard landing != nil else { return }
+                // Until the cursor has arrived — VoiceOver takes the label at that instant —
+                // plus a moment, so it is certainly taken. If it never arrives the wait
+                // ends by itself: a label must not stay short (D-056).
+                while AnnouncementQueue.landingIsPending, !Task.isCancelled {
+                    try? await Task.sleep(nanoseconds: 50_000_000)
+                }
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                if !Task.isCancelled { landing = nil }
+            }
+    }
+}
+
 /// See `voiceOverFocusClaim(onChangeOf:)`.
 struct VoiceOverFocusToken<T: Equatable>: ViewModifier {
     let token: T
     @AccessibilityFocusState private var focused: Bool
 
+    /// How long after the change the element asks for the cursor (D-122).
+    ///
+    /// Asked for at the very instant a box closes, VoiceOver sometimes loses the request and
+    /// goes where it likes — at the poker tables, to the debug badge at the top of the
+    /// screen. It happens when the press comes less than a second after the player has
+    /// landed on the button, which is how a practised player presses. Asked for three tenths
+    /// later, with the box really gone, it was never lost. The numbers are in D-122.
+    static var askAfter: TimeInterval { 0.3 }
+
     func body(content: Content) -> some View {
         content
             .accessibilityFocused($focused)
             .onChange(of: token) {
-                AnnouncementQueue.postLayoutChanged()
-                DispatchQueue.main.async { focused = true }
+                // Declared now, requested in a moment: a line said in between waits for it.
+                AnnouncementQueue.landingAsked()
+                DispatchQueue.main.asyncAfter(deadline: .now() + Self.askAfter) {
+                    AnnouncementQueue.postLayoutChanged()
+                    DispatchQueue.main.async { focused = true }
+                }
             }
     }
 }

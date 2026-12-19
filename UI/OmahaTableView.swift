@@ -315,13 +315,13 @@ struct OmahaHeroZoneView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("hero.cards")
-        // Grouped BY SUIT so the player hears suitedness without drowning (D-066).
-        .accessibilityLabel(Text(verbatim: hole.map { uiLocalized("omaha.hero.cards.a11y", OmahaSpeechMap.omahaHoleSpoken($0)) }
-                                           ?? uiLocalized("omaha.nocards.a11y")))
         // Focus comes home here when a modal box closes (D-092): the button the player
         // pressed no longer exists, and this zone was never removed from the tree, so
-        // nothing else would re-fire.
-        .voiceOverFocusClaim(onChangeOf: focusReturnToken)
+        // nothing else would re-fire. It says where it is, not the whole hand (D-122).
+        .voiceOverHomecoming(onChangeOf: focusReturnToken, saying: uiLocalized("hero.cards.home.a11y"),
+                             label: // Grouped BY SUIT so the player hears suitedness without drowning (D-066).
+                             hole.map { uiLocalized("omaha.hero.cards.a11y", OmahaSpeechMap.omahaHoleSpoken($0)) }
+                                ?? uiLocalized("omaha.nocards.a11y"))
     }
 }
 

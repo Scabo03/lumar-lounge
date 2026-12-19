@@ -68,11 +68,11 @@ struct HeroZoneView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("hero.cards")
-        .accessibilityLabel(Text(verbatim: hole.map { uiLocalized("hero.cards.a11y", CardText.spoken($0)) }
-                                           ?? uiLocalized("hero.nocards.a11y")))
         // Focus comes home here when a modal box closes (D-092): the button the player
         // pressed no longer exists, and this zone was never removed from the tree, so
-        // nothing else would re-fire.
-        .voiceOverFocusClaim(onChangeOf: focusReturnToken)
+        // nothing else would re-fire. It says where it is, not the whole hand (D-122).
+        .voiceOverHomecoming(onChangeOf: focusReturnToken, saying: uiLocalized("hero.cards.home.a11y"),
+                             label: hole.map { uiLocalized("hero.cards.a11y", CardText.spoken($0)) }
+                                ?? uiLocalized("hero.nocards.a11y"))
     }
 }

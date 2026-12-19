@@ -33,9 +33,16 @@ public final class RouletteTableViewModel: ObservableObject {
     @Published public private(set) var state: RouletteTableState
     /// THE single source of truth for the bets being composed (D-102).
     @Published public private(set) var slip: RouletteBetSlip
-    /// Bumped on every phase transition so the status element re-claims focus (D-092).
-    @Published public private(set) var focusToken = 0
-    @Published public private(set) var outcome: GameOutcome?
+    /// Bumped when the betting opens and when the wheel starts, so the felt re-claims
+    /// focus (D-092) — and not at the result, which has the voice to itself (D-122).
+    @Published public private(set) var focusToken = 0 {
+        didSet { AnnouncementQueue.landingAsked() }
+    }
+    @Published public private(set) var outcome: GameOutcome? {
+        // The overlay lands VoiceOver on its message: the session's last line waits for it
+        // to be read instead of being cut by it (D-122).
+        didSet { if outcome != nil { AnnouncementQueue.landingAsked() } }
+    }
     /// True only while the driver is actually waiting for this round's bets — so the
     /// spin can't be confirmed before the betting suspension exists (the initial phase
     /// is `.betting` for display, but no round is open until the driver asks).
@@ -195,7 +202,9 @@ public final class RouletteTableViewModel: ObservableObject {
                           trailing: sting(for: resolution),
                           priority: RouletteSpeechMap.outcomePriority,
                           reason: "roulette-outcome")
-            focusToken += 1   // focus lands on the result element (D-092)
+            // No landing here (D-122). The cursor came home to the felt when the wheel
+            // started; asking for it NOW, as this did, moved it there at the very instant
+            // of the result — and the reading of the felt cut the result every spin.
             await pace(payload)
 
         case .roundEnded:
@@ -296,6 +305,29 @@ public final class RouletteTableViewModel: ObservableObject {
 
     public var canConfirm: Bool { awaitingBets && slip.totalStaked > 0 }
 
+    /// How long after the press the felt asks for the cursor.
+    ///
+    /// VoiceOver IGNORES such a request for about a second after the player has landed on an
+    /// element, when that element is still there: measured, lost at 0.3, 0.6 and 0.85 s and
+    /// heard from 1.1 s on. A practised player double-taps well within that second. (A box's
+    /// buttons vanish with it, and there the request is heard at once, at 0.3 s too.) This
+    /// is counted from the press, which comes after the landing, so it is always past; and
+    /// the wheel turns for over five seconds, so the felt is read long before the result.
+    /// Internal so tests can shrink it.
+    var homecomingDelay: TimeInterval = 1.5
+
+    /// The button just pressed has gone dead: the cursor comes home to the felt while the
+    /// wheel turns, when nothing else is being said (D-092, D-122) — unless the player has
+    /// moved it meanwhile: then it is where they want it.
+    private func bringTheCursorHome() {
+        let before = AnnouncementQueue.cursorArrivals
+        Task {
+            if !fastMode { try? await Task.sleep(nanoseconds: UInt64(homecomingDelay * 1_000_000_000)) }
+            guard state.phase == .spinning, AnnouncementQueue.cursorArrivals == before else { return }
+            focusToken += 1
+        }
+    }
+
     public func confirm() {
         guard canConfirm, let continuation = betContinuation else { return }
         // Confirming commits the whole slip — money on the felt (D-106).
@@ -310,6 +342,7 @@ public final class RouletteTableViewModel: ObservableObject {
         betContinuation = nil
         let bets = slip.bets
         state.phase = .spinning
+        bringTheCursorHome()
         playUI(SoundCatalog.uiConfirm)
         Task {
             await human.submit(bets)

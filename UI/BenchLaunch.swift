@@ -2,7 +2,7 @@
 // =====================================================================
 // Launch-argument seams for the END-TO-END BENCH (D-114). The bench drives the
 // real app — real driver, real pacing, real spoken channel, VoiceOver on — from
-// a UI test, on a simulator or on the phone. It needs three things the shipping
+// a UI test, on a simulator or on the phone. It needs four things the shipping
 // app has no reason to expose, and it gets them here, in one place:
 //
 //   -benchLabel <text>          name this run in the diagnostic trace header, and
@@ -12,6 +12,11 @@
 //                               every run and writes it down, so a failing run can
 //                               be replayed with the same cards
 //   -benchVoiceOverMode on|off  the app's own VoiceOver mode for THIS launch only
+//   -benchConfirmWagerAfter <s> press Confirm on every blackjack wager box this many
+//                               seconds after it opens: a finger FASTER than a UI test
+//                               can be. With VoiceOver on, XCUITest waits for the app
+//                               before every gesture — five seconds and more — and the
+//                               race of D-122 lives in the first half second
 //
 // WHAT THESE ARE NOT. They do not shorten a pause, skip a wait or soften a
 // threshold: the bench exists to observe the rhythm the player gets, so nothing
@@ -42,6 +47,10 @@ public enum BenchLaunch {
         store.set(requested == "on", forKey: "lumar.app.voiceOverMode")
         return store
     }()
+
+    /// How long after a wager box opens it is confirmed by itself. nil → never: only the
+    /// player confirms. The press takes the same road as theirs, belt included (D-106).
+    public static let confirmWagerAfter: TimeInterval? = value(after: "-benchConfirmWagerAfter").flatMap(TimeInterval.init)
 
     /// The argument following `flag`, if both are present.
     static func value(after flag: String,

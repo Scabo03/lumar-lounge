@@ -140,7 +140,21 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   il **suono**. D-055 vietava già a un annuncio di duplicare un pulsante che parla da sé; la stessa
   regola vale sull'asse del **tempo**: due canali che dicono cose **diverse** nello stesso istante non
   danno due informazioni, la seconda **tronca** la prima. Quando si aggiunge un atterraggio di focus o
-  un annuncio, chiedersi sempre **cosa altro sta parlando in quel momento**. In particolare:
-  `.screenChanged` **interrompe** il parlato in corso, `.layoutChanged` no (D-092) — quindi una
+  un annuncio, chiedersi sempre **cosa altro sta parlando in quel momento**. In particolare una
   modale che si apre con focus landing va aperta **solo a canale quieto**, o taglierà a metà frase
   ciò che stava spiegando il momento precedente.
+
+- **L'atterraggio del focus è la terza voce del canale, e ha il suo turno (D-122).** Quando l'app sposta
+  il cursore, VoiceOver arriva sull'elemento circa **0,8 secondi dopo** e in quell'istante **tronca**
+  l'annuncio in corso; mentre lo legge, sul telefono scarta quelli nuovi. Vale per `.screenChanged` **e**
+  per `.layoutChanged`: ciò che taglia è l'arrivo del cursore, non la notifica (D-092 credeva il
+  secondo innocuo). Perciò `AnnouncementQueue`, da cui passano anche gli atterraggi, **trattiene la riga
+  finché l'elemento non è stato letto**. Chi scrive un gioco non deve fare nulla, salvo una cosa: se un
+  cambio di stato **causerà** un atterraggio, il modello di vista lo dichiara in quel momento
+  (`AnnouncementQueue.landingAsked()`, nel `didSet`), perché la vista lo chiederà solo al prossimo
+  ridisegno.
+
+- **Se due voci devono dire cose diverse, si cambia l'ORDINE prima di allungare un'attesa (D-122).**
+  L'esito della Roulette arrivava sempre al secondo tentativo perché l'app riportava il cursore sul
+  tappeto nell'istante dell'esito. Spostare quell'atterraggio al momento in cui la ruota parte, quando
+  nessuno parla, ha tolto il conflitto senza aggiungere un millisecondo.

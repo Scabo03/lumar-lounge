@@ -45,6 +45,8 @@ public final class AnnouncementQueue {
         let completion: (() -> Void)?
         /// Retries left when VoiceOver drops the post because it is busy (D-108).
         var retriesLeft: Int = maxRetries
+        /// The line was held back while VoiceOver read a focus landing (D-122).
+        var waitedForLanding = false
     }
 
     /// How many times a dropped announcement is re-posted before giving up (D-108).
@@ -86,6 +88,29 @@ public final class AnnouncementQueue {
     /// not allowed to touch isolated state — that removes it, at the same moment
     /// as before: when the queue goes away (D-116).
     private var observer: Registration?
+    #if canImport(UIKit)
+    /// Hears VoiceOver's cursor arrive on an element (D-122). A target-action observer and
+    /// not a block: what the element says may be read only on the main actor, where this
+    /// notification is posted, and a block is not on it as far as the compiler can tell.
+    private let cursorListener = CursorListener()
+
+    @MainActor private final class CursorListener: NSObject {
+        override init() {
+            super.init()
+            NotificationCenter.default.addObserver(self, selector: #selector(cursorMoved(_:)),
+                                                   name: UIAccessibility.elementFocusedNotification, object: nil)
+        }
+        /// The instant the cursor arrives on an element IS the instant VoiceOver starts
+        /// reading it. The notification comes twice, first with no element: only the one
+        /// that carries something to read counts.
+        @objc private func cursorMoved(_ note: Notification) {
+            let element = note.userInfo?[UIAccessibility.focusedElementUserInfoKey] as? NSObject
+            let read = [element?.accessibilityLabel, element?.accessibilityValue]
+                .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+            if !read.isEmpty { AnnouncementQueue.cursorArrived(on: read) }
+        }
+    }
+    #endif
 
     private final class Registration {
         let token: NSObjectProtocol
@@ -116,9 +141,16 @@ public final class AnnouncementQueue {
     /// the ear when the app's VoiceOver mode is on (D-034).
     public var isQuiet: Bool { current == nil && pending.isEmpty && !externalSpeechActive }
     /// Estimated seconds of speech still owed by this queue: what is being spoken now
-    /// plus everything queued behind it. The UI uses it to size its wait ADAPTIVELY
+    /// plus everything queued behind it — and, while a line waits for a focus landing to
+    /// be read, that reading too (D-122). The UI uses it to size its wait ADAPTIVELY
     /// instead of against a fixed cap (D-085).
     public var estimatedRemaining: TimeInterval {
+        let lines = linesRemaining
+        return lines > 0 ? lines + voiceOwed : 0
+    }
+
+    /// The lines alone, without the landing they may be waiting for.
+    var linesRemaining: TimeInterval {
         (current.map { Self.speakTime($0.text) } ?? 0) + pending.reduce(0) { $0 + Self.speakTime($1.text) }
     }
 
@@ -187,8 +219,10 @@ public final class AnnouncementQueue {
         #endif
     }
 
-    public var isVoiceOverRunning: Bool {
-        if let voiceOverOverride { return voiceOverOverride }
+    public var isVoiceOverRunning: Bool { voiceOverOverride ?? Self.isVoiceOverOn }
+
+    /// Whether iOS VoiceOver is on, for whoever has no queue at hand.
+    static var isVoiceOverOn: Bool {
         #if canImport(UIKit)
         return UIAccessibility.isVoiceOverRunning
         #else
@@ -259,6 +293,7 @@ public final class AnnouncementQueue {
         // re-reads the focused element — the very mechanism behind "the box cut off
         // the line". Recorded so the trace can correlate the cut with the post (D-107).
         Diagnostics.shared.record("focus.screenChanged")
+        landingAsked()
         #if canImport(UIKit)
         UIAccessibility.post(notification: .screenChanged, argument: nil)
         #endif
@@ -273,22 +308,55 @@ public final class AnnouncementQueue {
         // `.layoutChanged` moves focus without a full re-scan; it too re-reads the
         // focused element and can talk over the queue (D-092/D-107).
         Diagnostics.shared.record("focus.layoutChanged")
+        landingAsked()
         #if canImport(UIKit)
         UIAccessibility.post(notification: .layoutChanged, argument: nil)
         #endif
     }
 
-    // MARK: - An explanation has the voice until it is over (D-120)
+    // MARK: - The third voice of the channel: VoiceOver reading what the app put under it (D-122)
 
-    /// Until when a live value (`announceLiveValue`) has the voice. Whatever is posted while
-    /// it speaks is discarded at zero seconds, so a line waits for it. VoiceOver is one,
-    /// whatever queue is speaking, so this is shared by all of them.
+    /// WHAT THIS IS FOR. The channel has three voices, not two: the announcements, the
+    /// croupier's clips, and VoiceOver reading the element the app has just moved its
+    /// cursor to (D-096 listed them; nothing coordinated the third). Measured on the
+    /// simulator and confirmed in the phone's traces: the cursor arrives 0.77 s after
+    /// the app asks, and at that instant whatever announcement is being spoken is cut —
+    /// every one of the lines the bench saw die or be re-posted: at a table's entry,
+    /// after a box, at every roulette result. While the element is being read a new post
+    /// either cuts the reading short (simulator) or is discarded at zero seconds (phone).
+    ///
+    /// So a landing is speech on this channel, and it has its turn like any other: a line
+    /// waits until it has been read. Nothing else changes — a channel with no landing in
+    /// play posts exactly when it did before.
+    ///
+    /// It covers the landings the APP asks for. Where the player moves the cursor on their
+    /// own that is their choice, and the rules of D-108 stand.
+    private enum Landing {
+        case none
+        /// Asked for at this instant; VoiceOver has not arrived yet.
+        case asked(UInt64)
+        /// Arrived: reading the element until about this instant.
+        case reading(until: UInt64)
+    }
+    /// VoiceOver is one, whatever queue is speaking, so these are shared by all of them.
+    private static var landing: Landing = .none
+    /// Until when a live value (`announceLiveValue`) has the voice (D-120).
     private static var liveValueEnds: UInt64 = 0
-    /// How much longer than the estimate it is given. On the phone's traces VoiceOver takes
-    /// 1.09 times the estimate on the median and up to 1.38 at the ninetieth percentile; a
-    /// line posted a moment too early is discarded, one posted a moment late costs a breath.
+    /// How many times VoiceOver's cursor has arrived somewhere. Whoever means to move it a
+    /// little later can tell whether the player has moved it first.
+    private(set) static var cursorArrivals = 0
+
+    /// How long to wait for a landing to ARRIVE before giving it up. Five times what it
+    /// takes (0.77 s measured), because a landing can be late: two close together, or a
+    /// phone under load. One that never comes — the cursor was already there — must not
+    /// hold the channel for ever (D-056).
+    static var landingArrivalCap: TimeInterval = 4.0
+    /// How much longer than the estimate the reading of a landing is given. On the
+    /// phone's traces VoiceOver takes 1.09 times the estimate on the median and up to
+    /// 1.38 at the ninetieth percentile; a line posted a moment too early is discarded,
+    /// one posted a moment late costs a breath.
     static let landingReadMargin = 1.25
-    /// The longest one line is ever held for this, whatever keeps happening (D-056).
+    /// The longest one line is ever held for all this, whatever keeps happening (D-056).
     static var longestHold: TimeInterval = 10.0
 
     private static var now: UInt64 { DispatchTime.now().uptimeNanoseconds }
@@ -296,16 +364,51 @@ public final class AnnouncementQueue {
         start &+ UInt64(speakTime(text) * landingReadMargin * 1_000_000_000)
     }
 
-    /// Seconds for which a line posted now would meet VoiceOver saying something of ours.
+    /// The app is about to move VoiceOver's cursor, or has just asked to. A view model
+    /// calls it the moment it changes the state that will cause the landing — a box
+    /// closing, the end-of-session overlay — because the view asks VoiceOver only when it
+    /// next renders, and a line said in between would be posted ahead of its own landing.
+    static func landingAsked() { landing = .asked(now) }
+
+    /// VoiceOver's cursor has arrived somewhere: the instant it starts reading. If the app
+    /// asked for a landing and it is still on its way, this is it. If that landing was still
+    /// being read, the cursor has moved on and the reading starts again from the new
+    /// element. Otherwise the player moved, and nothing waits — after a landing that never
+    /// came, too: once its time is up it has no claim on what the player does later.
+    static func cursorArrived(on text: String) {
+        cursorArrivals += 1
+        let asked = landingIsPending
+        var stillReading = false
+        if case let .reading(until) = landing { stillReading = until > now }
+        Diagnostics.shared.record("focus.landed", ["text": text, "ours": asked, "estDur": speakTime(text)])
+        // A live value cannot be interrupted once started: the reading comes after it.
+        landing = asked || stillReading ? .reading(until: reading(text, from: max(now, liveValueEnds))) : .none
+    }
+
+    /// Whether the last landing asked for is still on its way.
+    static var landingIsPending: Bool {
+        if case let .asked(at) = landing { return Double(now &- at) / 1_000_000_000 < landingArrivalCap }
+        return false
+    }
+
+    /// Seconds for which a line posted now would meet VoiceOver saying something of ours:
+    /// the rest of the wait for a landing to arrive, or of its reading, or of a live value.
     static var voiceTaken: TimeInterval {
         let now = now
-        return liveValueEnds > now ? Double(liveValueEnds - now) / 1_000_000_000 : 0
+        func left(until end: UInt64) -> TimeInterval { end > now ? Double(end - now) / 1_000_000_000 : 0 }
+        let live = left(until: liveValueEnds)
+        switch landing {
+        case .none:                return live
+        case let .asked(at):       return max(live, landingArrivalCap - Double(now &- at) / 1_000_000_000)
+        case let .reading(until):  return max(live, left(until: until))
+        }
     }
 
     /// Test seam: forget whatever is in play, so one test cannot hold up the next.
-    static func forgetLandings() { liveValueEnds = 0 }
+    static func forgetLandings() { landing = .none; liveValueEnds = 0 }
 
-    /// What that adds to this queue's account. Nothing when VoiceOver is off.
+    /// What that adds to this queue's account. Nothing when VoiceOver is off: nobody reads
+    /// the element then.
     var voiceOwed: TimeInterval { isVoiceOverRunning ? Self.voiceTaken : 0 }
 
     // MARK: - Croupier coordination (one spoken channel)
@@ -366,16 +469,21 @@ public final class AnnouncementQueue {
         current = item
         currentToken += 1
         let token = currentToken
-        // An explanation is being said: this line is next, and waits its turn (D-120). It
-        // already counts as the line in progress, so a croupier clip waits for it and
-        // nothing overtakes it.
+        // VoiceOver is reading what the app has just put under its cursor, or is about to:
+        // this line is next, and waits its turn (D-122). It already counts as the line in
+        // progress, so a croupier clip waits for it and nothing overtakes it.
         if voiceOwed > 0 { speakWhenTheVoiceIsFree(token); return }
         speak(item, token: token)
     }
 
-    /// Holds the current line until the explanation is over, then speaks it. Looks again every
-    /// few hundredths of a second, because another may follow meanwhile.
+    /// Holds the current line until VoiceOver has read the landing in play, then speaks it.
+    /// Looks again every few hundredths of a second, because how long the reading takes is
+    /// known only once the cursor has arrived, and the cursor may move again meanwhile.
     private func speakWhenTheVoiceIsFree(_ token: Int) {
+        current?.waitedForLanding = true
+        Diagnostics.shared.record("q.wait.landing",
+            ["text": current?.text ?? "", "prio": current.map { "\($0.priority)" } ?? "",
+             "arrived": !Self.landingIsPending, "upTo": voiceOwed])
         let giveUp = Self.now &+ UInt64(Self.longestHold * 1_000_000_000)
         Task { [weak self] in
             while let queue = self, queue.currentToken == token, queue.voiceOwed > 0, Self.now < giveUp {
@@ -448,7 +556,13 @@ public final class AnnouncementQueue {
         // low/medium chatter re-posted "giocatore 1 passa" eleven times — the obsessive
         // repetition the player heard — and fed the flood. Chatter is expendable (that is
         // why it is low); only the player's own cards/turn/result are worth re-posting.
-        if dropped, item.priority == .high, item.retriesLeft > 0 {
+        //
+        // One other line is: a line this queue itself held back for a focus landing, if it
+        // was discarded before it began (D-122). The length of that reading is an estimate;
+        // where it fell short, VoiceOver was still on the element, and the line the player
+        // waited for would be lost to our own arithmetic. There is at most one per landing.
+        let heldTooShortly = item.waitedForLanding && airtime < failThreshold
+        if dropped, item.priority == .high || heldTooShortly, item.retriesLeft > 0 {
             consecutiveDrops += 1
             // Exponential backoff: widen the gap as the flood persists so VoiceOver drains.
             let delay = min(maxRetryDelay, retryDelay * pow(2, Double(consecutiveDrops - 1)))

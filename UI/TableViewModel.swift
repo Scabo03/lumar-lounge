@@ -67,13 +67,23 @@ public final class TableViewModel: ObservableObject {
     @Published public private(set) var raiseBox: RaiseBoxState? {
         // Every dismissal path — confirm, cancel, tap on the scrim — passes
         // through here, so the focus hand-off is declared once (D-092).
-        didSet { if oldValue != nil && raiseBox == nil { focusReturnToken += 1 } }
+        // And the landing it causes is declared to the spoken channel there and then, so
+        // a line said before the view has rendered waits for it too (D-122).
+        didSet {
+            guard oldValue != nil, raiseBox == nil else { return }
+            focusReturnToken += 1
+            AnnouncementQueue.landingAsked()
+        }
     }
     /// Bumped when a modal box closes, so the hero zone can claim VoiceOver
     /// focus back from the button that just ceased to exist (D-092).
     @Published public private(set) var focusReturnToken = 0
     /// Set once the session ends.
-    @Published public private(set) var outcome: GameOutcome?
+    @Published public private(set) var outcome: GameOutcome? {
+        // The overlay lands VoiceOver on its message: the session's last line waits for it
+        // to be read instead of being cut by it (D-122).
+        didSet { if outcome != nil { AnnouncementQueue.landingAsked() } }
+    }
 
     public let names: [Int: String]
     public let heroSeatID = 0

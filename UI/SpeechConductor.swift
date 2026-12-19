@@ -101,8 +101,18 @@ public final class SpeechConductor {
     /// conductor's queued items, whatever it is playing now, and the announcement
     /// queue behind it. The UI sizes its adaptive wait on this instead of a fixed cap,
     /// so legitimate long narration is waited out while a genuine hang trips fast (D-085).
+    ///
+    /// When anything at all is owed, the focus landing it will wait for is owed too (D-122):
+    /// left out, the adaptive wait at a table's entry was a second too short, and the game
+    /// moved on over its own first line.
     public var channelRemaining: TimeInterval {
-        busyEstimate + pending.reduce(0) { $0 + estimate($1) } + queue.estimatedRemaining
+        let lines = linesRemaining
+        return lines > 0 ? lines + queue.voiceOwed : 0
+    }
+
+    /// The lines alone: what this conductor holds, and what the queue does.
+    private var linesRemaining: TimeInterval {
+        busyEstimate + pending.reduce(0) { $0 + estimate($1) } + queue.linesRemaining
     }
 
     /// The estimated speaking cost of an item: its mp3 (real bundled duration when we
@@ -188,8 +198,9 @@ public final class SpeechConductor {
         return (pending.first.map(estimate) ?? 0, !pending.isEmpty)
     }
 
-    /// Seconds of estimated speech waiting BEHIND the channel's head.
-    var backlog: TimeInterval { max(0, channelRemaining - head.estimate) }
+    /// Seconds of estimated speech waiting BEHIND the channel's head. A focus landing the
+    /// head is waiting for is no backlog: no line could be dropped to shorten it.
+    var backlog: TimeInterval { max(0, linesRemaining - head.estimate) }
 
     /// How many lines wait behind the channel's head, across both stages. The item this
     /// conductor has in hand is one of them while the queue is still speaking.

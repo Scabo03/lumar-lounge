@@ -358,13 +358,14 @@ struct StudHeroZoneView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityIdentifier("hero.cards")
-            .accessibilityLabel(Text(verbatim: down.isEmpty
-                ? uiLocalized("stud.hero.nocards.a11y")
-                : uiLocalized("stud.hero.cards.a11y", CardText.spoken(down + up))))
             // Focus comes home here when a modal box closes (D-092): the button the
             // player pressed no longer exists, and this zone was never removed from the
-            // tree, so nothing else would re-fire.
-            .voiceOverFocusClaim(onChangeOf: focusReturnToken)
+            // tree, so nothing else would re-fire. It says where it is, not the whole
+            // hand — up to seven cards (D-122).
+            .voiceOverHomecoming(onChangeOf: focusReturnToken, saying: uiLocalized("hero.cards.home.a11y"),
+                                 label: down.isEmpty
+                                    ? uiLocalized("stud.hero.nocards.a11y")
+                                    : uiLocalized("stud.hero.cards.a11y", CardText.spoken(down + up)))
             .accessibilitySortPriority(2)
 
             // The up/down split stays AVAILABLE, just no longer in the way: its own

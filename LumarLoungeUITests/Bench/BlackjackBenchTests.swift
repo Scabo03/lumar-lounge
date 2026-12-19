@@ -138,6 +138,39 @@ final class BlackjackBenchTests: BenchTestCase {
         bench.leaveTable(to: "riverwood")
     }
 
+    /// The wager confirmed a third of a second after its box opens, over and over (D-122).
+    ///
+    /// The box's own landing is still on its way when the box closes and the deal asks for
+    /// another, on the hand's total. If that second one is late, the total is read over the
+    /// dealer's line. The line now waits for the landing that really arrives, so whatever
+    /// the delay the order is: your total, then the dealer.
+    ///
+    /// The app confirms by itself (`-benchConfirmWagerAfter`), because a gesture of this
+    /// test cannot be that quick: with VoiceOver on XCUITest waits for the app before each
+    /// one, and the first version of this test pressed five and a half seconds late — it
+    /// passed without ever meeting the race. The trace is the judge: no line cut by the
+    /// app's landing, and confirmations that really were quick, or the run is vacuous.
+    ///
+    /// One thing this finger does not do is bring the cursor with it. After a round the
+    /// dealer wins at once the cursor is still on the hand's total, so the next landing has
+    /// nowhere to go and the total is not read. A player cannot get there: to press Confirm
+    /// with VoiceOver the cursor has to be on it.
+    func testAWagerConfirmedAtOnceNeverCutsTheDealer() {
+        start("quickWager", extraArguments: ["-benchConfirmWagerAfter", "0.3"])
+        bench.open(casino: "riverwood", table: "riverwood.table.blackjack")
+        var decisions = 0
+        for round in 1...8 where decisions < 4 {
+            // A natural ends the round with no decision: the next box confirms itself too.
+            guard bench.wait(45, { self.decisionIsOffered() }) else {
+                XCTFail("round \(round): no decision in 45 s — the game stopped"); return
+            }
+            decisions += 1
+            bench.note("decision \(decisions) after a wager confirmed at once")
+            if decisions < 4 { bench.press(bench.app.buttons["action.stand"], "stand") }
+        }
+        bench.leaveTable(to: "riverwood")
+    }
+
     /// A finger bounce on Hit draws ONE card (D-106).
     func testDoublePressNeverActsTwice() {
         start("doublePress")

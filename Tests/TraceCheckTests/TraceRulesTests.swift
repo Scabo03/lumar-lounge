@@ -525,6 +525,66 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertFalse(session(ok: false).passed)
     }
 
+    // MARK: - landing-never-cuts-a-line
+
+    /// The roulette result as the bench recorded it: the felt is claimed at the instant of
+    /// the result, the cursor arrives 0.77 s later and cuts the line, the queue re-posts it.
+    func testTheAppsOwnLandingCuttingALineFails() {
+        var s = Script(label: "run|roulette|session|vo=1|mode=0")
+        s.add(48.69, "focus.layoutChanged")
+        s.enqueue(48.70, "Esce il 12, rosso."); s.start(48.70, "Esce il 12, rosso.")
+        s.add(49.46, "focus.landed", ["text": .string("Esce il 12, rosso."), "ours": .bool(true)])
+        s.add(49.47, "q.retry", ["text": .string("Esce il 12, rosso."), "prio": .string("high"), "airtime": .number(0.77)])
+        let found = failures(s, .landingNeverCutsALine)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("re-posted"), found[0].message)
+    }
+
+    /// A lesser line dies of the same cause without being re-posted: it counts all the more.
+    func testALesserLineCutByTheAppsLandingFailsToo() {
+        var s = Script(label: "run|draw|session|vo=1|mode=0")
+        s.enqueue(13.74, "tutti versano l'ante", "medium"); s.start(13.74, "tutti versano l'ante", "medium")
+        s.add(14.50, "focus.landed", ["text": .string("il tuo stack: 2000 fiches"), "ours": .bool(true)])
+        s.end(14.50, "tutti versano l'ante", "medium", ok: false, dur: 0.76)
+        XCTAssertEqual(failures(s, .landingNeverCutsALine).count, 1)
+    }
+
+    /// The order the fix puts them in: the landing is read, then the line is said.
+    func testALineSaidAfterTheLandingHasBeenReadRaisesNothing() {
+        var s = Script(label: "run|draw|session|vo=1|mode=0")
+        s.add(13.69, "focus.screenChanged")
+        s.enqueue(13.74, "tutti versano l'ante", "medium")
+        s.add(14.46, "focus.landed", ["text": .string("il tuo stack: 2000 fiches"), "ours": .bool(true)])
+        s.start(17.3, "tutti versano l'ante", "medium"); s.end(18.9, "tutti versano l'ante", "medium", dur: 1.6)
+        XCTAssertTrue(failures(s, .landingNeverCutsALine).isEmpty)
+    }
+
+    /// The PLAYER may talk over the app: they swiped away, or they opened the raise box.
+    func testALineCutByThePlayerIsNotTheAppTalkingOverItself() {
+        var swiped = Script(label: "run|stud|session|vo=1|mode=0")
+        swiped.enqueue(40.0, "A te la parola."); swiped.start(40.0, "A te la parola.")
+        swiped.add(40.38, "focus.landed", ["text": .string("Cek"), "ours": .bool(false)])
+        swiped.add(40.38, "q.retry", ["text": .string("A te la parola."), "prio": .string("high"), "airtime": .number(0.38)])
+        XCTAssertTrue(failures(swiped, .landingNeverCutsALine).isEmpty)
+
+        var opened = Script(label: "run|stud|session|vo=1|mode=0")
+        opened.enqueue(40.0, "A te la parola."); opened.start(40.0, "A te la parola.")
+        opened.suspend(40.1, "raiseBox"); opened.add(40.1, "focus.screenChanged")
+        opened.add(40.87, "focus.landed", ["text": .string("Reis, 60 fiches"), "ours": .bool(true)])
+        opened.add(40.88, "q.retry", ["text": .string("A te la parola."), "prio": .string("high"), "airtime": .number(0.88)])
+        XCTAssertTrue(failures(opened, .landingNeverCutsALine).isEmpty)
+    }
+
+    /// A trace from before D-122 has no arrivals in it: the rule cannot judge it and says so
+    /// by saying nothing, instead of guessing.
+    func testAnOlderTraceWithoutArrivalsIsLeftAlone() {
+        var s = Script(label: "run|roulette|session|vo=1|mode=0")
+        s.add(48.69, "focus.layoutChanged")
+        s.enqueue(48.70, "Esce il 12, rosso."); s.start(48.70, "Esce il 12, rosso.")
+        s.add(49.47, "q.retry", ["text": .string("Esce il 12, rosso."), "prio": .string("high"), "airtime": .number(0.77)])
+        XCTAssertTrue(failures(s, .landingNeverCutsALine).isEmpty)
+    }
+
     /// A Machiavelli session in which the app never used the spoken channel at all is an
     /// empty run, and fails for that and nothing else.
     func testAMachiavelliSessionThatNeverUsedTheSpokenChannelFails() {
@@ -533,6 +593,23 @@ final class TraceRulesTests: XCTestCase {
         s.action(10, "submit"); s.action(20, "submit")
         let verdict = TraceRules.check(s.trace, expectations: .from(BenchLabel("run|machiavelli|session|vo=1|mode=0")))
         XCTAssertEqual(Set(verdict.failures.map(\.rule)), [Rule.runIsNotVacuous.rawValue])
+    }
+
+    /// The quick-wager scenario exists for the first half second after the box opens. Its
+    /// first version pressed five seconds late and passed: now a run that was not quick is
+    /// vacuous, and says so.
+    func testAQuickWagerRunThatWasNotQuickIsVacuous() {
+        func run(confirmedAfter delay: Double) -> Verdict {
+            var s = Script(label: "run|blackjack|quickWager|vo=1|mode=0")
+            for t in [10.0, 40.0, 70.0] {
+                s.suspend(t, "bet.open"); s.action(t + delay, "confirmBet")
+                s.add(t + delay + 0.05, "focus.layoutChanged")
+                s.spoken(t + delay + 4, "Banco: \(Int(t)).")
+            }
+            return TraceRules.check(s.trace)
+        }
+        XCTAssertTrue(run(confirmedAfter: 0.31).passed, "\(run(confirmedAfter: 0.31).failures.map(\.message))")
+        XCTAssertEqual(run(confirmedAfter: 5.5).failures.map(\.rule), [Rule.runIsNotVacuous.rawValue])
     }
 
     /// A session that spoke, but got no HIGH line through, is a failure at any table.

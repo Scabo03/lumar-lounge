@@ -63,6 +63,12 @@ struct BlackjackTableScreen: View {
                         Color.black.opacity(0.55).ignoresSafeArea()
                             .accessibilityHidden(true)
                         BlackjackBetBoxView(model: model, box: box)
+                            // The bench's fast finger (D-122); nothing without its argument.
+                            .task {
+                                guard let after = BenchLaunch.confirmWagerAfter else { return }
+                                try? await Task.sleep(nanoseconds: UInt64(after * 1_000_000_000))
+                                if !Task.isCancelled { model.confirmBet() }
+                            }
                     }
                 }
 

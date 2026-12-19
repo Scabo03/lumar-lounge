@@ -43,7 +43,9 @@ final class FocusHandoffTests: XCTestCase {
         let views = ["HeroZoneView.swift", "OmahaTableView.swift", "StudTableView.swift",
                      "DrawTableView.swift", "MachiavelliTableView.swift"]
         for name in views {
-            XCTAssertTrue(try source(name).contains("voiceOverFocusClaim(onChangeOf:"),
+            let src = try source(name)
+            // Either form: the plain claim, or the one that says only where it landed (D-122).
+            XCTAssertTrue(src.contains("voiceOverFocusClaim(onChangeOf:") || src.contains("voiceOverHomecoming(onChangeOf:"),
                           "\(name) must claim focus back when a box closes.")
         }
     }

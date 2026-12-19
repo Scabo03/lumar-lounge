@@ -13,12 +13,12 @@ import Audio
 @MainActor
 final class RouletteEndToEndTests: XCTestCase {
 
-    private func model(_ rules: RouletteTableRules = .riverwood, seed: UInt64 = 7,
+    private func model(_ rules: RouletteTableRules = .riverwood, seed: UInt64 = 7, fastMode: Bool = true,
                        onLeave: @escaping (Int) -> Void = { _ in }) -> RouletteTableViewModel {
         let name = "RouletteE2E.\(UUID().uuidString)"
         let store = UserDefaults(suiteName: name)!
         store.removePersistentDomain(forName: name)
-        return RouletteTableViewModel(seed: seed, fastMode: true, audio: NullAudioService(),
+        return RouletteTableViewModel(seed: seed, fastMode: fastMode, audio: NullAudioService(),
                                       mode: AppVoiceOverMode(store: store),
                                       rules: rules, returnLabel: "back", onLeave: onLeave)
     }
@@ -92,6 +92,44 @@ final class RouletteEndToEndTests: XCTestCase {
         // Removing a symbol under the cursor hands focus to the band total.
         XCTAssertTrue(src.contains("voiceOverFocusClaim(onChangeOf: model.slip.bets.count)"),
                       "the band total reclaims focus when a symbol is removed")
+    }
+
+    // MARK: - The cursor comes home while the wheel turns (D-122)
+
+    /// Confirms a bet at the real pace and reports how the focus token moved: during the
+    /// spin, and then at the result. `meanwhile` is what the player does after pressing.
+    private func spinAndWatchTheCursor(meanwhile: () -> Void = {}) async throws -> (duringTheSpin: Int, atTheResult: Int) {
+        let m = model(fastMode: false)
+        m.homecomingDelay = 0.1
+        let run = Task { await m.run() }
+        defer { run.cancel() }
+        try await waitUntil({ m.awaitingBets }, "should reach betting")
+        m.placeMinimum(.red)
+        let before = m.focusToken
+        m.confirm()
+        XCTAssertEqual(m.focusToken, before, "asked for at the very press, VoiceOver ignores it")
+        meanwhile()
+        try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(m.state.phase, .spinning, "the wheel must still be turning")
+        let during = m.focusToken - before
+        try await waitUntil({ m.state.phase != .spinning }, "the result must come")
+        let atResult = m.focusToken - before
+        m.requestLeave()
+        return (during, atResult)
+    }
+
+    /// The felt asks for the cursor while the wheel turns, and the result asks for nothing:
+    /// asking there moved the cursor at the instant of the result and cut it, every spin.
+    func testTheCursorComesHomeDuringTheSpinAndNotAtTheResult() async throws {
+        let moves = try await spinAndWatchTheCursor()
+        XCTAssertEqual(moves.duringTheSpin, 1)
+        XCTAssertEqual(moves.atTheResult, 1, "the result must have the voice to itself")
+    }
+
+    /// A player who has moved the cursor after pressing keeps it where they put it.
+    func testAPlayerWhoMovedTheCursorKeepsIt() async throws {
+        let moves = try await spinAndWatchTheCursor { AnnouncementQueue.cursorArrived(on: "Alzati") }
+        XCTAssertEqual(moves.duringTheSpin, 0)
     }
 
     // MARK: - Subtree stability (D-052) — source guard

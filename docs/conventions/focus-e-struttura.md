@@ -96,6 +96,20 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   schermata. Si posta `.layoutChanged`, **non** `.screenChanged`: la schermata non è cambiata, ne è
   cambiata una parte — un re-scan completo ri-annuncerebbe il tavolo a ogni mano.
 
+- **Tornando a casa si dice dove si è, non si rilegge tutto (D-122).** Un atterraggio dura quanto
+  l'etichetta su cui atterra. Alla chiusura di un box il cursore torna sulla mano del giocatore, che la
+  conosce già: rileggerla intera costa da tre a otto secondi, durante i quali ciò che aspetta di sentire
+  attende o si perde. `voiceOverHomecoming(onChangeOf:saying:label:)` fa atterrare su un nome breve («le
+  tue carte») e rimette l'etichetta piena appena il cursore è arrivato.
+
+- **Per un secondo dopo una mossa del giocatore VoiceOver non ascolta l'app (D-122).** Chi è pratico si posa
+  su un pulsante e lo preme entro mezzo secondo: un atterraggio chiesto in quell'istante si perde. Se il
+  pulsante **sparisce** (un box che si chiude) ci pensa `voiceOverFocusClaim(onChangeOf:)`, che chiede tre
+  decimi dopo. Se il pulsante **resta**, il modello di vista chiede il cursore più di un secondo dopo la
+  pressione, e solo se nel frattempo il giocatore non si è spostato
+  (`AnnouncementQueue.cursorArrivals`). Un atterraggio nuovo si prova con una pressione **svelta**: quelle
+  del banco sono lente, e su questo non dicono nulla.
+
 - **L'ordine di lettura di una schermata si DICHIARA (D-096).** Lasciato alla geometria, un contenuto
   di chrome in cima (badge, impostazioni, uscita) si infila **in mezzo** al percorso di gioco: il non
   vedente attraversa mezza interfaccia tra il sapere cosa ha in mano e il poterci fare qualcosa. Ogni
