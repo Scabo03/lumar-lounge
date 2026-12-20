@@ -162,9 +162,9 @@ fine (D-124).
 
 ## Lavori aperti, in breve
 
-1. **Provare sul telefono** la build di questa sessione: la carta pescata al Machiavelli (D-126), il
-   cursore alla Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129). Le
-   correzioni fino a D-124 sono **confermate**.
+1. **Provare sul telefono** la build 1797807482: la carta pescata al Machiavelli (D-126), il cursore alla
+   Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129), i suoni degli avversari
+   (D-133, D-134). Le correzioni fino a D-124 sono **confermate**.
 2. **Voci degli avversari:** in gioco i nove suoni approvati (D-134), rari e mai sopra una riga promessa
    (D-133). La seconda serie, 52 campioni fatti con le regole e i controlli di D-132, aspetta l'ascolto (D-135).
    Si collega solo ciò che l'utente ha ascoltato.

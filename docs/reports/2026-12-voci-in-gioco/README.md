@@ -283,3 +283,30 @@ cd ~/Downloads/lumar-lounge-campioni-avversari-v4-serie2
 **763 crediti** per 99 generazioni (61 richieste e 38 rifacimenti chiesti dai controlli); la stima era 460–650. Che cosa
 dicono i controlli prima dell'ascolto, e l'ipotesi su Studente e Bibliotecario alla prova, sono in
 [campioni-serie2.md](campioni-serie2.md), in fondo.
+
+## 5. La build da provare
+
+**Build 1797807482**, su TestFlight il 21 dicembre 2026, con `DebugFlags.freePlay` e `DebugFlags.diagnostics` accesi.
+Contiene tutto ciò che c'era nella 1797713453 (D-126 … D-129) più i suoni degli avversari.
+
+### Che cosa sentire in gioco
+
+- **Riverwood, Texas e Sala Whiskey:** il Sasso, ogni tanto, quando chiama o passa, fa un mugugno («Hmm» o «Mh», mai lo
+  stesso due volte di fila). Il Novizio ridacchia nervoso quando chiama una puntata grossa. L'Aggressivo ride a bocca
+  chiusa («Mh mh mh») **dopo** l'annuncio del piatto, quando ha vinto la mano.
+- **Skypool, Texas e Omaha:** il Professionista si schiarisce la voce quando chiama o passa. Lo Squalo fa «Tsk» o
+  «Hmpf» quando apre o rilancia. Il Ragazzo sospira («Uffff») dopo l'annuncio del piatto, quando ha perso.
+- **ClockTower, Machiavelli:** il Professore fa un «Ah» divertito dopo la riga che annuncia che ha ricomposto il tavolo.
+  Il Professore si siede solo dalla settima partita, e con un file solo si sente al massimo una volta per partita.
+- **Dove non deve mai sentirsi:** sopra le proprie carte, il proprio turno, il proprio risultato, o davanti alla prima
+  azione di un avversario dopo la propria mossa. Sulle azioni il suono arriva prima della riga «giocatore N…» e la
+  ritarda di poco (0,2 s in media con VoiceOver).
+- **Quanti:** pochi. Con le probabilità della bozza, un suono ogni 30 mani circa al Riverwood e ogni 17 allo Skypool: in
+  una sessione breve se ne sentono uno o due. È voluto finché i momenti vuoti non hanno suoni (§3).
+- **Invariati:** Blackjack, Roulette, Stud (nessun colore), le voci dei croupier.
+
+### Che cosa riferire dopo la prova
+
+Se un suono copre qualcosa che serve; se uno dei nove, sentito in gioco, non regge come all'ascolto isolato; se la
+frequenza è troppo bassa anche per l'atmosfera. Le tracce della build registrano ogni colore (`c.say` con
+`leadCat: botVoice`, `c.lead.start`, `c.yield`) e il giudice le legge.

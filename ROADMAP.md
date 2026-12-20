@@ -48,16 +48,18 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build di dicembre, seconda
+### ⏭️ 1-bis. Da provare sul telefono: la build 1797807482
 
-**La build è la 1797713453**, con i due flag accesi. Che cosa cambia all'orecchio e alla vista, tavolo per
-tavolo, è nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6. In breve:
+**La build è la 1797807482** (21 dicembre 2026), con i due flag accesi. Contiene tutto ciò che c'era nella 1797713453
+(il [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6) e in più i suoni degli avversari
+([che cosa sentire](docs/reports/2026-12-voci-in-gioco/README.md), §5). In breve:
 
 - **Machiavelli:** dopo «Pesca» si sente subito quale carta è arrivata, e solo dopo la mossa
   dell'avversario (D-126).
 - **Roulette:** piazzata una puntata, il cursore resta sulla casella (D-127).
 - **Texas, Omaha e Stud, sedendosi:** prima lo stack, poi il croupier, mai insieme (D-128).
 - **Con il testo grande:** nessun tavolo si rompe, e le fiches stanno sopra le carte (D-129).
+- **Gli avversari:** i nove suoni approvati, rari, mai sopra una riga che serve al giocatore (D-133, D-134).
 
 ### ⏭️ 1-ter. Voci degli avversari: la seconda serie da ascoltare
 
