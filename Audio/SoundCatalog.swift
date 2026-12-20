@@ -151,18 +151,6 @@ public enum SoundCatalog {
     /// Session acceleration (D-064): the blinds ratcheted up.
     public static let voSkyStakesUp = SoundID("vo_it_sky_stakes_up")              // not delivered
 
-    // MARK: Bot voices — Skypool urban (D-066, NOT delivered yet)
-    // AMBIENT colour of the three URBAN archetypes. Each is category `.botVoice`, so a
-    // missing file falls back to SILENCE, never synthesis (D-066): a missing colour
-    // line simply doesn't play — it must never become an intrusive announcement.
-    public static let vobSkyNoviceExcited = SoundID("vob_sky_novice_excited_01")            // not delivered
-    public static let vobSkyNoviceDisappointed = SoundID("vob_sky_novice_disappointed_01")  // not delivered
-    public static let vobSkyNoviceNervous = SoundID("vob_sky_novice_nervous_01")            // not delivered
-    public static let vobSkyRockGrunt = SoundID("vob_sky_rock_grunt_01")                    // not delivered
-    public static let vobSkyAggressorConfident = SoundID("vob_sky_aggressor_confident_01")  // not delivered
-    public static let vobSkyAggressorTaunt = SoundID("vob_sky_aggressor_taunt_01")          // not delivered
-    public static let vobSkyAggressorBluffGiveaway = SoundID("vob_sky_aggressor_bluff_giveaway_01") // not delivered
-
     // MARK: The ClockTower "speaker" voice — Machiavelli (D-072, NOT delivered yet)
     // The ClockTower has no croupier: Machiavelli has no pot/bets/showdown. The figure
     // who speaks scans the TURNS, declares the COMBINATIONS laid, and announces the
@@ -214,14 +202,14 @@ public enum SoundCatalog {
     public static let vobClockProfessorMasterstroke = SoundID("vob_clock_professor_masterstroke_01") // not delivered
     public static let vobClockProfessorPleased = SoundID("vob_clock_professor_pleased_01")     // not delivered
 
-    // MARK: Bot voices (7)
-    public static let vobNoviceExcited = SoundID("vob_novice_excited_01")
-    public static let vobNoviceDisappointed = SoundID("vob_novice_disappointed_01")
-    public static let vobNoviceNervous = SoundID("vob_novice_nervous_01")
-    public static let vobRockGrunt = SoundID("vob_rock_grunt_01")
-    public static let vobAggressorConfident = SoundID("vob_aggressor_confident_01")
-    public static let vobAggressorTaunt = SoundID("vob_aggressor_taunt_01")
-    public static let vobAggressorBluffGiveaway = SoundID("vob_aggressor_bluff_giveaway_01")
+    // MARK: Bot colour voices — Riverwood and Skypool (D-130: none at the moment)
+    // The fourteen spoken lines of M1.8/D-068 (`vob_*`, `vob_sky_*`) were REMOVED with
+    // their files: the user is redoing the opponents' colour as short human sounds
+    // (sighs, grunts, a held laugh), not phrases. The mechanism that plays them stays —
+    // `BotVoices` in each casino's palette, the `*BotChatter`s, the directors' hand-end
+    // reactions — with every slot empty, so the tables are silent where a line used to
+    // be. New slots are declared here, category `.botVoice` (ambient → silence when the
+    // file is missing, D-066), and wired through `BotVoices`.
 
     // MARK: Blackjack — croupier voice (D-090, NOT delivered yet)
     // Blackjack keeps the croupier deliberately QUIET: the game is fast and every
@@ -310,12 +298,6 @@ public enum SoundCatalog {
         (vobClockStudentEager, .botVoice), (vobClockStudentPleased, .botVoice),
         (vobClockAdultPonders, .botVoice), (vobClockAdultPleased, .botVoice),
         (vobClockProfessorMasterstroke, .botVoice), (vobClockProfessorPleased, .botVoice),
-        (vobNoviceExcited, .botVoice), (vobNoviceDisappointed, .botVoice), (vobNoviceNervous, .botVoice),
-        (vobRockGrunt, .botVoice), (vobAggressorConfident, .botVoice), (vobAggressorTaunt, .botVoice),
-        (vobAggressorBluffGiveaway, .botVoice),
-        (vobSkyNoviceExcited, .botVoice), (vobSkyNoviceDisappointed, .botVoice), (vobSkyNoviceNervous, .botVoice),
-        (vobSkyRockGrunt, .botVoice), (vobSkyAggressorConfident, .botVoice), (vobSkyAggressorTaunt, .botVoice),
-        (vobSkyAggressorBluffGiveaway, .botVoice),
         (fxWinHand, .effect), (fxLoseHand, .effect), (fxHandNeutral, .effect), (fxAllInDramatic, .effect),
         (fxBustPlayer, .effect), (fxBustHero, .effect), (fxVictoryFinal, .effect), (fxDefeatFinal, .effect),
         (fxRouletteWheelSpin, .table), (fxRouletteBall, .table),

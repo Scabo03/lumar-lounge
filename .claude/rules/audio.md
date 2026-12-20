@@ -28,6 +28,10 @@ paths:
   (D-025, D-068, D-080)
 - **Livelli:** i one-shot si normalizzano sul file; i letti di fondo si regolano col volume
   del layer, come dato del casinò. (D-069, D-080)
+- **Colore degli avversari: suoni brevi e umani, non frasi** (versi, monosillabi, al massimo una
+  parola), una voce Eleven v4 per personaggio, livello e formato delle voci (−18 LUFS, TP ≤ −1,5).
+  Oggi nessun file e tutti gli slot di `BotVoices` vuoti: si collega solo ciò che l'utente ha
+  ascoltato. Stato in `docs/audio/Avversari_audio_catalog.md`. (D-130, D-131)
 - Nessun cambio a file, volumi o mappature audio se la sessione non lo chiede: ogni scelta
   qui è stata approvata all'ascolto.
 

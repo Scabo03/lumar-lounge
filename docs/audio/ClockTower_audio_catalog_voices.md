@@ -115,6 +115,13 @@ una man mano che arrivano, e interrogabili a comando dai badge degli avversari. 
 **italiano**; i **pulsanti** restano Raise/Fold/Call.)*
 
 ## 3. Colore dei bot al Machiavelli — AMBIENTALE (i tre archetipi del ClockTower)
+> **Stato reale (dicembre 2026, D-130/D-131):** nessuno dei sei file è mai stato prodotto; gli slot restano dichiarati e
+> silenziosi. Il colore degli avversari si rifà da zero in **tutti** i casinò con **suoni brevi e umani** prodotti con
+> Eleven v4: lo stato comune è in [Avversari_audio_catalog.md](Avversari_audio_catalog.md), la proposta di suoni e
+> momenti per lo Studente, il Bibliotecario e il Professore nella
+> [bozza del catalogo](../reports/2026-12-voci-avversari/bozza-catalogo.md). La tabella qui sotto è la descrizione di
+> partenza degli slot, da sostituire con il catalogo approvato.
+
 Commenti di **colore** (versi/mugugni/brevi esclamazioni misurate), coerenti col posto. mp3
 mancante → **silenzio** (mai sintesi).
 
@@ -133,8 +140,9 @@ mancante → **silenzio** (mai sintesi).
 - **Custode Machiavelli (informativo, ATTIVO):** 8 slot (l'ottavo, `player_drew`, da produrre) `vo_it_clock_*` → fallback a sintesi.
 - **Custode poker / Seven-Card Stud (informativo, ATTIVO, D-077):** 10 slot `vo_it_clock_poker_*` →
   fallback a sintesi (incluso il cue distintivo del **premio della Casa**).
-- **Colore bot Machiavelli (ambientale):** 6 slot `vob_clock_*` → fallback silenzio. (I due bot dello
-  Stud — Studente e Professore — riusano il colore Machiavelli `vob_clock_student_*`/`vob_clock_professor_*`.)
+- **Colore bot Machiavelli (ambientale):** 6 slot `vob_clock_*` → fallback silenzio, nessun file prodotto. Allo Stud
+  il colore **non è cablato** (l'idea che Studente e Professore riusassero i `vob_clock_*` non è mai entrata nel codice).
+  Da rifare con i suoni brevi di D-131: [Avversari_audio_catalog.md](Avversari_audio_catalog.md).
 - **Voce unica:** lo stesso uomo anziano per **tutti** i ruoli (arbitro Machiavelli + croupier Stud).
   Registralo **una volta** per tutto.
 

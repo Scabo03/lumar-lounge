@@ -10,9 +10,9 @@
 // loses anything").
 //
 // The design keeps the RIVERWOOD as the IDENTITY / DEFAULT palette: an empty croupier
-// remap, empty register overrides, and the exact lounge beds + `vob_` voices used
-// today. So routing the Riverwood through this layer is byte-identical by construction
-// — the regression guard (`CasinoAudioRegressionTests`) pins it. A new casino declares
+// remap, empty register overrides, and the exact lounge beds used today (its bots'
+// colour slots are empty since D-130). So routing the Riverwood through this layer is
+// byte-identical by construction — the regression guard (`CasinoAudioRegressionTests`) pins it. A new casino declares
 // its palette HERE (data), and all its tables inherit that croupier without anyone
 // touching the speech maps, the conductor, or the directors.
 //
@@ -114,34 +114,49 @@ public struct AmbientBeds: Equatable, Sendable {
 
 /// A casino's bots' colour voices (`vob_`). AMBIENT: a missing file falls back to
 /// silence, never synthesis (D-066).
+///
+/// Each field is a MOMENT the chatter and the directors already know how to pick — the
+/// novice opening or raising (and winning a hand), calling a big bet, losing a hand; the
+/// rock acting; the aggressor raising, in three flavours. A `nil` slot is silence: the
+/// chatter returns no lead and the action's attribution synthesis starts at once, exactly
+/// as when the dice say "no colour this time" (D-031).
+///
+/// Since D-130 every slot is EMPTY in every casino: the spoken lines were removed and the
+/// new short human sounds are still being chosen by ear. A new sound goes into the
+/// catalog (`SoundCatalog`, `.botVoice`) and into the palette below; nothing else moves.
 public struct BotVoices: Equatable, Sendable {
-    public let noviceExcited: SoundID
-    public let noviceDisappointed: SoundID
-    public let noviceNervous: SoundID
-    public let rockGrunt: SoundID
-    public let aggressorConfident: SoundID
-    public let aggressorTaunt: SoundID
-    public let aggressorBluffGiveaway: SoundID
+    public let noviceExcited: SoundID?
+    public let noviceDisappointed: SoundID?
+    public let noviceNervous: SoundID?
+    public let rockGrunt: SoundID?
+    public let aggressorConfident: SoundID?
+    public let aggressorTaunt: SoundID?
+    public let aggressorBluffGiveaway: SoundID?
 
-    /// The Riverwood/default `vob_` set — exactly today's voices (D-067 regression).
-    public static let riverwood = BotVoices(
-        noviceExcited: SoundCatalog.vobNoviceExcited,
-        noviceDisappointed: SoundCatalog.vobNoviceDisappointed,
-        noviceNervous: SoundCatalog.vobNoviceNervous,
-        rockGrunt: SoundCatalog.vobRockGrunt,
-        aggressorConfident: SoundCatalog.vobAggressorConfident,
-        aggressorTaunt: SoundCatalog.vobAggressorTaunt,
-        aggressorBluffGiveaway: SoundCatalog.vobAggressorBluffGiveaway)
+    public init(noviceExcited: SoundID? = nil, noviceDisappointed: SoundID? = nil,
+                noviceNervous: SoundID? = nil, rockGrunt: SoundID? = nil,
+                aggressorConfident: SoundID? = nil, aggressorTaunt: SoundID? = nil,
+                aggressorBluffGiveaway: SoundID? = nil) {
+        self.noviceExcited = noviceExcited
+        self.noviceDisappointed = noviceDisappointed
+        self.noviceNervous = noviceNervous
+        self.rockGrunt = rockGrunt
+        self.aggressorConfident = aggressorConfident
+        self.aggressorTaunt = aggressorTaunt
+        self.aggressorBluffGiveaway = aggressorBluffGiveaway
+    }
 
-    /// The Skypool urban `vob_` set — silent until produced (ambient fallback, D-066).
-    public static let skypool = BotVoices(
-        noviceExcited: SoundCatalog.vobSkyNoviceExcited,
-        noviceDisappointed: SoundCatalog.vobSkyNoviceDisappointed,
-        noviceNervous: SoundCatalog.vobSkyNoviceNervous,
-        rockGrunt: SoundCatalog.vobSkyRockGrunt,
-        aggressorConfident: SoundCatalog.vobSkyAggressorConfident,
-        aggressorTaunt: SoundCatalog.vobSkyAggressorTaunt,
-        aggressorBluffGiveaway: SoundCatalog.vobSkyAggressorBluffGiveaway)
+    /// Whether any moment has a sound at all.
+    public var isSilent: Bool {
+        [noviceExcited, noviceDisappointed, noviceNervous, rockGrunt,
+         aggressorConfident, aggressorTaunt, aggressorBluffGiveaway].allSatisfy { $0 == nil }
+    }
+
+    /// The Riverwood set (Sasso, Novizio, Aggressivo) — empty since D-130.
+    public static let riverwood = BotVoices()
+
+    /// The Skypool urban set (Professionista, Ragazzo, Squalo) — empty since D-130.
+    public static let skypool = BotVoices()
 }
 
 /// The full audio palette of a casino.
@@ -191,8 +206,8 @@ public struct CasinoAudio: Sendable {
     // MARK: - The palettes
 
     /// The Riverwood — the DEFAULT/IDENTITY palette. Empty remap + empty overrides +
-    /// today's lounge beds and `vob_` voices → routing the Riverwood through this layer
-    /// is byte-identical (D-067). A game's speech map already produces the Riverwood
+    /// today's lounge beds (bot colour slots empty, D-130) → routing the Riverwood
+    /// through this layer is byte-identical (D-067). A game's speech map already produces the Riverwood
     /// croupier ids and its own fallbacks; this changes nothing for it.
     public static let riverwood = CasinoAudio(
         id: "riverwood", croupierRemap: [:], fallbackKeys: [:],
@@ -200,8 +215,8 @@ public struct CasinoAudio: Sendable {
 
     /// The Skypool — its OWN croupier (cooler, cynical, urban register), remapping every
     /// default croupier cue to a `vo_it_sky_*` voice with a register fallback key, plus
-    /// the Skypool beds and urban `vob_`. None of the mp3s exist yet, so every croupier
-    /// line speaks the register FALLBACK (informative → synthesis, D-066).
+    /// the Skypool beds and its bots' colour slots (empty since D-130). A croupier mp3 not
+    /// bundled speaks the register FALLBACK (informative → synthesis, D-066).
     public static let skypool = CasinoAudio(
         id: "skypool",
         croupierRemap: [
@@ -242,7 +257,7 @@ public struct CasinoAudio: Sendable {
     /// ids and their synthesis fallbacks directly (as the Draw map does for the
     /// Riverwood, D-067). The `botVoices` field (poker-shaped) is UNUSED by Machiavelli,
     /// which uses its own colour voices in `MachiavelliAudioDirector`; the Riverwood set
-    /// is a harmless placeholder here.
+    /// (empty, D-130) is a harmless placeholder here.
     public static let clockTower = CasinoAudio(
         id: "clocktower", croupierRemap: [:], fallbackKeys: [:],
         ambient: .clocktower,                                   // strings (future poker tables)

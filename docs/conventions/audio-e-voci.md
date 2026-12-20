@@ -77,3 +77,13 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   "cognitivo" giusto è **ambientale e ritmico** (dà presenza senza chiedere attenzione).
   Implementazione: un **override per-gioco** della palette (`CasinoAudio.ambient(forGame:)`),
   default = letto del casinò; i casinò che non lo dichiarano restano invariati.
+
+- **Il colore degli avversari è fatto di suoni brevi e umani, non di frasi (D-131).** Versi, monosillabi, al massimo
+  una parola singola, con rarissime eccezioni: un sospiro, un mugugno, uno sbuffo, uno schiarirsi di voce, una risatina
+  trattenuta. **Il carattere passa dal timbro della voce e dal tipo di suono**, non da ciò che si dice, e il suono resta
+  umano e misurato, come lo farebbe una persona seduta al tavolo: mai animalesco o caricaturale. **Una voce per
+  personaggio**, la stessa per tutti i suoi suoni, diversa da quella di ogni croupier. Si producono con **Eleven v4** e
+  si ripuliscono come le altre voci del progetto: silenzi tolti in testa e in coda, **−18 LUFS con picco vero ≤
+  −1,5 dBTP** (D-069), mp3 44,1 kHz mono 128 kbps. Ogni suono scelto ha la sua ricetta scritta (voce, testo e tag,
+  stabilità, seme) in un file che lo rigenera, e **nessun suono si collega al gioco prima che l'utente lo abbia
+  ascoltato**. Le frasi di M1.8 e D-068 sono state tolte per questo (D-130).

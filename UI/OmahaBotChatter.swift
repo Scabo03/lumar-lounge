@@ -5,11 +5,11 @@
 // side so present() can hand it to the `SpeechConductor` as the LEAD before the action
 // synthesis: the vob_ (emotional colour) plays first, then "giocatore N rilancia".
 //
-// These colour lines are AMBIENT (D-066): the vob_sky_* files aren't produced yet, so
-// with the informative/ambient fallback rule the conductor plays them as SILENCE — a
-// missing colour line simply doesn't sound, never a synthesised announcement. The
-// chatter still runs (deterministic, "never twice in a row") so it wires up cleanly
-// the moment the urban voices are delivered.
+// These colour lines are AMBIENT (D-066): a missing file is SILENCE, never a
+// synthesised announcement. Since D-130 the Skypool's slots are all empty (the spoken
+// lines were removed, the new short sounds are still being chosen): the chatter still
+// runs (deterministic, "never twice in a row") and returns no lead, so it wires up
+// cleanly the moment the new sounds are delivered.
 
 import Foundation
 import GameWorld

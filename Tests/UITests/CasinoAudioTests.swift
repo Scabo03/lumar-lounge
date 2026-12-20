@@ -6,7 +6,8 @@ import Audio
 /// The croupier + ambient palette as an attribute of the CASINO, not the game (D-067).
 /// The most important test here is the REGRESSION pin: the Riverwood palette is the
 /// IDENTITY palette, so routing the Riverwood through the casino audio layer changes
-/// nothing — same croupier ids, no register overrides, the exact lounge beds and `vob_`.
+/// nothing — same croupier ids, no register overrides, the exact lounge beds (and, since
+/// D-130, no bot colour at all).
 @MainActor
 final class CasinoAudioTests: XCTestCase {
 
@@ -29,14 +30,13 @@ final class CasinoAudioTests: XCTestCase {
             XCTAssertNil(fallback, "Riverwood must declare NO register override for \(cue.rawValue) "
                          + "(the speech map's own fallback is used, so behaviour is unchanged)")
         }
-        // The exact lounge beds + vob_ voices the Texas director plays today.
+        // The exact lounge beds the Texas director plays today; the bots' colour is empty (D-130).
         XCTAssertEqual(r.ambient, .riverwood)
         XCTAssertEqual(r.botVoices, .riverwood)
         XCTAssertEqual(AmbientBeds.riverwood.calm1, SoundCatalog.ambLoungeCalm1)
         XCTAssertEqual(AmbientBeds.riverwood.calm2, SoundCatalog.ambLoungeCalm2)
         XCTAssertEqual(AmbientBeds.riverwood.tense, SoundCatalog.ambLoungeTense)
-        XCTAssertEqual(BotVoices.riverwood.noviceExcited, SoundCatalog.vobNoviceExcited)
-        XCTAssertEqual(BotVoices.riverwood.aggressorConfident, SoundCatalog.vobAggressorConfident)
+        XCTAssertTrue(BotVoices.riverwood.isSilent, "the Riverwood's spoken lines were removed (D-130)")
     }
 
     // MARK: - The Skypool has its OWN croupier + register + ambient (D-067)

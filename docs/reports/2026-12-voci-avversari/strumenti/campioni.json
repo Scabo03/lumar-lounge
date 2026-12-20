@@ -1,0 +1,396 @@
+{
+ "_": "Campioni di prova delle voci degli avversari (D-131). Ogni voce di 'samples' e' una richiesta a ElevenLabs: rigenerarla con genera.py ripete la scelta (il seme e' 'best effort': l'audio puo' variare di poco).",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "voices": {
+  "sasso": {
+   "voice_id": "rgL0xVDlz05Kid06YUgx",
+   "name": "Luca Brasi - Deep, Profound and Low"
+  },
+  "novizio": {
+   "voice_id": "mxbgw5PwaQHOrln90mhH",
+   "name": "Andrea - Young & Expressive"
+  },
+  "aggressivo": {
+   "voice_id": "ts9siqBZkKbGEMralWeB",
+   "name": "Marcello - Dynamic deep expressive male voice"
+  },
+  "professionista": {
+   "voice_id": "HhBRXe1sPBLe9D9lX1HC",
+   "name": "Raffaele Montini - Refined and Secure"
+  },
+  "squalo": {
+   "voice_id": "4YsN90HrCPrOCmBglwMA",
+   "name": "Danilo - Assertive, Rich and Expressive"
+  },
+  "ragazzo": {
+   "voice_id": "DTGwzA4YLrWB1FAT6Uas",
+   "name": "Lorenzo - Youthful, Expressive & Inspiring"
+  },
+  "studente": {
+   "voice_id": "paraDwhkbSkX4FhBkAzc",
+   "name": "Andrea Loco - Bright and Engaging"
+  },
+  "bibliotecario": {
+   "voice_id": "IzDbWB6XgPxY7rx4Mwu8",
+   "name": "Sasha - Natural, Layered and Credible"
+  },
+  "professore": {
+   "voice_id": "7p1Ofvcwsv7UBPoFNcpI",
+   "name": "Julian - Deep, Rich and Mature"
+  }
+ },
+ "samples": [
+  {
+   "file": "A1_sasso_mugugno-assenso_testo-Mh",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.5,
+   "seed": 1301,
+   "credits": 3,
+   "duration_s": 0.519,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -4.1,
+   "gain_dB": 6.2,
+   "limiter": false
+  },
+  {
+   "file": "A2_sasso_mugugno-assenso_testo-Hmm",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.5,
+   "seed": 1302,
+   "credits": 4,
+   "duration_s": 0.645,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.6,
+   "gain_dB": 6.7,
+   "limiter": false
+  },
+  {
+   "file": "A3_sasso_mugugno-assenso_tag-grunts",
+   "who": "sasso",
+   "route": "tts",
+   "text": "[grunts] Mh.",
+   "stability": 0.5,
+   "seed": 1303,
+   "credits": 12,
+   "duration_s": 1.495,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 7.9,
+   "limiter": true
+  },
+  {
+   "file": "A4_sasso_mugugno-assenso_testo-Mh-stabilita-0.9",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.9,
+   "seed": 1301,
+   "note": "replaces the Sound Effects route: the API keys lack the sound_generation permission",
+   "credits": 3,
+   "duration_s": 0.531,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 7.4,
+   "limiter": true
+  },
+  {
+   "file": "B1_novizio_risatina-nervosa_testo-stabilita-0.5",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Eh eh.",
+   "stability": 0.5,
+   "seed": 1311,
+   "credits": 6,
+   "duration_s": 0.551,
+   "I_LUFS": -20.2,
+   "TP_dBTP": -2.4,
+   "gain_dB": 3.8,
+   "limiter": true
+  },
+  {
+   "file": "B2_novizio_risatina-nervosa_testo-stabilita-0.15",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Eh eh.",
+   "stability": 0.15,
+   "seed": 1311,
+   "credits": 6,
+   "duration_s": 0.547,
+   "I_LUFS": -20.0,
+   "TP_dBTP": -2.4,
+   "gain_dB": 4.8,
+   "limiter": true
+  },
+  {
+   "file": "B3_novizio_risatina-nervosa_tag-e-puntini",
+   "who": "novizio",
+   "route": "tts",
+   "text": "[giggles nervously] ...",
+   "stability": 0.5,
+   "seed": 1313,
+   "note": "a tag alone is refused by the API (input_text_empty)",
+   "credits": 23,
+   "duration_s": 1.72,
+   "I_LUFS": -19.2,
+   "TP_dBTP": -2.3,
+   "gain_dB": 6.8,
+   "limiter": true
+  },
+  {
+   "file": "C1_squalo_scherno_testo-Tsk",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Tsk.",
+   "stability": 0.5,
+   "seed": 1321,
+   "credits": 4,
+   "duration_s": 0.385,
+   "I_LUFS": -22.9,
+   "TP_dBTP": -1.9,
+   "gain_dB": 13.5,
+   "limiter": true
+  },
+  {
+   "file": "C2_squalo_scherno_tag-scoffs",
+   "who": "squalo",
+   "route": "tts",
+   "text": "[scoffs] Pff.",
+   "stability": 0.5,
+   "seed": 1322,
+   "credits": 13,
+   "duration_s": 0.968,
+   "I_LUFS": -18.6,
+   "TP_dBTP": -2.4,
+   "gain_dB": 8.6,
+   "limiter": true
+  },
+  {
+   "file": "C3_squalo_scherno_tag-insolito-under-his-breath",
+   "who": "squalo",
+   "route": "tts",
+   "text": "[under his breath] Tsk.",
+   "stability": 0.5,
+   "seed": 1323,
+   "note": "replaces the Sound Effects route: the API keys lack the sound_generation permission",
+   "credits": 23,
+   "duration_s": 1.422,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 12.5,
+   "limiter": true
+  },
+  {
+   "file": "C4_squalo_sbuffo-di-superiorita_testo-Hmpf",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Hmpf.",
+   "stability": 0.5,
+   "seed": 1324,
+   "credits": 5,
+   "duration_s": 0.701,
+   "I_LUFS": -21.3,
+   "TP_dBTP": -2.4,
+   "gain_dB": 3.8,
+   "limiter": true
+  },
+  {
+   "file": "D1_ragazzo_sospiro-deluso_tag-sighs",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "[sighs] Uff.",
+   "stability": 0.5,
+   "seed": 1331,
+   "credits": 12,
+   "duration_s": 1.471,
+   "I_LUFS": -18.7,
+   "TP_dBTP": -2.3,
+   "gain_dB": 16.9,
+   "limiter": true
+  },
+  {
+   "file": "D2_ragazzo_sospiro-deluso_testo-Uffff",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Uffff...",
+   "stability": 0.5,
+   "seed": 1332,
+   "credits": 8,
+   "duration_s": 0.906,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -3.6,
+   "gain_dB": 11.6,
+   "limiter": false
+  },
+  {
+   "file": "E1a_professionista_schiarirsi-la-voce_tag-e-puntini",
+   "who": "professionista",
+   "route": "tts",
+   "text": "[clears throat] ...",
+   "stability": 0.5,
+   "seed": 1341,
+   "note": "a tag alone is refused by the API (input_text_empty)",
+   "credits": 19,
+   "duration_s": 0.711,
+   "I_LUFS": -18.6,
+   "TP_dBTP": -2.3,
+   "gain_dB": 4.2,
+   "limiter": true
+  },
+  {
+   "file": "E1b_professionista_schiarirsi-la-voce_testo-Hrrm",
+   "who": "professionista",
+   "route": "tts",
+   "text": "Hrrm.",
+   "stability": 0.5,
+   "seed": 1341,
+   "credits": 5,
+   "duration_s": 0.726,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -4.3,
+   "gain_dB": 4.5,
+   "limiter": false
+  },
+  {
+   "file": "E2a_aggressivo_risata-breve-sicura_tag-chuckles",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "[chuckles] Heh.",
+   "stability": 0.5,
+   "seed": 1342,
+   "credits": 15,
+   "duration_s": 1.222,
+   "I_LUFS": -19.6,
+   "TP_dBTP": -2.4,
+   "gain_dB": 7.5,
+   "limiter": true
+  },
+  {
+   "file": "E2b_aggressivo_risata-breve-sicura_testo-Mh-mh-mh",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Mh mh mh.",
+   "stability": 0.5,
+   "seed": 1342,
+   "credits": 9,
+   "duration_s": 1.319,
+   "I_LUFS": -18.9,
+   "TP_dBTP": -2.4,
+   "gain_dB": 4.6,
+   "limiter": true
+  },
+  {
+   "file": "E3a_studente_intuizione_tag-insolito-quietly-delighted",
+   "who": "studente",
+   "route": "tts",
+   "text": "[quietly delighted] Oh!",
+   "stability": 0.5,
+   "seed": 1343,
+   "credits": 23,
+   "duration_s": 0.777,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.4,
+   "gain_dB": 17.2,
+   "limiter": true
+  },
+  {
+   "file": "E3b_studente_intuizione_testo-Oh",
+   "who": "studente",
+   "route": "tts",
+   "text": "Oh!",
+   "stability": 0.5,
+   "seed": 1343,
+   "credits": 3,
+   "duration_s": 0.495,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -4.2,
+   "gain_dB": 5.5,
+   "limiter": false
+  },
+  {
+   "file": "E4a_bibliotecario_riflessione_tag-thoughtful-stabilita-0.85",
+   "who": "bibliotecario",
+   "route": "tts",
+   "text": "[thoughtful] Mmh...",
+   "stability": 0.85,
+   "seed": 1344,
+   "credits": 19,
+   "duration_s": 0.88,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -5.4,
+   "gain_dB": 7.8,
+   "limiter": false
+  },
+  {
+   "file": "E4b_bibliotecario_riflessione_testo-Mmmh-stabilita-0.85",
+   "who": "bibliotecario",
+   "route": "tts",
+   "text": "Mmmh...",
+   "stability": 0.85,
+   "seed": 1344,
+   "credits": 7,
+   "duration_s": 1.02,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -5.6,
+   "gain_dB": 7.7,
+   "limiter": false
+  },
+  {
+   "file": "E5a_professore_compiacimento-divertito_tag-amused",
+   "who": "professore",
+   "route": "tts",
+   "text": "[amused] Ah.",
+   "stability": 0.5,
+   "seed": 1345,
+   "credits": 12,
+   "duration_s": 0.921,
+   "I_LUFS": -19.1,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.6,
+   "limiter": true
+  },
+  {
+   "file": "E5b_professore_compiacimento-divertito_testo-Ah",
+   "who": "professore",
+   "route": "tts",
+   "text": "Ah.",
+   "stability": 0.5,
+   "seed": 1345,
+   "credits": 3,
+   "duration_s": 0.644,
+   "I_LUFS": -19.0,
+   "TP_dBTP": -2.4,
+   "gain_dB": 16.1,
+   "limiter": true
+  }
+ ],
+ "refused": [
+  {
+   "file": "A4_sasso_mugugno-assenso_effetti-sonori",
+   "route": "sfx",
+   "why": "401 missing_permissions sound_generation (both keys)"
+  },
+  {
+   "file": "C3_squalo_scherno_effetti-sonori",
+   "route": "sfx",
+   "why": "401 missing_permissions sound_generation (both keys)"
+  },
+  {
+   "file": "B3_novizio_risatina-nervosa_solo-tag",
+   "text": "[giggles nervously]",
+   "why": "400 input_text_empty: a tag alone is not text"
+  },
+  {
+   "file": "E1_professionista_schiarirsi-la-voce_solo-tag",
+   "text": "[clears throat]",
+   "why": "400 input_text_empty: a tag alone is not text"
+  }
+ ],
+ "credits_total": 237
+}

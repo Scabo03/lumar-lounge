@@ -29,10 +29,12 @@ final class AudioIntegrationTests: XCTestCase {
         return events
     }
 
-    private func directorRecorder(_ events: [EventPayload], seed: UInt64 = 7) -> RecordingAudioService {
+    private func directorRecorder(_ events: [EventPayload], seed: UInt64 = 7,
+                                  voices: BotVoices = .riverwood) -> RecordingAudioService {
         let audio = RecordingAudioService()
         let director = AudioDirector(audio: audio, heroSeatID: 0,
-                                     characters: [1: .rock, 2: .aggressor], seed: seed, fastMode: true)
+                                     characters: [1: .rock, 2: .aggressor], seed: seed, fastMode: true,
+                                     voices: voices)
         for e in events { director.handle(e) }
         return audio
     }
@@ -46,8 +48,9 @@ final class AudioIntegrationTests: XCTestCase {
 
     func testBotVoicelinesAreDeterministicGivenSeed() async throws {
         let events = try await runSession()
-        XCTAssertEqual(directorRecorder(events, seed: 5).botVoicePlays,
-                       directorRecorder(events, seed: 5).botVoicePlays)
+        // Stand-in slots (D-130): the real sets are empty, which would make this trivially true.
+        XCTAssertEqual(directorRecorder(events, seed: 5, voices: .fixture).botVoicePlays,
+                       directorRecorder(events, seed: 5, voices: .fixture).botVoicePlays)
     }
 
     func testCroupierVoicesAreAllInstitutionalAndPotIsOncePerHand() async throws {

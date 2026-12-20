@@ -59,6 +59,36 @@ tavolo, è nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6. In 
 - **Texas, Omaha e Stud, sedendosi:** prima lo stack, poi il croupier, mai insieme (D-128).
 - **Con il testo grande:** nessun tavolo si rompe, e le fiches stanno sopra le carte (D-129).
 
+### ⏭️ 1-ter. Voci degli avversari: ascoltare i campioni, poi collegarli
+
+Le quattordici battute parlate dei bot di Riverwood e Skypool sono state **tolte** (D-130): oggi ai tavoli gli
+avversari non emettono suoni di colore, in nessun casinò, e il meccanismo resta pronto con gli slot vuoti. La direzione
+nuova è di **suoni brevi e umani** al posto delle frasi (D-131). Una prima serie di 23 campioni, nove personaggi, è in
+`~/Downloads/lumar-lounge-campioni-avversari-v4/`; il [rapporto](docs/reports/2026-12-voci-avversari/README.md) dice
+come sono fatti e che cosa ascoltare.
+
+1. **L'utente ascolta e sceglie:** voci, strada di scrittura (sole lettere, tag, stabilità), suoni. Domande per
+   l'orecchio in [campioni.md](docs/reports/2026-12-voci-avversari/campioni.md), §6.
+2. **Si decide il catalogo** partendo dalla [bozza](docs/reports/2026-12-voci-avversari/bozza-catalogo.md), e si
+   generano i suoni che mancano con la strada scelta.
+3. **Si collegano**, insieme ai due cambi al meccanismo che la bozza chiede perché il colore non copra mai l'informazione
+   (§3): le reazioni di fine mano dopo la conclusione del piatto, e al Machiavelli il colore dopo la mossa. Con il banco
+   verde e una traccia.
+
+Da sapere per quel lavoro:
+
+- **Le voci dei croupier non sono scritte da nessuna parte.** Per essere certi che nessun avversario abbia la voce di
+  un croupier, l'utente deve dire quali voci ElevenLabs usano i tre croupier; andrebbero poi annotate in `docs/audio/`.
+- **Le chiavi ElevenLabs dell'utente** fanno sintesi e leggono le voci, ma non hanno i permessi `sound_generation`
+  (effetti sonori), `user_read` (saldo crediti), `speech_history_read` e `speech_to_text`. Per gli avversari non
+  servono: i versi si scrivono in lettere.
+
+### 🔭 1-quater. Le voci dei croupier, un secondo giro
+
+Le voci dei croupier restano come sono. **Potranno essere ritoccate in un secondo giro**, con i tag audio o impostazioni
+diverse (Eleven v4, stabilità), con lo stesso metodo dei campioni degli avversari: una ricetta scritta per ogni voce, il
+confronto all'ascolto, nessun file sostituito senza l'approvazione dell'utente. Si comincia solo su richiesta.
+
 ### ⏭️ 2. Il banco sul telefono
 
 **`scripts/bench.sh --device` non si lancia: il telefono riceve solo build TestFlight**, per
@@ -145,9 +175,10 @@ produzione in [`docs/audio/`](docs/audio/).
   `vo_it_carried_pot`, `vo_it_openers_disqualified`, `vo_it_high_stakes_draw`.
 - **Skypool:** `vo_it_sky_hand_start`, `vo_it_sky_pot_limit`.
 - **ClockTower:** `vo_it_clock_player_drew` (sotto il secondo, D-126), `vo_it_tower_your_turn`,
-  `vo_it_tower_house_prize`, le voci di colore
-  `vob_clock_*`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
+  `vo_it_tower_house_prize`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
   tavolo che le usi.
+- **Colore degli avversari, tutti e tre i casinò:** da rifare con suoni brevi, punto 1-ter
+  ([stato](docs/audio/Avversari_audio_catalog.md)).
 - **Blackjack:** nessun file prodotto (voce del rimescolo, presenza degli avventori).
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
@@ -164,7 +195,9 @@ produzione in [`docs/audio/`](docs/audio/).
 - I letti ambientali del Texas e del Draw sono scelti con due criteri diversi (D-068). Non
   dà sorprese finché il Draw sta solo al Riverwood.
 - Il colore di fine mano dei bot non passa dal conductor e può sovrapporsi per un istante
-  alla conclusione del piatto (D-068).
+  alla conclusione del piatto (D-068); al Machiavelli il colore suona insieme alla mossa
+  dell'avversario. Oggi non si sente nulla perché non ci sono file (D-130), ma va risolto
+  **prima** di collegare i suoni nuovi (punto 1-ter, bozza §3).
 - `PacingBench` e `DiagnosticsSelfTest` sono strumenti di misura che vivono dentro l'app:
   vanno tolti insieme ai flag. I varchi di lancio del banco (`UI/BenchLaunch.swift`) invece
   restano: sono inerti senza argomenti, e il banco deve sopravvivere ai flag.
@@ -245,6 +278,10 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ La risposta degli avversari sempre detta, il turno che torna dopo averla sentita, nessun
   valore vecchio, l'atterraggio del focus col suo turno di parola (D-120…D-122)
 - ✅ Contrasto della Roulette; giri automatici muti, graduali e sorvegliati (D-123, D-124)
+
+**Voci degli avversari, dicembre 2026**
+- ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)
+- 🔨 Suoni brevi con Eleven v4: prima serie di prova prodotta, in attesa d'ascolto (D-131, punto 1-ter)
 
 > **Nota sul piano originale.** La vecchia roadmap elencava ancora come futuri cinque
 > mattoni (M3.1, M3.2, M4.1, M4.2, M5.1: motore audio, colonna sonora, tavolo giocabile,

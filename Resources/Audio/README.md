@@ -31,3 +31,8 @@ the set — no code change needed.
 Categories (by file-name prefix): `amb_` ambient · `tbl_` table effects ·
 `vo_it_` croupier voice (Italian) · `vob_` bot voices · `fx_` dramatic feedback ·
 `ui_` UI input feedback.
+
+**Bot voices (`vob_`): none bundled since D-130 (December 2026).** The fourteen
+spoken lines of the Riverwood and the Skypool were removed; the opponents' colour is
+being redone as short human sounds (D-131). State and plan:
+`docs/audio/Avversari_audio_catalog.md`.

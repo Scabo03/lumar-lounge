@@ -197,10 +197,12 @@ public final class AudioDirector {
         for (seat, character) in characters
         where character == .novice && activeSeats.contains(seat) && !bustedSeats.contains(seat) {
             guard let start = startChips[seat], let final = chips[seat] else { continue }
+            // The roll comes first, so the RNG stream is the same whether a slot is
+            // filled or empty (D-130: every slot is empty for now → silence).
             if final > start, roll() < 0.5 {
-                audio.play(voices.noviceExcited, category: .botVoice)
+                if let sound = voices.noviceExcited { audio.play(sound, category: .botVoice) }
             } else if final < start, roll() < 0.4 {
-                audio.play(voices.noviceDisappointed, category: .botVoice)
+                if let sound = voices.noviceDisappointed { audio.play(sound, category: .botVoice) }
             }
         }
     }

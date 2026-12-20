@@ -33,11 +33,7 @@ final class SkypoolAudioCablingTests: XCTestCase {
         // Ambient
         SoundCatalog.ambSkypoolCalm1, SoundCatalog.ambSkypoolCalm2,
         SoundCatalog.ambSkypoolTense, SoundCatalog.ambSkypoolWater,
-        // Bot colour (ambient)
-        SoundCatalog.vobSkyNoviceExcited, SoundCatalog.vobSkyNoviceDisappointed,
-        SoundCatalog.vobSkyNoviceNervous, SoundCatalog.vobSkyRockGrunt,
-        SoundCatalog.vobSkyAggressorConfident, SoundCatalog.vobSkyAggressorTaunt,
-        SoundCatalog.vobSkyAggressorBluffGiveaway,   // renamed from the Downloads 'aggressor_nervous'
+        // The seven bot colour lines (`vob_sky_*`) were removed with their slots (D-130).
     ]
 
     func testEveryCabledSlotHasItsFileOnDisk() {
@@ -67,12 +63,14 @@ final class SkypoolAudioCablingTests: XCTestCase {
         queue.synthesisObserver = { synths.append($0) }
         let conductor = SpeechConductor(audio: audio, queue: queue)
 
-        // A bot colour line with no attribution synthesis: pure ambient colour.
-        conductor.say(lead: SoundCatalog.vobSkyRockGrunt, leadCategory: .botVoice,
+        // A bot colour sound with no attribution synthesis: pure ambient colour. A
+        // stand-in slot: the Skypool's own are empty since D-130.
+        let colour = SoundID("vob_test_rock_grunt")
+        conductor.say(lead: colour, leadCategory: .botVoice,
                       synthesis: nil, priority: .medium)
         try? await Task.sleep(nanoseconds: 150_000_000)
 
-        XCTAssertEqual(audio.botVoicePlays, [SoundCatalog.vobSkyRockGrunt],
+        XCTAssertEqual(audio.botVoicePlays, [colour],
                        "the bot colour must play as .botVoice AUDIO")
         XCTAssertTrue(synths.isEmpty, "bot colour must NEVER be enqueued as an announcement (it is ambient, not info)")
     }

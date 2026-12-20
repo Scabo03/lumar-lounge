@@ -60,15 +60,20 @@ public final class DrawAudioDirector {
 
     /// This session's chip set (D-104), resolved at play time.
     private let chipSet: TableChipSet
+    /// The bots' colour voices (D-067). The Whiskey table is the Riverwood's, so its set
+    /// is the Riverwood one — empty since D-130, so the novice's reactions are silence.
+    private let voices: BotVoices
 
     public init(audio: AudioServicing, heroSeatID: Int, characters: [Int: BotCharacter],
-                seed: UInt64, fastMode: Bool = false, chipSet: TableChipSet = .identity) {
+                seed: UInt64, fastMode: Bool = false, chipSet: TableChipSet = .identity,
+                voices: BotVoices = .riverwood) {
         self.audio = audio
         self.heroSeatID = heroSeatID
         self.characters = characters
         self.rng = SeededGenerator(seed: seed)
         self.fastMode = fastMode
         self.chipSet = chipSet
+        self.voices = voices
     }
 
     public func run(_ stream: AsyncStream<DrawSessionEvent>) async {
@@ -167,10 +172,12 @@ public final class DrawAudioDirector {
         for (seat, character) in characters
         where character == .novice && activeSeats.contains(seat) && !bustedSeats.contains(seat) {
             guard let start = startChips[seat], let final = chips[seat] else { continue }
+            // The roll comes first, so the RNG stream is the same whether a slot is
+            // filled or empty (D-130: every slot is empty for now → silence).
             if final > start, roll() < 0.5 {
-                audio.play(SoundCatalog.vobNoviceExcited, category: .botVoice)
+                if let sound = voices.noviceExcited { audio.play(sound, category: .botVoice) }
             } else if final < start, roll() < 0.4 {
-                audio.play(SoundCatalog.vobNoviceDisappointed, category: .botVoice)
+                if let sound = voices.noviceDisappointed { audio.play(sound, category: .botVoice) }
             }
         }
     }

@@ -21,12 +21,10 @@ L'utente ha prodotto e depositato i file; sono stati cablati in `Resources/Audio
   ⬜ `vo_it_sky_hand_start` (stacco/chime → resta silenzioso), ⬜ `vo_it_sky_pot_limit`
   (riservato/non cablato).
 - **Ambient:** ✅ 4/4 (`calm_01`, `calm_02`, `tense_01`, `water_01`).
-- **Colore bot:** ✅ 7/7 (`novice_excited`, `novice_disappointed`, `novice_nervous`,
-  `rock_grunt`, `aggressor_confident`, `aggressor_taunt`, `aggressor_bluff_giveaway`).
-  L'ultimo veniva da `vob_it_sky_aggressor_nervous.mp3` in Downloads: su conferma dell'utente
-  **rinominato** in `vob_sky_aggressor_bluff_giveaway_01` e cablato, **e attivato** nel chatter
-  (l'aggressivo ora ha una "risatina nervosa" occasionale come tell — anche al Riverwood, su
-  scelta dell'utente).
+- **Colore bot:** ⬜ **0/7, tolti in D-130** (dicembre 2026). Le sette battute `vob_sky_*` erano
+  state prodotte e cablate (D-068), poi l'utente ha deciso di rifare da zero il colore degli
+  avversari con **suoni brevi e umani** al posto delle frasi (D-131): file e slot eliminati, il
+  meccanismo resta con gli slot vuoti (silenzio). Stato e proposta in §4.
 - **Rifinitura livelli (D-069, dopo l'ascolto):** i 12 croupier `vo_it_sky_*` **normalizzati** a
   loudness uniforme (EBU R128, −18 LUFS, TP −1.5) perché alcuni (blind, turn, role_button) erano più
   bassi; il layer **water** abbassato di ~11 dB (volume di layer 0.05). Livelli, non nomi.
@@ -102,29 +100,19 @@ non richiedono nuovi file per lo Skypool. **Nessun effetto nuovo da produrre.**
 
 ---
 
-## 4. Commenti al tavolo dei bot urbani — VOCI AMBIENTALI (ElevenLabs)
-Colore, **non** informazione. Fallback = **SILENZIO** (D-066). Parlata **cittadina**,
-fredda e sicura, diversa dal tono di frontiera. Battute brevi (0.5–2 s), tono più che
-testo. Valgono per i bot urbani su **tutti** i tavoli dello Skypool (Texas e Omaha).
+## 4. Il colore dei bot urbani — VOCI AMBIENTALI (da rifare, D-130/D-131)
+Colore, **non** informazione. Fallback = **SILENZIO** (D-066). Le sette battute di D-068 sono
+state **tolte** (D-130): oggi lo Skypool non ha colore degli avversari. I suoni nuovi saranno
+**versi brevi e umani**, una voce per personaggio, prodotti con Eleven v4 (D-131):
 
-### Il Ragazzo (novizio urbano)
-| File | Testo suggerito | Quando |
-|---|---|---|
-| `vob_sky_novice_excited_01` | "Andiamo, questa è mia!" | Apre/rilancia; o vince la mano |
-| `vob_sky_novice_disappointed_01` | "Ma dai, ci credevo…" | Perde la mano |
-| `vob_sky_novice_nervous_01` | "Uh… quanto vuoi?" | Deve chiamare una grossa puntata |
+- **Stato comune ai tre casinò:** [Avversari_audio_catalog.md](Avversari_audio_catalog.md).
+- **Campioni di prova** per il Professionista, lo Squalo e il Ragazzo, con voci e impostazioni:
+  [campioni](../reports/2026-12-voci-avversari/campioni.md).
+- **Proposta di suoni, momenti e frequenze:**
+  [bozza del catalogo](../reports/2026-12-voci-avversari/bozza-catalogo.md), da decidere dopo
+  l'ascolto.
 
-### Il Professionista (rock urbano)
-| File | Testo suggerito | Quando |
-|---|---|---|
-| `vob_sky_rock_grunt_01` | *(mugugno controllato)* "Hm." / "Vediamo." | Occasionale, su un'azione |
-
-### Lo Squalo (aggressivo urbano)
-| File | Testo suggerito | Quando |
-|---|---|---|
-| `vob_sky_aggressor_confident_01` | "Metto pressione." | Apre/rilancia |
-| `vob_sky_aggressor_taunt_01` | "Hai il fegato?" | Apre/rilancia (variante provocatoria) |
-| `vob_sky_aggressor_bluff_giveaway_01` | *(risatina nervosa)* "…tutto sotto controllo." | Tell di bluff (slot pronto) |
+I testi delle battute tolte restano nella cronologia di git di questo file.
 
 ---
 
@@ -158,5 +146,6 @@ unico. Categoria informativa → fallback di sintesi già dichiarato.
 ### Riepilogo file da produrre per lo Skypool
 - **14 voci croupier** (`vo_it_sky_*`, ElevenLabs; 1 opzionale `pot_limit`).
 - **4 tracce ambient** (`amb_skypool_*`, StableAudio).
-- **7 voci di colore dei bot** (`vob_sky_*`, ElevenLabs; ambientali → silenzio se mancano).
+- **Colore dei bot:** da rifare con suoni brevi (D-131); catalogo in
+  [Avversari_audio_catalog.md](Avversari_audio_catalog.md).
 - **0 effetti nuovi** (riuso dei condivisi).

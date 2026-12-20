@@ -70,7 +70,7 @@ file. Una decisione può comparire sotto più temi.
 
 **Audio**
 - Motore e mappatura: D-023, D-025, D-030
-- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104
+- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131
 
 **Misurare prima di decidere**
 - D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125
@@ -224,4 +224,6 @@ file. Una decisione può comparire sotto più temi.
 - [D-127](D-127.md) — Roulette: piazzare una puntata non sposta il cursore
 - [D-128](D-128.md) — Anche il croupier aspetta che VoiceOver abbia finito di leggere
 - [D-129](D-129.md) — Il testo cresce finché il tavolo sta in piedi: zone invece di percentuali, fiches sopra le carte, e un tetto
+- [D-130](D-130.md) — Le voci degli avversari si tolgono: quattordici battute eliminate, il meccanismo resta con gli slot vuoti
+- [D-131](D-131.md) — Il colore degli avversari si fa con suoni brevi e umani, prodotti con Eleven v4: prima serie di prova
 <!-- END GENERATED INDEX -->

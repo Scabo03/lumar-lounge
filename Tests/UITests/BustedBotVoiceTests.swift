@@ -17,8 +17,10 @@ final class BustedBotVoiceTests: XCTestCase {
     }
 
     private func makeDirector(_ audio: RecordingAudioService, seed: UInt64) -> AudioDirector {
+        // Stand-in slots (D-130): the Riverwood's own are empty, so a real palette
+        // would pass the bust test by silence alone and fail the "still reacts" one.
         AudioDirector(audio: audio, heroSeatID: 0,
-                      characters: [1: .novice, 2: .rock, 3: .aggressor], seed: seed)
+                      characters: [1: .novice, 2: .rock, 3: .aggressor], seed: seed, voices: .fixture)
     }
 
     func testBustedNoviceEmitsNoVoicelinesInLaterHands() {

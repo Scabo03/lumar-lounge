@@ -29,8 +29,8 @@ final class BotChatter {
     private var activeSeats: Set<Int> = []
     /// Whether a seat's previous action was voiced (anti-repeat).
     private var voicedLastAction: [Int: Bool] = [:]
-    /// The hosting casino's bot colour voices (D-067). Default = the Riverwood `vob_`
-    /// set, so a Riverwood table is unchanged.
+    /// The hosting casino's bot colour voices (D-067). Default = the Riverwood set —
+    /// empty since D-130, so no action has a colour lead until the new sounds arrive.
     private let voices: BotVoices
 
     init(heroSeatID: Int, characters: [Int: BotCharacter], seed: UInt64, voices: BotVoices = .riverwood) {

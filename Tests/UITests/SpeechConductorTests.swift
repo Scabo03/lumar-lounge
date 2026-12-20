@@ -118,10 +118,11 @@ final class SpeechConductorTests: XCTestCase {
 
     func testVobColourPlaysBeforeTheActionSynthesis() async {
         let (audio, _, conductor, synths) = makeRig()
-        conductor.say(lead: SoundCatalog.vobAggressorConfident, leadCategory: .botVoice,
+        let colour = SoundID("vob_test_aggressor_confident")   // a stand-in slot (D-130)
+        conductor.say(lead: colour, leadCategory: .botVoice,
                       synthesis: "giocatore 2 rilancia a 60", priority: .medium)
         await drain()
-        XCTAssertEqual(audio.log.map { $0.id }, [SoundCatalog.vobAggressorConfident])
+        XCTAssertEqual(audio.log.map { $0.id }, [colour])
         XCTAssertEqual(synths(), ["giocatore 2 rilancia a 60"])
     }
 
