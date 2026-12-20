@@ -230,3 +230,4 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Un ordine si registra prima di toccare ciò che lo produce (D-129) → [test-e-misura](docs/conventions/test-e-misura.md)
 - Uno strumento che risponde a un'altra domanda va usato in modo che risponda alla tua (D-129) → [test-e-misura](docs/conventions/test-e-misura.md)
 - Il colore degli avversari è fatto di suoni brevi e umani, non di frasi, e non si collega senza ascolto (D-131) → [audio-e-voci](docs/conventions/audio-e-voci.md)
+- Un suono degli avversari si scrive con le lettere, e passa i controlli misurati prima dell'orecchio (D-132) → [audio-e-voci](docs/conventions/audio-e-voci.md)

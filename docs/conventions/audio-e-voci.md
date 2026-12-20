@@ -87,3 +87,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   −1,5 dBTP** (D-069), mp3 44,1 kHz mono 128 kbps. Ogni suono scelto ha la sua ricetta scritta (voce, testo e tag,
   stabilità, seme) in un file che lo rigenera, e **nessun suono si collega al gioco prima che l'utente lo abbia
   ascoltato**. Le frasi di M1.8 e D-068 sono state tolte per questo (D-130).
+
+- **Un suono degli avversari si scrive con le lettere, e passa i controlli prima dell'orecchio (D-132).** Il tag di
+  verso seguito da lettere produce due volte lo stesso verso, ed è il «loop» che l'utente ha sentito: è vietato. Un tag
+  è ammesso solo da solo seguito dai puntini (`[clears throat] ...`) o come tono su una parola sola (`[amused] Ah.`).
+  Niente puntini dopo un suono con la voce, niente punto esclamativo su una vocale sola, stabilità fra 0,5 e 0,9, due o
+  tre varianti per suono. Ogni campione passa i controlli misurati (`controlla.py`: ripetizione, rumore spezzato,
+  sillabe in più, durata, ronzio tenuto, voce alta, livello) e chi ne fallisce uno non arriva all'utente. Le soglie
+  vengono dai campioni giudicati e si rivedono a ogni giudizio nuovo. Le regole complete sono nel catalogo
+  (`docs/audio/Avversari_audio_catalog.md`).

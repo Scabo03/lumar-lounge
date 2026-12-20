@@ -23,6 +23,30 @@ azioni si sentono come prima, dalla sintesi d'attribuzione («giocatore 2 rilanc
   tolti in testa e in coda.
 - **Rari, e mai sopra un'informazione di gioco.**
 
+## Regole di produzione (D-132)
+
+Valgono per ogni suono nuovo degli avversari. Nascono dall'ascolto della prima serie e dalle misure dei campioni
+scartati ([analisi](../reports/2026-12-voci-in-gioco/README.md), §1).
+
+1. **Di norma il suono si scrive solo con le lettere**, senza tag: `Hmm.`, `Mh.`, `Tsk.`, `Hmpf.`, `Uffff...`,
+   `Eh eh.`, `Mh mh mh.`.
+2. **Un tag è ammesso in due forme sole:** un **tag da solo seguito dai puntini**, per un suono che a lettere non si
+   scrive (`[clears throat] ...`), e un **tag di tono su una parola sola**, che la colora senza aggiungere un verso
+   (`[amused] Ah.`).
+3. **Mai un tag di verso seguito da lettere** (`[grunts] Mh.`, `[scoffs] Pff.`, `[sighs] Uff.`, `[chuckles] Heh.`):
+   il verso si ripete, ed è il «loop» che l'utente ha sentito.
+4. **Niente puntini dopo un suono con la voce** (`Mmh...`) **e niente consonanti sonore da tenere** (`Hrrm`): diventano
+   un ronzio cantilenato. I puntini vanno bene sui suoni di soffio (`Uffff...`).
+5. **Niente punto esclamativo su una vocale sola** (`Oh!`): la voce sale in falsetto.
+6. **Stabilità fra 0,5 e 0,9.** Somiglianza 0,75, *speaker boost* acceso, modello `eleven_v4`, uscita
+   `mp3_44100_128`.
+7. **Due o tre varianti con semi diversi** per ogni suono nuovo.
+8. **Ogni campione passa i controlli automatici** (`controlla.py`) prima di arrivare all'orecchio dell'utente: chi
+   fallisce si rigenera con un altro seme. `genera.py` rifiuta in partenza le richieste che violano le regole 1–3 e 6.
+
+Strumenti, nell'ordine: `genera.py` → `ripulisci.py` → `controlla.py`, in
+[`docs/reports/2026-12-voci-avversari/strumenti/`](../reports/2026-12-voci-avversari/strumenti/).
+
 ## Dove sono le cose
 
 - **Campioni di prova**, voci scelte e impostazioni: [rapporto](../reports/2026-12-voci-avversari/campioni.md). I file

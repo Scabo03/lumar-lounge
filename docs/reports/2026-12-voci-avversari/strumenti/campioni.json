@@ -1,5 +1,6 @@
 {
- "_": "Campioni di prova delle voci degli avversari (D-131). Ogni voce di 'samples' e' una richiesta a ElevenLabs: rigenerarla con genera.py ripete la scelta (il seme e' 'best effort': l'audio puo' variare di poco).",
+ "before_rules": true,
+ "_": "Campioni di prova delle voci degli avversari (D-131). Ogni voce di 'samples' e' una richiesta a ElevenLabs: rigenerarla con genera.py ripete la scelta (il seme e' 'best effort': l'audio puo' variare di poco). Serie anteriore alle regole di D-132: 'before_rules' permette di rigenerarne un campione per nome.",
  "model_id": "eleven_v4",
  "output_format": "mp3_44100_128",
  "similarity_boost": 0.75,

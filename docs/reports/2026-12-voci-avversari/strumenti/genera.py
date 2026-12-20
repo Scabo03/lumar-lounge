@@ -30,10 +30,28 @@ def post(url, body, key):
         return e.code, dict(e.headers.items()), e.read()
 
 
+def production_rules():
+    """The lint of controlla.py (D-132), loaded by path: `python3 -I` does not put the
+    script's folder on sys.path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("controlla", pathlib.Path(__file__).with_name("controlla.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.lint
+
+
 def main():
     specs = json.loads(pathlib.Path(sys.argv[1]).read_text())
     out = pathlib.Path(sys.argv[2])
     only = set(sys.argv[3:])
+    # A request that breaks a production rule (D-132) is refused before spending credits.
+    # The first series (D-131) predates the rules: regenerate it only by name, knowingly.
+    lint = production_rules()
+    broken = {s["file"]: lint(s) for s in specs["samples"] if (not only or s["file"] in only) and lint(s)}
+    if broken and not specs.get("before_rules"):
+        for f, errs in broken.items():
+            print(f"REFUSED {f}: {'; '.join(errs)}")
+        sys.exit(2)
     raw = out / "originali-non-ripuliti"
     raw.mkdir(parents=True, exist_ok=True)
     key = KEY_FILE.read_text().strip()
