@@ -191,25 +191,24 @@ public enum SoundCatalog {
     // Resources/Audio, unwired for now — `vo_it_tower_big_blind/small_blind/flop/turn/river/
     // role_button/stakes_rise`. Not catalogued (no table references them yet).
 
-    // MARK: Bot voices — ClockTower archetypes (D-072, NOT delivered yet)
-    // AMBIENT colour of the three learned archetypes (student, adult, professor). Each
-    // is `.botVoice`, so a missing file falls back to SILENCE, never synthesis (D-066):
-    // a missing colour line simply doesn't play. Used by `MachiavelliAudioDirector`.
-    public static let vobClockStudentEager = SoundID("vob_clock_student_eager_01")             // not delivered
-    public static let vobClockStudentPleased = SoundID("vob_clock_student_pleased_01")         // not delivered
-    public static let vobClockAdultPonders = SoundID("vob_clock_adult_ponders_01")             // not delivered
-    public static let vobClockAdultPleased = SoundID("vob_clock_adult_pleased_01")             // not delivered
-    public static let vobClockProfessorMasterstroke = SoundID("vob_clock_professor_masterstroke_01") // not delivered
-    public static let vobClockProfessorPleased = SoundID("vob_clock_professor_pleased_01")     // not delivered
-
-    // MARK: Bot colour voices — Riverwood and Skypool (D-130: none at the moment)
-    // The fourteen spoken lines of M1.8/D-068 (`vob_*`, `vob_sky_*`) were REMOVED with
-    // their files: the user is redoing the opponents' colour as short human sounds
-    // (sighs, grunts, a held laugh), not phrases. The mechanism that plays them stays —
-    // `BotVoices` in each casino's palette, the `*BotChatter`s, the directors' hand-end
-    // reactions — with every slot empty, so the tables are silent where a line used to
-    // be. New slots are declared here, category `.botVoice` (ambient → silence when the
-    // file is missing, D-066), and wired through `BotVoices`.
+    // MARK: The opponents' colour sounds (D-130 … D-134)
+    // Short human sounds, not phrases (D-131): one voice per character, the takes approved
+    // by ear and wired by MOMENT in each casino's palette (`BotVoices`, `MachiavelliVoices`).
+    // Category `.botVoice`: ambient, a missing file is silence (D-066). Names follow
+    // `vob_[casino_]character_sound_NN` — no casino prefix at the Riverwood, `sky_`, `clock_`.
+    // Recipe of each (voice, text, stability, seed): docs/audio/Avversari_audio_catalog.md.
+    // Riverwood
+    public static let vobRockHmm1 = SoundID("vob_rock_hmm_01")                       // il Sasso — "Hmm."
+    public static let vobRockMh1 = SoundID("vob_rock_mh_01")                         // il Sasso — "Mh."
+    public static let vobNoviceNervousLaugh1 = SoundID("vob_novice_nervous_laugh_01") // il Novizio — "Eh eh."
+    public static let vobAggressorChuckle1 = SoundID("vob_aggressor_chuckle_01")     // l'Aggressivo — "Mh mh mh."
+    // Skypool
+    public static let vobSkyRockThroat1 = SoundID("vob_sky_rock_throat_01")         // il Professionista — throat
+    public static let vobSkyAggressorTsk1 = SoundID("vob_sky_aggressor_tsk_01")     // lo Squalo — "Tsk."
+    public static let vobSkyAggressorHmpf1 = SoundID("vob_sky_aggressor_hmpf_01")   // lo Squalo — "Hmpf."
+    public static let vobSkyNoviceSigh1 = SoundID("vob_sky_novice_sigh_01")         // il Ragazzo — "Uffff..."
+    // ClockTower
+    public static let vobClockProfessorAmused1 = SoundID("vob_clock_professor_amused_01") // il Professore — "[amused] Ah."
 
     // MARK: Blackjack — croupier voice (D-090, NOT delivered yet)
     // Blackjack keeps the croupier deliberately QUIET: the game is fast and every
@@ -295,9 +294,11 @@ public enum SoundCatalog {
         (voTowerNewHand, .croupier), (voTowerShowdown, .croupier), (voTowerPotAwarded, .croupier),
         (voTowerSplitPot, .croupier), (voTowerGameEnd, .croupier),
         (voTowerYourTurn, .croupier), (voTowerHousePrize, .croupier),
-        (vobClockStudentEager, .botVoice), (vobClockStudentPleased, .botVoice),
-        (vobClockAdultPonders, .botVoice), (vobClockAdultPleased, .botVoice),
-        (vobClockProfessorMasterstroke, .botVoice), (vobClockProfessorPleased, .botVoice),
+        (vobRockHmm1, .botVoice), (vobRockMh1, .botVoice), (vobNoviceNervousLaugh1, .botVoice),
+        (vobAggressorChuckle1, .botVoice),
+        (vobSkyRockThroat1, .botVoice), (vobSkyAggressorTsk1, .botVoice), (vobSkyAggressorHmpf1, .botVoice),
+        (vobSkyNoviceSigh1, .botVoice),
+        (vobClockProfessorAmused1, .botVoice),
         (fxWinHand, .effect), (fxLoseHand, .effect), (fxHandNeutral, .effect), (fxAllInDramatic, .effect),
         (fxBustPlayer, .effect), (fxBustHero, .effect), (fxVictoryFinal, .effect), (fxDefeatFinal, .effect),
         (fxRouletteWheelSpin, .table), (fxRouletteBall, .table),

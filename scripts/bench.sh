@@ -79,9 +79,9 @@ STARTED=$(date +%s)
 # play nothing: they walk the tables with VoiceOver, and look at them at every text size.
 ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
-draw:DrawBenchTests:session,doublePress
-omaha:OmahaBenchTests:session,doublePress
-texas:TexasBenchTests:session,doublePress
+draw:DrawBenchTests:session,doublePress,colour
+omaha:OmahaBenchTests:session,doublePress,colour
+texas:TexasBenchTests:session,doublePress,colour
 blackjack:BlackjackBenchTests:session,doublePress,quickWager
 roulette:RouletteBenchTests:session,doublePress
 screens:ScreensBenchTests:audit

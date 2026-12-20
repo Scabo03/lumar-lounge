@@ -1,18 +1,53 @@
-# Voci degli avversari — stato in tutti e tre i casinò (D-130, D-131)
+# Voci degli avversari — catalogo e stato in tutti e tre i casinò (D-130 … D-134)
 
 Il colore degli avversari è **ambientale**: atmosfera, non informazione. Un file mancante è **silenzio**, mai sintesi
-(D-066). Categoria `.botVoice`, prefisso `vob_`.
+(D-066). Categoria `.botVoice`, prefisso `vob_`. Nomi: `vob_[casinò_]personaggio_suono_NN` — senza prefisso al
+Riverwood, `sky_` allo Skypool, `clock_` al ClockTower; `NN` numera le varianti dello stesso suono.
 
 ## Stato reale (dicembre 2026)
 
-**Nessun file e nessuno slot attivo, in nessun casinò.** Ai tavoli gli avversari non emettono suoni di colore; le loro
-azioni si sentono come prima, dalla sintesi d'attribuzione («giocatore 2 rilancia»).
+**Nove file nel bundle, approvati all'ascolto e collegati (D-134).** Ogni personaggio ha i suoi momenti; un momento
+senza file è silenzio. Quanto spesso suona un file non sta qui ma in `BotColourOdds` e `MachiavelliColourOdds`
+(UI/BotColour.swift), e il ritmo del tavolo (un suono per mano al massimo, poi due mani di silenzio) vale per tutti
+(D-133).
 
-| Casinò | Personaggi | File nel bundle | Slot nel codice |
-|---|---|---|---|
-| Riverwood | il Sasso, il Novizio, l'Aggressivo | nessuno (i 7 `vob_*` tolti, D-130) | `BotVoices.riverwood`: tutti vuoti |
-| Skypool | il Professionista, lo Squalo, il Ragazzo | nessuno (i 7 `vob_sky_*` tolti, D-130) | `BotVoices.skypool`: tutti vuoti |
-| ClockTower | lo Studente, il Bibliotecario, il Professore | nessuno, mai prodotti | sei `vob_clock_*` dichiarati, usati solo dal Machiavelli; allo Stud nessun colore |
+### Posti pieni
+
+Comuni a tutti i file: modello `eleven_v4`, somiglianza 0,75, *speaker boost* acceso, uscita `mp3_44100_128`, poi la
+ripulitura del progetto (silenzi tolti, −18 LUFS, picco vero ≤ −1,5 dBTP; D-131). Il campione d'origine è quello della
+prima serie ([campioni](../reports/2026-12-voci-avversari/campioni.md)): il file del bundle è **lo stesso file**,
+copiato senza rigenerarlo.
+
+| File | Personaggio | Momento | Probabilità | Voce (identificativo) | Testo e tag | Stabilità | Seme | Campione | Durata |
+|---|---|---|---|---|---|---|---|---|---|
+| `vob_rock_hmm_01` | il Sasso (Riverwood) | chiama o passa | 5% (fra i due) | Luca Brasi (`rgL0xVDlz05Kid06YUgx`) | `Hmm.` | 0,5 | 1302 | A2 | 0,65 s |
+| `vob_rock_mh_01` | il Sasso | chiama o passa | ↑ | Luca Brasi | `Mh.` | 0,9 | 1301 | A4 | 0,53 s |
+| `vob_novice_nervous_laugh_01` | il Novizio (Riverwood) | chiama più di un quarto del suo stack | 12% | Andrea (`mxbgw5PwaQHOrln90mhH`) | `Eh eh.` | 0,5 | 1311 | B1 | 0,55 s |
+| `vob_aggressor_chuckle_01` | l'Aggressivo (Riverwood) | **ha vinto la mano**, dopo il piatto | 25% | Marcello (`ts9siqBZkKbGEMralWeB`) | `Mh mh mh.` | 0,5 | 1342 | E2b | 1,32 s |
+| `vob_sky_rock_throat_01` | il Professionista (Skypool) | chiama o passa | 5% | Raffaele Montini (`HhBRXe1sPBLe9D9lX1HC`) | `[clears throat] ...` | 0,5 | 1341 | E1a | 0,71 s |
+| `vob_sky_aggressor_tsk_01` | lo Squalo (Skypool) | apre o rilancia | 8% (fra i due) | Danilo (`4YsN90HrCPrOCmBglwMA`) | `Tsk.` | 0,5 | 1321 | C1 | 0,39 s |
+| `vob_sky_aggressor_hmpf_01` | lo Squalo | apre o rilancia | ↑ | Danilo | `Hmpf.` | 0,5 | 1324 | C4 | 0,70 s |
+| `vob_sky_novice_sigh_01` | il Ragazzo (Skypool) | ha perso la mano, dopo il piatto | 15% | Lorenzo (`DTGwzA4YLrWB1FAT6Uas`) | `Uffff...` | 0,5 | 1332 | D2 | 0,91 s |
+| `vob_clock_professor_amused_01` | il Professore (ClockTower) | al Machiavelli, ricompone il tavolo altrui; dopo la riga della mossa | 12% | Julian (`7p1Ofvcwsv7UBPoFNcpI`) | `[amused] Ah.` | 0,5 | 1345 | E5a | 0,92 s |
+
+### Posti vuoti (silenzio)
+
+| Personaggio | Momenti senza file | Che cosa manca |
+|---|---|---|
+| il Sasso | — (ha solo la chiamata o il passo) | varianti di `Hmm` e `Mh` |
+| il Novizio | apre o rilancia · ha perso la mano | piccola esclamazione contenta, sospiro; varianti di `Eh eh` |
+| l'Aggressivo | apre o rilancia | `Tsk`, mezza risata nervosa; varianti di `Mh mh mh` |
+| il Professionista | — | `Mh` asciutto; varianti dello schiarirsi la voce |
+| lo Squalo | — | `Pff`; varianti di `Tsk` e `Hmpf` |
+| il Ragazzo | chiama una puntata grossa · apre o rilancia | risatina nervosa, `Oh` sorpreso; varianti di `Uffff` |
+| lo Studente | tutti | nuovo tentativo: voci e suoni diversi |
+| il Bibliotecario | tutti | nuovo tentativo: voci e suoni diversi |
+| il Professore | cala una combinazione · chiude | risata sommessa per quando chiude; varianti di `[amused] Ah.` |
+| allo Stud (Studente, Professore) | il colore non è cablato | — |
+
+**Con questi nove file la frequenza misurata è bassa:** un suono ogni 30 mani al Riverwood e ogni 17 allo Skypool,
+contro il bersaglio di uno ogni 4–5 (D-134). Il bersaglio si raggiunge riempiendo i momenti vuoti, non alzando le
+probabilità: anche moltiplicate per dieci darebbero un suono ogni 5–6 mani, con ogni personaggio ridotto a un tic.
 
 ## Direzione per i suoni nuovi (D-131)
 
@@ -49,9 +84,9 @@ Strumenti, nell'ordine: `genera.py` → `ripulisci.py` → `controlla.py`, in
 
 ## Dove sono le cose
 
-- **Campioni di prova**, voci scelte e impostazioni: [rapporto](../reports/2026-12-voci-avversari/campioni.md). I file
-  sono fuori dal repo, in `~/Downloads/lumar-lounge-campioni-avversari-v4/`.
-- **Bozza del catalogo** (suoni, momenti, frequenze): [proposta](../reports/2026-12-voci-avversari/bozza-catalogo.md),
-  da decidere dopo l'ascolto. Approvata, diventerà il catalogo di questa pagina, con i nomi esatti dei file.
+- **Prima serie** (23 campioni, D-131), da cui vengono i nove file approvati:
+  [campioni](../reports/2026-12-voci-avversari/campioni.md); file in `~/Downloads/lumar-lounge-campioni-avversari-v4/`.
+- **Perché alcuni non funzionavano**, regole e controlli: [analisi](../reports/2026-12-voci-in-gioco/README.md), §1 (D-132).
+- **Il meccanismo** (ritmo, momenti, dove suona sul canale parlato): D-133; le frequenze in `UI/BotColour.swift`.
 - **Le battute tolte** (testi e file) sono nella cronologia di git: catalogo dello Skypool prima di D-130, commit del
   Riverwood di M1.8.

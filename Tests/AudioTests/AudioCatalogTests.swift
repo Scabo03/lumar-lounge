@@ -39,7 +39,7 @@ final class AudioCatalogTests: XCTestCase {
         let engine = AudioEngine(configureSession: false)
         XCTAssertEqual(engine.spokenAudioRemaining(), 0)
         engine.play(SoundCatalog.voHandStart, category: .croupier)
-        engine.play(SoundCatalog.vobClockStudentEager, category: .botVoice)
+        engine.play(SoundCatalog.vobRockHmm1, category: .botVoice)
         XCTAssertEqual(engine.spokenAudioRemaining(), 0)
         engine.stopAll()
         XCTAssertEqual(engine.spokenAudioRemaining(), 0)

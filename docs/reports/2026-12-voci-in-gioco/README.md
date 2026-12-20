@@ -140,3 +140,128 @@ ciò che passa è bello. L'ultima parola resta all'orecchio, e ogni giudizio nuo
 in partenza quattro dei dieci scartati (A3, C2, D1, E2a), C3 fra i non commentati e B2 per la stabilità. B3 invece
 rispetta le regole (tag da solo seguito dai puntini, come E1a) ed è caduto alla misura: una forma ammessa non è una
 garanzia, per questo le misure servono comunque.
+
+## 2. Il meccanismo (D-133)
+
+### Che cosa c'era
+
+Tre chiacchiericci quasi uguali (Texas, Omaha, Draw) sceglievano il colore di un'azione e lo davano al conductor come
+*lead* dell'attribuzione; i tre director suonavano le reazioni di fine mano per conto loro, fuori dal canale parlato;
+al Machiavelli il director suonava il colore in parallelo alla riga della mossa, che è promessa. Non c'era un ritmo del
+tavolo: ogni bot tirava il suo dado su ogni azione.
+
+### Che cosa c'è
+
+- **`BotColour`** (UI/BotColour.swift), uno per tavolo di poker, sceglie il suono di un'azione e la reazione di fine
+  mano, e fa rispettare tutte le regole della bozza: un suono per mano al massimo, poi due mani di silenzio
+  (`ColourRhythm`); mai lo stesso file due volte di fila; mai sull'azione che risponde al giocatore, sull'all-in, su
+  un'azione non raccontata; mai un bot uscito dal gioco; casuale, mai legato alle carte.
+- **`BotVoices`** dice quali file ha un personaggio per ogni momento (`BotMoment`); **`BotColourOdds`** quanto spesso. Al
+  Machiavelli lo stesso con `MachiavelliVoices`, `MachiavelliColourOdds` e `MachiavelliColour`.
+- **Il colore è un item suo nel `SpeechConductor`, a priorità bassa, che cede il passo** (`Yield`): quando viene il suo
+  turno, finita la riga in corso, si fa da parte se dietro aspetta una riga promessa (colore di un'azione) o qualunque
+  riga (fine mano, dopo una mossa). Un colore non sta mai sopra una riga né davanti a una promessa.
+- **Il colore di un'azione parte con la pausa di «pensata» del bot**, non dopo: i suoni brevi riempiono un silenzio
+  che c'era già invece di ritardare l'attribuzione.
+- **Le reazioni di fine mano** passano dal conductor dopo la conclusione del piatto (e al Texas dopo il risultato del
+  giocatore). **Al Machiavelli** il colore della mossa va dopo la riga della mossa, quello di chi chiude dopo i punteggi.
+- **Il giudice della traccia** ha la regola `colour-never-over-a-promised-line`, con controlli positivi e negativi in
+  `TraceRulesTests`, e il banco lo scenario `colour` (`-benchColour always`) a Texas, Omaha e Draw.
+
+### Dove va E2b, e perché
+
+E2b, la risata dell'Aggressivo, dura 1,32 s ed è il suono che l'utente preferisce: non si accorcia. Le tracce del banco
+di dicembre (registrate quando le vecchie battute c'erano ancora) dicono dove c'è posto:
+
+| Momento | Che cosa dice la traccia |
+|---|---|
+| Fra una mano e l'altra, con VoiceOver acceso | nessun silenzio: Texas, la conclusione del piatto finisce a 126,40 s, la mano dopo comincia a 126,48 |
+| Prima di ogni azione di un bot | una pausa di «pensata» di 0,55–0,59 s, in silenzio |
+| Il colore come lead dell'azione (com'era) | Omaha, 92,15–93,77 s: la battuta dello Squalo (1,62 s) sposta di 1,62 s «giocatore 3 rilancia» e il turno del giocatore |
+
+Sulle azioni, anche partendo con la pausa, E2b ritarderebbe l'attribuzione di 1,32 − 0,55 = 0,77 s, cioè una riga
+della mano ancora in corso. A fine mano non ritarda nessuna riga della mano: la mano è finita e quella nuova non è
+cominciata. Sposta di al massimo 1,32 s l'inizio della mano dopo, al massimo una mano su tre e in pratica molto meno
+(§3). Per questo E2b è la risata dell'Aggressivo **quando ha vinto la mano**, dopo la conclusione del piatto e il
+risultato del giocatore. I numeri del banco con i suoni veri sono al §2.1.
+
+### 2.1 Il banco, con i suoni veri
+
+Lo scenario `colour` (`-benchColour always`: ogni momento con un suono suona, e il ritmo del tavolo è sospeso) gioca
+14 decisioni a Texas (al tavolo Classico dello Skypool), Omaha e Draw, su iOS 18 (modalità VoiceOver dell'app) e iOS 27
+(VoiceOver acceso). Il giudice applica la regola nuova a ogni traccia.
+
+**Il colore di un'azione** parte con la pausa di «pensata» del bot. L'attribuzione arriva al conductor 0,10–0,14 s
+dopo (modalità dell'app, pausa 0,1 s) o 0,52–0,57 s dopo (VoiceOver, pausa 0,55 s) e parte appena il suono finisce:
+
+| Configurazione | Suoni sulle azioni | Ritardo dell'attribuzione, medio | massimo |
+|---|---|---|---|
+| iOS 27, VoiceOver acceso (la configurazione dell'utente) | 11 | 0,18 s | 0,24 s |
+| iOS 18, modalità VoiceOver dell'app | 11 | 0,60 s | 0,71 s |
+
+(Il giro promosso, `bench-runs/20261220-231740`, seme 92117019; i due giri precedenti danno gli stessi valori: 0,17 e
+0,57 s in media su altri 23 suoni.)
+
+Prima il ritardo era tutta la durata del suono: 1,62 s nella traccia Omaha di dicembre.
+
+**La reazione di fine mano** (il sospiro del Ragazzo, D2, quattro volte nelle tracce del Texas e dell'Omaha) parte
+0,02–0,04 s dopo la fine dell'ultima riga della mano, dura 1,0 s, e la mano nuova comincia 0,05–0,08 s dopo che è finita. Nessuna riga
+aspetta dietro di lei: se ce ne fosse una, il colore si farebbe da parte. In questo giro non è mai successo (nessun
+`c.yield` nelle tracce); il ramo è provato dai test unitari (`ColourYieldTests`). E2b fa lo stesso percorso, e sposta l'inizio
+della mano dopo di 1,32 s.
+
+**Esito:** 18 tracce su 18 promosse (Texas, Omaha, Draw; tre scenari ciascuno; iOS 18 e 27), più il Machiavelli,
+promosso su entrambi i sistemi al giro precedente.
+
+**La regola nuova** (`colour-never-over-a-promised-line`) ha trovato al primo giro un falso positivo suo, non dell'app:
+le clip promesse del croupier del Draw che non hanno un file (`vo_it_pass_and_out`, `vo_it_carried_pot`) risultavano
+«in attesa» fino alla fine della traccia. Corretta: una clip promessa conta solo se è partita
+(`testAPromisedClipWithoutItsFileWaitsForNothing`). E lo scenario del Texas, al tavolo Classico del Riverwood, non
+incontrava mai un momento con un suono (il Sasso lasciava sempre): si gioca allo Skypool, e i suoni del Riverwood li
+prova il Draw.
+
+## 3. I nove suoni approvati in gioco (D-134)
+
+I nove file sono nel bundle, **identici byte per byte** ai campioni ascoltati (nessuna rigenerazione), con i nomi della
+convenzione `vob_[casinò_]personaggio_suono_NN`. Ricetta di ciascuno nel
+[catalogo](../../audio/Avversari_audio_catalog.md).
+
+| Campione | File | Personaggio | Momento | Probabilità | Durata |
+|---|---|---|---|---|---|
+| A2 | `vob_rock_hmm_01` | il Sasso | chiama o passa (alternato ad A4) | 5% | 0,65 s |
+| A4 | `vob_rock_mh_01` | il Sasso | chiama o passa | ↑ | 0,53 s |
+| B1 | `vob_novice_nervous_laugh_01` | il Novizio | chiama più di un quarto del suo stack | 12% | 0,55 s |
+| E2b | `vob_aggressor_chuckle_01` | l'Aggressivo | ha vinto la mano, dopo il piatto | 25% | 1,32 s |
+| E1a | `vob_sky_rock_throat_01` | il Professionista | chiama o passa | 5% | 0,71 s |
+| C1 | `vob_sky_aggressor_tsk_01` | lo Squalo | apre o rilancia (con C4) | 8% | 0,39 s |
+| C4 | `vob_sky_aggressor_hmpf_01` | lo Squalo | apre o rilancia | ↑ | 0,70 s |
+| D2 | `vob_sky_novice_sigh_01` | il Ragazzo | ha perso la mano, dopo il piatto | 15% | 0,91 s |
+| E5a | `vob_clock_professor_amused_01` | il Professore | al Machiavelli, ricompone il tavolo altrui; dopo la mossa | 12% | 0,92 s |
+
+### La frequenza misurata
+
+Con le probabilità della bozza, su 240 mani di Texas giocate dai bot (sei sessioni da quaranta, `BotColourFrequencyTests`):
+
+| Palette | Suoni | Ogni quante mani | Quali |
+|---|---|---|---|
+| Riverwood | 8 | **30** | 3 risate dell'Aggressivo, 5 mugugni del Sasso |
+| Skypool | 14 | **17** | 5 sospiri del Ragazzo, 5 schiarimenti del Professionista, 4 dello Squalo |
+
+Molto sotto il bersaglio di uno ogni 4–5 mani. **Non è un difetto del ritmo, è la scarsità dei suoni:** nove file
+coprono pochi momenti (il Novizio ha solo la chiamata grossa, che è rara; l'Aggressivo solo la mano vinta). Una prova
+ha moltiplicato tutte le probabilità per lo stesso fattore:
+
+| Fattore | Riverwood, una ogni | Skypool, una ogni |
+|---|---|---|
+| ×1 (la bozza) | 30 mani | 22 mani |
+| ×2 | 20 | 17 |
+| ×3 | 14 | 11 |
+| ×4 | 9 | 7,5 |
+| ×6 | 7,5 | 6,3 |
+| ×10 | 6,0 | 5,1 |
+
+(Lo Skypool qui è giocato con le personalità del Riverwood, per confrontare solo le palette.) Anche a ×10 il bersaglio
+non si raggiunge, e il Sasso mugugnerebbe a metà delle sue chiamate: un tic, non un carattere. **Il bersaglio si
+raggiunge riempiendo i momenti vuoti** con i suoni della seconda serie (§4), e solo dopo si tarano le probabilità, in
+`BotColourOdds.standard` (UI/BotColour.swift).
+

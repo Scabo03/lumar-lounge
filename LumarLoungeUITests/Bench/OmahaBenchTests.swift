@@ -16,6 +16,14 @@ final class OmahaBenchTests: BenchTestCase {
         BettingTable(bench: bench, casino: "skypool", table: "skypool.table.marble").play()
     }
 
+    /// The Skypool's colour on the spoken channel (D-133); see `TexasBenchTests`.
+    func testColourNeverCoversAPromisedLine() {
+        start("colour", extraArguments: ["-benchColour", "always"])
+        var table = BettingTable(bench: bench, casino: "skypool", table: "skypool.table.marble")
+        table.defaultDecisions = 14
+        table.play()
+    }
+
     /// A finger bounce on check/call acts once (D-106).
     func testDoublePressNeverActsTwice() {
         start("doublePress")

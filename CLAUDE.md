@@ -158,7 +158,7 @@ fine (D-124).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-133.
+- **Ultima decisione:** D-134.
 
 ## Lavori aperti, in breve
 

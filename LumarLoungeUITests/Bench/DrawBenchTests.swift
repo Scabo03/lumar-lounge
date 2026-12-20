@@ -18,6 +18,15 @@ final class DrawBenchTests: BenchTestCase {
         table.play()
     }
 
+    /// The Riverwood's colour at the Whiskey table (D-133); see `TexasBenchTests`.
+    func testColourNeverCoversAPromisedLine() {
+        start("colour", extraArguments: ["-benchColour", "always"])
+        var table = BettingTable(bench: bench, casino: "riverwood", table: "riverwood.table.draw")
+        table.hasRaiseBox = false
+        table.defaultDecisions = 14
+        table.play()
+    }
+
     /// A finger bounce on check/call acts once (D-106).
     func testDoublePressNeverActsTwice() {
         start("doublePress")

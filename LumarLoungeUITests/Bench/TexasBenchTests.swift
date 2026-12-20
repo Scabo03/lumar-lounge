@@ -18,6 +18,19 @@ final class TexasBenchTests: BenchTestCase {
 }
 
 extension TexasBenchTests {
+    /// The opponents' colour on the spoken channel (D-133): with `-benchColour always` every
+    /// moment that has a sound plays it, and the trace judge checks that none ever lands
+    /// over, or in front of, a promised line (`colour-never-over-a-promised-line`).
+    func testColourNeverCoversAPromisedLine() {
+        start("colour", extraArguments: ["-benchColour", "always"])
+        // At the Skypool's classic table: its palette has a sound for the moments a Texas
+        // session reaches most (the Squalo raising, the Professionista calling, the Ragazzo
+        // losing). The Riverwood's sounds are exercised at the Draw table.
+        var table = BettingTable(bench: bench, casino: "skypool", table: "skypool.table.classic")
+        table.defaultDecisions = 14
+        table.play()
+    }
+
     /// A finger bounce on check/call acts once (D-106).
     func testDoublePressNeverActsTwice() {
         start("doublePress")

@@ -21,9 +21,10 @@ final class AmbientVoiceFallbackTests: XCTestCase {
 
     func testAmbientVoiceMissingMp3FallsBackToSilenceNotSynthesis() async {
         let (audio, conductor, synths) = makeRig()
-        // A ClockTower colour slot, never produced, WITH a declared fallback text.
-        audio.missing = [SoundCatalog.vobClockStudentEager.rawValue]
-        conductor.say(lead: SoundCatalog.vobClockStudentEager, leadCategory: .botVoice,
+        // A colour sound whose file is missing, WITH a declared fallback text.
+        let colour = SoundID("vob_test_missing_colour")
+        audio.missing = [colour.rawValue]
+        conductor.say(lead: colour, leadCategory: .botVoice,
                       fallback: "colore ambientale", priority: .medium)
         await drain()
         XCTAssertTrue(audio.log.isEmpty, "the missing colour mp3 must not play")

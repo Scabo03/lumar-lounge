@@ -682,11 +682,18 @@ public enum TraceRules {
                 && $0.t <= line.enqueuedAt + 0.001 }?.t ?? line.enqueuedAt
             out.append((line.text, handed, line.startedAt, line.endedAt ?? last))
         }
+        let allSays = records.filter { $0.kind == "c.say" }
         for say in says where (say.string("synthesis") ?? "").isEmpty {
             guard let lead = say.string("lead"), !lead.isEmpty else { continue }
-            let started = records.first { $0.kind == "c.lead.start" && $0.string("id") == lead && $0.t >= say.t }
-            let ended = records.first { $0.kind == "c.lead.end" && $0.string("id") == lead && $0.t >= say.t }
-            out.append((lead, say.t, started?.t, ended?.t ?? last))
+            // The clip that said it: the first start of that file after the say, and before the
+            // next request for the same file. None → the file is not in the bundle: the item
+            // spoke its fallback (a line of the ledger, judged above) or nothing at all, and
+            // it is not waiting for anything.
+            let again = allSays.first { $0.t > say.t && $0.string("lead") == lead }?.t ?? .infinity
+            guard let started = records.first(where: { $0.kind == "c.lead.start" && $0.string("id") == lead
+                                                        && $0.t >= say.t && $0.t < again }) else { continue }
+            let ended = records.first { $0.kind == "c.lead.end" && $0.string("id") == lead && $0.t >= started.t }
+            out.append((lead, say.t, started.t, ended?.t ?? last))
         }
         return out
     }

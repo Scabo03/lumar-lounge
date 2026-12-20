@@ -98,6 +98,9 @@ public struct BotColourOdds: Equatable, Sendable {
     let chances: [BotCharacter: [BotMoment: Double]]
     /// The table-wide rhythm: at most one sound per hand, then this many silent hands.
     let silentHandsAfter: Int
+    /// Whether a hand holds one sound at most. Lifted only on the bench, so the hand-end
+    /// reactions get their turn too instead of yielding to the first action's sound.
+    var oncePerHand = true
 
     public func chance(_ character: BotCharacter, _ moment: BotMoment) -> Double {
         chances[character]?[moment] ?? 0
@@ -110,13 +113,14 @@ public struct BotColourOdds: Equatable, Sendable {
     ], silentHandsAfter: 2)
 
     /// The bench's (`-benchColour always`): every moment that has a sound sounds, and the
-    /// table-wide rhythm is lifted, so a short session exercises the colour on the spoken
-    /// channel many times. Every OTHER rule holds — never on the answer, never on an
-    /// all-in, never the same file twice in a row. Never in the shipping app.
+    /// table-wide rhythm is lifted (no silent hands, no limit per hand), so a short session
+    /// puts the colour on the spoken channel many times — on actions and at the end of a
+    /// hand. Every OTHER rule holds — never on the answer, never on an all-in, never the
+    /// same file twice in a row. Never in the shipping app.
     public static let always = BotColourOdds(chances: Dictionary(uniqueKeysWithValues:
         [BotCharacter.novice, .rock, .aggressor].map { c in
             (c, Dictionary(uniqueKeysWithValues: BotMoment.allCases.map { ($0, 1.0) }))
-        }), silentHandsAfter: 0)
+        }), silentHandsAfter: 0, oncePerHand: false)
 
     /// The odds this launch plays with.
     public static var current: BotColourOdds { BenchLaunch.colourAlways ? .always : .standard }
@@ -127,15 +131,17 @@ public struct BotColourOdds: Equatable, Sendable {
 /// in a row. It also owns the dice, so every choice is deterministic given the seed.
 struct ColourRhythm {
     let silentHandsAfter: Int
+    let oncePerHand: Bool
     private var rng: SeededGenerator
     private var handIndex = 0
     private var colouredThisHand = false
     private var lastColouredHand: Int?
     private var lastSound: SoundID?
 
-    init(seed: UInt64, silentHandsAfter: Int) {
+    init(seed: UInt64, silentHandsAfter: Int, oncePerHand: Bool = true) {
         self.rng = SeededGenerator(seed: seed)
         self.silentHandsAfter = silentHandsAfter
+        self.oncePerHand = oncePerHand
     }
 
     mutating func handBegan() {
@@ -145,8 +151,8 @@ struct ColourRhythm {
 
     /// One of `takes`, with probability `chance`, if the rhythm allows a sound now.
     mutating func pick(chance: Double, takes: [SoundID]) -> SoundID? {
-        guard !colouredThisHand else { return nil }
-        if let last = lastColouredHand, handIndex - last <= silentHandsAfter { return nil }
+        guard !(oncePerHand && colouredThisHand) else { return nil }
+        if let last = lastColouredHand, last != handIndex, handIndex - last <= silentHandsAfter { return nil }
         guard roll() < chance else { return nil }
         let fresh = takes.filter { $0 != lastSound }
         guard !fresh.isEmpty else { return nil }
@@ -183,7 +189,7 @@ final class BotColour {
         self.characters = characters
         self.voices = voices
         self.odds = odds
-        self.rhythm = ColourRhythm(seed: seed, silentHandsAfter: odds.silentHandsAfter)
+        self.rhythm = ColourRhythm(seed: seed, silentHandsAfter: odds.silentHandsAfter, oncePerHand: odds.oncePerHand)
     }
 
     func handBegan(seats: [(seatID: Int, chips: Int)]) {
@@ -254,8 +260,11 @@ public struct MachiavelliVoices: Equatable, Sendable {
 
     public var all: [SoundID] { sounds.values.flatMap { $0.values.flatMap { $0 } } }
 
-    /// lo Studente, il Bibliotecario, il Professore.
-    public static let clockTower = MachiavelliVoices()
+    /// lo Studente, il Bibliotecario, il Professore (D-134): for now only the Professor's
+    /// amused "Ah." when he reworks the table.
+    public static let clockTower = MachiavelliVoices([
+        .professor: [.rearranged: [SoundCatalog.vobClockProfessorAmused1]],
+    ])
 }
 
 /// How often a Machiavelli opponent colours a moment — the catalog draft's values (D-131).
@@ -263,6 +272,7 @@ public struct MachiavelliVoices: Equatable, Sendable {
 public struct MachiavelliColourOdds: Equatable, Sendable {
     let chances: [MachiavelliCharacter: [MachiavelliMoment: Double]]
     let silentHandsAfter: Int
+    var oncePerHand = true
 
     public func chance(_ character: MachiavelliCharacter, _ moment: MachiavelliMoment) -> Double {
         chances[character]?[moment] ?? 0
@@ -278,7 +288,7 @@ public struct MachiavelliColourOdds: Equatable, Sendable {
     public static let always = MachiavelliColourOdds(chances: Dictionary(uniqueKeysWithValues:
         [MachiavelliCharacter.student, .adult, .professor].map { c in
             (c, Dictionary(uniqueKeysWithValues: MachiavelliMoment.allCases.map { ($0, 1.0) }))
-        }), silentHandsAfter: 0)
+        }), silentHandsAfter: 0, oncePerHand: false)
 
     public static var current: MachiavelliColourOdds { BenchLaunch.colourAlways ? .always : .standard }
 }
@@ -301,7 +311,7 @@ final class MachiavelliColour {
         self.characters = characters
         self.voices = voices
         self.odds = odds
-        self.rhythm = ColourRhythm(seed: seed, silentHandsAfter: odds.silentHandsAfter)
+        self.rhythm = ColourRhythm(seed: seed, silentHandsAfter: odds.silentHandsAfter, oncePerHand: odds.oncePerHand)
     }
 
     func handBegan() {

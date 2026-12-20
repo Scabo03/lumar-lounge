@@ -140,11 +140,23 @@ public struct BotVoices: Equatable, Sendable {
     /// Whether no moment has a sound at all.
     public var isSilent: Bool { all.isEmpty }
 
-    /// The Riverwood set (il Sasso, il Novizio, l'Aggressivo).
-    public static let riverwood = BotVoices()
+    /// The Riverwood set (D-134): il Sasso's two grunts on a call or a check, the Novizio's
+    /// nervous laugh on a big call, the Aggressivo's chuckle when he has won the hand (after
+    /// the pot conclusion — it is 1.3 s long, D-133).
+    public static let riverwood = BotVoices([
+        .rock: [.quietAction: [SoundCatalog.vobRockHmm1, SoundCatalog.vobRockMh1]],
+        .novice: [.bigCall: [SoundCatalog.vobNoviceNervousLaugh1]],
+        .aggressor: [.wonHand: [SoundCatalog.vobAggressorChuckle1]],
+    ])
 
-    /// The Skypool urban set (il Professionista, il Ragazzo, lo Squalo).
-    public static let skypool = BotVoices()
+    /// The Skypool urban set (D-134): il Professionista clears his throat on a call or a
+    /// check, lo Squalo's "tsk" and "hmpf" on a raise, il Ragazzo's sigh when he has lost
+    /// the hand (after the pot conclusion).
+    public static let skypool = BotVoices([
+        .rock: [.quietAction: [SoundCatalog.vobSkyRockThroat1]],
+        .aggressor: [.betOrRaise: [SoundCatalog.vobSkyAggressorTsk1, SoundCatalog.vobSkyAggressorHmpf1]],
+        .novice: [.lostHand: [SoundCatalog.vobSkyNoviceSigh1]],
+    ])
 }
 
 /// The full audio palette of a casino.

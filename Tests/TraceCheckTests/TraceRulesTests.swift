@@ -618,6 +618,16 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertTrue(failures(s, .colourNeverOverAPromisedLine).isEmpty)
     }
 
+    /// A promised croupier clip whose file is not in the bundle never plays: it is not
+    /// waiting for anything, and the colour after it is not in front of it. (The Draw's
+    /// `vo_it_pass_and_out` on the bench, December 2026.)
+    func testAPromisedClipWithoutItsFileWaitsForNothing() {
+        var s = Script(label: "run|draw|session|vo=1|mode=0")
+        s.add(40.0, "c.say", ["prio": .string("high"), "lead": .string("vo_it_pass_and_out"), "synthesis": .string(""), "reason": .string("passed-in")])
+        colourClip(&s, "vob_rock_hmm_01", from: 90.0, to: 90.7)
+        XCTAssertTrue(failures(s, .colourNeverOverAPromisedLine).isEmpty)
+    }
+
     /// A run launched to play the colour that played none proves nothing.
     func testAColourRunWithoutColourFails() {
         var s = Script(label: "run|texas|colour|vo=1|mode=0")

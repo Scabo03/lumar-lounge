@@ -24,6 +24,9 @@ struct BettingTable {
     var hasRaiseBox = true
     /// Longest wait for the next decision before the game is declared stopped.
     var decisionTimeout: TimeInterval = 150
+    /// How many decisions to play when `BENCH_DECISIONS` does not say: the colour scenario
+    /// plays more hands, so the bots reach the moments that have a sound (D-133).
+    var defaultDecisions = 6
 
     private var app: XCUIApplication { bench.app }
     private var checkCall: XCUIElement { app.buttons["action.checkcall"] }
@@ -36,7 +39,7 @@ struct BettingTable {
                              "table.leave", "hero.stack", "action.checkcall", "action.fold", "action.raise"]
 
     private var decisions: Int {
-        ProcessInfo.processInfo.environment["BENCH_DECISIONS"].flatMap(Int.init) ?? 6
+        ProcessInfo.processInfo.environment["BENCH_DECISIONS"].flatMap(Int.init) ?? defaultDecisions
     }
 
     private func somethingToDo() -> Bool {

@@ -55,10 +55,9 @@ final class ClockTowerAudioCablingTests: XCTestCase {
                    SoundCatalog.voClockPassed] {
             XCTAssertFalse(exists(id), "\(id.rawValue) should be absent (fallback), but a file was cabled")
         }
-        // The bot colour voices (vob_clock_*) were not produced → silence fallback (D-066).
-        for id in [SoundCatalog.vobClockStudentEager, SoundCatalog.vobClockProfessorMasterstroke] {
-            XCTAssertFalse(exists(id), "\(id.rawValue) should be absent (silence fallback)")
-        }
+        // The opponents' colour at the ClockTower (D-134): the Professor's one approved take is
+        // bundled; the Student and the Librarian have none yet, so they are silent (D-066).
+        XCTAssertTrue(exists(SoundCatalog.vobClockProfessorAmused1))
     }
 
     func testShiftCuesAreCabledToRearrangement() {

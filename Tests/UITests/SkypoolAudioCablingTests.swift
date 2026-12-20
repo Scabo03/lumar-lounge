@@ -33,7 +33,9 @@ final class SkypoolAudioCablingTests: XCTestCase {
         // Ambient
         SoundCatalog.ambSkypoolCalm1, SoundCatalog.ambSkypoolCalm2,
         SoundCatalog.ambSkypoolTense, SoundCatalog.ambSkypoolWater,
-        // The seven bot colour lines (`vob_sky_*`) were removed with their slots (D-130).
+        // The opponents' colour (D-134): the four approved takes of the urban characters.
+        SoundCatalog.vobSkyRockThroat1, SoundCatalog.vobSkyAggressorTsk1,
+        SoundCatalog.vobSkyAggressorHmpf1, SoundCatalog.vobSkyNoviceSigh1,
     ]
 
     func testEveryCabledSlotHasItsFileOnDisk() {
@@ -64,7 +66,7 @@ final class SkypoolAudioCablingTests: XCTestCase {
         let conductor = SpeechConductor(audio: audio, queue: queue)
 
         // A bot colour sound with no attribution synthesis: pure ambient colour. A
-        // stand-in slot: the Skypool's own are empty since D-130.
+        // stand-in id, so the test holds whatever the palette contains.
         let colour = SoundID("vob_test_rock_grunt")
         conductor.say(lead: colour, leadCategory: .botVoice,
                       synthesis: nil, priority: .medium)
