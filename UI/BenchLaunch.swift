@@ -2,7 +2,7 @@
 // =====================================================================
 // Launch-argument seams for the END-TO-END BENCH (D-114). The bench drives the
 // real app — real driver, real pacing, real spoken channel, VoiceOver on — from
-// a UI test, on a simulator or on the phone. It needs five things the shipping
+// a UI test, on a simulator or on the phone. It needs six things the shipping
 // app has no reason to expose, and it gets them here, in one place:
 //
 //   -benchLabel <text>          name this run in the diagnostic trace header, and
@@ -17,6 +17,11 @@
 //                               can be. With VoiceOver on, XCUITest waits for the app
 //                               before every gesture — five seconds and more — and the
 //                               race of D-122 lives in the first half second
+//   -benchColour always         every opponent moment that has a colour sound plays it, and
+//                               the table-wide rhythm (one per hand, two silent hands) is
+//                               lifted (D-133): a short session then puts the colour on the
+//                               spoken channel many times, so the judge can see that it never
+//                               lands over a promised line. Every other rule of the colour holds
 //   -benchTextCeiling off       let the text of a table grow past the ceiling of D-129. The
 //                               table does not stand up then: it is for the accessibility
 //                               audit, which can only judge whether a text follows the
@@ -55,6 +60,9 @@ public enum BenchLaunch {
     /// How long after a wager box opens it is confirmed by itself. nil → never: only the
     /// player confirms. The press takes the same road as theirs, belt included (D-106).
     public static let confirmWagerAfter: TimeInterval? = value(after: "-benchConfirmWagerAfter").flatMap(TimeInterval.init)
+
+    /// Whether every colour moment sounds (D-133). false → the shipping odds.
+    static let colourAlways = value(after: "-benchColour") == "always"
 
     /// Whether the tables' text ceiling is lifted (D-129). false → the app as shipped.
     static let textCeilingLifted = value(after: "-benchTextCeiling") == "off"

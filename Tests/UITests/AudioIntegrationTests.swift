@@ -6,8 +6,8 @@ import Audio
 
 /// Drives a real multi-hand session and checks the reworked audio layer end to
 /// end (D-029): the director never voices the croupier, the croupier voices are
-/// all institutional and at most once per hand, and bot voicelines are
-/// deterministic. Also prints a sound log for one hand (the FASE 2 verification).
+/// all institutional and at most once per hand, and the bots' colour is not the
+/// director's (D-133). Also prints a sound log for one hand (the FASE 2 verification).
 @MainActor
 final class AudioIntegrationTests: XCTestCase {
 
@@ -29,12 +29,9 @@ final class AudioIntegrationTests: XCTestCase {
         return events
     }
 
-    private func directorRecorder(_ events: [EventPayload], seed: UInt64 = 7,
-                                  voices: BotVoices = .riverwood) -> RecordingAudioService {
+    private func directorRecorder(_ events: [EventPayload]) -> RecordingAudioService {
         let audio = RecordingAudioService()
-        let director = AudioDirector(audio: audio, heroSeatID: 0,
-                                     characters: [1: .rock, 2: .aggressor], seed: seed, fastMode: true,
-                                     voices: voices)
+        let director = AudioDirector(audio: audio, heroSeatID: 0, fastMode: true)
         for e in events { director.handle(e) }
         return audio
     }
@@ -46,11 +43,11 @@ final class AudioIntegrationTests: XCTestCase {
         XCTAssertTrue(audio.played.contains { $0.category == .table }, "physical table sounds should play")
     }
 
-    func testBotVoicelinesAreDeterministicGivenSeed() async throws {
+    /// The bots' colour is no longer the director's (D-133): it is on the spoken channel,
+    /// ordered with what is said. A director that played it would bypass every rule.
+    func testDirectorNeverPlaysTheBotsColour() async throws {
         let events = try await runSession()
-        // Stand-in slots (D-130): the real sets are empty, which would make this trivially true.
-        XCTAssertEqual(directorRecorder(events, seed: 5, voices: .fixture).botVoicePlays,
-                       directorRecorder(events, seed: 5, voices: .fixture).botVoicePlays)
+        XCTAssertTrue(directorRecorder(events).botVoicePlays.isEmpty)
     }
 
     func testCroupierVoicesAreAllInstitutionalAndPotIsOncePerHand() async throws {

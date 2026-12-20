@@ -112,50 +112,38 @@ public struct AmbientBeds: Equatable, Sendable {
         layerIsOccasional: true)     // the clock is DOSED, not continuous (D-080)
 }
 
-/// A casino's bots' colour voices (`vob_`). AMBIENT: a missing file falls back to
+/// A casino's bots' colour sounds (`vob_`). AMBIENT: a missing file falls back to
 /// silence, never synthesis (D-066).
 ///
-/// Each field is a MOMENT the chatter and the directors already know how to pick — the
-/// novice opening or raising (and winning a hand), calling a big bet, losing a hand; the
-/// rock acting; the aggressor raising, in three flavours. A `nil` slot is silence: the
-/// chatter returns no lead and the action's attribution synthesis starts at once, exactly
-/// as when the dice say "no colour this time" (D-031).
-///
-/// Since D-130 every slot is EMPTY in every casino: the spoken lines were removed and the
-/// new short human sounds are still being chosen by ear. A new sound goes into the
-/// catalog (`SoundCatalog`, `.botVoice`) and into the palette below; nothing else moves.
+/// For each character (novice, rock, aggressor — each casino's own three, D-066) and each
+/// MOMENT of a hand (`BotMoment`), the TAKES that can sound there: two or three files of
+/// the same character, so the table never hears the same file twice in a row (D-133). A
+/// moment with no take is silence. How OFTEN a take sounds is not here but in
+/// `BotColourOdds`; when and where on the spoken channel, in `BotColour` and the tables.
 public struct BotVoices: Equatable, Sendable {
-    public let noviceExcited: SoundID?
-    public let noviceDisappointed: SoundID?
-    public let noviceNervous: SoundID?
-    public let rockGrunt: SoundID?
-    public let aggressorConfident: SoundID?
-    public let aggressorTaunt: SoundID?
-    public let aggressorBluffGiveaway: SoundID?
+    private let sounds: [BotCharacter: [BotMoment: [SoundID]]]
 
-    public init(noviceExcited: SoundID? = nil, noviceDisappointed: SoundID? = nil,
-                noviceNervous: SoundID? = nil, rockGrunt: SoundID? = nil,
-                aggressorConfident: SoundID? = nil, aggressorTaunt: SoundID? = nil,
-                aggressorBluffGiveaway: SoundID? = nil) {
-        self.noviceExcited = noviceExcited
-        self.noviceDisappointed = noviceDisappointed
-        self.noviceNervous = noviceNervous
-        self.rockGrunt = rockGrunt
-        self.aggressorConfident = aggressorConfident
-        self.aggressorTaunt = aggressorTaunt
-        self.aggressorBluffGiveaway = aggressorBluffGiveaway
+    public init(_ sounds: [BotCharacter: [BotMoment: [SoundID]]] = [:]) {
+        self.sounds = sounds
     }
 
-    /// Whether any moment has a sound at all.
-    public var isSilent: Bool {
-        [noviceExcited, noviceDisappointed, noviceNervous, rockGrunt,
-         aggressorConfident, aggressorTaunt, aggressorBluffGiveaway].allSatisfy { $0 == nil }
+    /// The takes a character has for a moment (empty → silence).
+    public func takes(_ character: BotCharacter, _ moment: BotMoment) -> [SoundID] {
+        sounds[character]?[moment] ?? []
     }
 
-    /// The Riverwood set (Sasso, Novizio, Aggressivo) — empty since D-130.
+    /// Every file the palette can play.
+    public var all: [SoundID] {
+        sounds.values.flatMap { $0.values.flatMap { $0 } }
+    }
+
+    /// Whether no moment has a sound at all.
+    public var isSilent: Bool { all.isEmpty }
+
+    /// The Riverwood set (il Sasso, il Novizio, l'Aggressivo).
     public static let riverwood = BotVoices()
 
-    /// The Skypool urban set (Professionista, Ragazzo, Squalo) — empty since D-130.
+    /// The Skypool urban set (il Professionista, il Ragazzo, lo Squalo).
     public static let skypool = BotVoices()
 }
 

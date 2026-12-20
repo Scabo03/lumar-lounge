@@ -107,7 +107,7 @@ public final class TableViewModel: ObservableObject {
     /// The serial owner of the croupier voice + VoiceOver synthesis (D-029).
     private let conductor: SpeechConductor
     /// Decides the bots' occasional action voicelines, ordered before the synthesis.
-    private let botChatter: BotChatter
+    private let botColour: BotColour
     /// The app's own VoiceOver mode: when ON the visual timeline paces to the spoken
     /// channel; when OFF it keeps the fast internal rhythm (D-034).
     private let mode: AppVoiceOverMode
@@ -200,13 +200,13 @@ public final class TableViewModel: ObservableObject {
         // Each bot's CHARACTER (for voicelines) stays the same across tables; the
         // base big blind lets the director raise the ambient on a decisive hand.
         let characters: [Int: BotCharacter] = [1: .novice, 2: .rock, 3: .aggressor]
-        self.audioDirector = AudioDirector(audio: audio, heroSeatID: 0, characters: characters,
-                                           seed: rootSeed, fastMode: fastMode, baseBigBlind: rules.bigBlind,
-                                           ambient: casinoAudio.ambient, voices: casinoAudio.botVoices,
+        self.audioDirector = AudioDirector(audio: audio, heroSeatID: 0,
+                                           fastMode: fastMode, baseBigBlind: rules.bigBlind,
+                                           ambient: casinoAudio.ambient,
                                            chipSet: TableChipSet.forNewSession(seed: rootSeed))
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
-        self.botChatter = BotChatter(heroSeatID: 0, characters: characters, seed: rootSeed &+ 999,
-                                     voices: casinoAudio.botVoices)
+        self.botColour = BotColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 999,
+                                   voices: casinoAudio.botVoices)
 
         self.state = TableState(
             seats: ([0] + bots.map { $0.id }).map { SeatPresentation(id: $0, position: $0, chips: startingChips) },
@@ -324,7 +324,7 @@ public final class TableViewModel: ObservableObject {
         switch payload {
         case let .handBegan(_, _, _, _, _, _, bigBlind, seats):
             conductor.handBegan()          // reset once-per-hand voices (D-029)
-            botChatter.handBegan(seats: seats)
+            botColour.handBegan(seats: seats.map { ($0.seatID, $0.chips) })
             shownCategory.removeAll()
             shownBestFive.removeAll()
             potAnnounced = false
@@ -362,11 +362,20 @@ public final class TableViewModel: ObservableObject {
 
         case let .playerActed(seatID, action):
             state.activeSeatID = seatID
-            if seatID != heroSeatID { await pause(mode.isEnabled ? 0.1 : 0.55) } // bot "thinking"
+            let narrated = !fastForward                                        // (D-087)
+            let answers = narrated && seatID != heroSeatID && reply.opponentActed()
+            if seatID != heroSeatID {
+                // The colour starts WITH the bot's "thinking" pause, not after it (D-133): a
+                // short sound fills a silence that is there anyway, instead of holding back
+                // the line that says what the bot did.
+                sayColour(botColour.action(seat: seatID, kind: action.colourKind,
+                                           answering: answers, audible: narrated), .toPromised)
+                await pause(mode.isEnabled ? 0.1 : 0.55)                       // bot "thinking"
+            }
             state = TableReducer.reduce(state, payload)
             if case .folded = action, !sawFlopThisHand { preflopFoldThisHand = true } // for the boost (D-037)
             if seatID == heroSeatID { reply.playerActed() }
-            if !fastForward { speakAction(seatID: seatID, action: action) }  // (D-031/D-087)
+            if narrated { speakAction(seatID: seatID, action: action, answers: answers) }  // (D-031)
             await pace(payload, human: 0.4)
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
@@ -382,9 +391,12 @@ public final class TableViewModel: ObservableObject {
             speakPot(payload)              // pot voice once/hand + "you won with …"
             await pace(payload, human: 1.1)
 
-        case .handEnded:
+        case let .handEnded(_, _, _, _, chips):
             state = TableReducer.reduce(state, payload)
             speakNetResult()
+            // A bot's reaction to the hand, AFTER the pot conclusion and the player's own
+            // result, and only on a channel with nothing else waiting (D-133).
+            sayColour(botColour.handEnded(chips: chips), .toAnyLine)
             // Feed the boost BEFORE releasing the gate, so the producer sees the
             // updated streak when it acquires it for the next hand (D-037).
             if rules.decisiveHandBoost { boost.recordHand(anyFoldPreflop: preflopFoldThisHand) }
@@ -505,27 +517,33 @@ public final class TableViewModel: ObservableObject {
                       fallback: fallback, priority: priority(of: plan), reason: reason)
     }
 
-    /// An opponent's action: its attribution synthesis (medium priority — D-032),
-    /// led by the croupier's "all-in" or an optional vob_ colour (D-031). The
-    /// human's own action is silent (only physical sounds).
-    private func speakAction(seatID: Int, action: ActedAction) {
+    /// An opponent's action: its attribution synthesis (medium priority — D-032), led by
+    /// the croupier's "all-in". The bot's colour sound is no longer this item's lead: it
+    /// went on the channel at the start of the bot's thinking pause (D-133). The human's
+    /// own action is silent (only physical sounds).
+    private func speakAction(seatID: Int, action: ActedAction, answers: Bool) {
         let plan = SpeechMap.plan(for: .playerActed(seatID: seatID, action: action),
                                   heroSeatID: heroSeatID, names: names)
         let synth = plan.synthesis.map(SpeechMap.text)
         // Priority from the MAP, not hardcoded (the D-094 trap): opponent chatter is LOW,
         // so the community board (medium) is not dropped in its favour (D-108) — and the
         // one action that answers the player is promised (D-120).
-        let answers = seatID != heroSeatID && reply.opponentActed()
         let level = plan.synthesis.map { SpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
         if plan.croupier != nil {                       // all-in (own or opponent)
             let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
             conductor.say(lead: lead, leadCategory: .croupier, synthesis: synth,
                           fallback: fbKey.map(uiLocalized), priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {                // opponent ordinary action
-            let vob = botChatter.actionVoice(seat: seatID, action: action)
-            conductor.say(lead: vob, leadCategory: .botVoice, synthesis: synth,
-                          priority: level, reason: "opp-action")
+            conductor.say(lead: nil, synthesis: synth, priority: level, reason: "opp-action")
         }
+    }
+
+    /// A bot's colour sound, on the spoken channel as an item of its own: low priority,
+    /// and giving up its turn rather than stand in front of what matters (D-133).
+    private func sayColour(_ sound: SoundID?, _ yield: SpeechConductor.Yield) {
+        guard let sound else { return }
+        conductor.say(lead: sound, leadCategory: .botVoice, priority: .low,
+                      reason: yield == .toAnyLine ? "bot-hand-end" : "bot-colour", yield: yield)
     }
 
     /// The announcement priority carried by a plan's synthesis (or fallback).

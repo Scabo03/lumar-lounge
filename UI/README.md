@@ -49,8 +49,8 @@ progressiva** (D-020) sono le novità di M1.7.
 | `RaiseCurve` / `RaiseBoxState` | La **curva progressiva** del rilancio (pura, testabile): fine vicino al minimo, accelerazione verso l'all-in. |
 | `TableViewModel` | `@MainActor ObservableObject`: possiede la sessione (umano + 3 bot), consuma il flusso a ritmo umano, gestisce il turno umano e il box Raise, e l'esito (`won`/`lost`). |
 | `TableState` / `TableReducer` | Stato di presentazione (valore) + riduzione **pura** `evento → stato` (ora anche le carte private dell'umano). Testabile. |
-| `SpeechMap` / `SpeechConductor` / `AnnouncementQueue` / `BotChatter` | Il **layer parlato** (D-029..D-032): mappa autorevole evento→sorgente, direttore seriale del croupier, **coda annunci VoiceOver** trasversale, voci-colore dei bot. Vedi sotto. |
-| `AudioScore` / `AudioDirector` | Layer **non parlato** (D-029): suoni fisici/effetti puri + ambient dinamico e reazioni di fine mano dei bot. |
+| `SpeechMap` / `SpeechConductor` / `AnnouncementQueue` / `BotColour` | Il **layer parlato** (D-029..D-032): mappa autorevole evento→sorgente, direttore seriale del croupier, **coda annunci VoiceOver** trasversale, colore degli avversari (D-133: raro, item del conductor che cede il passo). Vedi sotto. |
+| `AudioScore` / `AudioDirector` | Layer **non parlato** (D-029): suoni fisici/effetti puri + ambient dinamico. |
 | `HandGate`, `SeatView`, `CardView`, `TablePalette`, `Localization` | Gate produttore/consumatore, sottoviste e helper (pronuncia fonetica). |
 
 Punti fermi: **ritmo umano nella UI**; **alto contrasto** ovunque (il testo usa gli
@@ -219,10 +219,10 @@ Cinque fix da test reale su iPhone (Tavolo Rapido, VoiceOver attivo), tutti in `
   + `@AccessibilityFocusState`), applicato a Home, Riverwood, tavoli (stack dell'umano),
   Impostazioni, overlay di fine partita; i box Raise/Draw lo riusano sul loro elemento di
   focus. Test statico: ogni schermata lo dichiara.
-- **Voci dei bot bustati filtrate (D-058).** `AudioDirector`/`DrawAudioDirector` (e
-  `BotChatter`/`DrawBotChatter`) scelgono le `vob_` solo per posti **attivi nella mano
-  corrente** e **non bustati** (`activeSeats` da `handBegan`, `bustedSeats` da
-  `.playerBusted`), mai da uno snapshot iniziale.
+- **Voci dei bot bustati filtrate (D-058).** `BotColour` (D-133, che ha preso il posto dei
+  chiacchiericci e delle reazioni di fine mano dei director) sceglie un suono solo per i posti
+  **della mano corrente** (`handBegan.seats`), mai da uno snapshot iniziale: un bot uscito non
+  suona più.
 
 ## Skypool + Omaha giocabile; due categorie di voce (M2.5, D-065/D-066)
 

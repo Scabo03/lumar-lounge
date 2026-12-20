@@ -76,6 +76,10 @@ public enum Rule: String, Sendable, CaseIterable {
     /// At Machiavelli the card the player drew is heard first, then what the opponents did,
     /// then the turn coming back (D-120, D-126).
     case drawnCardComesFirst = "drawn-card-comes-first"
+    /// An opponent's colour sound never shares the channel with a promised line: from the
+    /// moment a HIGH line is handed to the channel until it has been said, no colour plays
+    /// (D-133).
+    case colourNeverOverAPromisedLine = "colour-never-over-a-promised-line"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -114,6 +118,9 @@ public struct Expectations: Sendable, Equatable {
     public var minQuickWagers: Int = 0
     /// Minimum cards the player must have drawn at Machiavelli.
     public var minOwnDraws: Int = 0
+    /// Minimum opponents' colour sounds that must have played: the run was launched to
+    /// put the colour on the channel (`-benchColour always`, D-133).
+    public var minColourClips: Int = 0
 
     public init() {}
 
@@ -125,6 +132,14 @@ public struct Expectations: Sendable, Equatable {
         // Every Machiavelli scenario draws: without a draw the order rule has nothing to judge.
         if label.game == "machiavelli" { e.minOwnDraws = 1 }
         switch label.scenario {
+        case "colour":
+            // A session in which every colour moment sounds (D-133): the same promises as a
+            // session, and at least one colour, or the rule had nothing to judge.
+            e.minAcceptedActions = 2
+            e.minLinesEnqueued = 1
+            e.minLinesSpoken = 1
+            e.minHighLinesSpoken = 1
+            e.minColourClips = 1
         case "session":
             e.minAcceptedActions = 2
             e.minLinesEnqueued = 1
@@ -191,6 +206,7 @@ public enum TraceRules {
         findings += landingNeverCutsALine(trace.records)
         findings += clipWaitsForTheLanding(trace.records)
         findings += drawnCardComesFirst(lines, trace.records)
+        findings += colourNeverOverAPromisedLine(lines, trace.records, e)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -603,6 +619,76 @@ public enum TraceRules {
                 "an event was presented with \(fmt($0.owed)) s of speech still outstanding "
                 + "(\(String(($0.record.string("event") ?? "").prefix(60))))", t: $0.record.t)
         }
+    }
+
+    // MARK: - The opponents' colour
+
+    /// THE COLOUR NEVER STANDS IN FRONT OF WHAT MATTERS (D-133). An opponent's colour sound
+    /// (a grunt, a "tsk", a chuckle) is atmosphere. A HIGH line is a promise: the player's
+    /// own cards, turn, result, the answer to their move. From the moment such a line is
+    /// handed to the channel — to the conductor, or straight to the queue — until it has
+    /// been said, no colour clip may play: neither over it, nor while it waits behind.
+    ///
+    /// Judged on the voice itself: when each clip really started and ended, and when each
+    /// promised line was handed over and finished.
+    static func colourNeverOverAPromisedLine(_ ledger: LineLedger, _ records: [TraceRecord],
+                                             _ e: Expectations) -> [Finding] {
+        let clips = colourClips(records)
+        var out: [Finding] = []
+        if clips.count < e.minColourClips {
+            out.append(Finding(.failure, .colourNeverOverAPromisedLine,
+                "the run was launched to play the opponents' colour and played \(clips.count) clip(s); "
+                + "it expected at least \(e.minColourClips)"))
+        }
+        let promised = promisedSpans(ledger, records)
+        let tolerance = 0.05
+        for clip in clips {
+            for span in promised where span.start < clip.end - tolerance && span.end > clip.start + tolerance {
+                let how = span.spokenFrom.map { $0 < clip.end - tolerance && span.end > clip.start ? "being said" : "waiting" } ?? "waiting"
+                out.append(Finding(.failure, .colourNeverOverAPromisedLine,
+                    "the colour \(clip.id) played from \(fmt(clip.start)) to \(fmt(clip.end)) s while a promised line was "
+                    + "\(how): «\(String(span.text.prefix(40)))» (handed over at \(fmt(span.start)) s)", t: clip.start))
+            }
+        }
+        return out
+    }
+
+    /// Every colour clip the conductor played: start and end.
+    static func colourClips(_ records: [TraceRecord]) -> [(id: String, start: Double, end: Double)] {
+        var open: [String: Double] = [:]
+        var out: [(id: String, start: Double, end: Double)] = []
+        for record in records {
+            if record.kind == "c.lead.start", record.string("cat") == "botVoice", let id = record.string("id") {
+                open[id] = record.t
+            } else if record.kind == "c.lead.end", let id = record.string("id"), let start = open.removeValue(forKey: id) {
+                out.append((id, start, record.t))
+            }
+        }
+        let last = records.last?.t ?? 0
+        out += open.map { ($0.key, $0.value, last) }      // still playing when the recording stopped
+        return out.sorted { $0.start < $1.start }
+    }
+
+    /// Every promised (HIGH) item, from the moment it was handed to the channel until it was
+    /// said: the lines the queue spoke, reaching back to the conductor's `c.say` when they
+    /// passed through it, and the croupier's HIGH clips that carry no line ("your turn").
+    static func promisedSpans(_ ledger: LineLedger, _ records: [TraceRecord])
+        -> [(text: String, start: Double, spokenFrom: Double?, end: Double)] {
+        let last = records.last?.t ?? 0
+        let says = records.filter { $0.kind == "c.say" && $0.string("prio") == "high" }
+        var out: [(text: String, start: Double, spokenFrom: Double?, end: Double)] = []
+        for line in ledger.lines where line.priority == "high" {
+            let handed = says.last { ($0.string("synthesis") == line.text || $0.string("fallback") == line.text)
+                && $0.t <= line.enqueuedAt + 0.001 }?.t ?? line.enqueuedAt
+            out.append((line.text, handed, line.startedAt, line.endedAt ?? last))
+        }
+        for say in says where (say.string("synthesis") ?? "").isEmpty {
+            guard let lead = say.string("lead"), !lead.isEmpty else { continue }
+            let started = records.first { $0.kind == "c.lead.start" && $0.string("id") == lead && $0.t >= say.t }
+            let ended = records.first { $0.kind == "c.lead.end" && $0.string("id") == lead && $0.t >= say.t }
+            out.append((lead, say.t, started?.t, ended?.t ?? last))
+        }
+        return out
     }
 
     // MARK: - The budget

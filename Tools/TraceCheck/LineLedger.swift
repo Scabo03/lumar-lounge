@@ -190,6 +190,11 @@ public struct Metrics: Sendable, Equatable {
     public var spokenSecondsWithVoiceOver: Double = 0
 
     public var croupierClips = 0
+    /// The opponents' colour sounds that played, their seconds on the channel, and the ones
+    /// that gave up their turn (D-133).
+    public var colourClips = 0
+    public var colourSeconds: Double = 0
+    public var colourYields = 0
     public var maxChannelOwes: Double = 0
     public var focusScreenChanged = 0
     public var focusLayoutChanged = 0
@@ -205,7 +210,11 @@ public struct Metrics: Sendable, Equatable {
                 if record.bool("accepted") == true { actionsAccepted += 1 } else { actionsRefused += 1 }
             case "c.drop": conductorDrops[record.string("prio") ?? "?", default: 0] += 1
             case "q.retry": retries += 1
-            case "c.lead.start": croupierClips += 1
+            case "c.lead.start":
+                if record.string("cat") == "botVoice" { colourClips += 1 } else { croupierClips += 1 }
+            case "c.lead.end":
+                if record.string("id")?.hasPrefix("vob_") == true { colourSeconds += record.number("elapsed") ?? 0 }
+            case "c.yield": colourYields += 1
             case "focus.screenChanged": focusScreenChanged += 1
             case "focus.layoutChanged": focusLayoutChanged += 1
             default: break

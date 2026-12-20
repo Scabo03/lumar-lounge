@@ -562,6 +562,72 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertTrue(failures(entry(clipAt: 16.0, movedAt: 15.1), .clipWaitsForTheLanding).isEmpty)
     }
 
+    // MARK: - colour-never-over-a-promised-line (D-133)
+
+    private func colourClip(_ s: inout Script, _ id: String, from: Double, to: Double) {
+        s.add(from, "c.lead.start", ["id": .string(id), "cat": .string("botVoice"), "reason": .string("bot-colour")])
+        s.add(to, "c.lead.end", ["id": .string(id), "elapsed": .number(to - from)])
+    }
+
+    /// The player's own cards are being said and an opponent grunts over them.
+    func testAColourOverAPromisedLineBeingSaidFails() {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        s.add(10.0, "c.say", ["prio": .string("high"), "synthesis": .string("le tue carte: asso e re"), "reason": .string("hero-cards")])
+        s.enqueue(10.0, "le tue carte: asso e re"); s.start(10.0, "le tue carte: asso e re")
+        colourClip(&s, "vob_rock_grunt_01", from: 10.5, to: 11.0)
+        s.end(12.0, "le tue carte: asso e re", dur: 2.0)
+        let found = failures(s, .colourNeverOverAPromisedLine)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("being said"), found[0].message)
+    }
+
+    /// The promised line was handed to the channel first, and waited while the colour played.
+    func testAColourInFrontOfAWaitingPromisedLineFails() {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        s.add(20.0, "c.say", ["prio": .string("high"), "synthesis": .string("giocatore 3 rilancia a 80"), "reason": .string("opp-action")])
+        colourClip(&s, "vob_aggressor_chuckle_01", from: 20.1, to: 21.4)
+        s.enqueue(21.4, "giocatore 3 rilancia a 80"); s.start(21.4, "giocatore 3 rilancia a 80")
+        s.end(23.0, "giocatore 3 rilancia a 80", dur: 1.6)
+        let found = failures(s, .colourNeverOverAPromisedLine)
+        XCTAssertEqual(found.count, 1)
+        XCTAssertTrue(found[0].message.contains("waiting"), found[0].message)
+    }
+
+    /// The croupier's "your turn" is a promised clip with no line: the colour may not play over it.
+    func testAColourOverThePromisedTurnClipFails() {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        s.add(30.0, "c.say", ["prio": .string("high"), "lead": .string("vo_it_your_turn"), "synthesis": .string(""), "reason": .string("your-turn")])
+        s.add(30.0, "c.lead.start", ["id": .string("vo_it_your_turn"), "cat": .string("croupier")])
+        colourClip(&s, "vob_sky_aggressor_tsk_01", from: 31.0, to: 31.4)
+        s.add(33.0, "c.lead.end", ["id": .string("vo_it_your_turn"), "elapsed": .number(3.0)])
+        XCTAssertEqual(failures(s, .colourNeverOverAPromisedLine).count, 1)
+    }
+
+    /// The healthy shapes: the colour at the start of a bot's thinking pause, before an
+    /// ordinary attribution; the reaction after the pot conclusion, before the next hand.
+    func testColourBetweenLinesRaisesNothing() {
+        var s = Script(label: "run|texas|session|vo=1|mode=0")
+        colourClip(&s, "vob_rock_grunt_02", from: 40.0, to: 40.53)
+        s.add(40.55, "c.say", ["prio": .string("low"), "synthesis": .string("giocatore 2 chiama"), "reason": .string("opp-action")])
+        s.spoken(40.55, "giocatore 2 chiama", "low", dur: 1.4)
+        s.add(45.0, "c.say", ["prio": .string("high"), "synthesis": .string("hai vinto il piatto"), "reason": .string("pot")])
+        s.spoken(45.0, "hai vinto il piatto", dur: 1.5)
+        colourClip(&s, "vob_aggressor_chuckle_01", from: 46.6, to: 47.9)
+        s.add(48.0, "c.say", ["prio": .string("high"), "synthesis": .string("le tue carte: nove e fante"), "reason": .string("hero-cards")])
+        s.spoken(48.0, "le tue carte: nove e fante", dur: 3.0)
+        XCTAssertTrue(failures(s, .colourNeverOverAPromisedLine).isEmpty)
+    }
+
+    /// A run launched to play the colour that played none proves nothing.
+    func testAColourRunWithoutColourFails() {
+        var s = Script(label: "run|texas|colour|vo=1|mode=0")
+        let e = Expectations.from(BenchLabel("run|texas|colour|vo=1|mode=0"))
+        s.spoken(10, "le tue carte: asso e re")
+        XCTAssertEqual(failures(s, .colourNeverOverAPromisedLine, e).count, 1)
+        colourClip(&s, "vob_rock_grunt_01", from: 13.0, to: 13.5)
+        XCTAssertTrue(failures(s, .colourNeverOverAPromisedLine, e).isEmpty)
+    }
+
     // MARK: - landing-never-cuts-a-line
 
     /// The roulette result as the bench recorded it: the felt is claimed at the instant of

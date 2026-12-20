@@ -115,6 +115,8 @@ public final class MachiavelliTableViewModel: ObservableObject {
     private let audio: AudioServicing
     private let audioDirector: MachiavelliAudioDirector
     private let conductor: SpeechConductor
+    /// The opponents' colour sounds (D-133).
+    private let colour: MachiavelliColour
     private let mode: AppVoiceOverMode
     private let buyIn: Int
     private let onLeave: (Int) -> Void
@@ -177,10 +179,12 @@ public final class MachiavelliTableViewModel: ObservableObject {
         // The Machiavelli bed is the casino's PER-GAME override (clockwork, D-073): a
         // long cognitive turn is played on the audio channel by the blind player, so a
         // developing classical bed would compete with the listening.
-        self.audioDirector = MachiavelliAudioDirector(audio: audio, heroSeatID: 0, characters: characters,
+        self.audioDirector = MachiavelliAudioDirector(audio: audio, heroSeatID: 0,
                                                       beds: casinoAudio.ambient(forGame: "machiavelli"),
                                                       seed: rootSeed, fastMode: fastMode)
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
+        self.colour = MachiavelliColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 333,
+                                        voices: .clockTower)
 
         // A placeholder roster until `sessionBegan` rebuilds it (hero + the opponents).
         self.state = MachiavelliTableState(
@@ -290,6 +294,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
         switch payload {
         case .handBegan:
             conductor.handBegan()
+            colour.handBegan()
             state = MachiavelliTableReducer.reduce(state, payload)
             let v = MachiavelliSpeechMap.voice(.handStart)
             let heroCount = state.seat(heroSeatID)?.handCount ?? 0
@@ -306,6 +311,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
             if seatID != heroSeatID {
                 speakOpponentMeld(seatID: seatID, oldMelds: oldMelds, newMelds: table,
                                   placed: placed, rearranged: rearranged)
+                // The colour of the move goes AFTER the line that says it — the promised
+                // line (D-120) — and only on a channel with nothing else waiting (D-133).
+                sayColour(colour.moved(seat: seatID, placed: !placed.isEmpty, rearranged: rearranged))
                 spoke = true
             } else if rearranged {
                 // The HUMAN rearranged existing combinations → an audible confirmation cue
@@ -344,6 +352,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
         case .handEnded:
             state = MachiavelliTableReducer.reduce(state, payload)
             speakHandEnd(payload)
+            sayColour(colour.handEnded())          // who closed, after the scores (D-133)
             await gate.release()
             await pace(1.2, spoke: true)
 
@@ -362,8 +371,13 @@ public final class MachiavelliTableViewModel: ObservableObject {
             state = MachiavelliTableReducer.reduce(state, payload)
             finishSession()
 
+        case let .playerWentOut(seatID):
+            colour.wentOut(seat: seatID)
+            state = MachiavelliTableReducer.reduce(state, payload)
+            await pace(0.12, spoke: false)
+
         case .botThinkingBegan, .botThinkingEnded, .turnBegan, .turnEnded, .privateHand,
-             .handDealt, .playerWentOut, .sessionBegan:
+             .handDealt, .sessionBegan:
             // Reflected in state (thinking flag, hand, active seat); the ambient director
             // fills the audible wait. No spoken line here.
             state = MachiavelliTableReducer.reduce(state, payload)
@@ -400,6 +414,14 @@ public final class MachiavelliTableViewModel: ObservableObject {
     }
 
     // MARK: - Speech helpers
+
+    /// An opponent's colour sound, as an item of its own: low priority, and only on a
+    /// channel with nothing else waiting (D-133).
+    private func sayColour(_ sound: SoundID?) {
+        guard let sound else { return }
+        conductor.say(lead: sound, leadCategory: .botVoice, priority: .low,
+                      reason: "bot-colour", yield: .toAnyLine)
+    }
 
     private func name(_ id: Int) -> String { names[id] ?? "\(id)" }
 

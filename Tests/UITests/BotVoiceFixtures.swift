@@ -1,18 +1,33 @@
 @testable import UI
 import Audio
 
-/// Stand-in colour sounds for the bots (D-130). Since the spoken lines were removed,
-/// every casino's `BotVoices` is empty — the tables are silent where a line used to be.
-/// The tests that prove the MECHANISM (deterministic, never twice in a row, never after
-/// a bust, played as ambient audio before the attribution) fill the slots with these ids,
-/// which name no file and belong to no casino.
+/// Stand-in colour sounds for the bots (D-130, D-133). The tests that prove the MECHANISM
+/// (the rhythm, the moments, never twice in a row, never on the answer) fill every moment
+/// with these ids, which name no file and belong to no casino, so they hold whatever the
+/// real palettes contain.
 extension BotVoices {
-    static let fixture = BotVoices(
-        noviceExcited: SoundID("vob_test_novice_excited"),
-        noviceDisappointed: SoundID("vob_test_novice_disappointed"),
-        noviceNervous: SoundID("vob_test_novice_nervous"),
-        rockGrunt: SoundID("vob_test_rock_grunt"),
-        aggressorConfident: SoundID("vob_test_aggressor_confident"),
-        aggressorTaunt: SoundID("vob_test_aggressor_taunt"),
-        aggressorBluffGiveaway: SoundID("vob_test_aggressor_bluff_giveaway"))
+    static let fixture = BotVoices([
+        .rock: [.quietAction: [SoundID("vob_test_rock_a"), SoundID("vob_test_rock_b")]],
+        .novice: [.bigCall: [SoundID("vob_test_novice_nervous")],
+                  .betOrRaise: [SoundID("vob_test_novice_excited")],
+                  .wonHand: [SoundID("vob_test_novice_won")],
+                  .lostHand: [SoundID("vob_test_novice_lost")]],
+        .aggressor: [.betOrRaise: [SoundID("vob_test_aggressor_a"), SoundID("vob_test_aggressor_b")],
+                     .wonHand: [SoundID("vob_test_aggressor_won")]],
+    ])
+}
+
+extension MachiavelliVoices {
+    static let fixture = MachiavelliVoices([
+        .professor: [.rearranged: [SoundID("vob_test_professor_shift")], .wentOut: [SoundID("vob_test_professor_out")]],
+        .student: [.placed: [SoundID("vob_test_student_placed")]],
+    ])
+}
+
+/// Every moment sounds and the table-wide rhythm is the shipping one: to test the rhythm.
+extension BotColourOdds {
+    static let certain = BotColourOdds(chances: Dictionary(uniqueKeysWithValues:
+        [BotCharacter.novice, .rock, .aggressor].map { c in
+            (c, Dictionary(uniqueKeysWithValues: BotMoment.allCases.map { ($0, 1.0) }))
+        }), silentHandsAfter: BotColourOdds.standard.silentHandsAfter)
 }

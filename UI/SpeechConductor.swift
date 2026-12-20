@@ -20,6 +20,19 @@ import Audio
 @MainActor
 public final class SpeechConductor {
 
+    /// When a COLOUR sound gives up its turn (D-133). A colour is atmosphere: when its
+    /// turn comes, after the line in progress has finished, it looks at what is waiting
+    /// behind it and, if it would stand in front of something that matters, it is dropped.
+    public enum Yield: String, Sendable {
+        /// An ordinary item: it always plays.
+        case never
+        /// Plays unless a PROMISED (high) line is waiting — the colour of a bot's action.
+        case toPromised
+        /// Plays only on a channel with nothing else waiting — the reaction after the pot
+        /// conclusion, the colour after a Machiavelli move.
+        case toAnyLine
+    }
+
     private struct Item {
         let lead: SoundID?
         let leadCategory: SoundCategory
@@ -31,6 +44,7 @@ public final class SpeechConductor {
         let trailingCategory: SoundCategory
         let priority: AnnouncementPriority
         let reason: String
+        let yield: Yield
     }
 
     private let audio: AudioServicing
@@ -64,6 +78,10 @@ public final class SpeechConductor {
 
     /// Test seam: observes every item dropped to stay inside the channel budget.
     public var dropObserver: ((String, AnnouncementPriority) -> Void)?
+
+    /// Test seam: observes every colour sound that gave up its turn (D-133), with what it
+    /// would have stood in front of ("promised" or "line").
+    public var yieldObserver: ((String, String) -> Void)?
 
     /// THE single declared list of croupier voices that represent a semantically
     /// UNIQUE moment of the hand, and so are spoken at most ONCE per hand even when
@@ -164,7 +182,8 @@ public final class SpeechConductor {
     public func say(lead: SoundID?, leadCategory: SoundCategory = .croupier,
                     synthesis: String? = nil, fallback: String? = nil,
                     trailing: SoundID? = nil, trailingCategory: SoundCategory = .effect,
-                    priority: AnnouncementPriority = .medium, reason: String = "") {
+                    priority: AnnouncementPriority = .medium, reason: String = "",
+                    yield: Yield = .never) {
         var lead = lead
         var dedupSuppressed = false
         if let c = lead, leadCategory == .croupier, Self.oncePerHand.contains(c.rawValue) {
@@ -177,10 +196,10 @@ public final class SpeechConductor {
              "lead": lead?.rawValue ?? "", "leadCat": leadCategory.rawValue,
              "synthesis": synthesis ?? "", "fallback": fallback ?? "",
              "trailing": trailing?.rawValue ?? "", "dedupSuppressed": dedupSuppressed,
-             "channelOwes": channelRemaining])
+             "channelOwes": channelRemaining, "yield": yield.rawValue])
         pending.append(Item(lead: lead, leadCategory: leadCategory, synthesis: synthesis,
                             fallback: fallback, trailing: trailing, trailingCategory: trailingCategory,
-                            priority: priority, reason: reason))
+                            priority: priority, reason: reason, yield: yield))
         enforceChannelBudget()
         pump()
     }
@@ -291,8 +310,40 @@ public final class SpeechConductor {
             // even a turn of the runloop. Held WEAKLY: a player who stands up meanwhile
             // must not hear this table's croupier in the lobby.
             if queue.voiceOwed > 0 { await Self.waitForTheReading(of: queue, before: item) { self == nil } }
+            // A colour gives up its turn rather than stand in front of what matters (D-133).
+            // Judged NOW, when the line before it has finished: what waits now is what it
+            // would delay.
+            if let self, let waiting = self.mustYield(item) {
+                self.yieldTurn(item, waiting: waiting)
+                return
+            }
             await self?.process(item)
         }
+    }
+
+    /// What a colour item would stand in front of, if it must give up its turn; nil → it plays.
+    private func mustYield(_ item: Item) -> String? {
+        switch item.yield {
+        case .never:
+            return nil
+        case .toPromised:
+            return pending.contains { $0.priority == .high } || queue.hasPromisedLineWaiting ? "promised" : nil
+        case .toAnyLine:
+            return !pending.isEmpty || queue.hasLinesWaiting ? "line" : nil
+        }
+    }
+
+    /// Drops a colour item at its turn: the queue resumes, the next item goes.
+    private func yieldTurn(_ item: Item, waiting: String) {
+        SpokenLog.log("COLOUR YIELDS [\(waiting)] \(item.lead?.rawValue ?? "")")
+        Diagnostics.shared.record("c.yield",
+            ["id": item.lead?.rawValue ?? "", "reason": item.reason, "to": waiting,
+             "pending": pending.count])
+        yieldObserver?(item.lead?.rawValue ?? "", waiting)
+        queue.endExternalSpeech()
+        isBusy = false
+        busyEstimate = 0
+        pump()
     }
 
     /// Waits, before a clip, until VoiceOver has read the focus landing in play. The queue's

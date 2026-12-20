@@ -41,40 +41,20 @@ final class BotColourSilenceTests: XCTestCase {
         }
     }
 
-    // MARK: - The chatter offers no lead, at any table
+    // MARK: - No table proposes a sound
 
-    func testTexasChatterIsSilentInBothCasinos() {
-        for voices in [BotVoices.riverwood, .skypool] {
-            let chatter = BotChatter(heroSeatID: 0, characters: [1: .novice, 2: .rock, 3: .aggressor],
-                                     seed: 7, voices: voices)
-            chatter.handBegan(seats: (0...3).map { SeatSnapshot(seatID: $0, position: $0, chips: 1000) })
+    func testNoPokerPaletteProposesASound() {
+        for voices in [CasinoAudio.riverwood.botVoices, CasinoAudio.skypool.botVoices] {
+            let c = BotColour(heroSeatID: 0, characters: [1: .novice, 2: .rock, 3: .aggressor], seed: 7,
+                              voices: voices, odds: .always)
             for _ in 0..<40 {
+                c.handBegan(seats: (0...3).map { ($0, 1000) })
                 for seat in 1...3 {
-                    XCTAssertNil(chatter.actionVoice(seat: seat, action: .raised(to: 60, amount: 40, isAllIn: false)))
-                    XCTAssertNil(chatter.actionVoice(seat: seat, action: .called(amount: 600, isAllIn: false)))
+                    XCTAssertNil(c.action(seat: seat, kind: .betOrRaise(amount: 40), answering: false))
+                    XCTAssertNil(c.action(seat: seat, kind: .call(amount: 600), answering: false))
+                    XCTAssertNil(c.action(seat: seat, kind: .check, answering: false))
                 }
-            }
-        }
-    }
-
-    func testDrawChatterIsSilent() {
-        let chatter = DrawBotChatter(heroSeatID: 0, characters: [1: .novice, 2: .rock, 3: .aggressor], seed: 7)
-        chatter.handBegan(seats: (0...3).map { DrawSeatSnapshot(seatID: $0, position: $0, chips: 1000) })
-        for _ in 0..<40 {
-            for seat in 1...3 {
-                XCTAssertNil(chatter.actionVoice(seat: seat, action: .raised(amount: 40, isAllIn: false)))
-                XCTAssertNil(chatter.actionVoice(seat: seat, action: .called(amount: 600, isAllIn: false)))
-            }
-        }
-    }
-
-    func testOmahaChatterIsSilent() {
-        let chatter = OmahaBotChatter(heroSeatID: 0, characters: [1: .novice, 2: .rock, 3: .aggressor], seed: 7)
-        chatter.handBegan(seats: (0...3).map { OmahaSeatSnapshot(seatID: $0, position: $0, chips: 1000) })
-        for _ in 0..<40 {
-            for seat in 1...3 {
-                XCTAssertNil(chatter.actionVoice(seat: seat, action: .raised(to: 60, amount: 40, isAllIn: false)))
-                XCTAssertNil(chatter.actionVoice(seat: seat, action: .called(amount: 600, isAllIn: false)))
+                XCTAssertNil(c.handEnded(chips: [1: 1200, 2: 800, 3: 1000]))
             }
         }
     }
@@ -101,17 +81,16 @@ final class BotColourSilenceTests: XCTestCase {
     }
 
     /// The whole Texas audio path of a session, as `TableViewModel` drives it: the
-    /// director's hand-end reactions, and every opponent action through the chatter and
-    /// the conductor. With the real palettes nothing `.botVoice` plays, and the only
-    /// syntheses are the actions' attributions — the same text, one for one.
+    /// director, and every opponent action through the colour and the conductor. With the
+    /// real palettes nothing `.botVoice` plays, and the only syntheses are the actions'
+    /// attributions — the same text, one for one.
     func testRealSessionPlaysNoColourAndSynthesisesNothingInItsPlace() async throws {
         let events = try await runSession()
         let characters: [Int: BotCharacter] = [1: .novice, 2: .rock, 3: .aggressor]
         for palette in [CasinoAudio.riverwood, .skypool] {
             let audio = RecordingAudioService()
-            let director = AudioDirector(audio: audio, heroSeatID: 0, characters: characters, seed: 5,
-                                         fastMode: true, ambient: palette.ambient, voices: palette.botVoices)
-            let chatter = BotChatter(heroSeatID: 0, characters: characters, seed: 5, voices: palette.botVoices)
+            let director = AudioDirector(audio: audio, heroSeatID: 0, fastMode: true, ambient: palette.ambient)
+            let colour = BotColour(heroSeatID: 0, characters: characters, seed: 5, voices: palette.botVoices)
             let queue = AnnouncementQueue()
             queue.voiceOverOverride = false
             var synths: [String] = []
@@ -121,18 +100,25 @@ final class BotColourSilenceTests: XCTestCase {
             var attributions: [String] = []
             for e in events {
                 director.handle(e)
-                if case let .handBegan(_, _, _, _, _, _, _, seats) = e { chatter.handBegan(seats: seats) }
+                if case let .handBegan(_, _, _, _, _, _, _, seats) = e {
+                    colour.handBegan(seats: seats.map { ($0.seatID, $0.chips) })
+                }
                 if case let .playerActed(seatID, action) = e, seatID != 0 {
+                    if let sound = colour.action(seat: seatID, kind: action.colourKind, answering: false) {
+                        conductor.say(lead: sound, leadCategory: .botVoice, priority: .low, yield: .toPromised)
+                    }
                     let line = "attribution \(attributions.count)"
                     attributions.append(line)
-                    conductor.say(lead: chatter.actionVoice(seat: seatID, action: action), leadCategory: .botVoice,
-                                  synthesis: line, priority: .medium, reason: "opp-action")
+                    conductor.say(lead: nil, synthesis: line, priority: .medium, reason: "opp-action")
+                }
+                if case let .handEnded(_, _, _, _, chips) = e, let sound = colour.handEnded(chips: chips) {
+                    conductor.say(lead: sound, leadCategory: .botVoice, priority: .low, yield: .toAnyLine)
                 }
             }
             try? await Task.sleep(nanoseconds: 300_000_000)
 
             XCTAssertFalse(attributions.isEmpty, "the session must have opponent actions to check")
-            XCTAssertEqual(audio.botVoicePlays, [], "\(palette.id): no bot colour may play (D-130)")
+            XCTAssertEqual(audio.botVoicePlays, [], "\(palette.id): no bot colour may play")
             XCTAssertTrue(Set(synths).isSubset(of: Set(attributions)),
                           "\(palette.id): nothing but the attributions is synthesised — no colour stand-in")
         }

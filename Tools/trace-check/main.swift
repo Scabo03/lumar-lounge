@@ -99,6 +99,9 @@ for row in rows {
                       + " · dropped on purpose \(tally(m.linesDroppedOnPurpose))")
         report.append("      retries \(m.retries) (recovered \(m.linesRecoveredByRetry) lines) · HIGH latency mean \(f(m.highLatencyMean)) s, max \(f(m.highLatencyMax)) s"
                       + " · real/estimated speech \(f(m.actualOverEstimatedMean)) · channel owed at most \(f(m.maxChannelOwes)) s")
+        if m.colourClips + m.colourYields > 0 {
+            report.append("      opponents' colour: \(m.colourClips) played (\(f(m.colourSeconds)) s), \(m.colourYields) gave up their turn")
+        }
     }
     if row.malformed > 0 { report.append("      note: \(row.malformed) malformed line(s) skipped") }
     // Failures are listed one by one. Warnings are grouped by rule with a count and

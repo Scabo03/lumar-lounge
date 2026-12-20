@@ -170,6 +170,14 @@ public final class AnnouncementQueue {
     /// How many items wait behind this queue's head.
     var waitingBehindHead: Int { pending.count - (headIsWaiting ? 1 : 0) }
 
+    /// Whether any line is waiting to be said (D-133): a colour sound that yields to
+    /// everything plays only when this is false.
+    var hasLinesWaiting: Bool { !pending.isEmpty }
+
+    /// Whether a PROMISED line — the player's own cards, turn, result, the answer to their
+    /// move — is waiting (D-133): no colour sound goes in front of one.
+    var hasPromisedLineWaiting: Bool { pending.contains { $0.priority == .high } }
+
     /// The waiting items the channel budget may drop, oldest first: never a high one,
     /// never the head.
     private var droppableForTheBudget: [(offset: Int, element: Item)] {

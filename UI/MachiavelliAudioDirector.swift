@@ -14,8 +14,9 @@
 // It plays no speaker voice and posts no VoiceOver — those SPEAKING systems belong to
 // the SpeechConductor / AnnouncementQueue (CONVENTIONS §4). Bot COLOUR voices
 // (`vob_clock_*`) are ambient: a missing file falls back to silence, never synthesis
-// (D-066). The ambient beds come from the casino palette (D-067), so the ClockTower's
-// air is an attribute of the casino.
+// (D-066) and no longer start here: they go on the spoken channel after the line that
+// says the move (`MachiavelliColour`, D-133). The ambient beds come from the casino
+// palette (D-067), so the ClockTower's air is an attribute of the casino.
 
 import Foundation
 import GameWorld
@@ -30,7 +31,6 @@ public final class MachiavelliAudioDirector {
 
     private let audio: AudioServicing
     private let heroSeatID: Int
-    private let characters: [Int: MachiavelliCharacter]
     private let beds: AmbientBeds
     private var rng: SeededGenerator
     private let fastMode: Bool
@@ -38,16 +38,14 @@ public final class MachiavelliAudioDirector {
     private var startedAmbient = false
     private var handNumber = 0
     private var thinking = false
-    private var lastColour: SoundID?
     /// The mixing base scale of the main bed (D-080): Machiavelli plays quietest of all —
     /// its long cognitive turn is on the audio channel, so the bed must not compete.
     private var baseScale: Float { beds.bedVolume }
 
-    public init(audio: AudioServicing, heroSeatID: Int, characters: [Int: MachiavelliCharacter],
+    public init(audio: AudioServicing, heroSeatID: Int,
                 beds: AmbientBeds, seed: UInt64, fastMode: Bool = false) {
         self.audio = audio
         self.heroSeatID = heroSeatID
-        self.characters = characters
         self.beds = beds
         self.rng = SeededGenerator(seed: seed &* 0x9E37 &+ 0x51)
         self.fastMode = fastMode
@@ -88,15 +86,13 @@ public final class MachiavelliAudioDirector {
             thinking = false
             crossfadeCalm()
 
-        case let .tableChanged(seatID, _, placed, rearranged):
+        case let .tableChanged(_, _, _, rearranged):
             audio.play(rearranged ? SoundCatalog.tblCardFlipSingle : SoundCatalog.tblCardDealSingle, category: .table)
-            if seatID != heroSeatID, !placed.isEmpty { maybeColour(seatID, pleased: false) }
 
         case .playerDrew:
             audio.play(SoundCatalog.tblCardDealSingle, category: .table)
 
         case let .playerWentOut(seatID):
-            if seatID != heroSeatID { maybeColour(seatID, pleased: true) }
             audio.play(seatID == heroSeatID ? SoundCatalog.fxWinHand : SoundCatalog.fxLoseHand, category: .effect)
 
         case let .matchEnded(winnerID, _, _):
@@ -159,33 +155,5 @@ public final class MachiavelliAudioDirector {
     private func sleep(_ seconds: Double) async {
         let effective = fastMode ? 0.01 : seconds
         try? await Task.sleep(nanoseconds: UInt64(effective * 1_000_000_000))
-    }
-
-    // MARK: - Bot colour (ambient → silence, D-066)
-
-    private func maybeColour(_ seatID: Int, pleased: Bool) {
-        guard let character = characters[seatID] else { return }
-        // Occasional, deterministic, anti-repetition. Professors comment a little more.
-        let chance: Double = pleased ? 0.5 : (character == .professor ? 0.28 : 0.18)
-        guard botUnitLocal() < chance else { return }
-        let sound = colour(character, pleased: pleased)
-        guard sound != lastColour else { return }
-        lastColour = sound
-        audio.play(sound, category: .botVoice)   // missing file → silence (D-066)
-    }
-
-    private func colour(_ character: MachiavelliCharacter, pleased: Bool) -> SoundID {
-        switch (character, pleased) {
-        case (.student, false):    return SoundCatalog.vobClockStudentEager
-        case (.student, true):     return SoundCatalog.vobClockStudentPleased
-        case (.adult, false):      return SoundCatalog.vobClockAdultPonders
-        case (.adult, true):       return SoundCatalog.vobClockAdultPleased
-        case (.professor, false):  return SoundCatalog.vobClockProfessorMasterstroke
-        case (.professor, true):   return SoundCatalog.vobClockProfessorPleased
-        }
-    }
-
-    private func botUnitLocal() -> Double {
-        Double(rng.next() >> 11) * (1.0 / 9_007_199_254_740_992.0)
     }
 }

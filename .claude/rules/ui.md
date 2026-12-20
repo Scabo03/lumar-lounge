@@ -37,6 +37,9 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   resto del chiacchiericcio può cadere. (D-120)
 - **Ciò che entra nella mano del giocatore si annuncia**, `.high`, e prima di ciò che fanno gli
   altri. Al Machiavelli: la carta pescata, la mossa avversaria, il turno. (D-126)
+- **Il colore degli avversari passa da `BotColour` / `MachiavelliColour` e dal conductor come
+  item suo** (`yield: .toPromised` sulle azioni, `.toAnyLine` a fine mano e dopo una mossa): mai
+  un `audio.play` diretto di un `vob_`. Le frequenze stanno solo in `BotColourOdds`. (D-133)
 - **La fine di un annuncio è un segnale da verificare.** Quando VoiceOver è occupato iOS
   scarta il post e lo dichiara finito all'istante: la coda lo riconosce (`wasSuccessful`,
   durata implausibile) e ripubblica le righe `.high`, con attesa crescente e un tetto. (D-108)

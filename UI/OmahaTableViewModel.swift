@@ -108,7 +108,7 @@ public final class OmahaTableViewModel: ObservableObject {
     private let audio: AudioServicing
     private let audioDirector: OmahaAudioDirector
     private let conductor: SpeechConductor
-    private let botChatter: OmahaBotChatter
+    private let botColour: BotColour
     private let mode: AppVoiceOverMode
     private let rules: OmahaTableRules
     /// The hosting casino's audio palette (D-067): croupier voice + register, ambient,
@@ -175,13 +175,13 @@ public final class OmahaTableViewModel: ObservableObject {
         self.names = names
 
         let characters: [Int: BotCharacter] = [1: .novice, 2: .rock, 3: .aggressor]
-        self.audioDirector = OmahaAudioDirector(audio: audio, heroSeatID: 0, characters: characters,
-                                                seed: rootSeed, fastMode: fastMode,
-                                                ambient: casinoAudio.ambient, voices: casinoAudio.botVoices,
+        self.audioDirector = OmahaAudioDirector(audio: audio, heroSeatID: 0,
+                                                fastMode: fastMode,
+                                                ambient: casinoAudio.ambient,
                                                 chipSet: TableChipSet.forNewSession(seed: rootSeed))
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
-        self.botChatter = OmahaBotChatter(heroSeatID: 0, characters: characters, seed: rootSeed &+ 555,
-                                          voices: casinoAudio.botVoices)
+        self.botColour = BotColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 555,
+                                   voices: casinoAudio.botVoices)
 
         self.state = OmahaTableState(
             seats: ([0] + bots.map { $0.id }).map { OmahaSeatPresentation(id: $0, position: $0, chips: startingChips) },
@@ -270,7 +270,7 @@ public final class OmahaTableViewModel: ObservableObject {
             fastForward = false      // a new hand: narrate it fully again (D-087)
             reply.handBegan()
             conductor.handBegan()
-            botChatter.handBegan(seats: seats)
+            botColour.handBegan(seats: seats.map { ($0.seatID, $0.chips) })
             shownCategory.removeAll()
             shownBestFive.removeAll()
             potAnnounced = false
@@ -300,10 +300,17 @@ public final class OmahaTableViewModel: ObservableObject {
 
         case let .playerActed(seatID, action):
             state.activeSeatID = seatID
-            if seatID != heroSeatID { await pause(mode.isEnabled ? 0.1 : 0.55) }
+            let narrated = !fastForward                                        // (D-087)
+            let answers = narrated && seatID != heroSeatID && reply.opponentActed()
+            if seatID != heroSeatID {
+                // The colour starts WITH the bot's thinking pause (D-133).
+                sayColour(botColour.action(seat: seatID, kind: action.colourKind,
+                                           answering: answers, audible: narrated), .toPromised)
+                await pause(mode.isEnabled ? 0.1 : 0.55)
+            }
             state = OmahaTableReducer.reduce(state, payload)
             if seatID == heroSeatID { reply.playerActed() }
-            if !fastForward { speakAction(seatID: seatID, action: action) }  // (D-087)
+            if narrated { speakAction(seatID: seatID, action: action, answers: answers) }
             await pace(payload, human: 0.4)
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
@@ -319,8 +326,10 @@ public final class OmahaTableViewModel: ObservableObject {
             speakPot(payload)
             await pace(payload, human: 1.1)
 
-        case .handEnded:
+        case let .handEnded(_, _, _, _, chips):
             state = OmahaTableReducer.reduce(state, payload)
+            // A bot's reaction, after the pot conclusion, on a free channel only (D-133).
+            sayColour(botColour.handEnded(chips: chips), .toAnyLine)
             await gate.release()
             await pace(payload, human: 1.2)
 
@@ -384,25 +393,30 @@ public final class OmahaTableViewModel: ObservableObject {
                       fallback: fallback, priority: priority(of: plan), reason: reason)
     }
 
-    private func speakAction(seatID: Int, action: OmahaActedAction) {
+    private func speakAction(seatID: Int, action: OmahaActedAction, answers: Bool) {
         let plan = OmahaSpeechMap.plan(for: .playerActed(seatID: seatID, action: action),
                                        heroSeatID: heroSeatID, names: names)
         let synth = plan.synthesis.map(OmahaSpeechMap.text)
         // The map decides the priority (D-094): chatter is LOW, the one action that
         // answers the player is promised (D-120).
-        let answers = seatID != heroSeatID && reply.opponentActed()
         let level = plan.synthesis.map { OmahaSpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
         if plan.croupier != nil {
             let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
             conductor.say(lead: lead, leadCategory: .croupier, synthesis: synth,
                           fallback: fbKey.map(uiLocalized), priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {
-            // Skypool colour lead (AMBIENT: silent until produced, D-066), then the
-            // informative attribution synthesis.
-            let vob = botChatter.actionVoice(seat: seatID, action: action)
-            conductor.say(lead: vob, leadCategory: .botVoice, synthesis: synth,
-                          priority: level, reason: "opp-action")
+            // The attribution alone: the colour went on the channel with the bot's thinking
+            // pause (D-133).
+            conductor.say(lead: nil, synthesis: synth, priority: level, reason: "opp-action")
         }
+    }
+
+    /// A bot's colour sound, as an item of its own: low priority, giving up its turn
+    /// rather than stand in front of what matters (D-133).
+    private func sayColour(_ sound: SoundID?, _ yield: SpeechConductor.Yield) {
+        guard let sound else { return }
+        conductor.say(lead: sound, leadCategory: .botVoice, priority: .low,
+                      reason: yield == .toAnyLine ? "bot-hand-end" : "bot-colour", yield: yield)
     }
 
     private func priority(of plan: OmahaSpeechPlan) -> AnnouncementPriority {

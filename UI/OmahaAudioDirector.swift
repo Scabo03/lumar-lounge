@@ -4,8 +4,7 @@
 // Texas/Draw directors): a parallel spectator subscriber that plays the physical table
 // sounds/effects (via the pure `OmahaAudioScore`), drives the DYNAMIC AMBIENT — the
 // Skypool's cool urban bed, tense on an all-in or a stake escalation, hushed at
-// showdown — and plays the bots' hand-end reactions (Skypool urban colour, silent
-// until produced, D-066).
+// showdown. The bots' colour sounds are on the spoken channel (`BotColour`, D-133).
 //
 // It plays no croupier voice and posts no VoiceOver — those speaking systems are the
 // `SpeechConductor`'s. Ambient beds fall back to lounge beds until the Skypool files
@@ -42,33 +41,24 @@ public final class OmahaAudioDirector {
 
     private let audio: AudioServicing
     private let heroSeatID: Int
-    private let characters: [Int: BotCharacter]
-    private var rng: SeededGenerator
     private let fastMode: Bool
 
     private var startChips: [Int: Int] = [:]
     private var allInInPlay = false
     private var showdownHushed = false
-    private var activeSeats: Set<Int> = []
-    private var bustedSeats: Set<Int> = []
-    /// The hosting casino's ambient beds and bot colour voices (D-067); default Skypool.
+    /// The hosting casino's ambient beds (D-067); default Skypool.
     private let ambient: AmbientBeds
-    private let voices: BotVoices
 
     /// This session's chip set (D-104), resolved at play time.
     private let chipSet: TableChipSet
 
-    public init(audio: AudioServicing, heroSeatID: Int, characters: [Int: BotCharacter],
-                seed: UInt64, fastMode: Bool = false,
-                ambient: AmbientBeds = .skypool, voices: BotVoices = .skypool,
+    public init(audio: AudioServicing, heroSeatID: Int, fastMode: Bool = false,
+                ambient: AmbientBeds = .skypool,
                 chipSet: TableChipSet = .identity) {
         self.audio = audio
         self.heroSeatID = heroSeatID
-        self.characters = characters
-        self.rng = SeededGenerator(seed: seed)
         self.fastMode = fastMode
         self.ambient = ambient
-        self.voices = voices
         self.chipSet = chipSet
     }
 
@@ -91,7 +81,6 @@ public final class OmahaAudioDirector {
         case let .handBegan(_, _, _, _, _, _, _, seats):
             allInInPlay = false
             showdownHushed = false
-            activeSeats = Set(seats.map { $0.seatID })   // only these play this hand (D-058)
             for s in seats { startChips[s.seatID] = s.chips }
             audio.setAmbientScale(1.0, duration: 0.3)
             audio.crossfadeAmbient(to: calmBed, duration: 0.8)
@@ -115,11 +104,8 @@ public final class OmahaAudioDirector {
 
         case let .handEnded(_, _, _, _, chips):
             heroChipDeltaFeedback(chips)
-            botHandEndVoicelines(chips)
             allInInPlay = false
 
-        case let .playerBusted(playerID):
-            bustedSeats.insert(playerID)   // never voice this seat again (D-058)
 
         case .sessionEnded:
             let heroFinal = startChips[heroSeatID] ?? 0
@@ -160,27 +146,9 @@ public final class OmahaAudioDirector {
         audio.play(fx, category: .effect)
     }
 
-    private func botHandEndVoicelines(_ chips: [Int: Int]) {
-        for (seat, character) in characters
-        where character == .novice && activeSeats.contains(seat) && !bustedSeats.contains(seat) {
-            guard let start = startChips[seat], let final = chips[seat] else { continue }
-            // The roll comes first, so the RNG stream is the same whether a slot is
-            // filled or empty (D-130: every slot is empty for now → silence).
-            if final > start, roll() < 0.5 {
-                if let sound = voices.noviceExcited { audio.play(sound, category: .botVoice) }
-            } else if final < start, roll() < 0.4 {
-                if let sound = voices.noviceDisappointed { audio.play(sound, category: .botVoice) }
-            }
-        }
-    }
-
     /// The preferred bed if bundled, else a fallback (D-035/D-066).
     private func bed(_ preferred: SoundID, _ fallback: SoundID) -> SoundID {
         audio.isAvailable(preferred) ? preferred : fallback
-    }
-
-    private func roll() -> Double {
-        Double(rng.next() >> 11) * (1.0 / 9_007_199_254_740_992.0)
     }
 
     private func pause(_ seconds: Double) async {

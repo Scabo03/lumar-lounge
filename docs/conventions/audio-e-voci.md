@@ -96,3 +96,13 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   sillabe in più, durata, ronzio tenuto, voce alta, livello) e chi ne fallisce uno non arriva all'utente. Le soglie
   vengono dai campioni giudicati e si rivedono a ogni giudizio nuovo. Le regole complete sono nel catalogo
   (`docs/audio/Avversari_audio_catalog.md`).
+
+- **Il colore degli avversari è raro, è un item del canale parlato e cede il passo (D-133).** Al massimo un suono
+  per mano a tavolo, poi due mani di silenzio; mai lo stesso file due volte di fila; mai sull'azione che risponde al
+  giocatore né sull'all-in; casuale, mai legato alle carte. Va sul `SpeechConductor` come item suo, a priorità bassa,
+  e quando viene il suo turno si fa da parte se dietro aspetta una riga promessa (colore di un'azione) o qualunque riga
+  (reazione di fine mano, colore dopo una mossa al Machiavelli). Il colore di un'azione parte all'inizio della pausa di
+  «pensata» del bot, non dopo; un suono lungo va dove non ritarda l'informazione (la risata dell'Aggressivo a fine
+  mano). Le frequenze si tarano in un posto solo (`BotColourOdds`, `MachiavelliColourOdds`). Il giudice della traccia
+  lo controlla (`colour-never-over-a-promised-line`).
+

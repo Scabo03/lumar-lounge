@@ -43,7 +43,9 @@ paths:
   regole che fanno fallire: `lone-line-dropped-by-budget` (D-117) e
   `landing-never-cuts-a-line`, l'app che si parla addosso (D-122);
   `drawn-card-comes-first`, al Machiavelli la carta, la risposta, il turno (D-126);
-  `clip-waits-for-the-landing`, il croupier non parla sopra un atterraggio (D-128).
+  `clip-waits-for-the-landing`, il croupier non parla sopra un atterraggio (D-128);
+  `colour-never-over-a-promised-line`, il colore degli avversari mai sopra o davanti a una riga
+  promessa, provato dallo scenario `colour` (`-benchColour always`) (D-133).
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
   tavolo a più dimensioni del testo e misurano che nulla esca dallo schermo, si sovrapponga o si
   spezzi; `ReadingOrderBenchTests` percorre con VoiceOver l'ordine di lettura. (D-129)
