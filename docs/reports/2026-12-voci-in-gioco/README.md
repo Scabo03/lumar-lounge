@@ -265,3 +265,21 @@ non si raggiunge, e il Sasso mugugnerebbe a metà delle sue chiamate: un tic, no
 raggiunge riempiendo i momenti vuoti** con i suoni della seconda serie (§4), e solo dopo si tarano le probabilità, in
 `BotColourOdds.standard` (UI/BotColour.swift).
 
+## 4. La seconda serie, da giudicare (D-135)
+
+Documento completo: [campioni-serie2.md](campioni-serie2.md). Cartella:
+
+```
+cd ~/Downloads/lumar-lounge-campioni-avversari-v4-serie2
+```
+
+| Gruppo | Richieste | Con un campione valido | Campioni consegnati |
+|---|---|---|---|
+| 1. Varianti dei nove approvati | 20 | 20 | 20 |
+| 2. I suoni che mancavano | 21 | 17 | 17 |
+| 3. Studente e Bibliotecario | 20 | 15 | 15 |
+| **Totale** | **61** | **52** | **52** |
+
+**763 crediti** per 99 generazioni (61 richieste e 38 rifacimenti chiesti dai controlli); la stima era 460–650. Che cosa
+dicono i controlli prima dell'ascolto, e l'ipotesi su Studente e Bibliotecario alla prova, sono in
+[campioni-serie2.md](campioni-serie2.md), in fondo.

@@ -32,7 +32,7 @@ copiato senza rigenerarlo.
 
 ### Posti vuoti (silenzio)
 
-| Personaggio | Momenti senza file | Che cosa manca |
+| Personaggio | Momenti senza file | Che cosa c'è in prova (D-135) |
 |---|---|---|
 | il Sasso | — (ha solo la chiamata o il passo) | varianti di `Hmm` e `Mh` |
 | il Novizio | apre o rilancia · ha perso la mano | piccola esclamazione contenta, sospiro; varianti di `Eh eh` |
@@ -87,6 +87,9 @@ Strumenti, nell'ordine: `genera.py` → `ripulisci.py` → `controlla.py`, in
 - **Prima serie** (23 campioni, D-131), da cui vengono i nove file approvati:
   [campioni](../reports/2026-12-voci-avversari/campioni.md); file in `~/Downloads/lumar-lounge-campioni-avversari-v4/`.
 - **Perché alcuni non funzionavano**, regole e controlli: [analisi](../reports/2026-12-voci-in-gioco/README.md), §1 (D-132).
+- **Seconda serie** (52 campioni in prova, D-135): [campioni-serie2](../reports/2026-12-voci-in-gioco/campioni-serie2.md);
+  file in `~/Downloads/lumar-lounge-campioni-avversari-v4-serie2/`. Approvati, entreranno in questa pagina con il loro
+  nome di catalogo e la ricetta.
 - **Il meccanismo** (ritmo, momenti, dove suona sul canale parlato): D-133; le frequenze in `UI/BotColour.swift`.
 - **Le battute tolte** (testi e file) sono nella cronologia di git: catalogo dello Skypool prima di D-130, commit del
   Riverwood di M1.8.

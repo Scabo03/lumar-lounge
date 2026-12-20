@@ -33,38 +33,46 @@ def measure(path):
     return float(i[-1]), float(tp[-1]), float(d.stdout.strip())
 
 
-def main():
-    raw = pathlib.Path(sys.argv[1])
-    out = pathlib.Path(sys.argv[2])
-    tmp = out / "_tmp"
+def clean_one(src, final, tmp):
+    """Cleans one raw sample into `final`; returns its levels (D-131 recipe)."""
+    src, final, tmp = pathlib.Path(src), pathlib.Path(final), pathlib.Path(tmp)
     tmp.mkdir(parents=True, exist_ok=True)
-    report = {}
     trim = (f"silenceremove=start_periods=1:start_threshold={THRESH}:start_duration=0.005:"
             f"start_silence={HEAD_KEEP},areverse,"
             f"silenceremove=start_periods=1:start_threshold={THRESH}:start_duration=0.005:"
             f"start_silence={TAIL_KEEP},afade=t=in:d=0.025,areverse")
+    trimmed = tmp / f"{final.stem}.wav"
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src), "-ac", "1",
+         "-ar", "44100", "-af", trim, "-c:a", "pcm_f32le", str(trimmed)])
+    i0, tp0, _ = measure(trimmed)
+    gain = TARGET_I - i0
+    chain = f"volume={gain:.2f}dB"
+    limited = tp0 + gain > TARGET_TP - 0.5
+    if limited:
+        # Peaks would pass the ceiling: a transparent limiter catches only them
+        # (sample ceiling -2 dBFS leaves room for the mp3's inter-sample peaks).
+        chain += ",alimiter=limit=0.794:attack=1:release=50:level=disabled"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(trimmed), "-af", chain,
+         "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", str(final)])
+    trimmed.unlink(missing_ok=True)
+    i1, tp1, d1 = measure(final)
+    return {"raw_I": i0, "raw_TP": tp0, "gain_dB": round(gain, 2), "limiter": limited,
+            "I": i1, "TP": tp1, "duration": round(d1, 3)}
+
+
+def main():
+    raw = pathlib.Path(sys.argv[1])
+    out = pathlib.Path(sys.argv[2])
+    tmp = out / "_tmp"
+    report = {}
     for src in sorted(raw.glob("*.mp3")):
-        name = src.stem
-        trimmed = tmp / f"{name}.wav"
-        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src), "-ac", "1",
-             "-ar", "44100", "-af", trim, "-c:a", "pcm_f32le", str(trimmed)])
-        i0, tp0, _ = measure(trimmed)
-        gain = TARGET_I - i0
-        chain = f"volume={gain:.2f}dB"
-        limited = tp0 + gain > TARGET_TP - 0.5
-        if limited:
-            # Peaks would pass the ceiling: a transparent limiter catches only them
-            # (sample ceiling -2 dBFS leaves room for the mp3's inter-sample peaks).
-            chain += ",alimiter=limit=0.794:attack=1:release=50:level=disabled"
-        final = out / f"{name}.mp3"
-        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(trimmed), "-af", chain,
-             "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", str(final)])
-        i1, tp1, d1 = measure(final)
-        report[name] = {"raw_I": i0, "raw_TP": tp0, "gain_dB": round(gain, 2), "limiter": limited,
-                        "I": i1, "TP": tp1, "duration": round(d1, 3)}
-        print(f"{name:60s} {d1:5.2f}s  I {i0:6.1f} -> {i1:6.1f}  TP {tp1:5.1f}  gain {gain:+5.1f}"
-              f"{'  +limiter' if limited else ''}")
-    (out / "_tmp").joinpath("levels.json").write_text(json.dumps(report, indent=1))
+        r = clean_one(src, out / f"{src.stem}.mp3", tmp)
+        report[src.stem] = r
+        print(f"{src.stem:60s} {r['duration']:5.2f}s  I {r['raw_I']:6.1f} -> {r['I']:6.1f}  TP {r['TP']:5.1f}"
+              f"  gain {r['gain_dB']:+5.1f}{'  +limiter' if r['limiter'] else ''}")
+    tmp.mkdir(parents=True, exist_ok=True)
+    (tmp / "levels.json").write_text(json.dumps(report, indent=1))
 
 
 if __name__ == "__main__":

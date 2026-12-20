@@ -59,29 +59,33 @@ tavolo, è nel [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6. In 
 - **Texas, Omaha e Stud, sedendosi:** prima lo stack, poi il croupier, mai insieme (D-128).
 - **Con il testo grande:** nessun tavolo si rompe, e le fiches stanno sopra le carte (D-129).
 
-### ⏭️ 1-ter. Voci degli avversari: ascoltare i campioni, poi collegarli
+### ⏭️ 1-ter. Voci degli avversari: la seconda serie da ascoltare
 
-Le quattordici battute parlate dei bot di Riverwood e Skypool sono state **tolte** (D-130): oggi ai tavoli gli
-avversari non emettono suoni di colore, in nessun casinò, e il meccanismo resta pronto con gli slot vuoti. La direzione
-nuova è di **suoni brevi e umani** al posto delle frasi (D-131). Una prima serie di 23 campioni, nove personaggi, è in
-`~/Downloads/lumar-lounge-campioni-avversari-v4/`; il [rapporto](docs/reports/2026-12-voci-avversari/README.md) dice
-come sono fatti e che cosa ascoltare.
+**In gioco ci sono i nove suoni approvati** della prima serie (D-134), con il meccanismo nuovo (D-133): un suono per mano
+al massimo, poi due mani di silenzio, mai sopra o davanti a una riga promessa, frequenze in `BotColourOdds`. Catalogo e
+stato in [`docs/audio/Avversari_audio_catalog.md`](docs/audio/Avversari_audio_catalog.md).
 
-1. **L'utente ascolta e sceglie:** voci, strada di scrittura (sole lettere, tag, stabilità), suoni. Domande per
-   l'orecchio in [campioni.md](docs/reports/2026-12-voci-avversari/campioni.md), §6.
-2. **Si decide il catalogo** partendo dalla [bozza](docs/reports/2026-12-voci-avversari/bozza-catalogo.md), e si
-   generano i suoni che mancano con la strada scelta.
-3. **Si collegano**, insieme ai due cambi al meccanismo che la bozza chiede perché il colore non copra mai l'informazione
-   (§3): le reazioni di fine mano dopo la conclusione del piatto, e al Machiavelli il colore dopo la mossa. Con il banco
-   verde e una traccia.
+1. **Sentirli in gioco** nella build di questa sessione: che cosa e dove, nel
+   [rapporto](docs/reports/2026-12-voci-in-gioco/README.md), §5.
+2. **Ascoltare la seconda serie**, 52 campioni in `~/Downloads/lumar-lounge-campioni-avversari-v4-serie2/`:
+   [campioni-serie2](docs/reports/2026-12-voci-in-gioco/campioni-serie2.md) (D-135). Per lo Studente e il Bibliotecario
+   dice anche quale voce provare per prima.
+3. **Collegare gli approvati**, ognuno al suo momento (il catalogo dice quali momenti sono vuoti), e **solo dopo tarare
+   le probabilità**: con i nove file di oggi la frequenza è di un suono ogni 30 mani al Riverwood e ogni 17 allo
+   Skypool, contro il bersaglio di uno ogni 4–5 (D-134). Alzare le probabilità non basta; servono suoni per i momenti
+   vuoti.
+4. **Rivedere le soglie dei controlli** (D-132) con il giudizio della seconda serie: in particolare la voce alta sui
+   suoni misti (`[excited] Sì.` è passato a 290 Hz) e le parole esclamate, che salgono quasi con ogni voce.
+5. **Lo Stud** (Studente e Professore) non ha colore: si aggiunge con `BotColour` se l'utente lo chiede.
 
-Da sapere per quel lavoro:
+Da sapere:
 
 - **Le voci dei croupier non sono scritte da nessuna parte.** Per essere certi che nessun avversario abbia la voce di
   un croupier, l'utente deve dire quali voci ElevenLabs usano i tre croupier; andrebbero poi annotate in `docs/audio/`.
-- **Le chiavi ElevenLabs dell'utente** fanno sintesi e leggono le voci, ma non hanno i permessi `sound_generation`
-  (effetti sonori), `user_read` (saldo crediti), `speech_history_read` e `speech_to_text`. Per gli avversari non
-  servono: i versi si scrivono in lettere.
+- **Le chiavi ElevenLabs dell'utente** fanno sintesi e leggono le voci, ma non hanno i permessi `sound_generation`,
+  `user_read` (saldo crediti), `speech_history_read` e `speech_to_text`. Il consumo si conta dalle risposte.
+- **Al Machiavelli il Professore si siede solo dalla settima partita** (D-070), e con un file solo il suo suono non si
+  ripete nella stessa partita (D-134).
 
 ### 🔭 1-quater. Le voci dei croupier, un secondo giro
 
@@ -177,8 +181,8 @@ produzione in [`docs/audio/`](docs/audio/).
 - **ClockTower:** `vo_it_clock_player_drew` (sotto il secondo, D-126), `vo_it_tower_your_turn`,
   `vo_it_tower_house_prize`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
   tavolo che le usi.
-- **Colore degli avversari, tutti e tre i casinò:** da rifare con suoni brevi, punto 1-ter
-  ([stato](docs/audio/Avversari_audio_catalog.md)).
+- **Colore degli avversari:** nove suoni in gioco, i momenti vuoti in prova (punto 1-ter,
+  [catalogo](docs/audio/Avversari_audio_catalog.md)).
 - **Blackjack:** nessun file prodotto (voce del rimescolo, presenza degli avventori).
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
@@ -194,10 +198,6 @@ produzione in [`docs/audio/`](docs/audio/).
 
 - I letti ambientali del Texas e del Draw sono scelti con due criteri diversi (D-068). Non
   dà sorprese finché il Draw sta solo al Riverwood.
-- Il colore di fine mano dei bot non passa dal conductor e può sovrapporsi per un istante
-  alla conclusione del piatto (D-068); al Machiavelli il colore suona insieme alla mossa
-  dell'avversario. Oggi non si sente nulla perché non ci sono file (D-130), ma va risolto
-  **prima** di collegare i suoni nuovi (punto 1-ter, bozza §3).
 - `PacingBench` e `DiagnosticsSelfTest` sono strumenti di misura che vivono dentro l'app:
   vanno tolti insieme ai flag. I varchi di lancio del banco (`UI/BenchLaunch.swift`) invece
   restano: sono inerti senza argomenti, e il banco deve sopravvivere ai flag.
@@ -281,7 +281,10 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 
 **Voci degli avversari, dicembre 2026**
 - ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)
-- 🔨 Suoni brevi con Eleven v4: prima serie di prova prodotta, in attesa d'ascolto (D-131, punto 1-ter)
+- ✅ Suoni brevi con Eleven v4, prima serie (D-131); perché alcuni non funzionavano, regole e controlli (D-132)
+- ✅ Il colore raro, sul canale parlato e dietro ciò che conta; nuova regola del giudice (D-133)
+- ✅ I nove suoni approvati in gioco (D-134)
+- 🔨 Seconda serie, in attesa d'ascolto (D-135, punto 1-ter)
 
 > **Nota sul piano originale.** La vecchia roadmap elencava ancora come futuri cinque
 > mattoni (M3.1, M3.2, M4.1, M4.2, M5.1: motore audio, colonna sonora, tavolo giocabile,

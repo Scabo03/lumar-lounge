@@ -1,0 +1,1972 @@
+{
+ "_": "Seconda serie di campioni delle voci degli avversari (D-135), secondo le regole di D-132. Ogni campione passa controlla.py prima di essere consegnato; chi fallisce si rigenera con seme +1000 (al massimo due volte).",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "voices": {
+  "sasso": {
+   "voice_id": "rgL0xVDlz05Kid06YUgx",
+   "name": "Luca Brasi - Deep, Profound and Low",
+   "gender": "male"
+  },
+  "novizio": {
+   "voice_id": "mxbgw5PwaQHOrln90mhH",
+   "name": "Andrea - Young & Expressive",
+   "gender": "male"
+  },
+  "aggressivo": {
+   "voice_id": "ts9siqBZkKbGEMralWeB",
+   "name": "Marcello - Dynamic deep expressive male voice",
+   "gender": "male"
+  },
+  "professionista": {
+   "voice_id": "HhBRXe1sPBLe9D9lX1HC",
+   "name": "Raffaele Montini - Refined and Secure",
+   "gender": "male"
+  },
+  "squalo": {
+   "voice_id": "4YsN90HrCPrOCmBglwMA",
+   "name": "Danilo - Assertive, Rich and Expressive",
+   "gender": "male"
+  },
+  "ragazzo": {
+   "voice_id": "DTGwzA4YLrWB1FAT6Uas",
+   "name": "Lorenzo - Youthful, Expressive & Inspiring",
+   "gender": "male"
+  },
+  "professore": {
+   "voice_id": "7p1Ofvcwsv7UBPoFNcpI",
+   "name": "Julian - Deep, Rich and Mature",
+   "gender": "male"
+  },
+  "studente": {
+   "voice_id": "paraDwhkbSkX4FhBkAzc",
+   "name": "Andrea Loco - Bright and Engaging",
+   "gender": "male"
+  },
+  "studente-dimitri": {
+   "voice_id": "irpmjMzI7WEB83hTpOZA",
+   "name": "Dimitri - Versatile Actor",
+   "gender": "male"
+  },
+  "studente-matteo": {
+   "voice_id": "MTgv1KRJpUnc34UMGTHK",
+   "name": "Matteo - Warm, Smooth and Authentic",
+   "gender": "male"
+  },
+  "bibliotecario": {
+   "voice_id": "IzDbWB6XgPxY7rx4Mwu8",
+   "name": "Sasha - Natural, Layered and Credible",
+   "gender": "male"
+  },
+  "bibliotecario-carmelo": {
+   "voice_id": "HuK8QKF35exsCh2e7fLT",
+   "name": "Carmelo La Rosa - Deep and Balanced",
+   "gender": "male"
+  },
+  "bibliotecario-marco": {
+   "voice_id": "2OoHspMHbpIu5oiMaqDy",
+   "name": "Marco - Natural, Engaging and Warm",
+   "gender": "male"
+  }
+ },
+ "samples": [
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1A_sasso_mugugno_Hmm_seme-2302",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.5,
+   "seed": 2302,
+   "sound": "mugugno d'assenso",
+   "variant_of": "A2",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2302,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1A_sasso_mugugno_Hmm_seme-2302",
+   "final_seed": 2302,
+   "duration_s": 0.633,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.1,
+   "gain_dB": 5.1,
+   "f0_Hz": 77,
+   "hum_run_s": 0.25
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1A_sasso_mugugno_Hmmm_seme-2303",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Hmmm.",
+   "stability": 0.5,
+   "seed": 2303,
+   "sound": "mugugno d'assenso",
+   "variant_of": "A2",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2303,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1A_sasso_mugugno_Hmmm_seme-2303",
+   "final_seed": 2303,
+   "duration_s": 0.781,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -3.5,
+   "gain_dB": 4.8,
+   "f0_Hz": 97,
+   "hum_run_s": 0.28
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1B_sasso_mugugno_Mh-stabilita-0.9_seme-2304",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.9,
+   "seed": 2304,
+   "sound": "mugugno d'assenso",
+   "variant_of": "A4",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2304,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1B_sasso_mugugno_Mh-stabilita-0.9_seme-2304",
+   "final_seed": 2304,
+   "duration_s": 0.543,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -2.9,
+   "gain_dB": 4.6,
+   "f0_Hz": 91,
+   "hum_run_s": 0.14
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1B_sasso_mugugno_Mhm-stabilita-0.9_seme-2305",
+   "who": "sasso",
+   "route": "tts",
+   "text": "Mhm.",
+   "stability": 0.9,
+   "seed": 2305,
+   "sound": "mugugno d'assenso",
+   "variant_of": "A4",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2305,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1B_sasso_mugugno_Mhm-stabilita-0.9_seme-2305",
+   "final_seed": 2305,
+   "duration_s": 0.708,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.9,
+   "gain_dB": 5.2,
+   "f0_Hz": 92,
+   "hum_run_s": 0.17
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1C_novizio_risatina-nervosa_Eh-eh_seme-2311",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Eh eh.",
+   "stability": 0.5,
+   "seed": 2311,
+   "sound": "risatina nervosa",
+   "variant_of": "B1",
+   "credits": 6,
+   "attempts": [
+    {
+     "seed": 2311,
+     "credits": 6,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1C_novizio_risatina-nervosa_Eh-eh_seme-2311",
+   "final_seed": 2311,
+   "duration_s": 0.564,
+   "I_LUFS": -20.4,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.0,
+   "f0_Hz": 151,
+   "hum_run_s": 0.09
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1C_novizio_risatina-nervosa_Eh-eh-eh_seme-2312",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Eh eh eh.",
+   "stability": 0.5,
+   "seed": 2312,
+   "sound": "risatina nervosa",
+   "variant_of": "B1",
+   "credits": 9,
+   "attempts": [
+    {
+     "seed": 2312,
+     "credits": 9,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1C_novizio_risatina-nervosa_Eh-eh-eh_seme-2312",
+   "final_seed": 2312,
+   "duration_s": 0.93,
+   "I_LUFS": -20.5,
+   "TP_dBTP": -2.4,
+   "gain_dB": 6.6,
+   "f0_Hz": 155,
+   "hum_run_s": 0.1
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1D_squalo_scherno_Tsk_seme-2321",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Tsk.",
+   "stability": 0.5,
+   "seed": 2321,
+   "sound": "scherno",
+   "variant_of": "C1",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2321,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1D_squalo_scherno_Tsk_seme-2321",
+   "final_seed": 2321,
+   "duration_s": 0.393,
+   "I_LUFS": -20.4,
+   "TP_dBTP": -1.9,
+   "gain_dB": 11.0,
+   "f0_Hz": 394,
+   "hum_run_s": 0.02
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1D_squalo_scherno_Tsk-tsk_seme-2322",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Tsk tsk.",
+   "stability": 0.5,
+   "seed": 2322,
+   "sound": "scherno",
+   "variant_of": "C1",
+   "credits": 24,
+   "attempts": [
+    {
+     "seed": 2322,
+     "credits": 8,
+     "fails": [
+      "rumore spezzato: un soffio di 0.71 s con piu picchi"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3322,
+     "credits": 8,
+     "fails": [
+      "sillabe in piu: 5 picchi per 2 attese",
+      "picco vero -1.3 dBTP"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4322,
+     "credits": 8,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1D_squalo_scherno_Tsk-tsk_seme-4322",
+   "final_seed": 4322,
+   "duration_s": 0.466,
+   "I_LUFS": -21.5,
+   "TP_dBTP": -2.3,
+   "gain_dB": 12.9,
+   "f0_Hz": 441,
+   "hum_run_s": 0.2
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1E_squalo_sbuffo_Hmpf_seme-2323",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Hmpf.",
+   "stability": 0.5,
+   "seed": 2323,
+   "sound": "sbuffo di superiorità",
+   "variant_of": "C4",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2323,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1E_squalo_sbuffo_Hmpf_seme-2323",
+   "final_seed": 2323,
+   "duration_s": 0.652,
+   "I_LUFS": -20.6,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.3,
+   "f0_Hz": 175,
+   "hum_run_s": 0.04
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1E_squalo_sbuffo_Hmf_seme-2324",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Hmf.",
+   "stability": 0.5,
+   "seed": 2324,
+   "sound": "sbuffo di superiorità",
+   "variant_of": "C4",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2324,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1E_squalo_sbuffo_Hmf_seme-2324",
+   "final_seed": 2324,
+   "duration_s": 0.601,
+   "I_LUFS": -20.0,
+   "TP_dBTP": -2.5,
+   "gain_dB": 4.9,
+   "f0_Hz": 167,
+   "hum_run_s": 0.05
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1F_ragazzo_sospiro_Uffff_seme-2331",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Uffff...",
+   "stability": 0.5,
+   "seed": 2331,
+   "sound": "sospiro deluso",
+   "variant_of": "D2",
+   "credits": 8,
+   "attempts": [
+    {
+     "seed": 2331,
+     "credits": 8,
+     "fails": [],
+     "warnings": [
+      "0.90 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1F_ragazzo_sospiro_Uffff_seme-2331",
+   "final_seed": 2331,
+   "duration_s": 0.925,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -3.4,
+   "gain_dB": 12.1,
+   "f0_Hz": 138,
+   "hum_run_s": 0.16
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1F_ragazzo_sospiro_Uff_seme-2332",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Uff...",
+   "stability": 0.5,
+   "seed": 2332,
+   "sound": "sospiro deluso",
+   "variant_of": "D2",
+   "credits": 6,
+   "attempts": [
+    {
+     "seed": 2332,
+     "credits": 6,
+     "fails": [],
+     "warnings": [
+      "0.82 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1F_ragazzo_sospiro_Uff_seme-2332",
+   "final_seed": 2332,
+   "duration_s": 0.842,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -4.3,
+   "gain_dB": 14.2,
+   "f0_Hz": 124,
+   "hum_run_s": 0.21
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1G_professionista_schiarirsi-la-voce_tag-e-puntini_seme-2341",
+   "who": "professionista",
+   "route": "tts",
+   "text": "[clears throat] ...",
+   "stability": 0.5,
+   "seed": 2341,
+   "sound": "schiarirsi la voce",
+   "variant_of": "E1a",
+   "credits": 19,
+   "attempts": [
+    {
+     "seed": 2341,
+     "credits": 19,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1G_professionista_schiarirsi-la-voce_tag-e-puntini_seme-2341",
+   "final_seed": 2341,
+   "duration_s": 0.551,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.6,
+   "f0_Hz": 120,
+   "hum_run_s": 0.14
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1G_professionista_schiarirsi-la-voce_tag-e-puntini_seme-2342",
+   "who": "professionista",
+   "route": "tts",
+   "text": "[clears throat] ...",
+   "stability": 0.5,
+   "seed": 2342,
+   "sound": "schiarirsi la voce",
+   "variant_of": "E1a",
+   "credits": 19,
+   "attempts": [
+    {
+     "seed": 2342,
+     "credits": 19,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1G_professionista_schiarirsi-la-voce_tag-e-puntini_seme-2342",
+   "final_seed": 2342,
+   "duration_s": 0.566,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.2,
+   "f0_Hz": 153,
+   "hum_run_s": 0.07
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1H_aggressivo_risata-sicura_Mh-mh-mh_seme-2343",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Mh mh mh.",
+   "stability": 0.5,
+   "seed": 2343,
+   "sound": "risata breve e sicura",
+   "variant_of": "E2b",
+   "credits": 27,
+   "attempts": [
+    {
+     "seed": 2343,
+     "credits": 9,
+     "fails": [
+      "sillabe in piu: 5 picchi per 3 attese"
+     ],
+     "warnings": [
+      "1.11 s: solo dove non ritarda un'informazione"
+     ]
+    },
+    {
+     "seed": 3343,
+     "credits": 9,
+     "fails": [
+      "rumore spezzato: un soffio di 0.64 s con piu picchi"
+     ],
+     "warnings": [
+      "1.25 s: solo dove non ritarda un'informazione"
+     ]
+    },
+    {
+     "seed": 4343,
+     "credits": 9,
+     "fails": [],
+     "warnings": [
+      "1.07 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1H_aggressivo_risata-sicura_Mh-mh-mh_seme-4343",
+   "final_seed": 4343,
+   "duration_s": 1.142,
+   "I_LUFS": -18.7,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.6,
+   "f0_Hz": 97,
+   "hum_run_s": 0.19
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1H_aggressivo_risata-sicura_Mh-mh-mh_seme-2345",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Mh mh mh.",
+   "stability": 0.5,
+   "seed": 2345,
+   "sound": "risata breve e sicura",
+   "variant_of": "E2b",
+   "credits": 9,
+   "attempts": [
+    {
+     "seed": 2345,
+     "credits": 9,
+     "fails": [],
+     "warnings": [
+      "1.13 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1H_aggressivo_risata-sicura_Mh-mh-mh_seme-2345",
+   "final_seed": 2345,
+   "duration_s": 1.188,
+   "I_LUFS": -19.1,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.4,
+   "f0_Hz": 112,
+   "hum_run_s": 0.16
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1H_aggressivo_risata-sicura_Mh-mh_seme-2344",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Mh mh.",
+   "stability": 0.5,
+   "seed": 2344,
+   "sound": "risata breve e sicura",
+   "variant_of": "E2b",
+   "credits": 6,
+   "attempts": [
+    {
+     "seed": 2344,
+     "credits": 6,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1H_aggressivo_risata-sicura_Mh-mh_seme-2344",
+   "final_seed": 2344,
+   "duration_s": 0.674,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.9,
+   "gain_dB": 2.9,
+   "f0_Hz": 102,
+   "hum_run_s": 0.17
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1I_professore_divertito_tag-amused-Ah_seme-2351",
+   "who": "professore",
+   "route": "tts",
+   "text": "[amused] Ah.",
+   "stability": 0.5,
+   "seed": 2351,
+   "sound": "compiacimento divertito",
+   "variant_of": "E5a",
+   "credits": 12,
+   "attempts": [
+    {
+     "seed": 2351,
+     "credits": 12,
+     "fails": [],
+     "warnings": [
+      "0.91 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1I_professore_divertito_tag-amused-Ah_seme-2351",
+   "final_seed": 2351,
+   "duration_s": 0.958,
+   "I_LUFS": -19.9,
+   "TP_dBTP": -2.4,
+   "gain_dB": 6.2,
+   "f0_Hz": null,
+   "hum_run_s": 0.01
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1I_professore_divertito_tag-amused-Ah_seme-2352",
+   "who": "professore",
+   "route": "tts",
+   "text": "[amused] Ah.",
+   "stability": 0.5,
+   "seed": 2352,
+   "sound": "compiacimento divertito",
+   "variant_of": "E5a",
+   "credits": 12,
+   "attempts": [
+    {
+     "seed": 2352,
+     "credits": 12,
+     "fails": [],
+     "warnings": [
+      "0.99 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "1I_professore_divertito_tag-amused-Ah_seme-2352",
+   "final_seed": 2352,
+   "duration_s": 1.013,
+   "I_LUFS": -20.8,
+   "TP_dBTP": -2.3,
+   "gain_dB": 10.0,
+   "f0_Hz": 145,
+   "hum_run_s": 0.03
+  },
+  {
+   "group": "1-varianti-dei-promossi",
+   "file": "1I_professore_divertito_tag-amused-Mh_seme-2353",
+   "who": "professore",
+   "route": "tts",
+   "text": "[amused] Mh.",
+   "stability": 0.5,
+   "seed": 2353,
+   "sound": "compiacimento divertito",
+   "variant_of": "E5a",
+   "credits": 12,
+   "attempts": [
+    {
+     "seed": 2353,
+     "credits": 12,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "1I_professore_divertito_tag-amused-Mh_seme-2353",
+   "final_seed": 2353,
+   "duration_s": 0.779,
+   "I_LUFS": -19.8,
+   "TP_dBTP": -2.3,
+   "gain_dB": 8.3,
+   "f0_Hz": 240,
+   "hum_run_s": 0.06
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2A_novizio_esclamazione-contenta_tag-pleased-Si_seme-2411",
+   "who": "novizio",
+   "route": "tts",
+   "text": "[pleased] Sì.",
+   "stability": 0.5,
+   "seed": 2411,
+   "sound": "piccola esclamazione contenta",
+   "credits": 39,
+   "attempts": [
+    {
+     "seed": 2411,
+     "credits": 13,
+     "fails": [
+      "voce alta: 245 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3411,
+     "credits": 13,
+     "fails": [
+      "sillabe in piu: 3 picchi per 1 attese",
+      "voce alta: 262 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4411,
+     "credits": 13,
+     "fails": [
+      "voce alta: 230 Hz di mediana"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2A_novizio_esclamazione-contenta_tag-pleased-Si_seme-2412",
+   "who": "novizio",
+   "route": "tts",
+   "text": "[pleased] Sì.",
+   "stability": 0.5,
+   "seed": 2412,
+   "sound": "piccola esclamazione contenta",
+   "credits": 39,
+   "attempts": [
+    {
+     "seed": 2412,
+     "credits": 13,
+     "fails": [
+      "voce alta: 269 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3412,
+     "credits": 13,
+     "fails": [
+      "voce alta: 240 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4412,
+     "credits": 13,
+     "fails": [
+      "rumore spezzato: un soffio di 0.63 s con piu picchi",
+      "ronzio tenuto: 0.40 s di voce continua",
+      "voce alta: 230 Hz di mediana"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2A_novizio_esclamazione-contenta_tag-excited-Si_seme-2413",
+   "who": "novizio",
+   "route": "tts",
+   "text": "[excited] Sì.",
+   "stability": 0.5,
+   "seed": 2413,
+   "sound": "piccola esclamazione contenta",
+   "credits": 13,
+   "attempts": [
+    {
+     "seed": 2413,
+     "credits": 13,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2A_novizio_esclamazione-contenta_tag-excited-Si_seme-2413",
+   "final_seed": 2413,
+   "duration_s": 0.712,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.4,
+   "gain_dB": 2.2,
+   "f0_Hz": 290,
+   "hum_run_s": 0.32
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2B_novizio_sospiro-deluso_Uffff_seme-2414",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Uffff...",
+   "stability": 0.5,
+   "seed": 2414,
+   "sound": "sospiro deluso (modello D2)",
+   "credits": 8,
+   "attempts": [
+    {
+     "seed": 2414,
+     "credits": 8,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2B_novizio_sospiro-deluso_Uffff_seme-2414",
+   "final_seed": 2414,
+   "duration_s": 0.833,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.3,
+   "gain_dB": 5.4,
+   "f0_Hz": 153,
+   "hum_run_s": 0.17
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2B_novizio_sospiro-deluso_Uff_seme-2415",
+   "who": "novizio",
+   "route": "tts",
+   "text": "Uff...",
+   "stability": 0.5,
+   "seed": 2415,
+   "sound": "sospiro deluso (modello D2)",
+   "credits": 12,
+   "attempts": [
+    {
+     "seed": 2415,
+     "credits": 6,
+     "fails": [
+      "sillabe in piu: 3 picchi per 1 attese",
+      "voce alta: 408 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3415,
+     "credits": 6,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2B_novizio_sospiro-deluso_Uff_seme-3415",
+   "final_seed": 3415,
+   "duration_s": 0.691,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.4,
+   "gain_dB": 7.5,
+   "f0_Hz": 424,
+   "hum_run_s": 0.22
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2C_aggressivo_scherno_Tsk_seme-2421",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Tsk.",
+   "stability": 0.5,
+   "seed": 2421,
+   "sound": "scherno (modello C1)",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2421,
+     "credits": 4,
+     "fails": [],
+     "warnings": [
+      "fondo alzato: +16.3 dB in ripulitura"
+     ]
+    }
+   ],
+   "delivered": "2C_aggressivo_scherno_Tsk_seme-2421",
+   "final_seed": 2421,
+   "duration_s": 0.292,
+   "I_LUFS": -20.1,
+   "TP_dBTP": -1.8,
+   "gain_dB": 16.3,
+   "f0_Hz": null,
+   "hum_run_s": 0.0
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2C_aggressivo_scherno_Tsk-tsk_seme-2422",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Tsk tsk.",
+   "stability": 0.5,
+   "seed": 2422,
+   "sound": "scherno (modello C1)",
+   "credits": 8,
+   "attempts": [
+    {
+     "seed": 2422,
+     "credits": 8,
+     "fails": [],
+     "warnings": [
+      "fondo alzato: +17.8 dB in ripulitura",
+      "0.87 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "2C_aggressivo_scherno_Tsk-tsk_seme-2422",
+   "final_seed": 2422,
+   "duration_s": 0.895,
+   "I_LUFS": -20.2,
+   "TP_dBTP": -1.8,
+   "gain_dB": 17.8,
+   "f0_Hz": null,
+   "hum_run_s": 0.0
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2D_aggressivo_mezza-risata-nervosa_Eheh_seme-2423",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2423,
+   "sound": "mezza risata nervosa",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2423,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2D_aggressivo_mezza-risata-nervosa_Eheh_seme-2423",
+   "final_seed": 2423,
+   "duration_s": 0.531,
+   "I_LUFS": -19.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 6.0,
+   "f0_Hz": 134,
+   "hum_run_s": 0.09
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2D_aggressivo_mezza-risata-nervosa_Eheh_seme-2424",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2424,
+   "sound": "mezza risata nervosa",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2424,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2D_aggressivo_mezza-risata-nervosa_Eheh_seme-2424",
+   "final_seed": 2424,
+   "duration_s": 0.582,
+   "I_LUFS": -20.0,
+   "TP_dBTP": -2.4,
+   "gain_dB": 4.8,
+   "f0_Hz": 140,
+   "hum_run_s": 0.08
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2D_aggressivo_mezza-risata-nervosa_tag-nervous-Eheh_seme-2425",
+   "who": "aggressivo",
+   "route": "tts",
+   "text": "[nervous] Eheh.",
+   "stability": 0.5,
+   "seed": 2425,
+   "sound": "mezza risata nervosa",
+   "credits": 15,
+   "attempts": [
+    {
+     "seed": 2425,
+     "credits": 15,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2D_aggressivo_mezza-risata-nervosa_tag-nervous-Eheh_seme-2425",
+   "final_seed": 2425,
+   "duration_s": 0.773,
+   "I_LUFS": -18.7,
+   "TP_dBTP": -2.4,
+   "gain_dB": 3.9,
+   "f0_Hz": 140,
+   "hum_run_s": 0.09
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2E_professionista_Mh-asciutto_stabilita-0.9_seme-2441",
+   "who": "professionista",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.9,
+   "seed": 2441,
+   "sound": "Mh asciutto",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2441,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2E_professionista_Mh-asciutto_stabilita-0.9_seme-2441",
+   "final_seed": 2441,
+   "duration_s": 0.513,
+   "I_LUFS": -18.7,
+   "TP_dBTP": -2.3,
+   "gain_dB": 8.6,
+   "f0_Hz": 119,
+   "hum_run_s": 0.21
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2E_professionista_Mh-asciutto_stabilita-0.7_seme-2442",
+   "who": "professionista",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2442,
+   "sound": "Mh asciutto",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2442,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2E_professionista_Mh-asciutto_stabilita-0.7_seme-2442",
+   "final_seed": 2442,
+   "duration_s": 0.542,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -5.1,
+   "gain_dB": 8.1,
+   "f0_Hz": 106,
+   "hum_run_s": 0.32
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2F_squalo_sbuffo_Pff_seme-2451",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Pff.",
+   "stability": 0.5,
+   "seed": 2451,
+   "sound": "Pff solo in lettere",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2451,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2F_squalo_sbuffo_Pff_seme-2451",
+   "final_seed": 2451,
+   "duration_s": 0.66,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.5,
+   "gain_dB": 8.5,
+   "f0_Hz": 441,
+   "hum_run_s": 0.03
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2F_squalo_sbuffo_Pfff_seme-2452",
+   "who": "squalo",
+   "route": "tts",
+   "text": "Pfff.",
+   "stability": 0.5,
+   "seed": 2452,
+   "sound": "Pff solo in lettere",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2452,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2F_squalo_sbuffo_Pfff_seme-2452",
+   "final_seed": 2452,
+   "duration_s": 0.697,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -4.5,
+   "gain_dB": 9.7,
+   "f0_Hz": null,
+   "hum_run_s": 0.0
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2G_ragazzo_risatina-nervosa_Eh-eh_seme-2461",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Eh eh.",
+   "stability": 0.5,
+   "seed": 2461,
+   "sound": "risatina nervosa (modello B1)",
+   "credits": 6,
+   "attempts": [
+    {
+     "seed": 2461,
+     "credits": 6,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2G_ragazzo_risatina-nervosa_Eh-eh_seme-2461",
+   "final_seed": 2461,
+   "duration_s": 0.582,
+   "I_LUFS": -20.3,
+   "TP_dBTP": -2.2,
+   "gain_dB": 12.1,
+   "f0_Hz": 155,
+   "hum_run_s": 0.05
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2G_ragazzo_risatina-nervosa_Eheh_seme-2462",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2462,
+   "sound": "risatina nervosa (modello B1)",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2462,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2G_ragazzo_risatina-nervosa_Eheh_seme-2462",
+   "final_seed": 2462,
+   "duration_s": 0.499,
+   "I_LUFS": -20.3,
+   "TP_dBTP": -2.4,
+   "gain_dB": 11.6,
+   "f0_Hz": 149,
+   "hum_run_s": 0.09
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2H_ragazzo_sorpreso_tag-surprised-Oh_seme-2463",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "[surprised] Oh.",
+   "stability": 0.5,
+   "seed": 2463,
+   "sound": "Oh sorpreso",
+   "credits": 45,
+   "attempts": [
+    {
+     "seed": 2463,
+     "credits": 15,
+     "fails": [
+      "voce alta: 245 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3463,
+     "credits": 15,
+     "fails": [
+      "voce alta: 251 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4463,
+     "credits": 15,
+     "fails": [
+      "voce alta: 251 Hz di mediana"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2H_ragazzo_sorpreso_tag-surprised-Oh_seme-2464",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "[surprised] Oh.",
+   "stability": 0.5,
+   "seed": 2464,
+   "sound": "Oh sorpreso",
+   "credits": 45,
+   "attempts": [
+    {
+     "seed": 2464,
+     "credits": 15,
+     "fails": [
+      "voce alta: 245 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3464,
+     "credits": 15,
+     "fails": [
+      "ripetizione: due eventi forti a 0.38 s l'uno dall'altro",
+      "voce alta: 251 Hz di mediana"
+     ],
+     "warnings": [
+      "1.07 s: solo dove non ritarda un'informazione"
+     ]
+    },
+    {
+     "seed": 4464,
+     "credits": 15,
+     "fails": [
+      "ripetizione: due eventi forti a 0.35 s l'uno dall'altro",
+      "voce alta: 262 Hz di mediana"
+     ],
+     "warnings": [
+      "1.08 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2H_ragazzo_sorpreso_Oh-domanda_seme-2465",
+   "who": "ragazzo",
+   "route": "tts",
+   "text": "Oh?",
+   "stability": 0.5,
+   "seed": 2465,
+   "sound": "Oh sorpreso",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2465,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2H_ragazzo_sorpreso_Oh-domanda_seme-2465",
+   "final_seed": 2465,
+   "duration_s": 0.342,
+   "I_LUFS": -18.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 6.7,
+   "f0_Hz": 133,
+   "hum_run_s": 0.1
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2I_professore_risata-sommessa_Mh-mh-mh_seme-2471",
+   "who": "professore",
+   "route": "tts",
+   "text": "Mh mh mh.",
+   "stability": 0.5,
+   "seed": 2471,
+   "sound": "risata sommessa quando chiude (modello E2b)",
+   "credits": 9,
+   "attempts": [
+    {
+     "seed": 2471,
+     "credits": 9,
+     "fails": [],
+     "warnings": [
+      "0.98 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": "2I_professore_risata-sommessa_Mh-mh-mh_seme-2471",
+   "final_seed": 2471,
+   "duration_s": 1.01,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -2.5,
+   "gain_dB": 14.4,
+   "f0_Hz": 100,
+   "hum_run_s": 0.27
+  },
+  {
+   "group": "2-suoni-mancanti",
+   "file": "2I_professore_risata-sommessa_Mh-mh_seme-2472",
+   "who": "professore",
+   "route": "tts",
+   "text": "Mh mh.",
+   "stability": 0.5,
+   "seed": 2472,
+   "sound": "risata sommessa quando chiude (modello E2b)",
+   "credits": 6,
+   "attempts": [
+    {
+     "seed": 2472,
+     "credits": 6,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "2I_professore_risata-sommessa_Mh-mh_seme-2472",
+   "final_seed": 2472,
+   "duration_s": 0.532,
+   "I_LUFS": -18.6,
+   "TP_dBTP": -2.4,
+   "gain_dB": 14.5,
+   "f0_Hz": 104,
+   "hum_run_s": 0.14
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3A_studente_cala-contento_Eheh_voce-di-prima-Andrea-Loco_seme-2501",
+   "who": "studente",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2501,
+   "sound": "risatina contenta quando cala una combinazione",
+   "credits": 5,
+   "attempts": [
+    {
+     "seed": 2501,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3A_studente_cala-contento_Eheh_voce-di-prima-Andrea-Loco_seme-2501",
+   "final_seed": 2501,
+   "duration_s": 0.485,
+   "I_LUFS": -21.0,
+   "TP_dBTP": -2.4,
+   "gain_dB": 11.9,
+   "f0_Hz": 193,
+   "hum_run_s": 0.03
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3B_studente_chiude_tag-pleased-Ecco_voce-di-prima-Andrea-Loco_seme-2551",
+   "who": "studente",
+   "route": "tts",
+   "text": "[pleased] Ecco.",
+   "stability": 0.5,
+   "seed": 2551,
+   "sound": "soddisfazione quando chiude",
+   "credits": 45,
+   "attempts": [
+    {
+     "seed": 2551,
+     "credits": 15,
+     "fails": [
+      "voce alta: 245 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3551,
+     "credits": 15,
+     "fails": [
+      "voce alta: 225 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4551,
+     "credits": 15,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese",
+      "voce alta: 212 Hz di mediana"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3A_studente_cala-contento_Eheh_voce-Dimitri_seme-2511",
+   "who": "studente-dimitri",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2511,
+   "sound": "risatina contenta quando cala una combinazione",
+   "credits": 15,
+   "attempts": [
+    {
+     "seed": 2511,
+     "credits": 5,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3511,
+     "credits": 5,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4511,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3A_studente_cala-contento_Eheh_voce-Dimitri_seme-4511",
+   "final_seed": 4511,
+   "duration_s": 0.596,
+   "I_LUFS": -19.8,
+   "TP_dBTP": -2.4,
+   "gain_dB": 1.6,
+   "f0_Hz": 131,
+   "hum_run_s": 0.08
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3B_studente_chiude_tag-pleased-Ecco_voce-Dimitri_seme-2561",
+   "who": "studente-dimitri",
+   "route": "tts",
+   "text": "[pleased] Ecco.",
+   "stability": 0.5,
+   "seed": 2561,
+   "sound": "soddisfazione quando chiude",
+   "credits": 15,
+   "attempts": [
+    {
+     "seed": 2561,
+     "credits": 15,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3B_studente_chiude_tag-pleased-Ecco_voce-Dimitri_seme-2561",
+   "final_seed": 2561,
+   "duration_s": 0.875,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -2.7,
+   "gain_dB": 3.8,
+   "f0_Hz": 170,
+   "hum_run_s": 0.17
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3A_studente_cala-contento_Eheh_voce-Dimitri_seme-2512",
+   "who": "studente-dimitri",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2512,
+   "sound": "risatina contenta quando cala una combinazione",
+   "credits": 15,
+   "attempts": [
+    {
+     "seed": 2512,
+     "credits": 5,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3512,
+     "credits": 5,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4512,
+     "credits": 5,
+     "fails": [
+      "sillabe in piu: 4 picchi per 2 attese"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3B_studente_chiude_tag-pleased-Ecco_voce-Dimitri_seme-2562",
+   "who": "studente-dimitri",
+   "route": "tts",
+   "text": "[pleased] Ecco.",
+   "stability": 0.5,
+   "seed": 2562,
+   "sound": "soddisfazione quando chiude",
+   "credits": 30,
+   "attempts": [
+    {
+     "seed": 2562,
+     "credits": 15,
+     "fails": [
+      "voce alta: 262 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3562,
+     "credits": 15,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3B_studente_chiude_tag-pleased-Ecco_voce-Dimitri_seme-3562",
+   "final_seed": 3562,
+   "duration_s": 0.812,
+   "I_LUFS": -19.1,
+   "TP_dBTP": -2.4,
+   "gain_dB": 0.8,
+   "f0_Hz": 165,
+   "hum_run_s": 0.12
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3A_studente_cala-contento_Eheh_voce-Matteo_seme-2521",
+   "who": "studente-matteo",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2521,
+   "sound": "risatina contenta quando cala una combinazione",
+   "credits": 10,
+   "attempts": [
+    {
+     "seed": 2521,
+     "credits": 5,
+     "fails": [
+      "voce alta: 197 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3521,
+     "credits": 5,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3A_studente_cala-contento_Eheh_voce-Matteo_seme-3521",
+   "final_seed": 3521,
+   "duration_s": 0.615,
+   "I_LUFS": -19.2,
+   "TP_dBTP": -2.4,
+   "gain_dB": 5.1,
+   "f0_Hz": 165,
+   "hum_run_s": 0.05
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3B_studente_chiude_tag-pleased-Ecco_voce-Matteo_seme-2571",
+   "who": "studente-matteo",
+   "route": "tts",
+   "text": "[pleased] Ecco.",
+   "stability": 0.5,
+   "seed": 2571,
+   "sound": "soddisfazione quando chiude",
+   "credits": 45,
+   "attempts": [
+    {
+     "seed": 2571,
+     "credits": 15,
+     "fails": [
+      "voce alta: 225 Hz di mediana"
+     ],
+     "warnings": [
+      "0.80 s: solo dove non ritarda un'informazione"
+     ]
+    },
+    {
+     "seed": 3571,
+     "credits": 15,
+     "fails": [
+      "voce alta: 245 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4571,
+     "credits": 15,
+     "fails": [
+      "voce alta: 216 Hz di mediana"
+     ],
+     "warnings": [
+      "0.83 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3A_studente_cala-contento_Eheh_voce-Matteo_seme-2522",
+   "who": "studente-matteo",
+   "route": "tts",
+   "text": "Eheh.",
+   "stability": 0.5,
+   "seed": 2522,
+   "sound": "risatina contenta quando cala una combinazione",
+   "credits": 15,
+   "attempts": [
+    {
+     "seed": 2522,
+     "credits": 5,
+     "fails": [
+      "voce alta: 225 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3522,
+     "credits": 5,
+     "fails": [
+      "voce alta: 197 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4522,
+     "credits": 5,
+     "fails": [
+      "voce alta: 315 Hz di mediana"
+     ],
+     "warnings": []
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3B_studente_chiude_tag-pleased-Ecco_voce-Matteo_seme-2572",
+   "who": "studente-matteo",
+   "route": "tts",
+   "text": "[pleased] Ecco.",
+   "stability": 0.5,
+   "seed": 2572,
+   "sound": "soddisfazione quando chiude",
+   "credits": 45,
+   "attempts": [
+    {
+     "seed": 2572,
+     "credits": 15,
+     "fails": [
+      "voce alta: 225 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3572,
+     "credits": 15,
+     "fails": [
+      "voce alta: 240 Hz di mediana"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 4572,
+     "credits": 15,
+     "fails": [
+      "voce alta: 220 Hz di mediana"
+     ],
+     "warnings": [
+      "0.84 s: solo dove non ritarda un'informazione"
+     ]
+    }
+   ],
+   "delivered": null
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-di-prima-Sasha_seme-2601",
+   "who": "bibliotecario",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.7,
+   "seed": 2601,
+   "sound": "riflessione breve quando cala o ricompone",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2601,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-di-prima-Sasha_seme-2601",
+   "final_seed": 2601,
+   "duration_s": 0.543,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -3.2,
+   "gain_dB": 9.1,
+   "f0_Hz": 127,
+   "hum_run_s": 0.31
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-di-prima-Sasha_seme-2651",
+   "who": "bibliotecario",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2651,
+   "sound": "compiacimento quando chiude",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2651,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-di-prima-Sasha_seme-2651",
+   "final_seed": 2651,
+   "duration_s": 0.333,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.1,
+   "gain_dB": 8.7,
+   "f0_Hz": 134,
+   "hum_run_s": 0.18
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Carmelo_seme-2611",
+   "who": "bibliotecario-carmelo",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.7,
+   "seed": 2611,
+   "sound": "riflessione breve quando cala o ricompone",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2611,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Carmelo_seme-2611",
+   "final_seed": 2611,
+   "duration_s": 0.492,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -5.0,
+   "gain_dB": 5.0,
+   "f0_Hz": 128,
+   "hum_run_s": 0.16
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Carmelo_seme-2661",
+   "who": "bibliotecario-carmelo",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2661,
+   "sound": "compiacimento quando chiude",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2661,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Carmelo_seme-2661",
+   "final_seed": 2661,
+   "duration_s": 0.48,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -4.6,
+   "gain_dB": 4.6,
+   "f0_Hz": 111,
+   "hum_run_s": 0.16
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Carmelo_seme-2612",
+   "who": "bibliotecario-carmelo",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.7,
+   "seed": 2612,
+   "sound": "riflessione breve quando cala o ricompone",
+   "credits": 4,
+   "attempts": [
+    {
+     "seed": 2612,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Carmelo_seme-2612",
+   "final_seed": 2612,
+   "duration_s": 0.534,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.9,
+   "gain_dB": 4.6,
+   "f0_Hz": 97,
+   "hum_run_s": 0.11
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Carmelo_seme-2662",
+   "who": "bibliotecario-carmelo",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2662,
+   "sound": "compiacimento quando chiude",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2662,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Carmelo_seme-2662",
+   "final_seed": 2662,
+   "duration_s": 0.474,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -4.1,
+   "gain_dB": 4.8,
+   "f0_Hz": 122,
+   "hum_run_s": 0.13
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Marco_seme-2621",
+   "who": "bibliotecario-marco",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.7,
+   "seed": 2621,
+   "sound": "riflessione breve quando cala o ricompone",
+   "credits": 8,
+   "attempts": [
+    {
+     "seed": 2621,
+     "credits": 4,
+     "fails": [
+      "ronzio tenuto: 0.39 s di voce continua"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3621,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Marco_seme-3621",
+   "final_seed": 3621,
+   "duration_s": 0.527,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -4.6,
+   "gain_dB": -0.3,
+   "f0_Hz": 138,
+   "hum_run_s": 0.32
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Marco_seme-2671",
+   "who": "bibliotecario-marco",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2671,
+   "sound": "compiacimento quando chiude",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2671,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Marco_seme-2671",
+   "final_seed": 2671,
+   "duration_s": 0.329,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.4,
+   "gain_dB": 2.6,
+   "f0_Hz": 110,
+   "hum_run_s": 0.2
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Marco_seme-2622",
+   "who": "bibliotecario-marco",
+   "route": "tts",
+   "text": "Hmm.",
+   "stability": 0.7,
+   "seed": 2622,
+   "sound": "riflessione breve quando cala o ricompone",
+   "credits": 8,
+   "attempts": [
+    {
+     "seed": 2622,
+     "credits": 4,
+     "fails": [
+      "ronzio tenuto: 0.43 s di voce continua"
+     ],
+     "warnings": []
+    },
+    {
+     "seed": 3622,
+     "credits": 4,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3C_bibliotecario_riflette_Hmm-stabilita-0.7_voce-Marco_seme-3622",
+   "final_seed": 3622,
+   "duration_s": 0.475,
+   "I_LUFS": -18.5,
+   "TP_dBTP": -5.4,
+   "gain_dB": 0.9,
+   "f0_Hz": 117,
+   "hum_run_s": 0.31
+  },
+  {
+   "group": "3-studente-e-bibliotecario",
+   "file": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Marco_seme-2672",
+   "who": "bibliotecario-marco",
+   "route": "tts",
+   "text": "Mh.",
+   "stability": 0.7,
+   "seed": 2672,
+   "sound": "compiacimento quando chiude",
+   "credits": 3,
+   "attempts": [
+    {
+     "seed": 2672,
+     "credits": 3,
+     "fails": [],
+     "warnings": []
+    }
+   ],
+   "delivered": "3D_bibliotecario_compiaciuto_Mh-stabilita-0.7_voce-Marco_seme-2672",
+   "final_seed": 2672,
+   "duration_s": 0.39,
+   "I_LUFS": -18.4,
+   "TP_dBTP": -3.4,
+   "gain_dB": 2.4,
+   "f0_Hz": 111,
+   "hum_run_s": 0.25
+  }
+ ],
+ "credits_total": 763
+}

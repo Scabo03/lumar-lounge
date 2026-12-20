@@ -70,7 +70,7 @@ file. Una decisione può comparire sotto più temi.
 
 **Audio**
 - Motore e mappatura: D-023, D-025, D-030
-- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131, D-132, D-133, D-134
+- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131, D-132, D-133, D-134, D-135
 
 **Misurare prima di decidere**
 - D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125
@@ -229,4 +229,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-132](D-132.md) — Perché alcuni suoni degli avversari non funzionano: regole di produzione e controlli automatici
 - [D-133](D-133.md) — Il colore degli avversari: raro, sul canale parlato, e sempre dietro ciò che conta
 - [D-134](D-134.md) — I nove suoni approvati entrano in gioco
+- [D-135](D-135.md) — Seconda serie di suoni degli avversari, fatta con le regole e passata dai controlli
 <!-- END GENERATED INDEX -->
