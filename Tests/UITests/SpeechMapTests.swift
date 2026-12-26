@@ -137,13 +137,13 @@ final class SpeechMapTests: XCTestCase {
         }
         // Pair of aces, queen kicker → combination + top kicker.
         XCTAssertEqual(desc(.pair, [c(.ace,.spades), c(.ace,.hearts), c(.queen,.diamonds), c(.seven,.clubs), c(.three,.spades)]),
-                       uiLocalized("hand.desc.pair", plur(.ace), sing(.queen)))
+                       uiLocalized("hand.desc.kicker", uiLocalized("hand.desc.pair", plur(.ace)), sing(.queen)))
         // Two pair, aces and tens, queen kicker.
         XCTAssertEqual(desc(.twoPair, [c(.ace,.spades), c(.ace,.hearts), c(.ten,.diamonds), c(.ten,.clubs), c(.queen,.spades)]),
-                       uiLocalized("hand.desc.twopair", plur(.ace), plur(.ten), sing(.queen)))
+                       uiLocalized("hand.desc.kicker", uiLocalized("hand.desc.twopair", plur(.ace), plur(.ten)), sing(.queen)))
         // Trips, kings, ace kicker.
         XCTAssertEqual(desc(.threeOfAKind, [c(.king,.spades), c(.king,.hearts), c(.king,.diamonds), c(.ace,.clubs), c(.three,.spades)]),
-                       uiLocalized("hand.desc.trips", plur(.king), sing(.ace)))
+                       uiLocalized("hand.desc.kicker", uiLocalized("hand.desc.trips", plur(.king)), sing(.ace)))
         // Full house, kings over sevens (no kicker).
         XCTAssertEqual(desc(.fullHouse, [c(.king,.spades), c(.king,.hearts), c(.king,.diamonds), c(.seven,.clubs), c(.seven,.spades)]),
                        uiLocalized("hand.desc.fullhouse", plur(.king), plur(.seven)))

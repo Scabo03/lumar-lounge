@@ -1,6 +1,7 @@
 // WinnerDeciderTests.swift
 // =====================================================================
-// D-136 — the winner's line says WHY, when the words alone do not.
+// D-136, D-138 — the winner's line says WHY, when the words alone do not: it names the
+// kickers down to the one that decided.
 //
 // Found on the phone: an ace on the board, everybody "carta alta asso", an opponent
 // wins and nothing says it was the king. Every hand here is dealt on purpose and
@@ -48,39 +49,61 @@ final class WinnerDeciderTests: XCTestCase {
     /// The very hand of the report: the ace is on the board, the king decides.
     func testTheReportedHand_AceOnTheBoard_TheKingDecides() {
         XCTAssertEqual(texas(board: "A♦ Q♣ 10♣ 7♥ 2♠", [0: "4♠ 9♣", 2: "8♠ K♥"]),
-                       "ha vinto giocatore 2 con carta alta asso, decide il re")
+                       "ha vinto giocatore 2 con carta alta asso, kicker re")
     }
 
+    /// The description already names the first kicker: the word is not said twice.
     func testTheSamePairIsDecidedByTheSecondKicker_AndThePlayerWins() {
         XCTAssertEqual(texas(board: "A♦ K♣ 7♠ 5♥ 2♠", [0: "A♠ 9♦", 1: "A♥ 8♦"]),
-                       "hai vinto con coppia di assi, kicker re, decide il nove")
+                       "hai vinto con coppia di assi, kicker re e nove")
     }
 
     /// The other hand found in the phone's trace.
-    func testAFeminineCardTakesItsOwnArticle() {
+    func testAFeminineCardNeedsNoArticle() {
         XCTAssertEqual(texas(board: "3♠ 3♥ A♠ J♠ 2♦", [1: "Q♥ 5♦", 2: "10♣ 6♠"]),
-                       "ha vinto giocatore 1 con coppia di tre, kicker asso, decide la donna")
+                       "ha vinto giocatore 1 con coppia di tre, kicker asso e donna")
     }
 
     func testAFlushWithTheSameTopCard() {
+        XCTAssertEqual(texas(board: "A♥ J♥ 4♥ 2♠ 9♣", [2: "K♥ 3♥", 3: "Q♥ 6♥"]),
+                       "ha vinto giocatore 2 con colore all'asso, kicker re")
+        // The jack is on the board, so it is level: it is named, and the eight decides.
         XCTAssertEqual(texas(board: "A♥ J♥ 4♥ 2♠ 9♣", [0: "8♥ 3♥", 3: "7♥ 6♥"]),
-                       "hai vinto con colore all'asso, decide l'otto")
+                       "hai vinto con colore all'asso, kicker fante e otto")
     }
 
     func testFourOfAKindOnTheBoardIsDecidedByTheKicker() {
         XCTAssertEqual(texas(board: "7♠ 7♥ 7♦ 7♣ 2♠", [0: "K♠ Q♦", 1: "A♠ 3♦"]),
-                       "ha vinto giocatore 1 con poker di sette, decide l'asso")
+                       "ha vinto giocatore 1 con poker di sette, kicker asso")
+        XCTAssertEqual(texas(board: "K♠ K♥ K♦ K♣ 2♠", [0: "Q♠ J♦", 3: "A♠ 3♦"]),
+                       "ha vinto giocatore 3 con poker di re, kicker asso")
     }
 
     func testThreeOfAKindOnTheBoardIsDecidedByTheSecondKicker() {
         XCTAssertEqual(texas(board: "5♠ 5♥ 5♦ K♣ 2♠", [0: "J♠ 9♦", 1: "10♠ 9♣"]),
-                       "hai vinto con tris di cinque, kicker re, decide il fante")
+                       "hai vinto con tris di cinque, kicker re e fante")
+    }
+
+    /// Every kicker down to the one that decides, the level ones included: three…
+    func testThreeKickers() {
+        XCTAssertEqual(texas(board: "A♦ K♣ Q♠ 5♥ 2♠", [0: "A♠ 9♦", 1: "A♥ 8♦"]),
+                       "hai vinto con coppia di assi, kicker re, donna e nove")
+        XCTAssertEqual(texas(board: "A♦ K♣ Q♠ 5♥ 2♠", [0: "9♠ 3♦", 1: "8♥ 4♦"]),
+                       "hai vinto con carta alta asso, kicker re, donna e nove")
+    }
+
+    /// …and all four, when only the last card of a flush or of a high card differs.
+    func testFourKickers() {
+        XCTAssertEqual(texas(board: "A♥ K♥ Q♥ 9♥ 2♠", [0: "8♥ 3♣", 2: "7♥ 3♦"]),
+                       "hai vinto con colore all'asso, kicker re, donna, nove e otto")
+        XCTAssertEqual(texas(board: "A♦ K♣ Q♠ 9♥ 2♠", [1: "8♠ 3♦", 2: "7♥ 4♦"]),
+                       "ha vinto giocatore 1 con carta alta asso, kicker re, donna, nove e otto")
     }
 
     /// Among several losers it is the CLOSEST one the winner had to beat.
     func testTheCardIsTheOneThatBeatsTheClosestLosingHand() {
         XCTAssertEqual(texas(board: "A♦ Q♣ 9♣ 7♥ 2♠", [0: "K♠ J♦", 1: "K♥ 10♦", 2: "J♠ 3♦"]),
-                       "hai vinto con carta alta asso, decide il fante")
+                       "hai vinto con carta alta asso, kicker re, donna e fante")
     }
 
     // MARK: - The lines that do not change
@@ -98,7 +121,7 @@ final class WinnerDeciderTests: XCTestCase {
         XCTAssertEqual(texas(board: "A♦ Q♣ 9♣ 7♥ 2♠", [0: "A♠ K♦", 1: "A♥ J♦", 3: "K♥ 10♦"]),
                        "hai vinto con coppia di assi, kicker re")
         XCTAssertEqual(texas(board: "A♦ K♣ 9♣ 7♥ 2♠", [0: "A♠ Q♦", 1: "A♥ J♦", 3: "Q♥ 10♦"]),
-                       "hai vinto con coppia di assi, kicker re, decide la donna")
+                       "hai vinto con coppia di assi, kicker re e donna")
     }
 
     func testIdenticalHandsAreASplitWithItsOwnLine() {
@@ -126,21 +149,21 @@ final class WinnerDeciderTests: XCTestCase {
         let (shown, winners) = showdown([0: HandEvaluator.evaluateOmaha(hole: cards("Q♣ 3♣ 8♦ 7♠"), board: board),
                                          2: HandEvaluator.evaluateOmaha(hole: cards("J♣ 10♣ 8♠ 7♦"), board: board)])
         let line = OmahaSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: hero, names: names)
-        XCTAssertEqual(OmahaSpeechMap.text(for: line!), "hai vinto con colore all'asso, decide la donna")
+        XCTAssertEqual(OmahaSpeechMap.text(for: line!), "hai vinto con colore all'asso, kicker donna")
     }
 
     func testDrawSaysItToo() {
         let (shown, winners) = showdown([0: HandEvaluator.evaluate(cards("A♥ Q♥ J♠ 5♥ 4♣")),
                                          1: HandEvaluator.evaluate(cards("A♠ Q♦ J♥ 7♣ 3♠"))])
         let line = DrawSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: hero, names: names)
-        XCTAssertEqual(DrawSpeechMap.text(for: line!), "ha vinto giocatore 1 con carta alta asso, decide il sette")
+        XCTAssertEqual(DrawSpeechMap.text(for: line!), "ha vinto giocatore 1 con carta alta asso, kicker donna, fante e sette")
     }
 
     func testStudSaysItToo() {
         let (shown, winners) = showdown([0: HandEvaluator.evaluate(cards("K♥ K♦ A♠ 8♣ 5♥ 3♣ 2♦")),
                                          3: HandEvaluator.evaluate(cards("K♠ K♣ A♥ 7♣ 6♥ 4♣ 2♠"))])
         let line = StudSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: hero, names: names)
-        XCTAssertEqual(StudSpeechMap.text(for: line!), "hai vinto con coppia di re, kicker asso, decide l'otto")
+        XCTAssertEqual(StudSpeechMap.text(for: line!), "hai vinto con coppia di re, kicker asso e otto")
     }
 
     // MARK: - English
@@ -148,21 +171,31 @@ final class WinnerDeciderTests: XCTestCase {
     func testEnglish() throws {
         UIStrings.override = try XCTUnwrap(Self.strings("en"))
         XCTAssertEqual(texas(board: "A♦ Q♣ 10♣ 7♥ 2♠", [0: "4♠ 9♣", 2: "8♠ K♥"]),
-                       "giocatore 2 won with ace high, the king decides")
+                       "giocatore 2 won with ace high, king kicker")
         XCTAssertEqual(texas(board: "A♦ K♣ 7♠ 5♥ 2♠", [0: "A♠ 9♦", 1: "A♥ 8♦"]),
-                       "you won with pair of aces, king kicker, the nine decides")
+                       "you won with pair of aces, king and nine kickers")
         XCTAssertEqual(texas(board: "7♠ 7♥ 7♦ 7♣ 2♠", [0: "K♠ Q♦", 1: "A♠ 3♦"]),
-                       "giocatore 1 won with four of a kind, sevens, the ace decides")
+                       "giocatore 1 won with four of a kind, sevens, ace kicker")
+        XCTAssertEqual(texas(board: "A♦ K♣ Q♠ 5♥ 2♠", [0: "A♠ 9♦", 1: "A♥ 8♦"]),
+                       "you won with pair of aces, king, queen and nine kickers")
+        // Where no reason is needed the line is the usual one.
+        XCTAssertEqual(texas(board: "A♦ A♣ 9♣ 7♥ 2♠", [0: "Q♠ J♦", 1: "K♥ 10♦"]),
+                       "giocatore 1 won with pair of aces, king kicker")
     }
 
     // MARK: - Over many dealt hands
 
     /// The rule itself, over seeded deals for each game's way of making a hand: the reason is
-    /// there exactly when a beaten hand was SAID with the same words, and the card named is
-    /// one the winner holds.
+    /// there exactly when a beaten hand was SAID with the same words, the card that decides is
+    /// one the winner holds, and the line names the winner's kickers down to it — read back
+    /// from the words, against the evaluated cards.
     func testTheReasonIsThereExactlyWhenABeatenHandSoundedTheSame() {
+        let rankOfWord = Dictionary(uniqueKeysWithValues: Set(Deck().cards.map(\.rank)).map { (uiLocalized("card.rank.\($0.rawValue)"), $0) })
+        // Where the kickers begin in the evaluated five, once the combination is over.
+        let firstKicker: [HandCategory: Int] = [.highCard: 1, .flush: 1, .pair: 2, .threeOfAKind: 3, .twoPair: 4, .fourOfAKind: 4]
         var random = SeededGenerator(seed: 20_261_226)
         var needed = 0
+        var lengths: Set<Int> = []
         for deal in 0..<1_200 {
             var pack = Deck().cards.shuffled(using: &random)
             func take(_ n: Int) -> [Card] { defer { pack.removeFirst(n) }; return Array(pack.prefix(n)) }
@@ -182,6 +215,9 @@ final class WinnerDeciderTests: XCTestCase {
             let alike = hands.filter { $0.key != winner && said($0.value) == said(won) }
             let decider = shown.decider(for: winner)
             XCTAssertEqual(decider != nil, !alike.isEmpty, "deal \(deal): \(hands)")
+            let line = SpeechMap.text(for: SpeechMap.potLine(winners: winners, shown: shown, heroSeatID: 99, names: names)!)
+            let usual = "ha vinto \(names[winner]!) con \(said(won))"
+            if decider == nil { XCTAssertEqual(line, usual, "deal \(deal): nothing to explain, nothing added") }
             if let decider {
                 needed += 1
                 XCTAssertTrue(won.cards.contains { $0.rank == decider }, "deal \(deal): \(decider) is not the winner's")
@@ -190,8 +226,16 @@ final class WinnerDeciderTests: XCTestCase {
                 let at = zip(won.cards, closest.cards).enumerated().first { $0.element.0.rank != $0.element.1.rank }!
                 XCTAssertEqual(at.element.0.rank, decider)
                 XCTAssertGreaterThan(at.element.0.rank, at.element.1.rank)
+                // The words: the usual line and then more of it, the kickers in order.
+                XCTAssertTrue(line.hasPrefix(usual) && line != usual, "deal \(deal): \(line)")
+                let halves = line.components(separatedBy: ", kicker ")
+                XCTAssertEqual(halves.count, 2, "deal \(deal): the word «kicker» once, in «\(line)»")
+                let heard = halves[1].replacingOccurrences(of: " e ", with: ", ").components(separatedBy: ", ").map { rankOfWord[$0] }
+                XCTAssertEqual(heard, won.cards[firstKicker[won.category]!...at.offset].map(\.rank), "deal \(deal): \(line)")
+                lengths.insert(heard.count)
             }
         }
         XCTAssertGreaterThan(needed, 20, "the deals must contain the case under test")
+        XCTAssertTrue(lengths.isSuperset(of: [1, 2, 3]), "one, two and three kickers must all have come up: \(lengths)")
     }
 }

@@ -101,8 +101,8 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   gioco. (D-055, D-089)
 - Un numero detto ad alta voce è quello vero, o non si dice: nemmeno un attimo prima della
   distribuzione. (D-087, D-121)
-- Se la mano che vince suona uguale a una battuta, la riga del vincitore dice la carta che
-  decide. (D-136)
+- Se la mano che vince suona uguale a una battuta, la riga del vincitore elenca i kicker fino
+  a quello che decide: «kicker re e nove», senza articoli. (D-136, D-138)
 - Uno stallo dichiara la sua ragione; un pulsante bloccato resta al suo posto, agganciabile, e
   spiega. (D-073, D-119)
 - Un testo dichiara sempre il proprio colore (senza, in aspetto chiaro è nero), e un contenuto

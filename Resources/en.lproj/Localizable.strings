@@ -171,10 +171,6 @@
 "announce.hero.won.category" = "you won with %@";
 "announce.other.won" = "%@ won";
 "announce.other.won.category" = "%1$@ won with %2$@";
-/* D-136 — The card that decided, after the winner's line, when a losing hand had the same description */
-"announce.won.decider" = "%1$@, the %2$@ decides";
-"announce.won.decider.vowel" = "%1$@, the %2$@ decides";
-"announce.won.decider.feminine" = "%1$@, the %2$@ decides";
 "announce.session.won" = "you won the session";
 "announce.session.lost" = "you lost the session";
 
@@ -307,9 +303,9 @@
 
 /* Spoken hand description (combination + kicker where relevant) */
 "hand.desc.highcard" = "%@ high";
-"hand.desc.pair" = "pair of %1$@, %2$@ kicker";
-"hand.desc.twopair" = "two pair, %1$@ and %2$@, %3$@ kicker";
-"hand.desc.trips" = "three of a kind, %1$@, %2$@ kicker";
+"hand.desc.pair" = "pair of %@";
+"hand.desc.twopair" = "two pair, %1$@ and %2$@";
+"hand.desc.trips" = "three of a kind, %@";
 "hand.desc.straight" = "straight to the %@";
 "hand.desc.straight.vowel" = "straight to the %@";
 "hand.desc.flush" = "flush, %@ high";
@@ -319,6 +315,10 @@
 "hand.desc.straightflush" = "straight flush to the %@";
 "hand.desc.straightflush.vowel" = "straight flush to the %@";
 "hand.desc.royal" = "royal flush";
+/* The kickers after the combination: one, or the list down to the one that decides (D-138) */
+"hand.desc.kicker" = "%1$@, %2$@ kicker";
+"hand.desc.kickers" = "%1$@, %2$@ kickers";
+"hand.desc.kickers.and" = "%1$@ and %2$@";
 
 /* Split pot: the same combination for every winner */
 "announce.split.won" = "split between %1$@, both with %2$@";

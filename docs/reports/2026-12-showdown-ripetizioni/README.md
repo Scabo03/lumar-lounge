@@ -169,12 +169,28 @@ Niente di questo è stato toccato.
 
 ## 5. Le due correzioni
 
-### Lo showdown (D-136)
+### Lo showdown (D-136, poi D-138)
 
-La riga del vincitore aggiunge la carta che decide quando una mano battuta ha la stessa descrizione: «ha vinto giocatore 2 con
-carta alta asso, decide il re». I due showdown delle tracce ora si dicono «…, decide il re» e «…, decide la donna»; gli altri
-27 restano com'erano. Prove: 17 test con mani preparate e giudicate dal motore, uno dei quali su 1200 distribuzioni.
-Banco iOS 27 dei quattro poker: 11 tracce su 11 passate, nessuna riga persa né ripubblicata.
+La riga del vincitore elenca i kicker, fino a quello che decide, quando una mano battuta ha la stessa descrizione. I due showdown
+delle tracce ora si dicono «ha vinto Il Novizio con carta alta asso, kicker re» e «…con coppia di tre, kicker asso e donna»; gli
+altri 27 restano com'erano.
+
+La prima forma, uscita con la build 1798303224, era «…, decide il re». L'utente l'ha voluta con la parola che il gioco usa già:
+cambiano le parole, non quando compaiono (D-138).
+
+Prove: 19 test con mani preparate e giudicate dal motore, uno dei quali su 1200 distribuzioni, dove l'elenco sentito si rilegge e
+si confronta con le carte del vincitore. Le descrizioni ordinarie sono identiche a prima: 40.000 confrontate, metà per lingua.
+
+Banco iOS 27.2 dei quattro poker, VoiceOver acceso: 12 tracce su 12, nessuna riga persa né ripubblicata. I semi sono scelti perché
+capiti uno showdown così, e queste righe si sono sentite per intero nell'app:
+
+| Gioco (seme) | Riga del vincitore | Stimata | Vera |
+|---|---|---|---|
+| Texas (20261244) | «ha vinto Il Sasso con colore all'asso, kicker re» | 3,9 s | 3,0 s |
+| Texas (20261244) | «ha vinto L'Aggressivo con coppia di assi, kicker re, fante e dieci» | 5,1 s | 4,2 s |
+| Stud (20261234) | «ha vinto lo Studente con carta alta asso, kicker re» | 4,1 s | 3,3 s |
+
+A Omaha (20261247) e al Draw (20261244) uno showdown così non è capitato: lì la frase è provata dai test.
 
 ### La ripetizione (D-137)
 

@@ -151,7 +151,7 @@ public enum SpeechMap {
     }
 
     /// The pot's line, knowing the hands turned up at this showdown: who won, with what
-    /// and — when the words alone do not explain it — with which card (D-136).
+    /// and — when the words alone do not explain it — with which kickers (D-136, D-138).
     static func potLine(winners: [Int], shown: ShownHands, heroSeatID: Int, names: [Int: String]) -> SynthLine? {
         guard let winner = winners.first else { return nil }   // in a split all share the same hand
         func name(_ id: Int) -> String { names[id] ?? "\(id)" }
@@ -192,14 +192,14 @@ public enum SpeechMap {
             return uiLocalized("announce.hero.net.win", chips)
         case let .heroWon(category, bestFive, decider):
             if let category, let bestFive {
-                return decided(by: decider, uiLocalized("announce.hero.won.category",
-                                                        handDescription(category: category, bestFive: bestFive)))
+                return uiLocalized("announce.hero.won.category",
+                                   handDescription(category: category, bestFive: bestFive, through: decider))
             }
             return uiLocalized("announce.hero.won")
         case let .otherWon(who, category, bestFive, decider):
             if let category, let bestFive {
-                return decided(by: decider, uiLocalized("announce.other.won.category", who,
-                                                        handDescription(category: category, bestFive: bestFive)))
+                return uiLocalized("announce.other.won.category", who,
+                                   handDescription(category: category, bestFive: bestFive, through: decider))
             }
             return uiLocalized("announce.other.won", who)
         case let .splitWon(who, category, bestFive):
@@ -237,50 +237,76 @@ public enum SpeechMap {
 
     /// The showdown-friendly spoken description of a made hand: its COMBINATION,
     /// plus the relevant kicker only where a kicker can decide the hand (pair, two
-    /// pair, three of a kind) — never card-by-card (D-045). Shared by both games.
+    /// pair, three of a kind) — never card-by-card (D-045). Shared by the poker games.
     ///
     /// `bestFive` is the evaluated best five, ordered combination-first (as
     /// `HandRank.cards`), so the combination and kicker ranks read straight off it.
-    static func handDescription(category: HandCategory, bestFive: [Card]) -> String {
+    ///
+    /// `decider` is the card that won it, when the words alone do not say
+    /// (`ShownHands.decider`): the kickers are then named down to that one — "carta alta
+    /// asso, kicker re", "coppia di assi, kicker re e nove" (D-138).
+    static func handDescription(category: HandCategory, bestFive: [Card], through decider: Rank? = nil) -> String {
         guard bestFive.count == 5 else { return categoryText(category) }
-        let named = describedRanks(category: category, bestFive: bestFive)
-        func sing(_ r: Rank) -> String { uiLocalized("card.rank.\(r.rawValue)") }
+        let (made, kickers, usual) = parts(category: category, bestFive: bestFive)
         func plur(_ r: Rank) -> String { uiLocalized("card.rank.plural.\(r.rawValue)") }
         // Straight/flush "to the X" needs Italian elision (al re / all'asso).
         func highPhrase(_ base: String, _ r: Rank) -> String {
-            uiLocalized(italianVowelInitial(r) ? base + ".vowel" : base, sing(r))
+            uiLocalized(italianVowelInitial(r) ? base + ".vowel" : base, singular(r))
         }
+        let combination: String
         switch category {
-        case .highCard:      return uiLocalized("hand.desc.highcard", sing(named[0]))
-        case .pair:          return uiLocalized("hand.desc.pair", plur(named[0]), sing(named[1]))
-        case .twoPair:       return uiLocalized("hand.desc.twopair", plur(named[0]), plur(named[1]), sing(named[2]))
-        case .threeOfAKind:  return uiLocalized("hand.desc.trips", plur(named[0]), sing(named[1]))
-        case .straight:      return highPhrase("hand.desc.straight", named[0])
-        case .flush:         return highPhrase("hand.desc.flush", named[0])
-        case .fullHouse:     return uiLocalized("hand.desc.fullhouse", plur(named[0]), plur(named[1]))
-        case .fourOfAKind:   return uiLocalized("hand.desc.quads", plur(named[0]))
-        case .straightFlush: return highPhrase("hand.desc.straightflush", named[0])
-        case .royalFlush:    return uiLocalized("hand.desc.royal")
+        case .highCard:      combination = uiLocalized("hand.desc.highcard", singular(made[0]))
+        case .pair:          combination = uiLocalized("hand.desc.pair", plur(made[0]))
+        case .twoPair:       combination = uiLocalized("hand.desc.twopair", plur(made[0]), plur(made[1]))
+        case .threeOfAKind:  combination = uiLocalized("hand.desc.trips", plur(made[0]))
+        case .straight:      combination = highPhrase("hand.desc.straight", made[0])
+        case .flush:         combination = highPhrase("hand.desc.flush", made[0])
+        case .fullHouse:     combination = uiLocalized("hand.desc.fullhouse", plur(made[0]), plur(made[1]))
+        case .fourOfAKind:   combination = uiLocalized("hand.desc.quads", plur(made[0]))
+        case .straightFlush: combination = highPhrase("hand.desc.straightflush", made[0])
+        case .royalFlush:    combination = uiLocalized("hand.desc.royal")
         }
+        let deciding = decider.flatMap { kickers.firstIndex(of: $0) }.map { $0 + 1 } ?? 0
+        return withKickers(kickers.prefix(max(usual, deciding)).map(singular), after: combination)
     }
+
+    /// "…, kicker re", "…, kicker re e nove", "…, kicker re, donna e nove": the word once,
+    /// then the ranks by name, with no articles (D-138).
+    private static func withKickers(_ names: [String], after combination: String) -> String {
+        guard let last = names.last else { return combination }
+        guard names.count > 1 else { return uiLocalized("hand.desc.kicker", combination, last) }
+        let list = uiLocalized("hand.desc.kickers.and", names.dropLast().joined(separator: ", "), last)
+        return uiLocalized("hand.desc.kickers", combination, list)
+    }
+
+    private static func singular(_ r: Rank) -> String { uiLocalized("card.rank.\(r.rawValue)") }
 
     /// The ranks a hand's description NAMES, in comparison order. Two hands of the same
     /// category with the same ones sound identical: `ShownHands` asks this to know
-    /// whether the winner's line needs its reason (D-136), so it can never disagree with
-    /// what is actually said.
+    /// whether the winner's line needs its reason (D-136). The description is built from
+    /// the same parts, so the two can never disagree.
     static func describedRanks(category: HandCategory, bestFive: [Card]) -> [Rank] {
         guard bestFive.count == 5 else { return [] }
+        let (made, kickers, usual) = parts(category: category, bestFive: bestFive)
+        return made + kickers.prefix(usual)
+    }
+
+    /// A made hand in comparison order: the ranks its combination is called by, the
+    /// kickers after them, and how many of those are said at every showdown (D-045).
+    private static func parts(category: HandCategory, bestFive: [Card]) -> (made: [Rank], kickers: [Rank], usual: Int) {
         let ranks = bestFive.map(\.rank)
         switch category {
-        case .highCard, .flush, .fourOfAKind: return [ranks[0]]
-        case .pair:                           return [ranks[0], ranks[2]]
-        case .twoPair:                        return [ranks[0], ranks[2], ranks[4]]
-        case .threeOfAKind, .fullHouse:       return [ranks[0], ranks[3]]
+        case .highCard, .flush: return ([ranks[0]], Array(ranks[1...]), 0)
+        case .pair:             return ([ranks[0]], Array(ranks[2...]), 1)
+        case .twoPair:          return ([ranks[0], ranks[2]], [ranks[4]], 1)
+        case .threeOfAKind:     return ([ranks[0]], Array(ranks[3...]), 1)
+        case .fourOfAKind:      return ([ranks[0]], [ranks[4]], 0)
+        case .fullHouse:        return ([ranks[0], ranks[3]], [], 0)
         case .straight, .straightFlush:
             // The straight's true high card: in the A-2-3-4-5 wheel the evaluated cards
             // sort the ace first, but the straight is five-high.
-            return [Set(ranks) == [.ace, .two, .three, .four, .five] ? .five : ranks.max()!]
-        case .royalFlush:                     return []
+            return ([Set(ranks) == [.ace, .two, .three, .four, .five] ? .five : ranks.max()!], [], 0)
+        case .royalFlush:       return ([], [], 0)
         }
     }
 
@@ -289,15 +315,6 @@ public enum SpeechMap {
     /// localized string, so it is correct even when a bundle isn't loaded (tests) and
     /// independent of language (English's variants equal their base).
     private static func italianVowelInitial(_ r: Rank) -> Bool { r == .ace || r == .eight }
-
-    /// The winner's line with its reason after it: "…, decide il re" (D-136). The article
-    /// is part of the string: "il re", "la donna", "l'asso".
-    static func decided(by rank: Rank?, _ line: String) -> String {
-        guard let rank else { return line }
-        let key = italianVowelInitial(rank) ? "announce.won.decider.vowel"
-            : rank == .queen ? "announce.won.decider.feminine" : "announce.won.decider"
-        return uiLocalized(key, line, uiLocalized("card.rank.\(rank.rawValue)"))
-    }
 
     /// The same, knowing the moment: the first opponent's action after the player's own
     /// (`ReplyWatch`) is what the player reacts to, so it is PROMISED — HIGH, never

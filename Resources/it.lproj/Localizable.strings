@@ -179,10 +179,6 @@
 "announce.hero.won.category" = "hai vinto con %@";
 "announce.other.won" = "ha vinto %@";
 "announce.other.won.category" = "ha vinto %1$@ con %2$@";
-/* D-136 — La carta che decide, dopo la riga del vincitore, quando un perdente aveva la stessa descrizione */
-"announce.won.decider" = "%1$@, decide il %2$@";
-"announce.won.decider.vowel" = "%1$@, decide l'%2$@";
-"announce.won.decider.feminine" = "%1$@, decide la %2$@";
 "announce.session.won" = "hai vinto la sessione";
 "announce.session.lost" = "hai perso la sessione";
 
@@ -316,9 +312,9 @@
 
 /* Descrizione parlata della mano (combinazione + kicker se rilevante) */
 "hand.desc.highcard" = "carta alta %@";
-"hand.desc.pair" = "coppia di %1$@, kicker %2$@";
-"hand.desc.twopair" = "doppia coppia, %1$@ e %2$@, kicker %3$@";
-"hand.desc.trips" = "tris di %1$@, kicker %2$@";
+"hand.desc.pair" = "coppia di %@";
+"hand.desc.twopair" = "doppia coppia, %1$@ e %2$@";
+"hand.desc.trips" = "tris di %@";
 "hand.desc.straight" = "scala al %@";
 "hand.desc.straight.vowel" = "scala all'%@";
 "hand.desc.flush" = "colore al %@";
@@ -328,6 +324,10 @@
 "hand.desc.straightflush" = "scala colore al %@";
 "hand.desc.straightflush.vowel" = "scala colore all'%@";
 "hand.desc.royal" = "scala reale";
+/* I kicker dopo la combinazione: uno, o l'elenco fino a quello che decide (D-138) */
+"hand.desc.kicker" = "%1$@, kicker %2$@";
+"hand.desc.kickers" = "%1$@, kicker %2$@";
+"hand.desc.kickers.and" = "%1$@ e %2$@";
 
 /* Pareggio (split pot): stessa combinazione per tutti i vincitori */
 "announce.split.won" = "pareggio tra %1$@, entrambi %2$@";

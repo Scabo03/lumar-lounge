@@ -125,7 +125,7 @@ public enum OmahaSpeechMap {
     }
 
     /// The pot's line, knowing the hands turned up at this showdown: who won, with what
-    /// and — when the words alone do not explain it — with which card (D-136).
+    /// and — when the words alone do not explain it — with which kickers (D-136, D-138).
     static func potLine(winners: [Int], shown: ShownHands, heroSeatID: Int, names: [Int: String]) -> OmahaSynthLine? {
         guard let winner = winners.first else { return nil }   // in a split all share the same hand
         func name(_ id: Int) -> String { names[id] ?? "\(id)" }
@@ -176,14 +176,14 @@ public enum OmahaSpeechMap {
             return uiLocalized("announce.shown", who, SpeechMap.handDescription(category: category, bestFive: bestFive))
         case let .heroWon(category, bestFive, decider):
             if let category, let bestFive {
-                return SpeechMap.decided(by: decider, uiLocalized("announce.hero.won.category",
-                                                                  SpeechMap.handDescription(category: category, bestFive: bestFive)))
+                return uiLocalized("announce.hero.won.category",
+                                   SpeechMap.handDescription(category: category, bestFive: bestFive, through: decider))
             }
             return uiLocalized("announce.hero.won")
         case let .otherWon(who, category, bestFive, decider):
             if let category, let bestFive {
-                return SpeechMap.decided(by: decider, uiLocalized("announce.other.won.category", who,
-                                                                  SpeechMap.handDescription(category: category, bestFive: bestFive)))
+                return uiLocalized("announce.other.won.category", who,
+                                   SpeechMap.handDescription(category: category, bestFive: bestFive, through: decider))
             }
             return uiLocalized("announce.other.won", who)
         case let .splitWon(who, category, bestFive):

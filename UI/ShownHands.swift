@@ -7,7 +7,8 @@
 // the very same words and one of them still win — an ace on the board makes
 // everybody "ace high". A sighted player looks at the cards and sees the king; a
 // blind player heard three identical lines and then a winner, with no reason. So
-// where the words are the same, the winner's line adds the one card that decided.
+// where the words are the same, the winner's line names the kickers down to the one
+// that decided (D-138).
 //
 // Pure, and shared by the four poker games: each keeps one per hand, and its own
 // speech map builds the line from it.

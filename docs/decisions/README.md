@@ -21,7 +21,8 @@ log, dall'intestazione della decisione fino alla successiva.
   intestazioni: non si riscrive a mano.
 - **Correggere una decisione superata:** non si modifica il testo vecchio. Si scrive una
   decisione nuova che dice cosa cambia e perché, e la vecchia resta com'era. È così che
-  si legge la storia: D-024 → D-028, D-059 → D-060, D-071 → D-075, D-109 → D-110.
+  si legge la storia: D-024 → D-028, D-059 → D-060, D-071 → D-075, D-109 → D-110,
+  D-136 → D-138.
 - **Hash dei commit:** in forma breve (`f18be01`). La guardia del repo (D-111) rifiuta le
   sequenze di 40 cifre esadecimali.
 
@@ -57,7 +58,7 @@ file. Una decisione può comparire sotto più temi.
 - Canale parlato — coda, conductor, priorità, budget: D-016, D-024, D-028, D-029, D-031,
   D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128, D-137
 - Cosa si dice e cosa si tace: D-045, D-055, D-087, D-089, D-091, D-096, D-098, D-120,
-  D-121, D-126, D-136
+  D-121, D-126, D-136, D-138
 - Ritmo e sincronizzazione col gioco: D-018, D-021, D-034, D-056, D-085, D-096, D-097,
   D-100, D-106, D-108, D-120, D-122
 - Focus e stabilità del sottoalbero: D-019, D-027, D-046, D-057, D-092, D-109, D-110,
@@ -232,4 +233,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-135](D-135.md) — Seconda serie di suoni degli avversari, fatta con le regole e passata dai controlli
 - [D-136](D-136.md) — Lo showdown dice la carta che decide, quando le parole da sole non spiegano chi ha vinto
 - [D-137](D-137.md) — Una fine di annuncio appartiene a un annuncio solo: la riga che VoiceOver sta dicendo non si ripubblica
+- [D-138](D-138.md) — La ragione dello showdown si dice con la parola «kicker»: l'elenco fino a quello che decide
 <!-- END GENERATED INDEX -->

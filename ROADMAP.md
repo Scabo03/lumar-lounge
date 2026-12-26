@@ -53,8 +53,8 @@ questo elenco come stime, non hanno avuto rilievi.
 **La build è la 1798303224** (26 dicembre 2026), con i due flag accesi. Rispetto alla 1797807482 corregge i due difetti sentiti
 lì ([rapporto](docs/reports/2026-12-showdown-ripetizioni/README.md), §6):
 
-- **Showdown ai quattro poker:** se chi vince e chi perde hanno la stessa mano a parole, la riga del vincitore dice la carta
-  che decide: «…con carta alta asso, decide il re» (D-136).
+- **Showdown ai quattro poker:** se chi vince e chi perde hanno la stessa mano a parole, la riga del vincitore elenca i
+  kicker fino a quello che decide: «…con carta alta asso, kicker re», «…con coppia di assi, kicker re e nove» (D-136, D-138).
 - **Annunci:** la stessa riga non si ripete più volte di fila (D-137). Provato sul simulatore, **da confermare sul telefono**, con
   una traccia nuova: `q.finish` dirà di chi era ogni fine.
 
