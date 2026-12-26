@@ -96,6 +96,7 @@ porta al capitolo in cui si trova ora.
 - Due categorie di voce → fallback diverso: informativa→sintesi, ambientale→ silenzio (D-066) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - L'identità di un LUOGO, per il non vedente, vive nell'audio → ogni luogo nuovo ha la sua palette sonora PER COSTRUZIONE (D-067) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - Canale ambientale (colore dei bot) vs canale informativo: mai coprire l'informazione (D-068) → [audio-e-voci](docs/conventions/audio-e-voci.md)
+- Un esito che le parole non spiegano dice la sua ragione (D-136) → [annunci](docs/conventions/annunci.md)
 - Annunci di ruolo personalizzati sul giocatore umano, non generici (D-031) → [annunci](docs/conventions/annunci.md)
 - Più sorgenti vocali → per ogni evento UNA sola responsabile (D-029) → [canale-parlato](docs/conventions/canale-parlato.md)
 - Voci semanticamente uniche per mano → deduplicate via lista dichiarata, non caso per caso (D-051) → [canale-parlato](docs/conventions/canale-parlato.md)

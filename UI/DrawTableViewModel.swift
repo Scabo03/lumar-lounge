@@ -137,8 +137,7 @@ public final class DrawTableViewModel: ObservableObject {
     private var streamFinished = false
     private var turnContinuation: CheckedContinuation<Void, Never>?
     private var drawContinuation: CheckedContinuation<Void, Never>?
-    private var shownCategory: [Int: HandCategory] = [:]
-    private var shownBestFive: [Int: [Card]] = [:]
+    private var shown = ShownHands()
     private var potAnnounced = false
 
     /// - Parameter seed: `nil` (production default) → the session deals fresh RANDOM
@@ -290,8 +289,7 @@ public final class DrawTableViewModel: ObservableObject {
             reply.handBegan()
             conductor.handBegan()
             botColour.handBegan(seats: seats.map { ($0.seatID, $0.chips) })
-            shownCategory.removeAll()
-            shownBestFive.removeAll()
+            shown.clear()
             potAnnounced = false
             state = DrawTableReducer.reduce(state, payload)
             speak(payload, "ante")
@@ -354,8 +352,7 @@ public final class DrawTableViewModel: ObservableObject {
             await pace(payload, human: 0.6)
 
         case let .handShown(seatID, _, category, bestFive):
-            shownCategory[seatID] = category
-            shownBestFive[seatID] = bestFive
+            shown.show(seat: seatID, category: category, bestFive: bestFive)
             state = DrawTableReducer.reduce(state, payload)
             speak(payload, "showdown")
             await pace(payload, human: 1.0)
@@ -464,20 +461,7 @@ public final class DrawTableViewModel: ObservableObject {
         guard case let .potAwarded(_, _, winners) = payload, !potAnnounced else { return }
         potAnnounced = true
         let plan = DrawSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
-        let joined = winners.map { names[$0] ?? "\($0)" }.joined(separator: ", ")
-        let ref = winners.first    // any winner: in a split all share the same hand
-        let line: DrawSynthLine?
-        if winners.count > 1 {
-            line = .splitWon(who: joined, category: ref.flatMap { shownCategory[$0] },
-                             bestFive: ref.flatMap { shownBestFive[$0] })
-        } else if winners.contains(heroSeatID) {
-            line = .heroWon(category: shownCategory[heroSeatID], bestFive: shownBestFive[heroSeatID])
-        } else if let winner = winners.first {
-            line = .otherWon(who: names[winner] ?? "\(winner)",
-                             category: shownCategory[winner], bestFive: shownBestFive[winner])
-        } else {
-            line = nil
-        }
+        let line = DrawSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
         let prio = line.map(DrawSpeechMap.priority) ?? .high
         conductor.say(lead: plan.croupier, synthesis: line.map(DrawSpeechMap.text), priority: prio, reason: "pot")
     }

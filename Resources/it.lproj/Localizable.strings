@@ -179,6 +179,10 @@
 "announce.hero.won.category" = "hai vinto con %@";
 "announce.other.won" = "ha vinto %@";
 "announce.other.won.category" = "ha vinto %1$@ con %2$@";
+/* D-136 — La carta che decide, dopo la riga del vincitore, quando un perdente aveva la stessa descrizione */
+"announce.won.decider" = "%1$@, decide il %2$@";
+"announce.won.decider.vowel" = "%1$@, decide l'%2$@";
+"announce.won.decider.feminine" = "%1$@, decide la %2$@";
 "announce.session.won" = "hai vinto la sessione";
 "announce.session.lost" = "hai perso la sessione";
 

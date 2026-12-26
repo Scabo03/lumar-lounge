@@ -47,8 +47,8 @@ public enum DrawSynthLine: Equatable, Sendable {
     /// relevant kicker, never card-by-card (D-045).
     case shown(who: String, category: HandCategory, bestFive: [Card])
     case openersDisqualified(seat: Int)
-    case heroWon(category: HandCategory?, bestFive: [Card]?)
-    case otherWon(who: String, category: HandCategory?, bestFive: [Card]?)
+    case heroWon(category: HandCategory?, bestFive: [Card]?, decider: Rank? = nil)   // decider: D-136
+    case otherWon(who: String, category: HandCategory?, bestFive: [Card]?, decider: Rank? = nil)
     case splitWon(who: String, category: HandCategory?, bestFive: [Card]?)
     case sessionWon
     case sessionLost
@@ -119,6 +119,22 @@ public enum DrawSpeechMap {
         }
     }
 
+    /// The pot's line, knowing the hands turned up at this showdown: who won, with what
+    /// and — when the words alone do not explain it — with which card (D-136).
+    static func potLine(winners: [Int], shown: ShownHands, heroSeatID: Int, names: [Int: String]) -> DrawSynthLine? {
+        guard let winner = winners.first else { return nil }   // in a split all share the same hand
+        func name(_ id: Int) -> String { names[id] ?? "\(id)" }
+        let hand = shown[winner]
+        if winners.count > 1 {
+            return .splitWon(who: winners.map(name).joined(separator: ", "),
+                             category: hand?.category, bestFive: hand?.bestFive)
+        }
+        let decider = shown.decider(for: winner)
+        return winner == heroSeatID
+            ? .heroWon(category: hand?.category, bestFive: hand?.bestFive, decider: decider)
+            : .otherWon(who: name(winner), category: hand?.category, bestFive: hand?.bestFive, decider: decider)
+    }
+
     static func isAllIn(_ action: DrawActedAction) -> Bool {
         switch action {
         case .folded, .checked: return false
@@ -156,14 +172,16 @@ public enum DrawSpeechMap {
             return uiLocalized("announce.shown", who, SpeechMap.handDescription(category: category, bestFive: bestFive))
         case let .openersDisqualified(seat):
             return uiLocalized("draw.announce.disqualified", seat)
-        case let .heroWon(category, bestFive):
+        case let .heroWon(category, bestFive, decider):
             if let category, let bestFive {
-                return uiLocalized("announce.hero.won.category", SpeechMap.handDescription(category: category, bestFive: bestFive))
+                return SpeechMap.decided(by: decider, uiLocalized("announce.hero.won.category",
+                                                                  SpeechMap.handDescription(category: category, bestFive: bestFive)))
             }
             return uiLocalized("announce.hero.won")
-        case let .otherWon(who, category, bestFive):
+        case let .otherWon(who, category, bestFive, decider):
             if let category, let bestFive {
-                return uiLocalized("announce.other.won.category", who, SpeechMap.handDescription(category: category, bestFive: bestFive))
+                return SpeechMap.decided(by: decider, uiLocalized("announce.other.won.category", who,
+                                                                  SpeechMap.handDescription(category: category, bestFive: bestFive)))
             }
             return uiLocalized("announce.other.won", who)
         case let .splitWon(who, category, bestFive):

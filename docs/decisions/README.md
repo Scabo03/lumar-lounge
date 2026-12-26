@@ -57,7 +57,7 @@ file. Una decisione può comparire sotto più temi.
 - Canale parlato — coda, conductor, priorità, budget: D-016, D-024, D-028, D-029, D-031,
   D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128
 - Cosa si dice e cosa si tace: D-045, D-055, D-087, D-089, D-091, D-096, D-098, D-120,
-  D-121, D-126
+  D-121, D-126, D-136
 - Ritmo e sincronizzazione col gioco: D-018, D-021, D-034, D-056, D-085, D-096, D-097,
   D-100, D-106, D-108, D-120, D-122
 - Focus e stabilità del sottoalbero: D-019, D-027, D-046, D-057, D-092, D-109, D-110,
@@ -230,4 +230,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-133](D-133.md) — Il colore degli avversari: raro, sul canale parlato, e sempre dietro ciò che conta
 - [D-134](D-134.md) — I nove suoni approvati entrano in gioco
 - [D-135](D-135.md) — Seconda serie di suoni degli avversari, fatta con le regole e passata dai controlli
+- [D-136](D-136.md) — Lo showdown dice la carta che decide, quando le parole da sole non spiegano chi ha vinto
 <!-- END GENERATED INDEX -->

@@ -12,6 +12,11 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   pura condivisa (`SpeechMap.handDescription(category:bestFive:)`) rende la mano;
   le voci mp3 del croupier restano, cambia solo la sintesi che le segue.
 
+- **Un esito che le parole non spiegano dice la sua ragione (D-136).** Se la mano che vince è
+  descritta con le stesse parole di una mano battuta, la riga del vincitore nomina la carta che
+  decide («…, decide il re»), e solo allora. Il confronto si fa sui valori che la descrizione
+  **nomina davvero** (`SpeechMap.describedRanks`), non su una copia della regola.
+
 - **Annunci di ruolo personalizzati sul giocatore umano, non generici (D-031).**
   A inizio mano il croupier annuncia **solo il ruolo del giocatore umano** se ne ha
   uno (small blind / big blind / button), e resta **in silenzio** se non ne ha:

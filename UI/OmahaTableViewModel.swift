@@ -129,8 +129,7 @@ public final class OmahaTableViewModel: ObservableObject {
     var undeliveredCount: Int { eventQueue.count }
     private var streamFinished = false
     private var turnContinuation: CheckedContinuation<Void, Never>?
-    private var shownCategory: [Int: HandCategory] = [:]
-    private var shownBestFive: [Int: [Card]] = [:]
+    private var shown = ShownHands()
     private var potAnnounced = false
     /// The turn info captured for the current raise box (its pot cap / shove state).
     private var raiseTurn: OmahaTurnInfo?
@@ -271,8 +270,7 @@ public final class OmahaTableViewModel: ObservableObject {
             reply.handBegan()
             conductor.handBegan()
             botColour.handBegan(seats: seats.map { ($0.seatID, $0.chips) })
-            shownCategory.removeAll()
-            shownBestFive.removeAll()
+            shown.clear()
             potAnnounced = false
             state = OmahaTableReducer.reduce(state, payload)
             speak(payload, "hand-start")
@@ -315,8 +313,7 @@ public final class OmahaTableViewModel: ObservableObject {
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
         case let .handShown(seatID, _, category, bestFive):
-            shownCategory[seatID] = category
-            shownBestFive[seatID] = bestFive
+            shown.show(seat: seatID, category: category, bestFive: bestFive)
             state = OmahaTableReducer.reduce(state, payload)
             speak(payload, "showdown")
             await pace(payload, human: 1.0)
@@ -429,20 +426,7 @@ public final class OmahaTableViewModel: ObservableObject {
         guard case let .potAwarded(_, _, winners) = payload, !potAnnounced else { return }
         potAnnounced = true
         let plan = OmahaSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
-        let joined = winners.map { names[$0] ?? "\($0)" }.joined(separator: ", ")
-        let ref = winners.first
-        let line: OmahaSynthLine?
-        if winners.count > 1 {
-            line = .splitWon(who: joined, category: ref.flatMap { shownCategory[$0] },
-                             bestFive: ref.flatMap { shownBestFive[$0] })
-        } else if winners.contains(heroSeatID) {
-            line = .heroWon(category: shownCategory[heroSeatID], bestFive: shownBestFive[heroSeatID])
-        } else if let winner = winners.first {
-            line = .otherWon(who: names[winner] ?? "\(winner)",
-                             category: shownCategory[winner], bestFive: shownBestFive[winner])
-        } else {
-            line = nil
-        }
+        let line = OmahaSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
         let prio = line.map(OmahaSpeechMap.priority) ?? .high
         let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
         conductor.say(lead: lead, synthesis: line.map(OmahaSpeechMap.text), fallback: fbKey.map(uiLocalized),

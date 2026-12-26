@@ -171,6 +171,10 @@
 "announce.hero.won.category" = "you won with %@";
 "announce.other.won" = "%@ won";
 "announce.other.won.category" = "%1$@ won with %2$@";
+/* D-136 — The card that decided, after the winner's line, when a losing hand had the same description */
+"announce.won.decider" = "%1$@, the %2$@ decides";
+"announce.won.decider.vowel" = "%1$@, the %2$@ decides";
+"announce.won.decider.feminine" = "%1$@, the %2$@ decides";
 "announce.session.won" = "you won the session";
 "announce.session.lost" = "you lost the session";
 

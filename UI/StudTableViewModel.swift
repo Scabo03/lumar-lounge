@@ -125,8 +125,7 @@ public final class StudTableViewModel: ObservableObject {
     var undeliveredCount: Int { eventQueue.count }
     private var streamFinished = false
     private var turnContinuation: CheckedContinuation<Void, Never>?
-    private var shownCategory: [Int: HandCategory] = [:]
-    private var shownBestFive: [Int: [Card]] = [:]
+    private var shown = ShownHands()
     private var potAnnounced = false
     /// The hero's two third-street down cards, held until the up card joins them
     /// so the hand is spoken as one whole (D-094).
@@ -268,8 +267,7 @@ public final class StudTableViewModel: ObservableObject {
             reply.handBegan()
             pendingHeroDownCards = nil
             conductor.handBegan()
-            shownCategory.removeAll()
-            shownBestFive.removeAll()
+            shown.clear()
             potAnnounced = false
             state = StudTableReducer.reduce(state, payload)
             speak(payload, "hand-start")
@@ -324,8 +322,7 @@ public final class StudTableViewModel: ObservableObject {
             if state.activeSeatID == seatID { state.activeSeatID = nil }
 
         case let .handShown(seatID, _, category, bestFive):
-            shownCategory[seatID] = category
-            shownBestFive[seatID] = bestFive
+            shown.show(seat: seatID, category: category, bestFive: bestFive)
             state = StudTableReducer.reduce(state, payload)
             speak(payload, "showdown")
             await pace(payload)
@@ -428,20 +425,7 @@ public final class StudTableViewModel: ObservableObject {
         guard case let .potAwarded(_, _, winners) = payload, !potAnnounced else { return }
         potAnnounced = true
         let plan = StudSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
-        let joined = winners.map { names[$0] ?? "\($0)" }.joined(separator: ", ")
-        let ref = winners.first
-        let line: StudSynthLine?
-        if winners.count > 1 {
-            line = .splitWon(who: joined, category: ref.flatMap { shownCategory[$0] },
-                             bestFive: ref.flatMap { shownBestFive[$0] })
-        } else if winners.contains(heroSeatID) {
-            line = .heroWon(category: shownCategory[heroSeatID], bestFive: shownBestFive[heroSeatID])
-        } else if let winner = winners.first {
-            line = .otherWon(who: names[winner] ?? "\(winner)",
-                             category: shownCategory[winner], bestFive: shownBestFive[winner])
-        } else {
-            line = nil
-        }
+        let line = StudSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
         let prio = line.map(StudSpeechMap.priority) ?? .high
         let (lead, _) = casinoAudio.croupier(plan.croupier)
         conductor.say(lead: lead, synthesis: line.map(StudSpeechMap.text), priority: prio, reason: "pot")
