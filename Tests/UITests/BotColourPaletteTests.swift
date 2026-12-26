@@ -188,6 +188,7 @@ final class BotColourFrequencyTests: XCTestCase {
     }
 
     func testTheRateStaysUnderTheTableRhythm() async throws {
+        try extendedTier("statistical: 480 full Texas hands played by the bots")
         for (name, voices, people) in [("riverwood", BotVoices.riverwood, WorldPersonalities.classic),
                                         ("skypool", BotVoices.skypool, WorldPersonalities.skypool)] {
             let r = try await rate(voices, people)
