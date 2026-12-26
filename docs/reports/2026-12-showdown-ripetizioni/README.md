@@ -205,6 +205,20 @@ Una sola ripubblicazione, giusta: al Machiavelli «Hai pescato: otto di fiori.»
 Il giudice, con la regola nuova, boccia sette delle nove tracce del telefono: tutte quelle in cui una riga era tornata dopo
 essere stata detta, compresa quella del 22 dicembre che prima passava. Restano promosse 5 settembre e 24 dicembre, 11:48.
 
+## 6. Che cosa provare sul telefono
+
+La build è la **1798303224**, su TestFlight, con i due flag accesi.
+
+1. **Showdown con la stessa mano** (Texas, Omaha, Draw, Stud): se chi vince e chi perde hanno la stessa descrizione, dopo la mano si
+   sente «decide il re», o la carta giusta. Capita di rado: 2 showdown su 29 nelle tracce. Se la descrizione è diversa, o il
+   piatto è diviso, la frase resta com'era.
+2. **Il box del rilancio, premendo «più» molte volte in fretta e poi confermando:** la risposta dell'avversario si sente una volta.
+   Può arrivare dopo una pausa di circa un secondo in più.
+3. **Alzarsi da un tavolo e sedersi subito a un altro:** le proprie carte si sentono, e una volta sola.
+4. **Blackjack:** l'esito con l'importo si sente sempre, anche muovendo il cursore mentre parla.
+5. **Poi una traccia nuova**, con il telefono collegato: è l'unico modo per confermare di chi sono le fini sul telefono, compresi
+   gli undici casi dubbi di D-137.
+
 ## Lo script di recupero
 
 `scripts/pull-diagnostics.sh` non trovava più il telefono: da Xcode 27.3 `devicectl` elenca anche i simulatori, e lo script
