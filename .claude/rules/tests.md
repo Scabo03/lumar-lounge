@@ -45,7 +45,9 @@ paths:
   `drawn-card-comes-first`, al Machiavelli la carta, la risposta, il turno (D-126);
   `clip-waits-for-the-landing`, il croupier non parla sopra un atterraggio (D-128);
   `colour-never-over-a-promised-line`, il colore degli avversari mai sopra o davanti a una riga
-  promessa, provato dallo scenario `colour` (`-benchColour always`) (D-133).
+  promessa, provato dallo scenario `colour` (`-benchColour always`) (D-133);
+  `said-line-is-not-repeated`, una riga già detta non torna, provato dallo scenario `raiseBurst`
+  (`-benchRaiseBurst`) (D-137).
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
   tavolo a più dimensioni del testo e misurano che nulla esca dallo schermo, si sovrapponga o si
   spezzi; `ReadingOrderBenchTests` percorre con VoiceOver l'ordine di lettura. (D-129)

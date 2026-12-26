@@ -129,3 +129,122 @@ final class AnnouncementRetryTests: XCTestCase {
         XCTAssertEqual(q.pendingSnapshot().count, pendingBefore, "and causes no spurious retry")
     }
 }
+
+// MARK: - Whose finish it is (D-137)
+
+/// The other half of D-108. A finish belongs to ONE post, and iOS says which: taken for the
+/// line in progress when it was an earlier one's, it made the queue post again a line
+/// VoiceOver was in the middle of saying.
+extension AnnouncementRetryTests {
+
+    private func queue(_ spoken: @escaping (String) -> Void) -> AnnouncementQueue {
+        let q = AnnouncementQueue()
+        q.voiceOverOverride = true
+        q.retryDelay = 0.02
+        q.interAnnouncementGap = 0.01
+        q.synthesisObserver = spoken
+        return q
+    }
+    private func finish(_ text: String?, _ ok: Bool?) { AnnouncementQueue.voiceOverFinished(text, wasSuccessful: ok) }
+    private func pause(_ seconds: Double) async throws { try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)) }
+
+    /// The chain of the phone's trace: iOS still owes the finish of the last amount when the
+    /// line is posted, and delivers it then. The line is said once.
+    func testAFinishOfAnAmountDoesNotRepeatTheLineThatCutIt() async throws {
+        var spoken: [String] = []; var completed = 0
+        let q = queue { spoken.append($0) }
+        for amount in ["195 fiches", "245 fiches", "345 fiches"] { q.announceLiveValue(amount) }
+        AnnouncementQueue.forgetLiveValueWait()
+        q.enqueue("giocatore 1 chiama", priority: .high) { completed += 1 }
+        finish("195 fiches", false); finish("245 fiches", false); finish("345 fiches", false)
+        try await pause(0.45)
+        XCTAssertEqual(spoken.filter { $0 == "giocatore 1 chiama" }.count, 1, "said once: none of those finishes was its own")
+        XCTAssertEqual(completed, 0, "and still being said")
+        finish("giocatore 1 chiama", true)
+        XCTAssertEqual(completed, 1)
+    }
+
+    /// D-108 stands: VoiceOver turning the line itself down is still cured by a re-post.
+    func testALinesOwnRefusalStillRePostsIt() async throws {
+        var spoken: [String] = []
+        let q = queue { spoken.append($0) }
+        q.enqueue("Il banco: 18. Perdi 2000.", priority: .high)
+        finish("Il banco: 18. Perdi 2000.", false)
+        try await pause(0.08)
+        XCTAssertEqual(spoken.count, 2)
+    }
+
+    /// A finish that names nothing, or words nobody posted, is the line in progress's, as it
+    /// always was: better twice than never.
+    func testAnUnnamedOrUnknownFinishIsTreatedAsBefore() async throws {
+        for named in [nil, "parole di un altro"] as [String?] {
+            AnnouncementQueue.forgetLandings()
+            var spoken: [String] = []
+            let q = queue { spoken.append($0) }
+            q.enqueue("a te la parola", priority: .high)
+            finish(named, false)
+            try await pause(0.08)
+            XCTAssertEqual(spoken.count, 2, "named: \(named ?? "nothing")")
+        }
+    }
+
+    /// Two tables' queues at once: each finish goes to the queue whose line it names.
+    func testAFinishGoesToTheQueueThatPostedIt() async throws {
+        var left: [String] = []; var entered: [String] = []; var leftDone = 0
+        let leaving = queue { left.append($0) }
+        let arriving = queue { entered.append($0) }
+        leaving.enqueue("ha vinto Il Novizio con doppia coppia", priority: .medium) { leftDone += 1 }
+        arriving.enqueue("le tue quattro carte: nove e sei di picche", priority: .high)
+        finish("ha vinto Il Novizio con doppia coppia", false)
+        try await pause(0.08)
+        XCTAssertEqual(leftDone, 1, "the line that was cut is closed in its own queue")
+        XCTAssertEqual(entered.count, 1, "and the player's cards are not posted over themselves")
+    }
+
+    /// The same words posted twice, the first closed by its cap with its finish still owed:
+    /// finishes come in the order of the posts, so the first is the first post's.
+    func testTheSameWordsAreToldApartByTheirOrder() async throws {
+        var spoken: [String] = []
+        let q = queue { spoken.append($0) }
+        q.enqueue("Carta.", priority: .high)
+        q.announcementFinished(wasSuccessful: nil)          // refused at once: posted again…
+        try await pause(0.08)
+        XCTAssertEqual(spoken.count, 2)
+        finish("Carta.", false)                             // …and this is the FIRST post's finish
+        try await pause(0.08)
+        XCTAssertEqual(spoken.count, 2, "the second is being said")
+        finish("Carta.", true)
+    }
+
+    /// A finish that never came is not waited for: once a later post has had its own, the old
+    /// entry is gone, and cannot take the refusal of the same words said again.
+    func testAFinishThatNeverCameTakesNobodyElses() async throws {
+        var spoken: [String] = []
+        let q = queue { spoken.append($0) }
+        q.enqueue("sì", priority: .medium)
+        q.announcementFinished(wasSuccessful: nil)          // closed by its cap: no finish ever comes
+        try await pause(0.05)
+        q.enqueue("Carta.", priority: .medium)
+        try await pause(0.45)
+        finish("Carta.", true)
+        try await pause(0.05)
+        q.enqueue("sì", priority: .high)
+        finish("sì", false)                                 // its own refusal, not the old post's
+        try await pause(0.08)
+        XCTAssertEqual(spoken, ["sì", "Carta.", "sì", "sì"])
+    }
+
+    /// Heard for more than half, twice: it has been said, whatever iOS reports.
+    func testALineHeardForHalfTwiceIsNotSaidAThirdTime() async throws {
+        var spoken: [String] = []; var completed = 0
+        let q = queue { spoken.append($0) }
+        q.enqueue("sì", priority: .high) { completed += 1 }      // estimate 0.64 s: half is 0.32
+        for hearing in 1...2 {
+            try await pause(0.45)
+            finish("sì", false)
+            try await pause(0.08)
+            XCTAssertEqual(spoken.count, 2, "after hearing \(hearing)")
+        }
+        XCTAssertEqual(completed, 1)
+    }
+}

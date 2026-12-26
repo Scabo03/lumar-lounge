@@ -81,7 +81,7 @@ ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
 draw:DrawBenchTests:session,doublePress,colour
 omaha:OmahaBenchTests:session,doublePress,colour
-texas:TexasBenchTests:session,doublePress,colour
+texas:TexasBenchTests:session,doublePress,colour,raiseBurst
 blackjack:BlackjackBenchTests:session,doublePress,quickWager
 roulette:RouletteBenchTests:session,doublePress
 screens:ScreensBenchTests:audit

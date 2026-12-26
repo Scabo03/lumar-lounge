@@ -31,6 +31,14 @@ extension TexasBenchTests {
         table.play()
     }
 
+    /// A burst of amounts in the raise box, then the raise (D-137): iOS still owes the last
+    /// amount's finish when the opponents answer. The judge checks that no line already said comes back
+    /// (`said-line-is-not-repeated`), and that none is lost for it.
+    func testABurstOfAmountsRepeatsNothing() {
+        start("raiseBurst", extraArguments: ["-benchRaiseBurst", "8"])
+        BettingTable(bench: bench, casino: "riverwood", table: "riverwood.table.classic").raiseInBursts(3)
+    }
+
     /// A finger bounce on check/call acts once (D-106).
     func testDoublePressNeverActsTwice() {
         start("doublePress")

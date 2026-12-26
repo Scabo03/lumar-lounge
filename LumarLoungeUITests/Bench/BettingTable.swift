@@ -155,6 +155,31 @@ struct BettingTable {
                           "the player's zone after the raise box closes")
     }
 
+    /// Opens the raise box `times` times and lets the app's own fast finger press and confirm
+    /// (`-benchRaiseBurst`, D-137); every other decision is a check or a call.
+    func raiseInBursts(_ times: Int) {
+        guard sitDown() else { return }
+        let confirm = app.buttons["raise.confirm"]
+        var done = 0
+        for decision in 1...(times * 4) where done < times {
+            guard bench.wait(decisionTimeout, { self.somethingToDo() }) else {
+                XCTFail("\(table): decision \(decision) never arrived — the game stopped advancing"); return
+            }
+            if endgame.exists { break }
+            if raise.exists, raise.isEnabled {
+                bench.press(raise, "raise (burst \(done + 1))")
+                guard bench.wait(10, { confirm.exists }) else { XCTFail("the raise box did not open"); return }
+                guard bench.wait(30, { !confirm.exists }) else { XCTFail("the burst never confirmed the raise"); return }
+                done += 1
+            } else {
+                bench.press(checkCall, "check/call (decision \(decision))")
+            }
+            bench.listenFor(0.6)
+        }
+        XCTAssertGreaterThan(done, 0, "no raise was made: the scenario proved nothing")
+        standUp()
+    }
+
     /// CALIBRATION of the bounce gesture, where VoiceOver is off. The double-press
     /// tests are only worth something if `pressTwiceQuickly` really delivers two
     /// touches — and on the controls they press, a second touch that changes nothing

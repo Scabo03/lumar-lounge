@@ -43,6 +43,9 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - **La fine di un annuncio è un segnale da verificare.** Quando VoiceOver è occupato iOS
   scarta il post e lo dichiara finito all'istante: la coda lo riconosce (`wasSuccessful`,
   durata implausibile) e ripubblica le righe `.high`, con attesa crescente e un tetto. (D-108)
+- **La fine è di chi la porta scritta**, non della riga in corso: si attribuisce dal testo, in un
+  punto solo per tutte le code (`voiceOverFinished`). Una riga che VoiceOver sta dicendo non si
+  ripubblica mai. (D-137)
 - **Tempi e soglie della pipeline vocale** (`AnnouncementQueue`, `SpeechConductor`,
   `ConsumerHandoff`, `SpokenChannelPacing`, i ritardi del Blackjack) **non si ritoccano senza
   una traccia diagnostica che lo giustifichi.** Sono tarati su misure fatte sul telefono.

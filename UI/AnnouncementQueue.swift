@@ -47,8 +47,14 @@ public final class AnnouncementQueue {
         var retriesLeft: Int = maxRetries
         /// The line was held back while VoiceOver read a focus landing (D-122).
         var waitedForLanding = false
+        /// How many times it was on air for at least half of its length and still reported
+        /// unsaid (D-137).
+        var longHearings = 0
     }
 
+    /// Two hearings of at least half of a line are enough: it is not said a third time
+    /// (D-137). One is not — what was cut may have been the figure that mattered.
+    nonisolated static let enoughLongHearings = 2
     /// How many times a dropped announcement is re-posted before giving up (D-108).
     /// VoiceOver drops a post when it is busy — speaking the button the player just
     /// activated, or not yet settled after the previous line in a rapid burst — and
@@ -83,11 +89,6 @@ public final class AnnouncementQueue {
     private var currentSpeakStart: UInt64 = 0
     private var externalSpeechActive = false
     private var idleWaiters: [CheckedContinuation<Void, Never>] = []
-    /// The registration with NotificationCenter. Held in an object of its own so
-    /// that it is that object's deinit — not this actor-isolated class's, which is
-    /// not allowed to touch isolated state — that removes it, at the same moment
-    /// as before: when the queue goes away (D-116).
-    private var observer: Registration?
     #if canImport(UIKit)
     /// Hears VoiceOver's cursor arrive on an element (D-122). A target-action observer and
     /// not a block: what the element says may be read only on the main actor, where this
@@ -111,12 +112,6 @@ public final class AnnouncementQueue {
         }
     }
     #endif
-
-    private final class Registration {
-        let token: NSObjectProtocol
-        init(_ token: NSObjectProtocol) { self.token = token }
-        deinit { NotificationCenter.default.removeObserver(token) }
-    }
 
     /// Max estimated backlog (seconds of speech) kept for non-high items; beyond
     /// this, low then medium are dropped so high stays timely (Strategy C).
@@ -215,16 +210,86 @@ public final class AnnouncementQueue {
 
     public init() {
         #if canImport(UIKit)
-        observer = Registration(NotificationCenter.default.addObserver(
-            forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main
-        ) { [weak self] note in
-            // D-108: iOS reports whether the announcement was ACTUALLY spoken. When
-            // VoiceOver is busy it fires this immediately with wasSuccessful=false —
-            // the line was dropped, not spoken. Carry the flag so the queue can retry.
-            let ok = note.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool
-            Task { @MainActor [weak self] in self?.announcementFinished(wasSuccessful: ok) }
-        })
+        _ = Self.finishListener
         #endif
+    }
+
+    // MARK: - Whose announcement has finished (D-137)
+
+    #if canImport(UIKit)
+    /// Hears every finish, once, for all the queues: VoiceOver is one, and a finish belongs
+    /// to one post. When each queue listened for itself, one finish was taken by them all.
+    private static let finishListener: NSObjectProtocol = NotificationCenter.default.addObserver(
+        forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main
+    ) { note in
+        // D-108: iOS reports whether the announcement was ACTUALLY spoken. When
+        // VoiceOver is busy it fires this immediately with wasSuccessful=false —
+        // the line was dropped, not spoken. Carry the flag so the queue can retry.
+        let ok = note.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool
+        let named = note.userInfo?[UIAccessibility.announcementStringValueUserInfoKey]
+        let text = named as? String ?? (named as? NSAttributedString)?.string
+        Task { @MainActor in AnnouncementQueue.voiceOverFinished(text, wasSuccessful: ok) }
+    }
+    #endif
+
+    /// Something handed to VoiceOver that it has not yet reported finished.
+    private struct Post {
+        let text: String
+        /// When, for the trace alone: whose a finish is does not depend on time.
+        let at: UInt64
+        /// The queue whose line this is, and the line's token; no token for a live value,
+        /// which nothing waits for.
+        weak var queue: AnnouncementQueue?
+        let token: Int?
+    }
+    /// Oldest first, from every queue.
+    private static var posts: [Post] = []
+
+    /// VoiceOver has finished something: finds WHOSE it was, and tells that queue.
+    ///
+    /// iOS says which text it means, and nobody was reading it. An announcement that did not
+    /// end by itself — cut by a focus landing, or by another post — keeps its finish until
+    /// the NEXT post, and gets it then: at once, unsuccessful, and naming the EARLIER line.
+    /// The queue took it for the line it had just posted, which VoiceOver was in fact
+    /// saying, and posted it again: that cut it, its own finish was taken for the new post's,
+    /// and so on up to seven times. That is how the player came to hear the same line three
+    /// times over (D-137). Seen happening on the simulator, finish by finish.
+    ///
+    /// Every post gets one finish, in the order they were made (measured: 89 out of 89). So
+    /// where the same words were posted twice the older one's comes first, and once a post
+    /// has had its own nothing is still to come for those before it.
+    ///
+    /// A finish that names no text, or one nobody posted, is treated as it always was: it is
+    /// the line in progress. Losing a line is worse than hearing it twice (D-108).
+    static func voiceOverFinished(_ text: String?, wasSuccessful: Bool?) {
+        let waiting = queuesAwaitingAFinish
+        var post: Post?
+        if let index = posts.firstIndex(where: { $0.text == text }) {
+            post = posts[index]
+            posts.removeSubrange(...index)
+        }
+        let owner = post.flatMap { post in waiting.first { $0 === post.queue && $0.currentToken == post.token } }
+        Diagnostics.shared.record("q.finish",
+            ["text": text ?? "", "ok": wasSuccessful.map { "\($0)" } ?? "unsaid",
+             "of": post == nil ? "unknown" : owner != nil ? "current" : post?.token == nil ? "live" : "earlier",
+             "after": post.map { Double(Self.now &- $0.at) / 1_000_000_000 } ?? -1,
+             "awaiting": waiting.map { $0.current?.text ?? "" }.joined(separator: " | ")])
+        if post == nil {
+            for queue in waiting { queue.announcementFinished(wasSuccessful: wasSuccessful) }
+        } else {
+            owner?.announcementFinished(wasSuccessful: wasSuccessful)
+        }
+    }
+
+    /// The queues with a line at VoiceOver whose finish has not come. Each is in `posts`: a
+    /// line enters it as it is posted, and leaves with its finish.
+    private static var queuesAwaitingAFinish: [AnnouncementQueue] {
+        var found: [AnnouncementQueue] = []
+        for queue in posts.compactMap(\.queue)
+        where queue.current != nil && queue.awaitingFinishToken == queue.currentToken && !found.contains(where: { $0 === queue }) {
+            found.append(queue)
+        }
+        return found
     }
 
     public var isVoiceOverRunning: Bool { voiceOverOverride ?? Self.isVoiceOverOn }
@@ -270,7 +335,7 @@ public final class AnnouncementQueue {
         // It has the voice until it is over: a line of this queue waits for it (D-120).
         // The one it cut, if it mattered, comes back after it rather than on top of it.
         Self.liveValueEnds = Self.reading(text, from: Self.now)
-        post(text, interrupting: true)
+        post(text, interrupting: true, token: nil)
     }
 
     /// Drops queued-but-not-started announcements so a following time-critical cue
@@ -413,7 +478,10 @@ public final class AnnouncementQueue {
     }
 
     /// Test seam: forget whatever is in play, so one test cannot hold up the next.
-    static func forgetLandings() { landing = .none; liveValueEnds = 0 }
+    static func forgetLandings() { landing = .none; liveValueEnds = 0; posts = [] }
+    /// Test seam: no line waits for the live values said so far, though VoiceOver is still
+    /// saying them — what happens when their estimate runs short (D-137).
+    static func forgetLiveValueWait() { liveValueEnds = 0 }
 
     /// What that adds to this queue's account. Nothing when VoiceOver is off: nobody reads
     /// the element then.
@@ -518,7 +586,7 @@ public final class AnnouncementQueue {
             else { finishCurrent() }
             return
         }
-        post(item.text, interrupting: false)
+        post(item.text, interrupting: false, token: token)
         // Fallback: advance if the finish notification never arrives. The cap is the
         // estimated speech time plus the 1 s max pause, so it never truncates.
         awaitingFinishToken = token
@@ -570,7 +638,13 @@ public final class AnnouncementQueue {
         // where it fell short, VoiceOver was still on the element, and the line the player
         // waited for would be lost to our own arithmetic. There is at most one per landing.
         let heldTooShortly = item.waitedForLanding && airtime < failThreshold
-        if dropped, item.priority == .high || heldTooShortly, item.retriesLeft > 0 {
+        // Heard for at least half of its length, twice: it has been said (D-137). On the
+        // phone the second hearing of such a line reached from three quarters to nine tenths
+        // of it, and what a third one gave the player was the same words again.
+        let mostlyHeard = dropped && airtime >= 0.5 * Self.speakTime(item.text)
+        let longHearings = item.longHearings + (mostlyHeard ? 1 : 0)
+        let heardEnough = longHearings >= Self.enoughLongHearings
+        if dropped, !heardEnough, item.priority == .high || heldTooShortly, item.retriesLeft > 0 {
             consecutiveDrops += 1
             // Exponential backoff: widen the gap as the flood persists so VoiceOver drains.
             let delay = min(maxRetryDelay, retryDelay * pow(2, Double(consecutiveDrops - 1)))
@@ -579,7 +653,7 @@ public final class AnnouncementQueue {
                  "retriesLeft": item.retriesLeft - 1, "delay": delay, "streak": consecutiveDrops,
                  "reason": wasSuccessful == false ? "unsuccessful" : "instant"])
             SpokenLog.log("RETRY [\(item.priority)] \(item.text) (airtime=\(airtime) delay=\(delay))")
-            var retry = item; retry.retriesLeft -= 1
+            var retry = item; retry.retriesLeft -= 1; retry.longHearings = longHearings
             current = nil
             pending.insert(retry, at: 0)     // next up, ahead of everything
             // A croupier waiting via beginExternalSpeech must not hang on the retry:
@@ -591,7 +665,7 @@ public final class AnnouncementQueue {
             scheduleRetry(after: delay)
             return
         }
-        finishCurrent(spokenOK: !dropped)
+        finishCurrent(spokenOK: !dropped || heardEnough)
     }
 
     /// Re-posts the head (a retried item) after `delay`, once VoiceOver has settled.
@@ -638,7 +712,9 @@ public final class AnnouncementQueue {
 
     // MARK: - Posting (the ONLY UIAccessibility.post in the app)
 
-    private func post(_ text: String, interrupting: Bool) {
+    private func post(_ text: String, interrupting: Bool, token: Int?) {
+        // Written down so its finish can be told from everybody else's (D-137).
+        if isVoiceOverRunning { Self.posts.append(Post(text: text, at: Self.now, queue: self, token: token)) }
         #if canImport(UIKit)
         guard UIAccessibility.isVoiceOverRunning else { return }
         if interrupting {

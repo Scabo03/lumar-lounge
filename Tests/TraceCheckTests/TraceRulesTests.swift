@@ -62,6 +62,88 @@ final class TraceRulesTests: XCTestCase {
         TraceRules.check(script.trace, expectations: e).findings.filter { $0.rule == rule.rawValue && $0.severity == .warning }
     }
 
+    // MARK: - A line already said is not said again (D-137)
+
+    private func retry(_ s: inout Script, _ t: Double, _ text: String, airtime: Double) {
+        s.add(t, "q.retry", ["text": .string(text), "prio": .string("high"), "airtime": .number(airtime)])
+    }
+    private func post(_ s: inout Script, _ t: Double, _ text: String, estimate: Double = 1.76) {
+        s.add(t, "q.speak.start", ["text": .string(text), "prio": .string("high"), "voRunning": .bool(true), "estDur": .number(estimate)])
+    }
+
+    /// The chain of the phone's trace, as recorded: five posts of a line that was being said.
+    func testARePostRefusedAtOnceIsTheLineCuttingItself() {
+        var s = Script(label: "session")
+        s.enqueue(240.33, "giocatore 1 chiama")
+        for (t, airtime) in [(243.24, 0.01), (243.65, 0.0), (244.47, 0.01), (246.07, 0.01)] {
+            post(&s, t, "giocatore 1 chiama"); retry(&s, t + airtime, "giocatore 1 chiama", airtime: airtime)
+        }
+        post(&s, 248.09, "giocatore 1 chiama"); s.end(249.81, "giocatore 1 chiama", dur: 1.72)
+        let found = failures(s, .saidLineIsNotRepeated)
+        XCTAssertEqual(found.count, 1, "one finding per line, not per re-post")
+        XCTAssertTrue(found.first?.message.contains("posted 5 times") == true, "\(found)")
+    }
+
+    /// What D-108 is for: VoiceOver turned the line down, took its time to say so, and the
+    /// re-post was heard. Nothing was said twice.
+    func testARefusalThatTakesItsTimeAndIsCuredIsNotARepetition() {
+        var s = Script(label: "session")
+        s.enqueue(1, "Il banco: 18. Perdi 200.")
+        post(&s, 1, "Il banco: 18. Perdi 200."); retry(&s, 1.09, "Il banco: 18. Perdi 200.", airtime: 0.09)
+        post(&s, 1.49, "Il banco: 18. Perdi 200."); retry(&s, 1.54, "Il banco: 18. Perdi 200.", airtime: 0.05)
+        post(&s, 2.34, "Il banco: 18. Perdi 200."); s.end(4.6, "Il banco: 18. Perdi 200.", dur: 2.3)
+        XCTAssertTrue(failures(s, .saidLineIsNotRepeated).isEmpty)
+    }
+
+    /// A trace that says whose finish it was: a re-post on another line's is the defect, however
+    /// few; one on the line's own is D-108 doing its work, however quick.
+    func testARePostMustFollowTheLinesOwnFinish() {
+        func run(named: String, of: String) -> Script {
+            var s = Script(label: "session")
+            s.enqueue(1, "a te la parola")
+            post(&s, 1, "a te la parola")
+            s.add(1.005, "q.finish", ["text": .string(named), "ok": .string("false"), "of": .string(of)])
+            retry(&s, 1.005, "a te la parola", airtime: 0.005)
+            post(&s, 1.405, "a te la parola")
+            s.add(2.9, "q.finish", ["text": .string("a te la parola"), "ok": .string("true"), "of": .string("current")])
+            s.end(2.9, "a te la parola", dur: 1.5)
+            return s
+        }
+        XCTAssertEqual(failures(run(named: "445 fiches", of: "live"), .saidLineIsNotRepeated).count, 1)
+        XCTAssertTrue(failures(run(named: "a te la parola", of: "current"), .saidLineIsNotRepeated).isEmpty)
+        XCTAssertTrue(failures(run(named: "", of: "unknown"), .saidLineIsNotRepeated).isEmpty, "iOS did not say whose: D-108 stands")
+    }
+
+    /// Two long hearings are allowed, a third is not.
+    func testAThirdHearingIsARepetitionAndASecondIsNot() {
+        func run(cutAt airtimes: [Double]) -> Script {
+            var s = Script(label: "session"); var t = 1.0
+            s.enqueue(t, "dieci. Totale 19.")
+            for airtime in airtimes { post(&s, t, "dieci. Totale 19."); retry(&s, t + airtime, "dieci. Totale 19.", airtime: airtime); t += airtime + 0.4 }
+            post(&s, t, "dieci. Totale 19."); s.end(t + 2, "dieci. Totale 19.", dur: 2)
+            return s
+        }
+        XCTAssertEqual(failures(run(cutAt: [1.5, 1.6]), .saidLineIsNotRepeated).count, 1)
+        XCTAssertTrue(failures(run(cutAt: [1.5]), .saidLineIsNotRepeated).isEmpty)
+        XCTAssertTrue(failures(run(cutAt: [0.4, 0.5]), .saidLineIsNotRepeated).isEmpty, "two short beginnings are not hearings")
+    }
+
+    /// The same words twice are two lines, not one said again.
+    func testTheSameWordsForTwoEventsAreNotARepetition() {
+        var s = Script(label: "session")
+        s.spoken(1, "giocatore 1 chiama"); s.spoken(5, "giocatore 1 chiama")
+        XCTAssertTrue(failures(s, .saidLineIsNotRepeated).isEmpty)
+    }
+
+    /// The burst scenario must contain a burst.
+    func testARaiseBurstRunWithoutABurstIsVacuous() {
+        var s = Script(label: "run|texas|raiseBurst|vo=1|mode=0")
+        let e = Expectations.from(BenchLabel("run|texas|raiseBurst|vo=1|mode=0"))
+        XCTAssertTrue(failures(s, .runIsNotVacuous, e).contains { $0.message.contains("burst") })
+        for i in 0..<8 { s.add(1 + Double(i) * 0.6, "q.live", ["text": .string("\(i * 10) fiches")]) }
+        XCTAssertFalse(failures(s, .runIsNotVacuous, e).contains { $0.message.contains("burst") })
+    }
+
     // MARK: - A healthy round passes everything
 
     /// The shape of a real blackjack round with VoiceOver on, as recorded on the

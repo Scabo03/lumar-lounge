@@ -67,6 +67,17 @@ struct TableScreen: View {
                             .onTapGesture { model.cancelRaise() }
                             .accessibilityHidden(true)
                         RaiseBoxView(model: model, box: box)
+                            // The bench's fast finger (D-137); nothing without its argument.
+                            .task {
+                                guard let presses = BenchLaunch.raiseBurst else { return }
+                                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                                for _ in 0..<presses where !Task.isCancelled {
+                                    model.raisePlus()
+                                    try? await Task.sleep(nanoseconds: 600_000_000)
+                                }
+                                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                                if !Task.isCancelled { model.confirmRaise() }
+                            }
                     }
                 }
 

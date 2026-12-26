@@ -43,6 +43,15 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   blackjack, D-108). Regola pratica: la fine di un annuncio è un **segnale da
   verificare**, non da credere.
 
+- **Una fine appartiene a un annuncio solo, e iOS dice a quale (D-137).** Un annuncio
+  interrotto resta in sospeso, e la sua fine «non riuscita» arriva alla pubblicazione
+  **successiva**. Presa per propria, fa ripubblicare una riga che VoiceOver sta dicendo: la
+  ripubblicazione la taglia, e la catena si alimenta da sé fino a sette volte. Perciò la fine si
+  attribuisce dal testo che porta (`announcementStringValueUserInfoKey`), in un punto solo per
+  tutte le code (`AnnouncementQueue.voiceOverFinished`): VoiceOver è uno. Se la fine non nomina
+  nessuno vale D-108 com'era: **meglio una riga ripetuta una volta che una persa**. Una riga
+  sentita per almeno metà due volte è detta: non si dice una terza.
+
 - **Più sorgenti vocali → per ogni evento UNA sola responsabile (D-029).** Quando
   coesistono più sorgenti che parlano (voci pre-registrate, sintesi VoiceOver,
   voci di caratteri), definisci una **mappatura autorevole** evento→sorgente come

@@ -30,7 +30,7 @@ Nove tracce, scaricate via cavo. Le ultime tre vengono dalla build 1797807482.
 | **24 dicembre, 23:46** | Draw, Omaha, Roulette | 17 min | fallita | **le proprie quattro carte «mai dette»** dopo sette tentativi; 7 righe medie o basse perse |
 
 Il giudice ha dunque **promosso** la traccia del 22 dicembre, quella con le ripetizioni: per lui una riga ripubblicata e poi
-detta è una riga recuperata. È un buco del giudice, da chiudere insieme al difetto.
+detta è una riga recuperata. Era un buco del giudice, chiuso insieme al difetto (§5).
 
 ## 1. Lo showdown
 
@@ -122,14 +122,15 @@ Un VoiceOver semplicemente occupato si libererebbe dopo un tempo che non dipende
 **Che cosa ha sentito l'utente al secondo 243**, secondo questa lettura: due inizi troncati (0,4 e 0,8 s), una volta quasi
 intera (1,6 s su 1,73) e due volte intera. «Fino a tre volte di fila» torna.
 
-**Un'eccezione, non spiegata:** nella catena del secondo 568 gli ultimi due rifiuti arrivano dopo attese di 2,0 e 2,9 s,
-più lunghe della frase. I dieci valori annunciati prima potevano avere ancora la voce, ma la traccia non basta a dirlo.
+**Un'eccezione, spiegata dopo** (§5): nella catena del secondo 568 gli ultimi due rifiuti arrivano dopo attese di 2,0 e 2,9 s,
+più lunghe della frase. iOS consegna la fine in sospeso alla pubblicazione successiva, anche se la frase è finita da un pezzo.
 
 ### Perché l'annuncio precedente non era finito
 
-- **I valori del box non si sostituiscono: si accodano.** `announceLiveValue` li pubblica con la priorità alta di iOS, che non
-  si lascia interrompere. Premendo «più» ogni 0,6 s se ne accumulano più di quanti se ne possano dire. Con 6 o meno la
-  riga successiva è sempre passata (9 su 9), con 7 o 10 mai (0 su 3). La coda conta solo la durata dell'**ultimo**.
+- **L'ultimo valore del box non finisce da sé.** Il cursore torna sulle carte e lo interrompe, e iOS ne tiene in sospeso la fine
+  fino alla riga successiva. Qui c'era scritto che i valori si accodano: **la prova sul simulatore lo smentisce** (§5), ogni valore
+  taglia il precedente. Sul telefono la catena è partita dopo 7 o più valori (3 su 3) e mai con 6 o meno (0 su 9); perché proprio
+  lì, la traccia non lo dice.
 - **Il tetto scatta prima della fine.** Una riga che dura più della stima di oltre un secondo viene data per finita mentre
   si sente ancora. In dicembre 39 righe si sono chiuse così: quasi tutti gli esiti del Blackjack e della Roulette, le mani
   di cinque carte, «rilancia a …» con un numero.
@@ -148,9 +149,8 @@ intera), «Il banco: 18. Vinci 200.» (68 %, 77 %, intera).
 **Misurato:** i due gruppi di durate; le condizioni in cui comincia una catena; la notifica unica presa da due code; che le
 righe lunghe non escono mai dalla catena.
 
-**Dedotto:** che la notifica in pochi millisecondi parli della riga interrotta. iOS lo dice, in
-`announcementStringValueUserInfoKey`, ma **la coda non legge quel campo e la traccia non lo registra**. È la prima cosa da
-registrare in più.
+**Dedotto dalle tracce, poi misurato sul simulatore (§5):** che la notifica in pochi millisecondi parli della riga precedente. iOS
+lo dice, in `announcementStringValueUserInfoKey`, ma la coda non leggeva quel campo e la traccia non lo registrava. Ora sì.
 
 ## 4. Altro trovato nelle tracce
 
@@ -166,6 +166,44 @@ Niente di questo è stato toccato.
    mano. Nessun gettone cambia davvero. Omaha, Draw e Stud calcolano l'importo in modo simile e vanno controllati.
 4. **La stima della durata è corta** per le frasi con punti, due punti e numeri: 1,25-1,33 volte al Blackjack contro 1,06 al
    Texas. È la ragione per cui il tetto scatta.
+
+## 5. Le due correzioni
+
+### Lo showdown (D-136)
+
+La riga del vincitore aggiunge la carta che decide quando una mano battuta ha la stessa descrizione: «ha vinto giocatore 2 con
+carta alta asso, decide il re». I due showdown delle tracce ora si dicono «…, decide il re» e «…, decide la donna»; gli altri
+27 restano com'erano. Prove: 17 test con mani preparate e giudicate dal motore, uno dei quali su 1200 distribuzioni.
+Banco iOS 27 dei quattro poker: 11 tracce su 11 passate, nessuna riga persa né ripubblicata.
+
+### La ripetizione (D-137)
+
+La raffica della traccia, otto «più» a 0,6 s l'uno e poi la conferma, rifatta sul simulatore iOS 27.2 con VoiceOver acceso, stesse
+carte, prima con la gestione vecchia delle fini e poi con la nuova:
+
+| | Prima | Dopo |
+|---|---|---|
+| Pubblicazioni della riga dopo la raffica (tre raffiche) | 6, 5, 5 | **1, 1, 1** |
+| Ripubblicazioni in tutto | 13 | 0 |
+| Ritardo massimo di una riga importante | 9,1 s | 2,2 s |
+| Righe perse | 0 | 0 |
+| Giudice | fallita | passata |
+
+Che cosa dice iOS, fine per fine (89 pubblicazioni, 89 fini):
+
+- La fine arrivata 0-4 ms dopo una riga nuova nomina **sempre la riga precedente**, mai la nuova.
+- Una riga che finisce da sé dà una fine «riuscita» alla sua durata vera. Una riga interrotta resta in sospeso, e la sua fine arriva
+  «non riuscita» alla pubblicazione successiva: anche 4,5 s dopo.
+- **La prima riga dopo una in sospeso si sente per intero, ma la sua fine non arriva da sola**: la chiude il tetto, circa 1,2 s dopo.
+  È una pausa in più, una volta per raffica, al posto di quattro o cinque ripetizioni.
+
+**Il giro completo sulla versione finale** (seme 957376148, iOS 18.6 e 27.2): 61 tracce su 61 passate, raffica compresa. Con VoiceOver
+acceso, 495 pubblicazioni e 495 fini, nessuna senza padrone; quattro erano di una riga precedente e non hanno fatto ripetere nulla.
+Una sola ripubblicazione, giusta: al Machiavelli «Hai pescato: otto di fiori.», tagliata dopo mezzo secondo da «Non è il tuo turno.»
+(il banco preme «Pesca» due volte), è tornata e si è sentita per intero.
+
+Il giudice, con la regola nuova, boccia sette delle nove tracce del telefono: tutte quelle in cui una riga era tornata dopo
+essere stata detta, compresa quella del 22 dicembre che prima passava. Restano promosse 5 settembre e 24 dicembre, 11:48.
 
 ## Lo script di recupero
 

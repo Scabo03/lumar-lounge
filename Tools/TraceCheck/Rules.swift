@@ -80,6 +80,9 @@ public enum Rule: String, Sendable, CaseIterable {
     /// moment a HIGH line is handed to the channel until it has been said, no colour plays
     /// (D-133).
     case colourNeverOverAPromisedLine = "colour-never-over-a-promised-line"
+    /// A line that has been said is not said again: no re-post on somebody else's finish,
+    /// and no third hearing (D-137).
+    case saidLineIsNotRepeated = "said-line-is-not-repeated"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -121,6 +124,9 @@ public struct Expectations: Sendable, Equatable {
     /// Minimum opponents' colour sounds that must have played: the run was launched to
     /// put the colour on the channel (`-benchColour always`, D-133).
     public var minColourClips: Int = 0
+    /// Minimum live values the raise box must have said: the run was launched to put a line
+    /// behind a burst of them (`-benchRaiseBurst`, D-137).
+    public var minLiveValues: Int = 0
 
     public init() {}
 
@@ -151,6 +157,13 @@ public struct Expectations: Sendable, Equatable {
             // through: at Machiavelli too, since an opponent's move is one (D-120).
             e.minLinesSpoken = 1
             e.minHighLinesSpoken = 1
+        case "raiseBurst":
+            // The scenario exists for the line posted while iOS still owes the finish of the
+            // last amount (D-137): the promises of a session, and at least one whole burst.
+            e.minAcceptedActions = 1
+            e.minLinesEnqueued = 1
+            e.minHighLinesSpoken = 1
+            e.minLiveValues = 8
         case "doublePress":
             e.expectsRefusals = true
             e.minAcceptedActions = 1
@@ -207,6 +220,7 @@ public enum TraceRules {
         findings += clipWaitsForTheLanding(trace.records)
         findings += drawnCardComesFirst(lines, trace.records)
         findings += colourNeverOverAPromisedLine(lines, trace.records, e)
+        findings += saidLineIsNotRepeated(trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -698,6 +712,71 @@ public enum TraceRules {
         return out
     }
 
+    // MARK: - Said once (D-137)
+
+    /// Under this many seconds a refusal is not VoiceOver turning a line down: it is the finish
+    /// of the line posted BEFORE, cut by this one. On the phone the two populations are apart —
+    /// true refusals take from 12 to 400 ms, these under 12.
+    static let someoneElsesFinish = 0.012
+
+    /// A line VoiceOver was saying is never posted again on top of itself. Two ways to tell:
+    ///
+    /// - The trace says whose finish it was (`q.finish`, since D-137): a re-post must follow a
+    ///   finish that names the re-posted line. One that names another line is the defect.
+    /// - An older trace does not, but the chain has a shape of its own: a re-post refused within
+    ///   12 ms is the finish of the post before it, which was therefore being SAID.
+    ///
+    /// And in any trace, a line on air for half its length twice has been heard: a third post
+    /// is a repetition. Judged per line, one finding each, with how many times it was posted.
+    static func saidLineIsNotRepeated(_ records: [TraceRecord]) -> [Finding] {
+        struct Run { var posts = 0; var longHearings = 0; var wasRefused = false; var began = 0.0; var estimate = 0.0; var why: String? }
+        let namesFinishes = records.contains { $0.kind == "q.finish" }
+        var runs: [String: Run] = [:]
+        var lastFinish: TraceRecord?
+        var out: [Finding] = []
+        for record in records {
+            guard let text = record.string("text") else { continue }
+            switch record.kind {
+            case "q.finish":
+                lastFinish = record
+            case "q.speak.start":
+                var run = runs[text] ?? Run()
+                if run.posts == 0 { run.began = record.t }
+                run.posts += 1
+                run.estimate = record.number("estDur") ?? 0
+                if run.longHearings >= 2 { run.why = run.why ?? "after two hearings of at least half of it" }
+                runs[text] = run
+            case "q.retry":
+                guard var run = runs[text] else { continue }
+                let airtime = record.number("airtime") ?? 0
+                if run.estimate > 0, airtime >= 0.5 * run.estimate { run.longHearings += 1 }
+                if namesFinishes {
+                    if let finish = lastFinish, finish.string("of") != "unknown", let named = finish.string("text"), named != text {
+                        run.why = run.why ?? "on the finish of «\(String(named.prefix(40)))»"
+                    }
+                } else if run.wasRefused, airtime < someoneElsesFinish {
+                    run.why = run.why ?? "on its own previous post's finish, \(Int(airtime * 1000)) ms after the re-post that cut it"
+                }
+                run.wasRefused = true
+                runs[text] = run
+            case "q.speak.end":
+                if let run = runs.removeValue(forKey: text), let why = run.why {
+                    out.append(Finding(.failure, .saidLineIsNotRepeated,
+                        "posted \(run.posts) times, again \(why): «\(text)»", t: run.began))
+                }
+            default:
+                continue
+            }
+        }
+        // Still being repeated when the recording stopped, or the table was left.
+        for (text, run) in runs.sorted(by: { $0.value.began < $1.value.began }) {
+            guard let why = run.why else { continue }
+            out.append(Finding(.failure, .saidLineIsNotRepeated,
+                "posted \(run.posts) times, again \(why): «\(text)»", t: run.began))
+        }
+        return out
+    }
+
     // MARK: - The budget
 
     /// The channel budget exists to shed BACKLOG (D-085): under a burst, low then
@@ -750,6 +829,11 @@ public enum TraceRules {
         if draws < e.minOwnDraws {
             out.append(Finding(.failure, .runIsNotVacuous,
                 "the player drew \(draws) card(s); the run expected at least \(e.minOwnDraws)"))
+        }
+        let values = trace.records.filter { $0.kind == "q.live" }.count
+        if values < e.minLiveValues {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "the raise box said \(values) amount(s); the run expected a burst of at least \(e.minLiveValues)"))
         }
         if ledger.lines.count < e.minLinesEnqueued {
             out.append(Finding(.failure, .runIsNotVacuous,

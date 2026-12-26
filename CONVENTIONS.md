@@ -92,6 +92,7 @@ porta al capitolo in cui si trova ora.
 - Chrome persistente riusabile (D-033) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
 - Tutti gli annunci VoiceOver passano da una coda seriale con priorità e coordinamento (D-032) → [canale-parlato](docs/conventions/canale-parlato.md)
 - Un annuncio non è consegnato finché VoiceOver non conferma di averlo pronunciato (D-108) → [canale-parlato](docs/conventions/canale-parlato.md)
+- Una fine di annuncio appartiene a un annuncio solo, e iOS dice a quale (D-137) → [canale-parlato](docs/conventions/canale-parlato.md)
 - mp3 previsto ma non ancora prodotto → fallback di sintesi dichiarato (D-030) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - Due categorie di voce → fallback diverso: informativa→sintesi, ambientale→ silenzio (D-066) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - L'identità di un LUOGO, per il non vedente, vive nell'audio → ogni luogo nuovo ha la sua palette sonora PER COSTRUZIONE (D-067) → [audio-e-voci](docs/conventions/audio-e-voci.md)

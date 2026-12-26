@@ -2,7 +2,7 @@
 // =====================================================================
 // Launch-argument seams for the END-TO-END BENCH (D-114). The bench drives the
 // real app — real driver, real pacing, real spoken channel, VoiceOver on — from
-// a UI test, on a simulator or on the phone. It needs six things the shipping
+// a UI test, on a simulator or on the phone. It needs seven things the shipping
 // app has no reason to expose, and it gets them here, in one place:
 //
 //   -benchLabel <text>          name this run in the diagnostic trace header, and
@@ -17,6 +17,12 @@
 //                               can be. With VoiceOver on, XCUITest waits for the app
 //                               before every gesture — five seconds and more — and the
 //                               race of D-122 lives in the first half second
+//   -benchRaiseBurst <n>        when the raise box opens at the Texas table, press "+" n times,
+//                               0.6 s apart, and confirm: the pace of the player's own fingers
+//                               in the phone's trace, which a UI test cannot keep. iOS then
+//                               still owes the last amount's finish when the next line is
+//                               posted, and that is where one line was heard three times
+//                               over (D-137)
 //   -benchColour always         every opponent moment that has a colour sound plays it, and
 //                               the table-wide rhythm (one per hand, two silent hands) is
 //                               lifted (D-133): a short session then puts the colour on the
@@ -60,6 +66,10 @@ public enum BenchLaunch {
     /// How long after a wager box opens it is confirmed by itself. nil → never: only the
     /// player confirms. The press takes the same road as theirs, belt included (D-106).
     public static let confirmWagerAfter: TimeInterval? = value(after: "-benchConfirmWagerAfter").flatMap(TimeInterval.init)
+
+    /// How many times "+" is pressed by itself when the raise box opens, before confirming.
+    /// nil → never: only the player presses. The presses take the same road as theirs.
+    public static let raiseBurst: Int? = value(after: "-benchRaiseBurst").flatMap(Int.init)
 
     /// Whether every colour moment sounds (D-133). false → the shipping odds.
     static let colourAlways = value(after: "-benchColour") == "always"

@@ -137,6 +137,21 @@ I difetti trovati dal banco sono chiusi (D-117 … D-123,
   nessuno lo dice. È raro, ma ora che la carta pescata si sente (D-126) quel silenzio si nota. Serve
   una riga nuova, e il testo lo sceglie l'utente.
 
+### ⏭️ 3-ter. Trovato nelle tracce di dicembre, non ancora toccato
+
+Dettaglio e misure nel [rapporto](docs/reports/2026-12-showdown-ripetizioni/README.md), §4.
+
+- **Le code dei tavoli lasciati restano vive** e la loro ultima riga si può sentire sul tavolo nuovo. Con D-137 non
+  fanno più ripetere nulla, ma continuano a parlare: andrebbero zittite uscendo.
+- **Leggere le fini nella prossima traccia** (`q.finish`): conferma sul telefono di chi sono, e dice se una riga
+  importante è rimasta muta dove la traccia vecchia non basta a escluderlo (D-137).
+- **La stima della durata è corta** per le frasi con punti e numeri (1,25-1,33 volte al Blackjack): il tetto le dà per
+  finite prima della fine. Le tracce ora registrano la fine vera di ogni riga: la prossima basta per tarare la stima.
+- **«Dividi. Ora hai 2 mani.»** al Blackjack è di priorità media e si perde spesso. Prometterla?
+- **«Ha vinto giocatore 2…» è di priorità media** in tutti i poker, «hai vinto…» alta. Mai persa in dicembre (D-136).
+- **Un importo negativo nell'evento «chiama»** quando chi chiama vince subito la mano: non si sente, ma piatto e fiches
+  mostrati sono sbagliati fino alla fine della mano. Nessun gettone cambia davvero.
+
 ### ⏭️ 4. Chiusura della fase di prova
 
 Quando il punto 1 è confermato: una build con `DebugFlags.diagnostics = false`, poi la

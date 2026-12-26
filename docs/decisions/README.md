@@ -55,7 +55,7 @@ file. Una decisione può comparire sotto più temi.
 - Struttura delle schermate e layout: D-017, D-019, D-022, D-033, D-044, D-074, D-089,
   D-103, D-105, D-129
 - Canale parlato — coda, conductor, priorità, budget: D-016, D-024, D-028, D-029, D-031,
-  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128
+  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128, D-137
 - Cosa si dice e cosa si tace: D-045, D-055, D-087, D-089, D-091, D-096, D-098, D-120,
   D-121, D-126, D-136
 - Ritmo e sincronizzazione col gioco: D-018, D-021, D-034, D-056, D-085, D-096, D-097,
@@ -73,11 +73,11 @@ file. Una decisione può comparire sotto più temi.
 - Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131, D-132, D-133, D-134, D-135
 
 **Misurare prima di decidere**
-- D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125
+- D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125, D-137
 
 **Strumenti, rilascio, repo**
 - D-001, D-026, D-050, D-111, D-112, D-113, D-115, D-116, D-124, D-125
-- Banco di test e giudice della traccia: D-114
+- Banco di test e giudice della traccia: D-114, D-137
 
 ## Indice
 
@@ -231,4 +231,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-134](D-134.md) — I nove suoni approvati entrano in gioco
 - [D-135](D-135.md) — Seconda serie di suoni degli avversari, fatta con le regole e passata dai controlli
 - [D-136](D-136.md) — Lo showdown dice la carta che decide, quando le parole da sole non spiegano chi ha vinto
+- [D-137](D-137.md) — Una fine di annuncio appartiene a un annuncio solo: la riga che VoiceOver sta dicendo non si ripubblica
 <!-- END GENERATED INDEX -->
