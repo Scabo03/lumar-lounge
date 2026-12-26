@@ -162,7 +162,7 @@ fine (D-124).
 
 ## Lavori aperti, in breve
 
-1. **Provare sul telefono** la build 1798303224: il perché dello showdown (D-136, D-138), gli annunci che non si ripetono più
+1. **Provare sul telefono** la build 1798310742: il perché dello showdown (D-136, D-138), gli annunci che non si ripetono più
    (D-137) e, già nella build precedente, la carta pescata al Machiavelli (D-126), il cursore alla
    Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129), i suoni degli avversari
    (D-133, D-134). Le correzioni fino a D-124 sono **confermate**.

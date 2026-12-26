@@ -48,9 +48,10 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build 1798303224
+### ⏭️ 1-bis. Da provare sul telefono: la build 1798310742
 
-**La build è la 1798303224** (26 dicembre 2026), con i due flag accesi. Rispetto alla 1797807482 corregge i due difetti sentiti
+**La build è la 1798310742** (26 dicembre 2026), con i due flag accesi. Sostituisce la 1798303224 dello stesso giorno, da cui
+differisce solo per le parole dello showdown (D-138). Rispetto alla 1797807482 corregge i due difetti sentiti
 lì ([rapporto](docs/reports/2026-12-showdown-ripetizioni/README.md), §6):
 
 - **Showdown ai quattro poker:** se chi vince e chi perde hanno la stessa mano a parole, la riga del vincitore elenca i

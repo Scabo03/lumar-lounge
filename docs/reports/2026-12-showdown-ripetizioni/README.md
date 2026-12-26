@@ -192,6 +192,9 @@ capiti uno showdown così, e queste righe si sono sentite per intero nell'app:
 
 A Omaha (20261247) e al Draw (20261244) uno showdown così non è capitato: lì la frase è provata dai test.
 
+Giro completo con le parole nuove (seme 715528436, iOS 18.6 e 27.2): 61 tracce su 61, nessuna riga persa, una ripubblicazione, al
+Machiavelli, recuperata. Qui uno showdown che chiede la ragione non è capitato: le righe del vincitore sono quelle di sempre.
+
 ### La ripetizione (D-137)
 
 La raffica della traccia, otto «più» a 0,6 s l'uno e poi la conferma, rifatta sul simulatore iOS 27.2 con VoiceOver acceso, stesse
@@ -223,10 +226,10 @@ essere stata detta, compresa quella del 22 dicembre che prima passava. Restano p
 
 ## 6. Che cosa provare sul telefono
 
-La build è la **1798303224**, su TestFlight, con i due flag accesi.
+La build è la **1798310742**, su TestFlight, con i due flag accesi. Sostituisce la 1798303224.
 
 1. **Showdown con la stessa mano** (Texas, Omaha, Draw, Stud): se chi vince e chi perde hanno la stessa descrizione, dopo la mano si
-   sente «decide il re», o la carta giusta. Capita di rado: 2 showdown su 29 nelle tracce. Se la descrizione è diversa, o il
+   sentono i kicker fino a quello che decide: «kicker re», «kicker re e nove». Capita di rado: 2 showdown su 29 nelle tracce. Se la descrizione è diversa, o il
    piatto è diviso, la frase resta com'era.
 2. **Il box del rilancio, premendo «più» molte volte in fretta e poi confermando:** la risposta dell'avversario si sente una volta.
    Può arrivare dopo una pausa di circa un secondo in più.
