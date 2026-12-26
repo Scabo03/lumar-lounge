@@ -15,19 +15,28 @@ set -euo pipefail
 BUNDLE_ID="com.scabo.lumarlounge"
 OUT="${1:-diagnostics-traces/$(date +%Y%m%d-%H%M%S)}"
 
-# Pick the connected iPhone from devicectl: any iPhone line that is not
-# "unavailable", taking its Identifier UUID (device state words vary —
-# "connected" / "available" / "paired").
-DEV="$(xcrun devicectl list devices 2>/dev/null \
-      | grep -i 'iPhone' | grep -viE 'unavailable' \
-      | grep -oiE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' \
-      | head -1)"
+# Pick the paired PHYSICAL iPhone. Since Xcode 27.3 `devicectl list devices` also
+# lists the simulators, and prints a phone under its UDID instead of its CoreDevice
+# UUID: reading the table picked a switched-off simulator, and the copy failed with
+# "Transfer Files is not supported by this device". The JSON says which is which.
+LIST="$(mktemp)"
+trap 'rm -f "$LIST"' EXIT
+xcrun devicectl list devices --json-output "$LIST" >/dev/null 2>&1 || true
+DEV="$(/usr/bin/python3 -I - "$LIST" <<'PY' || true
+import json, sys
+for device in json.load(open(sys.argv[1]))["result"]["devices"]:
+    hardware = device.get("hardwareProperties", {})
+    paired = device.get("connectionProperties", {}).get("pairingState") == "paired"
+    if hardware.get("reality") == "physical" and hardware.get("deviceType") == "iPhone" and paired:
+        print(device["identifier"])
+        break
+PY
+)"
 if [ -z "${DEV:-}" ]; then
   echo "No available iPhone found. Is it connected, paired, and in developer mode?" >&2
-  xcrun devicectl list devices >&2 || true
   exit 1
 fi
-echo "device: $DEV"
+echo "device: found"
 mkdir -p "$OUT"
 
 echo "pulling Documents/LumarDiagnostics → $OUT ..."
