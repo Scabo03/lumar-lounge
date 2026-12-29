@@ -1,0 +1,168 @@
+{
+ "_": "Campioni della voce nuova del croupier del Riverwood sulle frasi del tutorial del Texas (D-144). Sei frasi del copione, quattro impostazioni: A stabilita 0,50 senza tag; B stabilita 0,75 senza tag; C un tag di tono in testa; D velocita 0,9. Stesso seme per la stessa frase, cosi cio che cambia e solo l'impostazione.",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "retries": 0,
+ "voices": {
+  "croupier-riverwood": {
+   "voice_id": "6ZseIH4NYfWg7mfPFOvh",
+   "name": "Chris Basetta - Warm, Deep and Engaging",
+   "gender": "male"
+  }
+ },
+ "samples": [
+  {
+   "file": "1A_benvenuto_stab-0.50_seme-5101",
+   "who": "croupier-riverwood",
+   "step": "T01",
+   "kind": "benvenuto",
+   "setting": "A",
+   "text": "Benvenuto al Riverwood. Io sono il croupier. Stasera il tavolo è tutto per te, e le fiches le mette la casa.",
+   "stability": 0.5,
+   "seed": 5101
+  },
+  {
+   "file": "1B_benvenuto_stab-0.75_seme-5101",
+   "who": "croupier-riverwood",
+   "step": "T01",
+   "kind": "benvenuto",
+   "setting": "B",
+   "text": "Benvenuto al Riverwood. Io sono il croupier. Stasera il tavolo è tutto per te, e le fiches le mette la casa.",
+   "stability": 0.75,
+   "seed": 5101
+  },
+  {
+   "file": "1C_benvenuto_tag-warm_stab-0.50_seme-5101",
+   "who": "croupier-riverwood",
+   "step": "T01",
+   "kind": "benvenuto",
+   "setting": "C",
+   "text": "[warm] Benvenuto al Riverwood. Io sono il croupier. Stasera il tavolo è tutto per te, e le fiches le mette la casa.",
+   "stability": 0.5,
+   "seed": 5101
+  },
+  {
+   "file": "1D_benvenuto_lento-0.90_stab-0.50_seme-5101",
+   "who": "croupier-riverwood",
+   "step": "T01",
+   "kind": "benvenuto",
+   "setting": "D",
+   "text": "Benvenuto al Riverwood. Io sono il croupier. Stasera il tavolo è tutto per te, e le fiches le mette la casa.",
+   "stability": 0.5,
+   "seed": 5101,
+   "speed": 0.9
+  },
+  {
+   "file": "2A_istruzione_stab-0.50_seme-5102",
+   "who": "croupier-riverwood",
+   "step": "T24",
+   "kind": "istruzione",
+   "setting": "A",
+   "text": "Il Sasso ha passato. Passa anche tu, e si scoprono le carte. Premi Check.",
+   "stability": 0.5,
+   "seed": 5102
+  },
+  {
+   "file": "2B_istruzione_stab-0.75_seme-5102",
+   "who": "croupier-riverwood",
+   "step": "T24",
+   "kind": "istruzione",
+   "setting": "B",
+   "text": "Il Sasso ha passato. Passa anche tu, e si scoprono le carte. Premi Check.",
+   "stability": 0.75,
+   "seed": 5102
+  },
+  {
+   "file": "2C_istruzione_tag-calm_stab-0.50_seme-5102",
+   "who": "croupier-riverwood",
+   "step": "T24",
+   "kind": "istruzione",
+   "setting": "C",
+   "text": "[calm] Il Sasso ha passato. Passa anche tu, e si scoprono le carte. Premi Check.",
+   "stability": 0.5,
+   "seed": 5102
+  },
+  {
+   "file": "3A_concetto_stab-0.50_seme-5103",
+   "who": "croupier-riverwood",
+   "step": "T17",
+   "kind": "concetto",
+   "setting": "A",
+   "text": "Questo è il flop: tre carte comuni, scoperte sul tavolo verde. Valgono per tutti, insieme alle due che hai in mano.",
+   "stability": 0.5,
+   "seed": 5103
+  },
+  {
+   "file": "4A_ripetizione-precisa_stab-0.50_seme-5104",
+   "who": "croupier-riverwood",
+   "step": "T29, seconda ripetizione",
+   "kind": "ripetizione-precisa",
+   "setting": "A",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "stability": 0.5,
+   "seed": 5104
+  },
+  {
+   "file": "4B_ripetizione-precisa_stab-0.75_seme-5104",
+   "who": "croupier-riverwood",
+   "step": "T29, seconda ripetizione",
+   "kind": "ripetizione-precisa",
+   "setting": "B",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "stability": 0.75,
+   "seed": 5104
+  },
+  {
+   "file": "4C_ripetizione-precisa_tag-patient_stab-0.50_seme-5104",
+   "who": "croupier-riverwood",
+   "step": "T29, seconda ripetizione",
+   "kind": "ripetizione-precisa",
+   "setting": "C",
+   "text": "[patient] Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "stability": 0.5,
+   "seed": 5104
+  },
+  {
+   "file": "5A_incoraggiamento_stab-0.50_seme-5105",
+   "who": "croupier-riverwood",
+   "step": "T42",
+   "kind": "incoraggiamento",
+   "setting": "A",
+   "text": "Hanno lasciato tutti e due. Il piatto è tuo senza scoprire le carte: anche così si vince.",
+   "stability": 0.5,
+   "seed": 5105
+  },
+  {
+   "file": "5C_incoraggiamento_tag-pleased_stab-0.50_seme-5105",
+   "who": "croupier-riverwood",
+   "step": "T42",
+   "kind": "incoraggiamento",
+   "setting": "C",
+   "text": "[pleased] Hanno lasciato tutti e due. Il piatto è tuo senza scoprire le carte: anche così si vince.",
+   "stability": 0.5,
+   "seed": 5105
+  },
+  {
+   "file": "6A_breve_stab-0.50_seme-5106",
+   "who": "croupier-riverwood",
+   "step": "T35, prima ripetizione",
+   "kind": "breve",
+   "setting": "A",
+   "text": "Con due assi si rilancia. Premi Raise.",
+   "stability": 0.5,
+   "seed": 5106
+  },
+  {
+   "file": "6B_breve_stab-0.75_seme-5106",
+   "who": "croupier-riverwood",
+   "step": "T35, prima ripetizione",
+   "kind": "breve",
+   "setting": "B",
+   "text": "Con due assi si rilancia. Premi Raise.",
+   "stability": 0.75,
+   "seed": 5106
+  }
+ ]
+}

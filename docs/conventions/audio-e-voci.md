@@ -97,6 +97,17 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   vengono dai campioni giudicati e si rivedono a ogni giudizio nuovo. Le regole complete sono nel catalogo
   (`docs/audio/Avversari_audio_catalog.md`).
 
+- **Ogni voce di croupier ha una ricetta scritta, e per le frasi le regole dei suoni valgono in parte (D-144).** La
+  costanza di una voce non si ottiene a orecchio: sta in un documento che dice voce e identificativo, modello,
+  stabilità, somiglianza, tag ammessi, regola dei semi, ripulitura e controlli (`docs/audio/`), e vale per le frasi
+  dei tutorial come per gli annunci del tavolo: **nello stesso casinò una voce sola**. Per una frase, di norma
+  nessun tag; al più **uno, di tono, in testa**, che la colora tutta. **Mai un tag di verso davanti a delle parole**,
+  mai un tag in mezzo, niente puntini di sospensione, niente punti esclamativi, stabilità fra 0,5 e 0,9. I controlli
+  misurati dei suoni brevi non si applicano: una frase si controlla sul ritmo (caratteri al secondo), sulla pausa più
+  lunga e sul livello. Le varianti si fanno per scegliere la ricetta e per le poche frasi che si sentono sempre, non
+  per ogni frase: ogni carattere è un credito. E resta la regola di sempre: nessun file si collega prima che
+  l'utente lo abbia ascoltato.
+
 - **Il colore degli avversari è raro, è un item del canale parlato e cede il passo (D-133).** Al massimo un suono
   per mano a tavolo, poi due mani di silenzio; mai lo stesso file due volte di fila; mai sull'azione che risponde al
   giocatore né sull'all-in; casuale, mai legato alle carte. Va sul `SpeechConductor` come item suo, a priorità bassa,

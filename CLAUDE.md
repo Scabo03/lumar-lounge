@@ -165,7 +165,7 @@ fine (D-124).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-143.
+- **Ultima decisione:** D-144.
 
 ## Lavori aperti, in breve
 
@@ -181,7 +181,8 @@ fine (D-124).
 4. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
    sviluppo, e il banco (`--device`) lì non si lancia.
 5. **Tutorial:** progetto e testi scritti (`docs/tutorial/`, D-139…D-142); nell'app non è costruito
-   niente. Aspettano l'approvazione dei testi e l'ascolto dei campioni della voce nuova.
+   niente. Aspettano l'approvazione dei testi e l'ascolto dei campioni della voce nuova del croupier
+   del Riverwood (D-144, `docs/audio/Riverwood_croupier_ricetta_voce.md`).
 6. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

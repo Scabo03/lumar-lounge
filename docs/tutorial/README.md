@@ -13,7 +13,11 @@ parte da qui, dopo che l'utente ha approvato i testi.
 
 Decisioni: [D-139](../decisions/D-139.md) (l'eccezione al «descrive, non consiglia»),
 [D-140](../decisions/D-140.md) (la precedenza del croupier), [D-141](../decisions/D-141.md)
-(i sottotitoli), [D-142](../decisions/D-142.md) (mani preparate e fiches finte).
+(i sottotitoli), [D-142](../decisions/D-142.md) (mani preparate e fiches finte),
+[D-144](../decisions/D-144.md) (le voci dei croupier sulle frasi lunghe).
+
+La voce: [ricetta del croupier del Riverwood](../audio/Riverwood_croupier_ricetta_voce.md).
+I campioni da ascoltare e gli strumenti che li producono: [rapporto della sessione](../reports/2026-12-tutorial/README.md).
 
 ## I sette tutorial
 

@@ -93,8 +93,9 @@ stato in [`docs/audio/Avversari_audio_catalog.md`](docs/audio/Avversari_audio_ca
 
 Da sapere:
 
-- **Le voci dei croupier non sono scritte da nessuna parte.** Per essere certi che nessun avversario abbia la voce di
-  un croupier, l'utente deve dire quali voci ElevenLabs usano i tre croupier; andrebbero poi annotate in `docs/audio/`.
+- **Le voci dei croupier ora sono scritte**, in [`docs/audio/Riverwood_croupier_ricetta_voce.md`](docs/audio/Riverwood_croupier_ricetta_voce.md)
+  (D-144): nessuna delle tre è la voce di un avversario. Sono le voci **nuove** del Riverwood e dello Skypool e quella
+  che l'utente tiene per il ClockTower; con quali voci siano state fatte le clip oggi nel bundle non risulta.
 - **Le chiavi ElevenLabs dell'utente** fanno sintesi e leggono le voci, ma non hanno i permessi `sound_generation`,
   `user_read` (saldo crediti), `speech_history_read` e `speech_to_text`. Il consumo si conta dalle risposte.
 - **Al Machiavelli il Professore si siede solo dalla settima partita** (D-070), e con un file solo il suo suono non si
@@ -120,11 +121,24 @@ Che cosa serve dall'utente, in ordine:
 3. **Poi la sessione di costruzione**, che parte dal meccanismo e usa il ripiego di sintesi finché l'audio non
    c'è. Dopo il Texas, i copioni degli altri sei.
 
-### 🔭 1-quater. Le voci dei croupier, un secondo giro
+### ⏭️ 1-quater. Le voci dei croupier: il secondo giro è cominciato, dal Riverwood
 
-Le voci dei croupier restano come sono. **Potranno essere ritoccate in un secondo giro**, con i tag audio o impostazioni
-diverse (Eleven v4, stabilità), con lo stesso metodo dei campioni degli avversari: una ricetta scritta per ogni voce, il
-confronto all'ascolto, nessun file sostituito senza l'approvazione dell'utente. Si comincia solo su richiesta.
+Le voci dei croupier cambiano a partire dal tutorial e poi si rifanno al tavolo (D-144). **Nel bundle non è cambiato
+niente**, e niente cambia prima dell'ascolto. Voci scelte dall'utente: Chris Basetta al Riverwood, Violetta allo
+Skypool, entrambe con Eleven v4; al ClockTower resta Spuds Oxley, con Eleven v3 se la v4 non rende in italiano.
+
+1. **Ascoltare i quindici campioni del Riverwood** e i due di verifica del custode, in
+   `~/Downloads/lumar-lounge-campioni-tutorial/`: ordine e domande in
+   [campioni](docs/reports/2026-12-tutorial/campioni.md).
+2. **Completare la [ricetta](docs/audio/Riverwood_croupier_ricetta_voce.md)**: stabilità, tag promossi, parole da
+   riscrivere per la voce, ritmo. Con Eleven v4 la velocità non si regola dal parametro.
+3. **Produrre**, a testi approvati: il tutorial del Texas e, nella stessa produzione, gli annunci del tavolo del
+   Riverwood (circa 570 caratteri), perché tutorial e tavolo abbiano la stessa voce. Finché non l'hanno, nel
+   tutorial gli annunci del tavolo tacciono (D-140).
+4. **Il piano dei crediti**: questo mese circa 50.000. I sette tutorial sono circa 49.000 caratteri, 76.000 crediti
+   alla stima di lavoro: due mesi, Riverwood per primo. Tabella in fondo al
+   [copione del Texas](docs/tutorial/copione-texas.md).
+5. Poi le ricette dello Skypool e del ClockTower.
 
 ### ⏭️ 2. Il banco sul telefono
 
@@ -331,6 +345,8 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - 🔨 Progetto comune, copione del Texas, scalette degli altri sei: testi da approvare, niente di costruito
   (D-139…D-142, punto 1-quinquies)
 - ✅ Si prova in proporzione a ciò che è cambiato (D-143)
+- 🔨 Voce nuova del croupier del Riverwood: ricetta scritta, quindici campioni in attesa d'ascolto (D-144,
+  punto 1-quater)
 
 **Voci degli avversari, dicembre 2026**
 - ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)

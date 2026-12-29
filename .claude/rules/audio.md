@@ -32,6 +32,10 @@ paths:
   parola), una voce Eleven v4 per personaggio, livello e formato delle voci (−18 LUFS, TP ≤ −1,5).
   Oggi nessun file e tutti gli slot di `BotVoices` vuoti: si collega solo ciò che l'utente ha
   ascoltato. Stato in `docs/audio/Avversari_audio_catalog.md`. (D-130, D-131)
+- **Voci dei croupier: una ricetta scritta per voce** (`docs/audio/Riverwood_croupier_ricetta_voce.md`), e una voce
+  sola per casinò fra tutorial e tavolo. Per una frase al più un tag di tono in testa, mai un tag di verso davanti
+  a delle parole; si produce con `docs/reports/2026-12-tutorial/strumenti/produci-frasi.py`, che ha un tetto di
+  crediti. (D-144)
 - Nessun cambio a file, volumi o mappature audio se la sessione non lo chiede: ogni scelta
   qui è stata approvata all'ascolto.
 

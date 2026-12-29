@@ -68,11 +68,11 @@ file. Una decisione può comparire sotto più temi.
 - Stato interrogabile, descrivere senza consigliare: D-072, D-073, D-078, D-083, D-091,
   D-102, D-139
 - Fonetica: D-016, D-049, D-054, D-059, D-060, D-088, D-095
-- Tutorial (progetto, non ancora costruito): D-139, D-140, D-141, D-142
+- Tutorial (progetto, non ancora costruito): D-139, D-140, D-141, D-142, D-144
 
 **Audio**
 - Motore e mappatura: D-023, D-025, D-030
-- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131, D-132, D-133, D-134, D-135
+- Voci e palette dei casinò: D-058, D-066, D-067, D-068, D-069, D-073, D-080, D-081, D-104, D-130, D-131, D-132, D-133, D-134, D-135, D-144
 
 **Misurare prima di decidere**
 - D-063, D-075, D-084, D-085, D-091, D-093, D-094, D-106, D-107, D-108, D-114, D-122, D-125, D-137
@@ -241,4 +241,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-141](D-141.md) — I sottotitoli del tutorial si scelgono con due pulsanti del gioco, e stanno in una fascia del tavolo
 - [D-142](D-142.md) — Nel tutorial le mani sono preparate con un mazzo ordinato, gli avversari seguono un copione e le fiches sono finte
 - [D-143](D-143.md) — Quanto si prova dipende da che cosa è cambiato: la regola di proporzione dei test
+- [D-144](D-144.md) — Le voci dei croupier si rifanno con una ricetta scritta, e le regole dei suoni brevi valgono per le frasi solo in parte
 <!-- END GENERATED INDEX -->

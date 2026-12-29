@@ -1,0 +1,36 @@
+{
+ "_": "Verifica, non campioni del tutorial: la voce del custode del ClockTower (Spuds Oxley) in italiano con Eleven v4 e con Eleven v3, stessa frase e stesso seme. Per Eleven v4 la voce e verificata solo in inglese; l'utente terrebbe Eleven v3 per lei se la v4 non rende (29 dicembre 2026).",
+ "output_format": "mp3_44100_128",
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "retries": 0,
+ "voices": {
+  "custode-clocktower": {
+   "voice_id": "NOpBlnGInO9m6vDvFkFC",
+   "name": "Spuds Oxley - Wise and Approachable",
+   "gender": "male"
+  }
+ },
+ "samples": [
+  {
+   "file": "custode_eleven-v4_stab-0.50_seme-5201",
+   "who": "custode-clocktower",
+   "kind": "verifica",
+   "setting": "v4",
+   "model_id": "eleven_v4",
+   "text": "Benvenuto nella Sala degli Orologi. Qui si gioca con calma, e si ragiona prima di calare.",
+   "stability": 0.5,
+   "seed": 5201
+  },
+  {
+   "file": "custode_eleven-v3_stab-0.50_seme-5201",
+   "who": "custode-clocktower",
+   "kind": "verifica",
+   "setting": "v3",
+   "model_id": "eleven_v3",
+   "text": "Benvenuto nella Sala degli Orologi. Qui si gioca con calma, e si ragiona prima di calare.",
+   "stability": 0.5,
+   "seed": 5201
+  }
+ ]
+}
