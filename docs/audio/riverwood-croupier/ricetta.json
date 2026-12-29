@@ -1,0 +1,18 @@
+{
+ "_": "La ricetta riverwood-croupier-v1 (docs/audio/Riverwood_croupier_ricetta_voce.md, D-146). produci-frasi.py la unisce a ogni file di frasi di questa cartella.",
+ "ricetta": "riverwood-croupier-v1",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "stability": 0.75,
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "retries": 2,
+ "who": "croupier-riverwood",
+ "voices": {
+  "croupier-riverwood": {
+   "voice_id": "6ZseIH4NYfWg7mfPFOvh",
+   "name": "Chris Basetta - Warm, Deep and Engaging",
+   "gender": "male"
+  }
+ }
+}

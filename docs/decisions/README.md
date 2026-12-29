@@ -242,4 +242,11 @@ file. Una decisione può comparire sotto più temi.
 - [D-142](D-142.md) — Nel tutorial le mani sono preparate con un mazzo ordinato, gli avversari seguono un copione e le fiches sono finte
 - [D-143](D-143.md) — Quanto si prova dipende da che cosa è cambiato: la regola di proporzione dei test
 - [D-144](D-144.md) — Le voci dei croupier si rifanno con una ricetta scritta, e le regole dei suoni brevi valgono per le frasi solo in parte
+- [D-145](D-145.md) — Le frasi dei tutorial e gli annunci del tavolo del Riverwood si collegano senza ascolto preventivo
+- [D-146](D-146.md) — La ricetta del croupier del Riverwood, completata dopo l'ascolto
+- [D-147](D-147.md) — Le otto scelte del meccanismo dei tutorial, decise
+- [D-148](D-148.md) — I copioni del Riverwood: il Texas corretto, il Draw e il Blackjack scritti, e i copioni come fonte delle stringhe
+- [D-149](D-149.md) — La Roulette per ora non ha tutorial
+- [D-150](D-150.md) — I tre tutorial del Riverwood, costruiti
+- [D-151](D-151.md) — Le voci del croupier del Riverwood: le frasi dei tutorial e gli annunci del tavolo, con una voce sola
 <!-- END GENERATED INDEX -->

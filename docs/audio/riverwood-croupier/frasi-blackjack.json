@@ -1,0 +1,550 @@
+{
+ "_": "Le frasi del tutorial di blackjack del croupier del Riverwood: una richiesta per ogni frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non modificare a mano. Voce e impostazioni: docs/audio/Riverwood_croupier_ricetta_voce.md.",
+ "ricetta": "riverwood-croupier-v1",
+ "samples": [
+  {
+   "file": "tut_rw_blackjack_b00_m",
+   "key": "tutorial.blackjack.b00.main",
+   "step": "B00",
+   "kind": "main",
+   "seed": 25000,
+   "text": "Prima volta al tavolo del Blackjack, vero? Se vuoi che ti insegni il gioco, premi Carta. Se lo conosci già, premi Stand e si comincia."
+  },
+  {
+   "file": "tut_rw_blackjack_b00_r1",
+   "key": "tutorial.blackjack.b00.rep1",
+   "step": "B00",
+   "kind": "rep1",
+   "seed": 25001,
+   "text": "Vuoi la lezione? Carta per sì, Stand per giocare subito."
+  },
+  {
+   "file": "tut_rw_blackjack_b00_r2",
+   "key": "tutorial.blackjack.b00.rep2",
+   "step": "B00",
+   "kind": "rep2",
+   "seed": 25002,
+   "text": "I pulsanti sono in fondo allo schermo. Dalle tue fiches, scorri verso sinistra: Resa, Split, Double, poi Stand e Carta. Carta per la lezione, Stand per giocare."
+  },
+  {
+   "file": "tut_rw_blackjack_b01_m",
+   "key": "tutorial.blackjack.b01.main",
+   "step": "B01",
+   "kind": "main",
+   "seed": 25010,
+   "text": "[warm] Benvenuto al Tavolo del Saloon. Sono il croupier del Riverwood. Qui si gioca a Blackjack: stasera per imparare, con le fiches della casa."
+  },
+  {
+   "file": "tut_rw_blackjack_b02_m",
+   "key": "tutorial.blackjack.b02.main",
+   "step": "B02",
+   "kind": "main",
+   "seed": 25020,
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Carta. Se ti basta la mia voce, premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b02_r1",
+   "key": "tutorial.blackjack.b02.rep1",
+   "step": "B02",
+   "kind": "rep1",
+   "seed": 25021,
+   "text": "Sottotitoli sì o no? Carta per averli, Stand per farne a meno."
+  },
+  {
+   "file": "tut_rw_blackjack_b02_r2",
+   "key": "tutorial.blackjack.b02.rep2",
+   "step": "B02",
+   "kind": "rep2",
+   "seed": 25022,
+   "text": "Carta e Stand sono i primi due pulsanti, in fondo allo schermo: Carta a sinistra, Stand subito a destra. Carta per i sottotitoli, Stand senza."
+  },
+  {
+   "file": "tut_rw_blackjack_b03_m",
+   "key": "tutorial.blackjack.b03.main",
+   "step": "B03",
+   "kind": "main",
+   "seed": 25030,
+   "text": "Una cosa sui nomi. Il primo pulsante sullo schermo è scritto Hit: VoiceOver lo chiama carta, e così lo chiamo io. L'ultimo è scritto Surrender: per noi è resa."
+  },
+  {
+   "file": "tut_rw_blackjack_b05_m",
+   "key": "tutorial.blackjack.b05.main",
+   "step": "B05",
+   "kind": "main",
+   "seed": 25050,
+   "text": "In alto c'è il banco: sono io, con le mie carte. Qui non ci sono avversari: giochi tu contro il banco."
+  },
+  {
+   "file": "tut_rw_blackjack_b06_m",
+   "key": "tutorial.blackjack.b06.main",
+   "step": "B06",
+   "kind": "main",
+   "seed": 25060,
+   "text": "Al centro c'è la tua mano: prima il totale, un numero solo, e sotto le carte che lo compongono."
+  },
+  {
+   "file": "tut_rw_blackjack_b07_m",
+   "key": "tutorial.blackjack.b07.main",
+   "step": "B07",
+   "kind": "main",
+   "seed": 25070,
+   "text": "Sotto le carte ci sono le tue fiches, e quante ne hai in gioco."
+  },
+  {
+   "file": "tut_rw_blackjack_b08_m",
+   "key": "tutorial.blackjack.b08.main",
+   "step": "B08",
+   "kind": "main",
+   "seed": 25080,
+   "text": "In fondo ci sono cinque pulsanti. Sulla prima riga Carta e Stand; sotto, Double, Split e Resa."
+  },
+  {
+   "file": "tut_rw_blackjack_b09_m",
+   "key": "tutorial.blackjack.b09.main",
+   "step": "B09",
+   "kind": "main",
+   "seed": 25090,
+   "text": "Scorrendo verso destra li incontri così: il banco, la tua mano, i cinque pulsanti, le tue carte, le tue fiches. Lascia il tavolo viene quasi per ultimo."
+  },
+  {
+   "file": "tut_rw_blackjack_b10_m",
+   "key": "tutorial.blackjack.b10.main",
+   "step": "B10",
+   "kind": "main",
+   "seed": 25100,
+   "text": "Adesso esplora tu. Trova il banco: è in alto, ed è il primo elemento."
+  },
+  {
+   "file": "tut_rw_blackjack_b10_r1",
+   "key": "tutorial.blackjack.b10.rep1",
+   "step": "B10",
+   "kind": "rep1",
+   "seed": 25101,
+   "text": "Cerca il banco, in alto."
+  },
+  {
+   "file": "tut_rw_blackjack_b10_r2",
+   "key": "tutorial.blackjack.b10.rep2",
+   "step": "B10",
+   "kind": "rep2",
+   "seed": 25102,
+   "text": "Il banco è in alto, sopra la tua mano. Scorrendo verso sinistra è il primo elemento: torna indietro finché lo senti."
+  },
+  {
+   "file": "tut_rw_blackjack_b11_m",
+   "key": "tutorial.blackjack.b11.main",
+   "step": "B11",
+   "kind": "main",
+   "seed": 25110,
+   "text": "Eccolo. Durante il giro, qui senti la mia carta scoperta."
+  },
+  {
+   "file": "tut_rw_blackjack_b12_m",
+   "key": "tutorial.blackjack.b12.main",
+   "step": "B12",
+   "kind": "main",
+   "seed": 25120,
+   "text": "Ora trova le tue fiches: sono sotto la tua mano."
+  },
+  {
+   "file": "tut_rw_blackjack_b12_r1",
+   "key": "tutorial.blackjack.b12.rep1",
+   "step": "B12",
+   "kind": "rep1",
+   "seed": 25121,
+   "text": "Cerca le tue fiches, sopra i pulsanti."
+  },
+  {
+   "file": "tut_rw_blackjack_b12_r2",
+   "key": "tutorial.blackjack.b12.rep2",
+   "step": "B12",
+   "kind": "rep2",
+   "seed": 25122,
+   "text": "Le tue fiches sono sotto la tua mano, sopra i pulsanti. Scorrendo verso destra vengono dopo i cinque pulsanti. VoiceOver dice: le tue fiches."
+  },
+  {
+   "file": "tut_rw_blackjack_b13_m",
+   "key": "tutorial.blackjack.b13.main",
+   "step": "B13",
+   "kind": "main",
+   "seed": 25130,
+   "text": "Mille fiches, della casa. A Blackjack si punta prima di vedere le carte: adesso si apre il riquadro della puntata."
+  },
+  {
+   "file": "tut_rw_blackjack_b14_m",
+   "key": "tutorial.blackjack.b14.main",
+   "step": "B14",
+   "kind": "main",
+   "seed": 25140,
+   "text": "Questo è il riquadro della puntata. Sei sulla cifra: venti fiches, il minimo di questo tavolo."
+  },
+  {
+   "file": "tut_rw_blackjack_b15_m",
+   "key": "tutorial.blackjack.b15.main",
+   "step": "B15",
+   "kind": "main",
+   "seed": 25150,
+   "text": "Subito dopo la cifra ci sono meno e più. Porta la puntata a quaranta."
+  },
+  {
+   "file": "tut_rw_blackjack_b15_r1",
+   "key": "tutorial.blackjack.b15.rep1",
+   "step": "B15",
+   "kind": "rep1",
+   "seed": 25151,
+   "text": "Alza la puntata a quaranta: usa più."
+  },
+  {
+   "file": "tut_rw_blackjack_b15_r2",
+   "key": "tutorial.blackjack.b15.rep2",
+   "step": "B15",
+   "kind": "rep2",
+   "seed": 25152,
+   "text": "Più è il secondo pulsante dopo la cifra: scorri due volte verso destra, poi doppio tocco. Una volta sola: da venti a quaranta. Se vai oltre, torna indietro con meno."
+  },
+  {
+   "file": "tut_rw_blackjack_b16_m",
+   "key": "tutorial.blackjack.b16.main",
+   "step": "B16",
+   "kind": "main",
+   "seed": 25160,
+   "text": "Quaranta. Ora premi Punta: è l'ultimo pulsante del riquadro, in basso."
+  },
+  {
+   "file": "tut_rw_blackjack_b16_r1",
+   "key": "tutorial.blackjack.b16.rep1",
+   "step": "B16",
+   "kind": "rep1",
+   "seed": 25161,
+   "text": "La puntata è giusta. Premi Punta."
+  },
+  {
+   "file": "tut_rw_blackjack_b16_r2",
+   "key": "tutorial.blackjack.b16.rep2",
+   "step": "B16",
+   "kind": "rep2",
+   "seed": 25162,
+   "text": "Punta è l'ultimo pulsante del riquadro: in basso, dopo Puntata massima. VoiceOver dice: punta quaranta fiches."
+  },
+  {
+   "file": "tut_rw_blackjack_b17_m",
+   "key": "tutorial.blackjack.b17.main",
+   "step": "B17",
+   "kind": "main",
+   "seed": 25170,
+   "text": "Hai tredici, e il banco mostra un otto. Vince chi si avvicina di più a ventuno senza superarlo. Le figure valgono dieci."
+  },
+  {
+   "file": "tut_rw_blackjack_b18_m",
+   "key": "tutorial.blackjack.b18.main",
+   "step": "B18",
+   "kind": "main",
+   "seed": 25180,
+   "text": "Il banco ha anche una carta coperta. La scopre solo quando hai finito tu."
+  },
+  {
+   "file": "tut_rw_blackjack_b19_m",
+   "key": "tutorial.blackjack.b19.main",
+   "step": "B19",
+   "kind": "main",
+   "seed": 25190,
+   "text": "Con tredici sei lontano da ventuno, e il banco con un otto arriva spesso a diciotto. Chiedi una carta: premi Carta."
+  },
+  {
+   "file": "tut_rw_blackjack_b19_r1",
+   "key": "tutorial.blackjack.b19.rep1",
+   "step": "B19",
+   "kind": "rep1",
+   "seed": 25191,
+   "text": "Tredici è poco contro un otto. Premi Carta."
+  },
+  {
+   "file": "tut_rw_blackjack_b19_r2",
+   "key": "tutorial.blackjack.b19.rep2",
+   "step": "B19",
+   "kind": "rep2",
+   "seed": 25192,
+   "text": "Carta è il primo dei cinque pulsanti: in fondo, a sinistra. Dal totale della tua mano, scorri una volta verso destra."
+  },
+  {
+   "file": "tut_rw_blackjack_b20_m",
+   "key": "tutorial.blackjack.b20.main",
+   "step": "B20",
+   "kind": "main",
+   "seed": 25200,
+   "text": "Un sei: diciannove. È un buon totale, e quasi ogni altra carta ti farebbe superare ventuno. Fermati: premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b20_r1",
+   "key": "tutorial.blackjack.b20.rep1",
+   "step": "B20",
+   "kind": "rep1",
+   "seed": 25201,
+   "text": "Con diciannove ci si ferma. Premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b20_r2",
+   "key": "tutorial.blackjack.b20.rep2",
+   "step": "B20",
+   "kind": "rep2",
+   "seed": 25202,
+   "text": "Stand è il secondo dei cinque pulsanti, subito a destra di Carta. Dal totale della tua mano, scorri due volte verso destra."
+  },
+  {
+   "file": "tut_rw_blackjack_b21_m",
+   "key": "tutorial.blackjack.b21.main",
+   "step": "B21",
+   "kind": "main",
+   "seed": 25210,
+   "text": "Ho scoperto la mia carta: un dieci, diciotto in tutto. Il banco si ferma sempre da diciassette in su. Il tuo diciannove vince: quaranta fiches."
+  },
+  {
+   "file": "tut_rw_blackjack_b22_m",
+   "key": "tutorial.blackjack.b22.main",
+   "step": "B22",
+   "kind": "main",
+   "seed": 25220,
+   "text": "Secondo giro. Il riquadro si riapre sulla puntata di prima: quaranta."
+  },
+  {
+   "file": "tut_rw_blackjack_b23_m",
+   "key": "tutorial.blackjack.b23.main",
+   "step": "B23",
+   "kind": "main",
+   "seed": 25230,
+   "text": "La puntata è già quaranta. Premi Punta."
+  },
+  {
+   "file": "tut_rw_blackjack_b24_m",
+   "key": "tutorial.blackjack.b24.main",
+   "step": "B24",
+   "kind": "main",
+   "seed": 25240,
+   "text": "Undici contro un sei. Con undici nessuna carta ti fa sballare, e il sei è una carta debole per il banco. È il momento di raddoppiare: premi Double."
+  },
+  {
+   "file": "tut_rw_blackjack_b24_r1",
+   "key": "tutorial.blackjack.b24.rep1",
+   "step": "B24",
+   "kind": "rep1",
+   "seed": 25241,
+   "text": "Undici contro sei: si raddoppia. Premi Double."
+  },
+  {
+   "file": "tut_rw_blackjack_b24_r2",
+   "key": "tutorial.blackjack.b24.rep2",
+   "step": "B24",
+   "kind": "rep2",
+   "seed": 25242,
+   "text": "Double è il terzo dei cinque pulsanti: il primo della seconda riga, sotto Carta. Dal totale della tua mano, scorri tre volte verso destra."
+  },
+  {
+   "file": "tut_rw_blackjack_b25_m",
+   "key": "tutorial.blackjack.b25.main",
+   "step": "B25",
+   "kind": "main",
+   "seed": 25250,
+   "text": "Double raddoppia la puntata e ti dà una carta sola, poi tocca al banco. È arrivato un re: ventuno."
+  },
+  {
+   "file": "tut_rw_blackjack_b26_m",
+   "key": "tutorial.blackjack.b26.main",
+   "step": "B26",
+   "kind": "main",
+   "seed": 25260,
+   "text": "Il banco aveva sedici: sotto diciassette deve chiedere carta. È andato oltre ventuno: ha sballato, e vinci ottanta fiches."
+  },
+  {
+   "file": "tut_rw_blackjack_b27_m",
+   "key": "tutorial.blackjack.b27.main",
+   "step": "B27",
+   "kind": "main",
+   "seed": 25270,
+   "text": "Terzo giro, ancora quaranta. Premi Punta."
+  },
+  {
+   "file": "tut_rw_blackjack_b28_m",
+   "key": "tutorial.blackjack.b28.main",
+   "step": "B28",
+   "kind": "main",
+   "seed": 25280,
+   "text": "Due otto: sedici, il totale peggiore che ci sia. Ma due carte uguali si possono dividere: diventano due mani, ognuna con la sua puntata. Premi Split."
+  },
+  {
+   "file": "tut_rw_blackjack_b28_r1",
+   "key": "tutorial.blackjack.b28.rep1",
+   "step": "B28",
+   "kind": "rep1",
+   "seed": 25281,
+   "text": "Due otto si dividono. Premi Split."
+  },
+  {
+   "file": "tut_rw_blackjack_b28_r2",
+   "key": "tutorial.blackjack.b28.rep2",
+   "step": "B28",
+   "kind": "rep2",
+   "seed": 25282,
+   "text": "Split è il quarto dei cinque pulsanti, subito a destra di Double. Dal totale della tua mano, scorri quattro volte verso destra."
+  },
+  {
+   "file": "tut_rw_blackjack_b29_m",
+   "key": "tutorial.blackjack.b29.main",
+   "step": "B29",
+   "kind": "main",
+   "seed": 25290,
+   "text": "Adesso hai due mani, ognuna con quaranta fiches, e si giocano una alla volta. La prima ha un otto e un dieci: diciotto. Fermati: premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b29_r1",
+   "key": "tutorial.blackjack.b29.rep1",
+   "step": "B29",
+   "kind": "rep1",
+   "seed": 25291,
+   "text": "Prima mano, diciotto: ci si ferma. Premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b29_r2",
+   "key": "tutorial.blackjack.b29.rep2",
+   "step": "B29",
+   "kind": "rep2",
+   "seed": 25292,
+   "text": "Stand è il secondo dei cinque pulsanti, subito a destra di Carta: in fondo allo schermo."
+  },
+  {
+   "file": "tut_rw_blackjack_b30_m",
+   "key": "tutorial.blackjack.b30.main",
+   "step": "B30",
+   "kind": "main",
+   "seed": 25300,
+   "text": "Seconda mano: un otto e un quattro, dodici. È poco: premi Carta."
+  },
+  {
+   "file": "tut_rw_blackjack_b30_r1",
+   "key": "tutorial.blackjack.b30.rep1",
+   "step": "B30",
+   "kind": "rep1",
+   "seed": 25301,
+   "text": "Dodici contro un sette: serve una carta. Premi Carta."
+  },
+  {
+   "file": "tut_rw_blackjack_b30_r2",
+   "key": "tutorial.blackjack.b30.rep2",
+   "step": "B30",
+   "kind": "rep2",
+   "seed": 25302,
+   "text": "Carta è il primo dei cinque pulsanti: in fondo allo schermo, a sinistra."
+  },
+  {
+   "file": "tut_rw_blackjack_b31_m",
+   "key": "tutorial.blackjack.b31.main",
+   "step": "B31",
+   "kind": "main",
+   "seed": 25310,
+   "text": "Un sette: diciannove. Fermati anche qui: premi Stand."
+  },
+  {
+   "file": "tut_rw_blackjack_b32_m",
+   "key": "tutorial.blackjack.b32.main",
+   "step": "B32",
+   "kind": "main",
+   "seed": 25320,
+   "text": "Il banco si è fermato a diciassette. Diciotto e diciannove: vincono tutte e due le mani. Da un sedici ne hai fatte due buone."
+  },
+  {
+   "file": "tut_rw_blackjack_b33_m",
+   "key": "tutorial.blackjack.b33.main",
+   "step": "B33",
+   "kind": "main",
+   "seed": 25330,
+   "text": "Quarto giro. Premi Punta."
+  },
+  {
+   "file": "tut_rw_blackjack_b34_m",
+   "key": "tutorial.blackjack.b34.main",
+   "step": "B34",
+   "kind": "main",
+   "seed": 25340,
+   "text": "Asso e re: ventuno con due carte. Si chiama blackjack, e paga una volta e mezza: sessanta fiches invece di quaranta. Non c'è niente da premere."
+  },
+  {
+   "file": "tut_rw_blackjack_b35_m",
+   "key": "tutorial.blackjack.b35.main",
+   "step": "B35",
+   "kind": "main",
+   "seed": 25350,
+   "text": "L'asso vale uno oppure undici: quello che ti serve. Quando vale undici VoiceOver dice morbido: è un totale che una carta sola non può far sballare."
+  },
+  {
+   "file": "tut_rw_blackjack_b36_m",
+   "key": "tutorial.blackjack.b36.main",
+   "step": "B36",
+   "kind": "main",
+   "seed": 25360,
+   "text": "Ultimo giro. Premi Punta."
+  },
+  {
+   "file": "tut_rw_blackjack_b37_m",
+   "key": "tutorial.blackjack.b37.main",
+   "step": "B37",
+   "kind": "main",
+   "seed": 25370,
+   "text": "Sedici contro un re, che vale dieci: la mano peggiore contro la carta più forte. Qui ci si può arrendere: perdi metà della puntata invece di rischiarla tutta. Premi Resa."
+  },
+  {
+   "file": "tut_rw_blackjack_b37_r1",
+   "key": "tutorial.blackjack.b37.rep1",
+   "step": "B37",
+   "kind": "rep1",
+   "seed": 25371,
+   "text": "Sedici contro dieci: si perde metà. Premi Resa."
+  },
+  {
+   "file": "tut_rw_blackjack_b37_r2",
+   "key": "tutorial.blackjack.b37.rep2",
+   "step": "B37",
+   "kind": "rep2",
+   "seed": 25372,
+   "text": "Resa è l'ultimo dei cinque pulsanti, in fondo allo schermo. Dal totale della tua mano, scorri cinque volte verso destra."
+  },
+  {
+   "file": "tut_rw_blackjack_b38_m",
+   "key": "tutorial.blackjack.b38.main",
+   "step": "B38",
+   "kind": "main",
+   "seed": 25380,
+   "text": "Ti sei arreso: venti fiches invece di quaranta. Il banco aveva diciannove: restando a sedici le avresti perse tutte. La resa vale solo sulle prime due carte."
+  },
+  {
+   "file": "tut_rw_blackjack_b39_m",
+   "key": "tutorial.blackjack.b39.main",
+   "step": "B39",
+   "kind": "main",
+   "seed": 25390,
+   "text": "Hai visto tutte e cinque le mosse: chiedere carta, stare, raddoppiare, dividere, arrendersi."
+  },
+  {
+   "file": "tut_rw_blackjack_b40_m",
+   "key": "tutorial.blackjack.b40.main",
+   "step": "B40",
+   "kind": "main",
+   "seed": 25400,
+   "text": "Al tavolo vero nessuno ti dice quale mossa fare: senti il tuo totale e la carta del banco, e scegli tu."
+  },
+  {
+   "file": "tut_rw_blackjack_b41_m",
+   "key": "tutorial.blackjack.b41.main",
+   "step": "B41",
+   "kind": "main",
+   "seed": 25410,
+   "text": "Un'ultima cosa. Se ti alzi a metà giro, la puntata resta sul tavolo."
+  },
+  {
+   "file": "tut_rw_blackjack_b42_r2",
+   "key": "tutorial.blackjack.b42.rep2",
+   "step": "B42",
+   "kind": "rep2",
+   "seed": 25422,
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra, sopra il banco. Scorrendo verso destra viene dopo le tue fiches, quasi per ultimo."
+  }
+ ]
+}

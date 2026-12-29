@@ -6,6 +6,8 @@ with one of the three markers below; nothing else in the document is counted (th
 labels of the dimmed buttons are said by VoiceOver, not by the croupier).
 
 Usage:  python3 -I docs/tutorial/strumenti/conta.py docs/tutorial/copione-texas.md [--frasi]
+
+A step is T00, D00 or B00: Texas, Draw, Blackjack.
 """
 import re
 import sys
@@ -20,7 +22,7 @@ MARKERS = {
 def phrases(path):
     step = None
     for line in open(path, encoding="utf-8"):
-        heading = re.match(r"^### (T\d+)", line)
+        heading = re.match(r"^### ([TDB]\d+)", line)
         if heading:
             step = heading.group(1)
         for marker, kind in MARKERS.items():

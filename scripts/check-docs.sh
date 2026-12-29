@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # check-docs.sh — keep the persistent documentation honest (D-113).
 #
-# Four cheap checks, run in the fast test tier:
+# Five cheap checks, run in the fast test tier:
 #   1. CLAUDE.md stays under 200 lines. It is loaded whole at every session start;
 #      past that length it costs context and its rules get less attention.
 #   2. Every path-scoped rule in .claude/rules/ has parseable `paths:` frontmatter
@@ -9,6 +9,8 @@
 #      parse is silently loaded in EVERY session — the opposite of the intent.
 #   3. The decision index matches the decision files.
 #   4. Every relative Markdown link in the docs points at a file that exists.
+#   5. The tutorial strings are what the tutorial scripts say (D-148): the scripts in
+#      docs/tutorial/ are the source, and the app must not drift from them.
 #
 # Usage:  scripts/check-docs.sh
 set -uo pipefail
@@ -70,6 +72,11 @@ while IFS= read -r -d '' f; do
   done < <(awk '/^```/ { fence = !fence; next } !fence' "$f" \
            | grep -oE '\]\([^) ]+\)' | sed -E 's/^\]\((.*)\)$/\1/')
 done < <(git ls-files -z --cached --others --exclude-standard -- '*.md')
+
+# 5 ── the tutorial scripts and the strings made from them ─────────────────────
+if ! python3 -I docs/tutorial/strumenti/stringhe.py --verifica > /dev/null 2>&1; then
+  note "the tutorial strings are not what docs/tutorial/copione-*.md say — run: python3 -I docs/tutorial/strumenti/stringhe.py"
+fi
 
 if [ "$problems" -gt 0 ]; then
   echo; echo "docs: $problems problem(s)."

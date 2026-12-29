@@ -1,0 +1,670 @@
+{
+ "_": "Le frasi del tutorial di texas del croupier del Riverwood: una richiesta per ogni frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non modificare a mano. Voce e impostazioni: docs/audio/Riverwood_croupier_ricetta_voce.md.",
+ "ricetta": "riverwood-croupier-v1",
+ "samples": [
+  {
+   "file": "tut_rw_texas_t00_m",
+   "key": "tutorial.texas.t00.main",
+   "step": "T00",
+   "kind": "main",
+   "seed": 5000,
+   "text": "Prima volta al tavolo del Texas, vero? Se vuoi che ti insegni il gioco, premi Raise. Se lo conosci già, premi Check o Call e do le carte."
+  },
+  {
+   "file": "tut_rw_texas_t00_r1",
+   "key": "tutorial.texas.t00.rep1",
+   "step": "T00",
+   "kind": "rep1",
+   "seed": 5001,
+   "text": "Vuoi la lezione? Raise per sì, Check o Call per giocare subito."
+  },
+  {
+   "file": "tut_rw_texas_t00_r2",
+   "key": "tutorial.texas.t00.rep2",
+   "step": "T00",
+   "kind": "rep2",
+   "seed": 5002,
+   "text": "I pulsanti sono tre, tra il tavolo verde e le tue carte. Dalle tue fiches, scorri verso sinistra: le tue carte, poi Raise, Fold, e Check o Call. Raise per la lezione, Check o Call per giocare."
+  },
+  {
+   "file": "tut_rw_texas_t01_m",
+   "key": "tutorial.texas.t01.main",
+   "step": "T01",
+   "kind": "main",
+   "seed": 5010,
+   "text": "[warm] Benvenuto al Riverwood. Io sono il croupier. Stasera si gioca per imparare, e le fiches le mette la casa."
+  },
+  {
+   "file": "tut_rw_texas_t02_m",
+   "key": "tutorial.texas.t02.main",
+   "step": "T02",
+   "kind": "main",
+   "seed": 5020,
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Raise. Se ti basta la mia voce, premi Check o Call."
+  },
+  {
+   "file": "tut_rw_texas_t02_r1",
+   "key": "tutorial.texas.t02.rep1",
+   "step": "T02",
+   "kind": "rep1",
+   "seed": 5021,
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno."
+  },
+  {
+   "file": "tut_rw_texas_t02_r2",
+   "key": "tutorial.texas.t02.rep2",
+   "step": "T02",
+   "kind": "rep2",
+   "seed": 5022,
+   "text": "I pulsanti sono tre, tra il tavolo verde e le tue carte: Check o Call a sinistra, Raise a destra. Scorrendo vengono subito prima delle tue carte. Raise per i sottotitoli, Check o Call senza."
+  },
+  {
+   "file": "tut_rw_texas_t03_m",
+   "key": "tutorial.texas.t03.main",
+   "step": "T03",
+   "kind": "main",
+   "seed": 5030,
+   "text": "Ti faccio fare il giro del tavolo. Tu ascolta soltanto: dopo lo esplori da solo."
+  },
+  {
+   "file": "tut_rw_texas_t04_m",
+   "key": "tutorial.texas.t04.main",
+   "step": "T04",
+   "kind": "main",
+   "seed": 5040,
+   "text": "In alto siedono i tuoi tre avversari: il Novizio, il Sasso e l'Aggressivo."
+  },
+  {
+   "file": "tut_rw_texas_t05_m",
+   "key": "tutorial.texas.t05.main",
+   "step": "T05",
+   "kind": "main",
+   "seed": 5050,
+   "text": "Al centro c'è il tavolo verde. Lì stanno le carte comuni e, sotto di loro, il piatto."
+  },
+  {
+   "file": "tut_rw_texas_t06_m",
+   "key": "tutorial.texas.t06.main",
+   "step": "T06",
+   "kind": "main",
+   "seed": 5060,
+   "text": "Tra il tavolo verde e le tue carte ci sono i tre pulsanti: Check o Call, Fold e Raise."
+  },
+  {
+   "file": "tut_rw_texas_t07_m",
+   "key": "tutorial.texas.t07.main",
+   "step": "T07",
+   "kind": "main",
+   "seed": 5070,
+   "text": "In basso ci sono le tue carte. Subito sopra, a destra, le tue fiches."
+  },
+  {
+   "file": "tut_rw_texas_t08_m",
+   "key": "tutorial.texas.t08.main",
+   "step": "T08",
+   "kind": "main",
+   "seed": 5080,
+   "text": "Scorrendo verso destra li incontri così: avversari, tavolo verde, pulsanti, le tue carte, le tue fiches."
+  },
+  {
+   "file": "tut_rw_texas_t09_m",
+   "key": "tutorial.texas.t09.main",
+   "step": "T09",
+   "kind": "main",
+   "seed": 5090,
+   "text": "Adesso esplora tu. Vai in fondo: scorri verso destra finché senti le tue fiches."
+  },
+  {
+   "file": "tut_rw_texas_t09_r1",
+   "key": "tutorial.texas.t09.rep1",
+   "step": "T09",
+   "kind": "rep1",
+   "seed": 5091,
+   "text": "Cerca le tue fiches: sono l'ultimo elemento."
+  },
+  {
+   "file": "tut_rw_texas_t09_r2",
+   "key": "tutorial.texas.t09.rep2",
+   "step": "T09",
+   "kind": "rep2",
+   "seed": 5092,
+   "text": "Le tue fiches sono in basso, subito sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento, dopo le tue carte. VoiceOver dice: il tuo stack."
+  },
+  {
+   "file": "tut_rw_texas_t10_m",
+   "key": "tutorial.texas.t10.main",
+   "step": "T10",
+   "kind": "main",
+   "seed": 5100,
+   "text": "Adesso sei sulle tue fiches, in fondo: per tornare indietro scorri verso sinistra."
+  },
+  {
+   "file": "tut_rw_texas_t11_m",
+   "key": "tutorial.texas.t11.main",
+   "step": "T11",
+   "kind": "main",
+   "seed": 5110,
+   "text": "Ora trova il piatto. VoiceOver lo chiama pot: piatto e pot sono la stessa cosa."
+  },
+  {
+   "file": "tut_rw_texas_t11_r1",
+   "key": "tutorial.texas.t11.rep1",
+   "step": "T11",
+   "kind": "rep1",
+   "seed": 5111,
+   "text": "Cerca il piatto: è sul tavolo verde. VoiceOver dice pot."
+  },
+  {
+   "file": "tut_rw_texas_t11_r2",
+   "key": "tutorial.texas.t11.rep2",
+   "step": "T11",
+   "kind": "rep2",
+   "seed": 5112,
+   "text": "Il piatto è al centro del tavolo verde, sotto le carte comuni. Scorrendo verso sinistra dai pulsanti incontri il tavolo e poi il piatto. VoiceOver dice: pot."
+  },
+  {
+   "file": "tut_rw_texas_t12_m",
+   "key": "tutorial.texas.t12.main",
+   "step": "T12",
+   "kind": "main",
+   "seed": 5120,
+   "text": "Eccolo: il piatto, o pot. Adesso è vuoto: qui finiscono le puntate di tutti, e chi vince la mano se lo prende."
+  },
+  {
+   "file": "tut_rw_texas_t13_m",
+   "key": "tutorial.texas.t13.main",
+   "step": "T13",
+   "kind": "main",
+   "seed": 5130,
+   "text": "Ora trova le tue carte."
+  },
+  {
+   "file": "tut_rw_texas_t13_r1",
+   "key": "tutorial.texas.t13.rep1",
+   "step": "T13",
+   "kind": "rep1",
+   "seed": 5131,
+   "text": "Cerca le tue carte: sono in basso."
+  },
+  {
+   "file": "tut_rw_texas_t13_r2",
+   "key": "tutorial.texas.t13.rep2",
+   "step": "T13",
+   "kind": "rep2",
+   "seed": 5132,
+   "text": "Le tue carte sono in basso, sotto i tre pulsanti. Scorrendo verso destra vengono subito dopo Raise."
+  },
+  {
+   "file": "tut_rw_texas_t14_m",
+   "key": "tutorial.texas.t14.main",
+   "step": "T14",
+   "kind": "main",
+   "seed": 5140,
+   "text": "Qui arrivano le tue due carte. Tieni a mente il posto: ci tornerai spesso. Adesso do le carte."
+  },
+  {
+   "file": "tut_rw_texas_t15_m",
+   "key": "tutorial.texas.t15.main",
+   "step": "T15",
+   "kind": "main",
+   "seed": 5150,
+   "text": "Queste due carte le vedi solo tu. Re e donna dello stesso seme: una buona mano."
+  },
+  {
+   "file": "tut_rw_texas_t16_m",
+   "key": "tutorial.texas.t16.main",
+   "step": "T16",
+   "kind": "main",
+   "seed": 5160,
+   "text": "Prima delle carte, due giocatori hanno puntato per obbligo: venti il Sasso, quaranta l'Aggressivo. Sono i bui: small blind e big blind."
+  },
+  {
+   "file": "tut_rw_texas_t17_m",
+   "key": "tutorial.texas.t17.main",
+   "step": "T17",
+   "kind": "main",
+   "seed": 5170,
+   "text": "Adesso il primo pulsante ha un nome solo. Quando restare costa si chiama Call, e dice quanto. Quando restare è gratis si chiama Check."
+  },
+  {
+   "file": "tut_rw_texas_t18_m",
+   "key": "tutorial.texas.t18.main",
+   "step": "T18",
+   "kind": "main",
+   "seed": 5180,
+   "text": "Parli tu per primo. Per restare devi mettere quanto il big blind: quaranta fiches. Si dice chiamare. Premi Call."
+  },
+  {
+   "file": "tut_rw_texas_t18_r1",
+   "key": "tutorial.texas.t18.rep1",
+   "step": "T18",
+   "kind": "rep1",
+   "seed": 5181,
+   "text": "Restare costa quaranta fiches, e la tua mano le vale. Premi Call."
+  },
+  {
+   "file": "tut_rw_texas_t18_r2",
+   "key": "tutorial.texas.t18.rep2",
+   "step": "T18",
+   "kind": "rep2",
+   "seed": 5182,
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte. Dalle tue carte, scorri tre volte verso sinistra. VoiceOver dice: Call quaranta."
+  },
+  {
+   "file": "tut_rw_texas_t19_m",
+   "key": "tutorial.texas.t19.main",
+   "step": "T19",
+   "kind": "main",
+   "seed": 5190,
+   "text": "Giocatore uno, due e tre: al tavolo li senti chiamare per numero. Sono il Novizio, il Sasso e l'Aggressivo, nell'ordine in cui li trovi in alto."
+  },
+  {
+   "file": "tut_rw_texas_t20_m",
+   "key": "tutorial.texas.t20.main",
+   "step": "T20",
+   "kind": "main",
+   "seed": 5200,
+   "text": "Questo è il flop: tre carte comuni, scoperte sul tavolo verde. Valgono per tutti, insieme alle due che hai in mano."
+  },
+  {
+   "file": "tut_rw_texas_t21_m",
+   "key": "tutorial.texas.t21.main",
+   "step": "T21",
+   "kind": "main",
+   "seed": 5210,
+   "text": "Trovale: le carte comuni sono sul tavolo verde, sopra il piatto."
+  },
+  {
+   "file": "tut_rw_texas_t21_r1",
+   "key": "tutorial.texas.t21.rep1",
+   "step": "T21",
+   "kind": "rep1",
+   "seed": 5211,
+   "text": "Cerca le carte comuni, al centro."
+  },
+  {
+   "file": "tut_rw_texas_t21_r2",
+   "key": "tutorial.texas.t21.rep2",
+   "step": "T21",
+   "kind": "rep2",
+   "seed": 5212,
+   "text": "Le carte comuni sono al centro del tavolo verde, sopra il piatto. Scorrendo verso sinistra da Check o Call incontri il tavolo, il piatto e poi le carte comuni."
+  },
+  {
+   "file": "tut_rw_texas_t22_m",
+   "key": "tutorial.texas.t22.main",
+   "step": "T22",
+   "kind": "main",
+   "seed": 5220,
+   "text": "Quando vuoi risentirle, sono sempre lì."
+  },
+  {
+   "file": "tut_rw_texas_t23_m",
+   "key": "tutorial.texas.t23.main",
+   "step": "T23",
+   "kind": "main",
+   "seed": 5230,
+   "text": "Il flop non ti ha dato niente, per ora. Ma nessuno ha puntato: restare è gratis, e il primo pulsante adesso si chiama Check. Si dice passare. Premi Check."
+  },
+  {
+   "file": "tut_rw_texas_t23_r1",
+   "key": "tutorial.texas.t23.rep1",
+   "step": "T23",
+   "kind": "rep1",
+   "seed": 5231,
+   "text": "Nessuno ha puntato: puoi restare senza pagare. Premi Check."
+  },
+  {
+   "file": "tut_rw_texas_t23_r2",
+   "key": "tutorial.texas.t23.rep2",
+   "step": "T23",
+   "kind": "rep2",
+   "seed": 5232,
+   "text": "Check è il primo dei tre pulsanti, a sinistra: lo stesso di prima. Quando restare è gratis si chiama Check, quando costa si chiama Call."
+  },
+  {
+   "file": "tut_rw_texas_t24_m",
+   "key": "tutorial.texas.t24.main",
+   "step": "T24",
+   "kind": "main",
+   "seed": 5240,
+   "text": "Quarta carta, il turn: un re. Con il tuo fa una coppia di re."
+  },
+  {
+   "file": "tut_rw_texas_t25_m",
+   "key": "tutorial.texas.t25.main",
+   "step": "T25",
+   "kind": "main",
+   "seed": 5250,
+   "text": "Il Sasso ha puntato sessanta. Tu hai una coppia fatta con la carta più alta del tavolo: vale la spesa. Premi Call."
+  },
+  {
+   "file": "tut_rw_texas_t25_r1",
+   "key": "tutorial.texas.t25.rep1",
+   "step": "T25",
+   "kind": "rep1",
+   "seed": 5251,
+   "text": "Sessanta fiches per restare, e la tua coppia di re le vale. Premi Call."
+  },
+  {
+   "file": "tut_rw_texas_t25_r2",
+   "key": "tutorial.texas.t25.rep2",
+   "step": "T25",
+   "kind": "rep2",
+   "seed": 5252,
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte. Adesso VoiceOver dice: Call sessanta."
+  },
+  {
+   "file": "tut_rw_texas_t26_m",
+   "key": "tutorial.texas.t26.main",
+   "step": "T26",
+   "kind": "main",
+   "seed": 5260,
+   "text": "Quinta e ultima carta, il river: un tre. Non cambia niente."
+  },
+  {
+   "file": "tut_rw_texas_t27_m",
+   "key": "tutorial.texas.t27.main",
+   "step": "T27",
+   "kind": "main",
+   "seed": 5270,
+   "text": "Il Sasso ha passato. Passa anche tu, e si scoprono le carte. Premi Check."
+  },
+  {
+   "file": "tut_rw_texas_t27_r1",
+   "key": "tutorial.texas.t27.rep1",
+   "step": "T27",
+   "kind": "rep1",
+   "seed": 5271,
+   "text": "Ultimo giro, e nessuno ha puntato. Premi Check per vedere le carte."
+  },
+  {
+   "file": "tut_rw_texas_t27_r2",
+   "key": "tutorial.texas.t27.rep2",
+   "step": "T27",
+   "kind": "rep2",
+   "seed": 5272,
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte."
+  },
+  {
+   "file": "tut_rw_texas_t28_m",
+   "key": "tutorial.texas.t28.main",
+   "step": "T28",
+   "kind": "main",
+   "seed": 5280,
+   "text": "Questo è lo showdown: si scoprono le carte e vince la combinazione più alta. La tua coppia di re batte la coppia di nove del Sasso."
+  },
+  {
+   "file": "tut_rw_texas_t29_m",
+   "key": "tutorial.texas.t29.main",
+   "step": "T29",
+   "kind": "main",
+   "seed": 5290,
+   "text": "Il piatto è tuo. Trova le tue fiches: sono subito sopra le tue carte, a destra."
+  },
+  {
+   "file": "tut_rw_texas_t30_m",
+   "key": "tutorial.texas.t30.main",
+   "step": "T30",
+   "kind": "main",
+   "seed": 5300,
+   "text": "Millecentoquaranta. Eri partito da mille."
+  },
+  {
+   "file": "tut_rw_texas_t31_m",
+   "key": "tutorial.texas.t31.main",
+   "step": "T31",
+   "kind": "main",
+   "seed": 5310,
+   "text": "Seconda mano. I bui girano: stavolta il big blind tocca a te. Quaranta fiches, prima ancora di vedere le carte."
+  },
+  {
+   "file": "tut_rw_texas_t32_m",
+   "key": "tutorial.texas.t32.main",
+   "step": "T32",
+   "kind": "main",
+   "seed": 5320,
+   "text": "Sette e due di semi diversi: le carte più deboli che ci siano. E il Novizio ha rilanciato: restare ti costa altre ottanta fiches. Non ne vale la pena. Premi Fold."
+  },
+  {
+   "file": "tut_rw_texas_t32_r1",
+   "key": "tutorial.texas.t32.rep1",
+   "step": "T32",
+   "kind": "rep1",
+   "seed": 5321,
+   "text": "Con sette e due non si va da nessuna parte. Lascia la mano: premi Fold."
+  },
+  {
+   "file": "tut_rw_texas_t32_r2",
+   "key": "tutorial.texas.t32.rep2",
+   "step": "T32",
+   "kind": "rep2",
+   "seed": 5322,
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra."
+  },
+  {
+   "file": "tut_rw_texas_t33_m",
+   "key": "tutorial.texas.t33.main",
+   "step": "T33",
+   "kind": "main",
+   "seed": 5330,
+   "text": "Hai lasciato. La mano va avanti senza di te: il tavolo corre fino in fondo e ti dice solo com'è finita."
+  },
+  {
+   "file": "tut_rw_texas_t34_m",
+   "key": "tutorial.texas.t34.main",
+   "step": "T34",
+   "kind": "main",
+   "seed": 5340,
+   "text": "Ha vinto il Novizio. A te è costato solo il buio. Saper lasciare vale quanto saper puntare."
+  },
+  {
+   "file": "tut_rw_texas_t35_m",
+   "key": "tutorial.texas.t35.main",
+   "step": "T35",
+   "kind": "main",
+   "seed": 5350,
+   "text": "Trova il Novizio: è in alto, il primo dei tre avversari."
+  },
+  {
+   "file": "tut_rw_texas_t35_r1",
+   "key": "tutorial.texas.t35.rep1",
+   "step": "T35",
+   "kind": "rep1",
+   "seed": 5351,
+   "text": "Cerca il Novizio, in alto."
+  },
+  {
+   "file": "tut_rw_texas_t35_r2",
+   "key": "tutorial.texas.t35.rep2",
+   "step": "T35",
+   "kind": "rep2",
+   "seed": 5352,
+   "text": "Il Novizio è in alto, il primo dei tre avversari, a sinistra. Scorrendo verso destra viene subito dopo Lascia il tavolo."
+  },
+  {
+   "file": "tut_rw_texas_t36_m",
+   "key": "tutorial.texas.t36.main",
+   "step": "T36",
+   "kind": "main",
+   "seed": 5360,
+   "text": "Lì senti quante fiches ha. Durante la mano senti anche che cosa ha fatto."
+  },
+  {
+   "file": "tut_rw_texas_t37_m",
+   "key": "tutorial.texas.t37.main",
+   "step": "T37",
+   "kind": "main",
+   "seed": 5370,
+   "text": "Terza mano, l'ultima. Stavolta hai lo small blind: venti fiches."
+  },
+  {
+   "file": "tut_rw_texas_t38_m",
+   "key": "tutorial.texas.t38.main",
+   "step": "T38",
+   "kind": "main",
+   "seed": 5380,
+   "text": "Due assi: la mano di partenza più forte che esista. Con queste non si aspetta: si alza la posta, e chi vuole restare paga. Premi Raise."
+  },
+  {
+   "file": "tut_rw_texas_t38_r1",
+   "key": "tutorial.texas.t38.rep1",
+   "step": "T38",
+   "kind": "rep1",
+   "seed": 5381,
+   "text": "Con due assi si rilancia. Premi Raise."
+  },
+  {
+   "file": "tut_rw_texas_t38_r2",
+   "key": "tutorial.texas.t38.rep2",
+   "step": "T38",
+   "kind": "rep2",
+   "seed": 5382,
+   "text": "Raise è l'ultimo dei tre pulsanti: a destra, subito sopra le tue carte. Dalle tue carte, scorri una volta verso sinistra."
+  },
+  {
+   "file": "tut_rw_texas_t39_m",
+   "key": "tutorial.texas.t39.main",
+   "step": "T39",
+   "kind": "main",
+   "seed": 5390,
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: ottanta fiches, il minimo."
+  },
+  {
+   "file": "tut_rw_texas_t40_m",
+   "key": "tutorial.texas.t40.main",
+   "step": "T40",
+   "kind": "main",
+   "seed": 5400,
+   "text": "Subito prima della cifra c'è meno, subito dopo c'è più. Porta la cifra a centodieci."
+  },
+  {
+   "file": "tut_rw_texas_t40_r1",
+   "key": "tutorial.texas.t40.rep1",
+   "step": "T40",
+   "kind": "rep1",
+   "seed": 5401,
+   "text": "Alza la cifra fino a centodieci: usa più."
+  },
+  {
+   "file": "tut_rw_texas_t40_r2",
+   "key": "tutorial.texas.t40.rep2",
+   "step": "T40",
+   "kind": "rep2",
+   "seed": 5402,
+   "text": "Più è a destra della cifra: scorri una volta verso destra. Premilo tre volte: novanta, cento, centodieci. Se vai oltre, torna indietro con meno, a sinistra della cifra."
+  },
+  {
+   "file": "tut_rw_texas_t41_m",
+   "key": "tutorial.texas.t41.main",
+   "step": "T41",
+   "kind": "main",
+   "seed": 5410,
+   "text": "Centodieci. Subito dopo più c'è all-in: trovalo, senza premerlo."
+  },
+  {
+   "file": "tut_rw_texas_t41_r1",
+   "key": "tutorial.texas.t41.rep1",
+   "step": "T41",
+   "kind": "rep1",
+   "seed": 5411,
+   "text": "Cerca all-in: è nel riquadro, dopo più."
+  },
+  {
+   "file": "tut_rw_texas_t41_r2",
+   "key": "tutorial.texas.t41.rep2",
+   "step": "T41",
+   "kind": "rep2",
+   "seed": 5412,
+   "text": "All-in è a destra di più, l'ultimo della prima riga del riquadro. Da più, scorri una volta verso destra."
+  },
+  {
+   "file": "tut_rw_texas_t42_m",
+   "key": "tutorial.texas.t42.main",
+   "step": "T42",
+   "kind": "main",
+   "seed": 5420,
+   "text": "Quello mette sul piatto tutte le tue fiches in un colpo solo. Stasera lascialo dov'è."
+  },
+  {
+   "file": "tut_rw_texas_t43_m",
+   "key": "tutorial.texas.t43.main",
+   "step": "T43",
+   "kind": "main",
+   "seed": 5430,
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra."
+  },
+  {
+   "file": "tut_rw_texas_t43_r1",
+   "key": "tutorial.texas.t43.rep1",
+   "step": "T43",
+   "kind": "rep1",
+   "seed": 5431,
+   "text": "La cifra è giusta. Premi conferma."
+  },
+  {
+   "file": "tut_rw_texas_t43_r2",
+   "key": "tutorial.texas.t43.rep2",
+   "step": "T43",
+   "kind": "rep2",
+   "seed": 5432,
+   "text": "Conferma è l'ultimo pulsante del riquadro: in basso a destra, dopo Annulla. VoiceOver dice: conferma Raise a centodieci fiches."
+  },
+  {
+   "file": "tut_rw_texas_t44_m",
+   "key": "tutorial.texas.t44.main",
+   "step": "T44",
+   "kind": "main",
+   "seed": 5440,
+   "text": "Il riquadro si è chiuso e sei di nuovo sulle tue carte. Succede ogni volta."
+  },
+  {
+   "file": "tut_rw_texas_t45_m",
+   "key": "tutorial.texas.t45.main",
+   "step": "T45",
+   "kind": "main",
+   "seed": 5450,
+   "text": "Hanno lasciato tutti e due. Il piatto è tuo senza scoprire le carte: anche così si vince."
+  },
+  {
+   "file": "tut_rw_texas_t46_m",
+   "key": "tutorial.texas.t46.main",
+   "step": "T46",
+   "kind": "main",
+   "seed": 5460,
+   "text": "Hai visto tutto quello che serve: chiamare, passare, lasciare, rilanciare."
+  },
+  {
+   "file": "tut_rw_texas_t47_m",
+   "key": "tutorial.texas.t47.main",
+   "step": "T47",
+   "kind": "main",
+   "seed": 5470,
+   "text": "Un'ultima cosa. Al tavolo vero, se ti alzi a metà mano, le fiches già puntate restano nel piatto."
+  },
+  {
+   "file": "tut_rw_texas_t48_m",
+   "key": "tutorial.texas.t48.main",
+   "step": "T48",
+   "kind": "main",
+   "seed": 5480,
+   "text": "Qui le fiches erano della casa: i tuoi gettoni sono quelli di prima. Quando sei pronto, trova Lascia il tavolo e premilo. Ti aspetto al tavolo vero."
+  },
+  {
+   "file": "tut_rw_texas_t48_r1",
+   "key": "tutorial.texas.t48.rep1",
+   "step": "T48",
+   "kind": "rep1",
+   "seed": 5481,
+   "text": "Per uscire, premi Lascia il tavolo."
+  },
+  {
+   "file": "tut_rw_texas_t48_r2",
+   "key": "tutorial.texas.t48.rep2",
+   "step": "T48",
+   "kind": "rep2",
+   "seed": 5482,
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra, sopra gli avversari. Scorrendo verso destra viene subito prima del Novizio."
+  }
+ ]
+}

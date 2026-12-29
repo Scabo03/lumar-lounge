@@ -1,0 +1,164 @@
+{
+ "_": "Gli annunci del tavolo del croupier del Riverwood, con la voce nuova (D-151). Venti file: gli undici che il gioco usava al Texas, al Draw e al Blackjack, e i nove che mancavano. Voce e impostazioni: ricetta.json.",
+ "ricetta": "riverwood-croupier-v1",
+ "samples": [
+  {
+   "file": "vo_it_hand_start",
+   "seed": 35000,
+   "text": "Nuova mano.",
+   "when": "Texas: comincia una mano",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_blind_small",
+   "seed": 35010,
+   "text": "Sei small blind.",
+   "when": "Texas: il piccolo buio tocca al giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_blind_big",
+   "seed": 35020,
+   "text": "Sei big blind.",
+   "when": "Texas: il grande buio tocca al giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_role_button",
+   "seed": 35030,
+   "text": "Sei sul button.",
+   "when": "Texas: il bàtton è del giocatore",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_high_stakes",
+   "seed": 35040,
+   "text": "Mano decisiva: tutti puntano forte.",
+   "when": "Texas Rapido: la mano con i bui raddoppiati",
+   "state": "mancava"
+  },
+  {
+   "file": "vo_it_flop",
+   "seed": 35050,
+   "text": "Flop.",
+   "when": "Texas: le prime tre carte comuni",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_turn",
+   "seed": 35060,
+   "text": "Turn.",
+   "when": "Texas: la quarta carta",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_river",
+   "seed": 35070,
+   "text": "River.",
+   "when": "Texas: la quinta carta",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_showdown",
+   "seed": 35080,
+   "text": "Showdown.",
+   "when": "Texas e Draw: si scoprono le carte",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_action_all_in",
+   "seed": 35090,
+   "text": "All-in.",
+   "when": "Texas e Draw: qualcuno punta tutto",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_pot_awarded",
+   "seed": 35100,
+   "text": "Piatto assegnato.",
+   "when": "Texas e Draw: prima della riga che dice chi ha vinto",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_split_pot",
+   "seed": 35110,
+   "text": "Piatto diviso.",
+   "when": "Texas e Draw: pareggio",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_your_turn",
+   "seed": 35120,
+   "text": "Tocca a te.",
+   "when": "Texas e Draw: il turno del giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_ante",
+   "seed": 35130,
+   "text": "Tutti versano l'ante.",
+   "when": "Draw: comincia una mano",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_draw_phase",
+   "seed": 35140,
+   "text": "Fase di scambio.",
+   "when": "Draw: comincia lo scambio",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_pass_and_out",
+   "seed": 35150,
+   "text": "Nessuno può aprire. L'ante resta nel piatto, e si ridanno le carte.",
+   "when": "Draw: nessuno apre",
+   "state": "mancava"
+  },
+  {
+   "file": "vo_it_carried_pot",
+   "seed": 35160,
+   "text": "Piatto progressivo.",
+   "when": "Draw: la mano parte con un piatto portato dalla precedente; la cifra la dice VoiceOver subito dopo",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_openers_disqualified",
+   "seed": 35170,
+   "text": "Apertura senza i fanti.",
+   "when": "Draw: chi ha aperto senza averli arriva allo showdown; chi è lo dice VoiceOver subito dopo",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_high_stakes_draw",
+   "seed": 35180,
+   "text": "Mano decisiva.",
+   "when": "Draw: la mano con le puntate raddoppiate",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_bj_shuffle",
+   "seed": 35190,
+   "text": "Mazzo nuovo.",
+   "when": "Blackjack: il sabot viene rimescolato",
+   "state": "mancava",
+   "breve": true
+  }
+ ]
+}

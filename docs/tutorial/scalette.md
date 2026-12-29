@@ -1,8 +1,21 @@
 # Le scalette degli altri sei tutorial
 
 Che cosa insegna ognuno, in che ordine, con quali mani preparate e in quanti passi. Sono scalette,
-non copioni: le frasi si scrivono dopo l'approvazione del [copione del Texas](copione-texas.md),
-che fissa il tono e la forma. Le regole sono quelle del [meccanismo](meccanismo.md), §2.
+non copioni. Le regole sono quelle del [meccanismo](meccanismo.md), §2.
+
+**Stato, 29 dicembre 2026.**
+
+- **Five-Card Draw e Blackjack hanno il loro copione**: [copione-draw](copione-draw.md) e
+  [copione-blackjack](copione-blackjack.md), costruiti nell'app. Le loro scalette restano qui sotto
+  come sono state scritte, ma **vale il copione**: i passi sono qualcuno in più, e al Blackjack due
+  giri sono cambiati perché chiedevano una mossa che la strategia di base non fa
+  ([D-148](../decisions/D-148.md)).
+- **La Roulette per ora non ha tutorial** ([D-149](../decisions/D-149.md)): la sua scaletta resta
+  qui, e nella lista dei tavoli la Roulette non ne offre nessuno.
+- **Omaha, Stud e Machiavelli** verranno dopo, con lo Skypool e il ClockTower.
+
+Le stime di caratteri di questa pagina sono quelle di dicembre; il conto aggiornato è in
+[conteggio](conteggio.md).
 
 Tutti e sei hanno la stessa ossatura del Texas:
 
