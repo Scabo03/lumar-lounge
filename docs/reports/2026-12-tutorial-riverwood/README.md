@@ -1,7 +1,7 @@
 # I tutorial del Riverwood — rapporto della sessione
 
-Sessione di costruzione del 29 dicembre 2026: i tutorial del Texas Hold'em, del Five-Card Draw e del
-Blackjack del Riverwood, dal copione alla voce. Decisioni [D-145](../../decisions/D-145.md)…
+Sessione di costruzione del 29 e 30 dicembre 2026: i tutorial del Texas Hold'em, del Five-Card Draw e
+del Blackjack del Riverwood, dal copione alla voce, fino alla build 1798587389 su TestFlight. Decisioni [D-145](../../decisions/D-145.md)…
 [D-151](../../decisions/D-151.md).
 
 - [1. Che cosa c'è adesso nell'app](#1-che-cosa-cè-adesso-nellapp)
@@ -200,6 +200,9 @@ Una regola nuova del giudice, `reason-answers-its-press`, lo sorveglia.
   etichette dei pulsanti oscurati, perché le frasi hanno la loro clip.
 
 ## 8. Che cosa provare sul telefono
+
+**Build 1798587389** su TestFlight (30 dicembre 2026), con i tre flag di prova accesi: gioco libero,
+registrazione della traccia, comandi di prova dei tutorial.
 
 Con VoiceOver acceso, al Riverwood.
 

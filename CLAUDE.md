@@ -173,7 +173,7 @@ fine (D-124).
 
 ## Lavori aperti, in breve
 
-1. **Provare sul telefono** la build @@BUILD@@: i tre tutorial del Riverwood e la voce nuova del croupier,
+1. **Provare sul telefono** la build 1798587389: i tre tutorial del Riverwood e la voce nuova del croupier,
    **collegata senza ascolto preventivo** (D-145), con la scelta 1 da decidere all'ascolto (D-147). E, già nelle
    build precedenti e mai provati: lo showdown (D-136, D-138), gli annunci che non si ripetono (D-137), il
    Machiavelli (D-126), la Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129), i suoni

@@ -54,9 +54,9 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build @@BUILD@@
+### ⏭️ 1-bis. Da provare sul telefono: la build 1798587389
 
-**La build è la @@BUILD@@** (@@DATA@@), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
+**La build è la 1798587389** (30 dicembre 2026), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
 `tutorialTrials`). Porta i **tre tutorial del Riverwood** e la **voce nuova del croupier**, e contiene tutto ciò
 che c'era nella 1798310742, che non era ancora stata provata.
 
