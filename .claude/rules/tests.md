@@ -64,7 +64,7 @@ completo di 77 minuti per un cambio di sole parole.
   (`-benchRaiseBurst`) (D-137).
 - **I tutorial hanno le loro regole del giudice** (D-150): `nothing-over-the-croupier`,
   `phrase-waits-for-the-voice`, `repeat-waits-for-stillness`, `repeats-are-finite`,
-  `dimmed-never-acts`. Le prime due giudicano le **clip**: senza i file audio il croupier è una riga
+  `dimmed-never-acts`, `reason-answers-its-press`. Le prime due giudicano le **clip**: senza i file audio il croupier è una riga
   di VoiceOver, e lo giudicano le regole della coda. Gli scenari sono `lesson` (uno per gioco),
   `idle`, `explore`; il banco legge `tutorial.probe` e non conosce i copioni.
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni

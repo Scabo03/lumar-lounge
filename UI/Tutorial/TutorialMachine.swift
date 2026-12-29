@@ -17,6 +17,8 @@
 //    after eighteen more, and stillness starts again every time the cursor moves;
 //  • a dimmed control never acts: it gives its reason, and once the croupier has gone silent
 //    it makes him say the second repetition again — once;
+//  • the croupier does not talk over a reason: a phrase that is sounding, or about to, makes
+//    way for it and starts again when it has been said;
 //  • if the player moves the cursor while the croupier speaks, the phrase gives way and
 //    starts again when the player has stopped: twice at most, and never in its last second
 //    (D-147, choice 1; with the trial switch off the phrase goes on instead).
@@ -122,6 +124,10 @@ public struct TutorialMachine: Sendable {
     private var serial = 0
     private var quietSince: TimeInterval?
     private var cursorReadUntil: TimeInterval = 0
+    /// Until when the reason of a dimmed control is being said. Stillness starts after it.
+    private var reasonUntil: TimeInterval = 0
+    /// When the voice that answers the player — the element under the cursor, a reason — is over.
+    private var answeredUntil: TimeInterval { max(cursorReadUntil, reasonUntil) }
     private var askedRepeatUsed = false
     private var yields = 0
     private var phraseStartedAt: TimeInterval?
@@ -279,7 +285,7 @@ public struct TutorialMachine: Sendable {
         if case let .cursor(target) = step.goal, cursor == target { return complete(at: now, why: "already-there") }
         if case let .value(wanted) = step.goal, value == wanted { return complete(at: now, why: "value") }
         phase = .listening
-        quietSince = max(now, cursorReadUntil)
+        quietSince = max(now, answeredUntil)
         return []
     }
 
@@ -348,15 +354,37 @@ public struct TutorialMachine: Sendable {
         return effects + complete(at: now, why: "press")
     }
 
-    /// A dimmed control was pressed. It does not act; it says why.
-    public mutating func refused(_ control: TutorialControl, at now: TimeInterval) -> [TutorialEffect] {
+    /// A dimmed control was pressed. It does not act; it says why, for `reasonLasts` seconds.
+    ///
+    /// The reason is the answer to something the player has just done, so it comes AT ONCE:
+    /// a phrase of the croupier that is sounding is hushed, one that has not started yet is
+    /// taken back, and either starts again when the reason has been said. Left to wait behind
+    /// the phrase it arrived many seconds late — after the player had already pressed the
+    /// right control (bench trace, December 2026).
+    public mutating func refused(_ control: TutorialControl, reasonLasts: TimeInterval = 0,
+                                 at now: TimeInterval) -> [TutorialEffect] {
         guard let step, case let .refused(key) = verdict(for: control) else { return [] }
-        var effects: [TutorialEffect] = [
+        var effects: [TutorialEffect] = []
+        switch phase {
+        case let .speaking(line) where phraseIsClip:
+            serial += 1                      // the end of the hushed phrase is nobody's
+            phase = .yielded(line)
+            effects.append(.hush(fade: timing.fade))
+            effects.append(.trace("t.yield", ["step": step.id, "line": line.rawValue, "to": "reason"]))
+        case let .due(line):
+            serial += 1                      // not started yet: whoever holds it takes it back
+            phase = .yielded(line)
+            effects.append(.trace("t.yield", ["step": step.id, "line": line.rawValue, "to": "reason"]))
+        default:
+            break                            // a phrase VoiceOver itself is saying cannot be hushed
+        }
+        reasonUntil = max(now, cursorReadUntil) + reasonLasts
+        effects += [
             .refuse(control, reasonKey: key),
             .trace("t.refused", ["step": step.id, "control": control.id, "reason": key]),
         ]
         guard phase == .listening else { return effects }
-        quietSince = now
+        quietSince = reasonUntil
         // After the silence the player is not at a dead end: a dimmed control, once it has
         // given its reason, has the croupier say where the right one is again — once.
         if repeatsSaid >= 2, !askedRepeatUsed {
@@ -375,7 +403,7 @@ public struct TutorialMachine: Sendable {
             return now >= until ? complete(at: now, why: "spoken") : []
 
         case let .yielded(line):
-            guard now - cursorReadUntil >= timing.yieldRestart else { return [] }
+            guard now - answeredUntil >= timing.yieldRestart else { return [] }
             return say(line, step)
 
         case .listening:
@@ -384,7 +412,7 @@ public struct TutorialMachine: Sendable {
                 return complete(at: now, why: "shown")
             }
             guard let since = quietSince else { return [] }
-            let still = now - max(since, cursorReadUntil)
+            let still = now - max(since, answeredUntil)
             if repeatsSaid == 0, still >= timing.firstRepeat {
                 repeatsSaid = 1
                 return say(.rep1, step) + [.trace("t.repeat", ["step": step.id, "which": "first"])]

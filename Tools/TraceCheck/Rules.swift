@@ -98,6 +98,10 @@ public enum Rule: String, Sendable, CaseIterable {
     /// A dimmed control never acts: after it is pressed nothing is accepted and no step
     /// closes (D-139).
     case dimmedNeverActs = "dimmed-never-acts"
+    /// The reason a dimmed control gives answers the press it follows: one reason at a time
+    /// is on its way to the player's ear, and none is handed over for a step that is already
+    /// closed (D-150).
+    case reasonAnswersItsPress = "reason-answers-its-press"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -276,6 +280,7 @@ public enum TraceRules {
         findings += repeatWaitsForStillness(trace.records, e)
         findings += repeatsAreFinite(trace.records)
         findings += dimmedNeverActs(trace.records)
+        findings += reasonAnswersItsPress(trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -1002,6 +1007,48 @@ public enum TraceRules {
                     out.append(Finding(.failure, .dimmedNeverActs,
                         "\(control) is dimmed at step \(refusal.string("step") ?? "?"), and pressing it closed the step", t: record.t))
                 }
+            }
+        }
+        return out
+    }
+
+    /// THE REASON ANSWERS ITS PRESS (D-150). A dimmed control says why it does not act, and
+    /// that is the answer to something the player has just done. So only ONE reason at a time
+    /// is on its way to the ear — a second press replaces what was waiting, it does not queue
+    /// behind it — and no reason is handed to VoiceOver for a step that is already closed.
+    /// Before this rule a player who tried three dimmed buttons heard three reasons in a row,
+    /// the last of them two steps later.
+    ///
+    /// Judged on what is HANDED over (`t.reason`), which the app decides, not on when
+    /// VoiceOver gets round to saying it, which it does not.
+    static func reasonAnswersItsPress(_ records: [TraceRecord]) -> [Finding] {
+        var out: [Finding] = []
+        var closed: Set<String> = []
+        var inFlight: (text: String, t: Double)?
+        for record in records {
+            switch record.kind {
+            case "t.advance":
+                if let step = record.string("step") { closed.insert(step) }
+            case "q.speak.end", "q.drop":
+                if let flying = inFlight, record.string("text") == flying.text { inFlight = nil }
+            case "nav.screen":
+                inFlight = nil; closed = []
+            case "t.reason":
+                let step = record.string("step") ?? ""
+                let text = record.string("text") ?? ""
+                if closed.contains(step) {
+                    out.append(Finding(.failure, .reasonAnswersItsPress,
+                        "a reason of step \(step) was handed to VoiceOver after the step had closed: «\(String(text.prefix(50)))»",
+                        t: record.t))
+                }
+                if let flying = inFlight {
+                    out.append(Finding(.failure, .reasonAnswersItsPress,
+                        "a second reason was handed to VoiceOver \(fmt(record.t - flying.t)) s after one that had not been said yet: "
+                        + "«\(String(text.prefix(50)))»", t: record.t))
+                }
+                inFlight = (text, record.t)
+            default:
+                break
             }
         }
         return out

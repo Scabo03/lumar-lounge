@@ -505,6 +505,8 @@ Regole nuove del giudice della traccia, ognuna con un test che la fa scattare e 
 - `repeats-are-finite`: al più due ripetizioni non chieste per passo.
 - `dimmed-never-acts`: dopo la pressione di un controllo oscurato il driver non riceve nessuna
   azione.
+- `reason-answers-its-press` (aggiunta costruendo, §16 punto 11): una ragione sola alla volta in
+  volo verso l'orecchio, e nessuna consegnata per un passo già chiuso.
 
 Eventi nuovi della traccia: `t.step` (passo, tipo), `t.phrase.start` e `t.phrase.end`, `t.repeat`
 (quale), `t.silent`, `t.advance` (per che cosa), `t.refused` (quale controllo), `t.yield` (la frase
@@ -630,8 +632,18 @@ copioni e gli avversari a copione in `GameWorld/PreparedHands.swift`; tutto il r
 10. **Due modi per riaverlo.** La voce «Tutorial» della lista dei tavoli, sempre; e, finché
     `DebugFlags.tutorialTrials` è acceso, il pulsante delle Impostazioni che fa riproporre l'offerta
     della prima volta.
+11. **La ragione di un pulsante oscurato arriva subito, e una alla volta** (§6.4, punto 4). È la
+    risposta a una cosa che il giocatore ha appena fatto: se il croupier sta parlando la sua frase
+    sfuma, se sta per parlare viene ritirata, e in tutti e due i casi **riparte da capo quando la
+    ragione è stata detta**. Vale anche con l'interruttore della scelta 1 spento: quello riguarda il
+    cursore che si muove, non una pressione. In volo verso l'orecchio c'è **una ragione sola**: una
+    seconda pressione non si accoda, prende il posto di quella che aspettava, e una ragione il cui
+    passo è finito non si dice. Nella prima versione la ragione aspettava dietro la frase: al banco,
+    premendo tre pulsanti oscurati di fila, l'ultima si sentiva trentacinque secondi dopo e due
+    passi più avanti. Il giudice ha una regola in più: `reason-answers-its-press`.
 
 **Gli eventi della traccia**, com'erano nel progetto, più due campi: `t.advance` porta `last` (è
-l'ultimo passo) e `focus.landed` porta `id` (l'identificatore dell'elemento, quando c'è). Un passo
+l'ultimo passo) e `focus.landed` porta `id` (l'identificatore dell'elemento, quando c'è); e un
+evento nuovo, `t.reason`, quando la ragione di un pulsante oscurato è consegnata a VoiceOver. Un passo
 che aspetta il giocatore si dichiara con `ui.suspend` di tipo `tutorial`: per il giudice quel
 silenzio è del giocatore, non dell'app.

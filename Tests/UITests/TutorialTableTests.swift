@@ -278,6 +278,44 @@ final class TutorialDirectorTests: XCTestCase {
         XCTAssertTrue(said.contains("Per scegliere servono gli altri due: Raise per la lezione, cek o col per giocare."))
     }
 
+    /// One reason at a time is on its way to the player's ear (D-150): a second press does
+    /// not queue behind the first, it replaces whatever was waiting.
+    func testOnlyTheLastOfSeveralReasonsWaitsBehindTheOneOnItsWay() async {
+        queue.pacedWhenSilent = true            // a line takes its time, as it does to an ear
+        let director = director(.texas, offer: true)
+        await wait("the offer is on") { director.face(for: .raise, name: "Raise").isHighlighted }
+        func reasons() -> Int { said.filter { $0.hasPrefix("Per scegliere servono gli altri due") }.count }
+        director.refuse(.fold); director.refuse(.fold); director.refuse(.fold); director.refuse(.fold)
+        XCTAssertEqual(reasons(), 1, "the first is on its way; the others wait, one in place of the other")
+        await heard()                                            // the first has been said
+        await wait("the last one follows") { reasons() == 2 }
+        await heard()
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertEqual(reasons(), 2, "four presses, two reasons: the one on its way, and the last")
+    }
+
+    /// VoiceOver has said the line in progress. A finish that comes at once is a line it
+    /// dropped, and the queue would post it again (D-108): this one comes after a plausible time.
+    private func heard() async {
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        queue.announcementFinished(wasSuccessful: true)
+    }
+
+    /// …and a reason that was waiting is not said once its step is over: it would answer a
+    /// question nobody is asking any more.
+    func testAReasonThatWaitedIsNotSaidOnceItsStepIsOver() async {
+        queue.pacedWhenSilent = true
+        let director = director(.texas, offer: true)
+        await wait("the offer is on") { director.face(for: .raise, name: "Raise").isHighlighted }
+        func reasons() -> Int { said.filter { $0.hasPrefix("Per scegliere servono gli altri due") }.count }
+        director.refuse(.fold); director.refuse(.fold)         // one on its way, one waiting
+        XCTAssertEqual(reasons(), 1)
+        director.accepted(.raise)                              // the player takes the lesson: the step is over
+        await heard()
+        try? await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertEqual(reasons(), 1, "the one that waited belonged to a step that is over")
+    }
+
     // MARK: - The lesson, taken or not
 
     func testTurningTheOfferDownTellsTheTableAndSaysNothingMore() async {

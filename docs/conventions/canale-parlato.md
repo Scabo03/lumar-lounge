@@ -183,3 +183,9 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   al più e mai nell'ultimo secondo; la mossa giusta **vale subito**, a metà frase, e la frase sfuma. Durante un
   passo il gioco è trattenuto **nel consumatore** (`tutorial.hold`), mai nel driver. Al tavolo di un tutorial ogni
   riga è promessa (`.high`): in una partita guidata non c'è chiacchiericcio da scartare.
+
+- **Una risposta al giocatore non fa la fila dietro una spiegazione (D-150).** La ragione di un pulsante oscurato è
+  la risposta a una pressione: la frase del croupier che suona le cede il posto e riparte dopo. E siccome una riga
+  promessa non si scarta mai, **non se ne accoda una per ogni pressione**: ne è in volo una sola, l'ultima arrivata
+  prende il posto di quella che aspettava, e ciò che risponde a un passo finito non si consegna. Una promessa che
+  arriva quando nessuno aspetta più la risposta è rumore: si decide prima di consegnarla, non dopo.

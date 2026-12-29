@@ -219,6 +219,37 @@ final class TutorialTraceRulesTests: XCTestCase {
         XCTAssertTrue(failures(s, .dimmedNeverActs).isEmpty)
     }
 
+    // MARK: - reason-answers-its-press
+
+    func testAReasonHandedOverForAClosedStepFails() {
+        var s = Lesson()
+        s.step(0.5, "T18")
+        s.add(13, "t.advance", ["step": .string("T18"), "why": .string("press"), "last": .string("false")])
+        s.add(14, "t.reason", ["step": .string("T18"), "text": .string("Non fouldare: restare è gratis.")])
+        XCTAssertEqual(failures(s, .reasonAnswersItsPress).count, 1)
+    }
+
+    func testASecondReasonBehindOneNotYetSaidFails() {
+        var s = Lesson()
+        s.step(0.5, "T18")
+        s.add(10, "t.reason", ["step": .string("T18"), "text": .string("Non fouldare: restare è gratis.")])
+        s.add(12, "t.reason", ["step": .string("T18"), "text": .string("Non rilanciare: non adesso.")])
+        XCTAssertEqual(failures(s, .reasonAnswersItsPress).count, 1)
+    }
+
+    func testOneReasonAfterAnotherHasBeenSaidRaisesNothing() {
+        var s = Lesson()
+        s.step(0.5, "T18")
+        s.add(10, "t.reason", ["step": .string("T18"), "text": .string("Non fouldare: restare è gratis.")])
+        s.line("Non fouldare: restare è gratis.", from: 10, to: 13)
+        s.add(15, "t.reason", ["step": .string("T18"), "text": .string("Non rilanciare: non adesso.")])
+        s.line("Non rilanciare: non adesso.", from: 15, to: 18)
+        s.add(19, "t.advance", ["step": .string("T18"), "why": .string("press"), "last": .string("false")])
+        s.step(19, "T19")
+        s.add(30, "t.reason", ["step": .string("T19"), "text": .string("Non fouldare: restare è gratis.")])
+        XCTAssertTrue(failures(s, .reasonAnswersItsPress).isEmpty)
+    }
+
     // MARK: - A tutorial that was meant to be played through
 
     func testALessonThatNeverReachesItsEndIsVacuous() {

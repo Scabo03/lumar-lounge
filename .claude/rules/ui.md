@@ -60,7 +60,9 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - **Ogni frase del croupier passa dal `SpeechConductor`** (`waitsForThePlayer: true`): clip se c'è,
   altrimenti lo stesso testo dalla coda. Mai un `audio.play` diretto di una clip `tut_`.
 - **Un pulsante oscurato resta attivo**: non esegue, suona il rifiuto, dice la sua ragione, che è
-  anche il suo suggerimento. Mai `.disabled` in un tutorial; «Lascia il tavolo» non è mai oscurato.
+  anche nella sua etichetta. Mai `.disabled` in un tutorial; «Lascia il tavolo» non è mai oscurato.
+- **La ragione arriva subito e una alla volta**: la frase del croupier le cede il posto e riparte
+  dopo; una ragione nuova sostituisce quella in attesa; una il cui passo è finito non si dice.
 - **I testi vengono dai copioni** (`docs/tutorial/copione-*.md` → `stringhe.py`): il blocco
   generato delle stringhe non si modifica a mano. Un passo nuovo si scrive nel copione **e** in
   `RiverwoodTutorialScripts.swift`; un test li confronta.

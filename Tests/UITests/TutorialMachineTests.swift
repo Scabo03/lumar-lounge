@@ -361,6 +361,63 @@ final class TutorialMachineTests: XCTestCase {
         XCTAssertEqual(says(m.tick(at: 206.5)), ["tutorial.texas.t05.main"], "from the beginning")
     }
 
+    // MARK: - The croupier does not talk over a reason (D-150)
+
+    func testAReasonHushesThePhraseAndThePhraseStartsAgainAfterIt() {
+        var m = speakingAtT05()
+        let serial = m.phraseSerial
+        let effects = m.refused(.fold, reasonLasts: 4, at: 202)
+        XCTAssertEqual(effects.first, .hush(fade: 0.15), "the reason is the answer to a press: it comes at once")
+        XCTAssertTrue(effects.contains(.refuse(.fold, reasonKey: "tutorial.texas.t05.fold")))
+        XCTAssertEqual(m.phase, .yielded(.main))
+        XCTAssertNotEqual(m.phraseSerial, serial, "the end of the hushed phrase is nobody's")
+        XCTAssertEqual(says(m.tick(at: 207.4)), [], "the reason lasts until 206; a second and a half after that")
+        XCTAssertEqual(says(m.tick(at: 207.5)), ["tutorial.texas.t05.main"], "from the beginning")
+    }
+
+    func testAReasonHushesThePhraseEvenWhereItDoesNotGiveWayToTheCursor() {
+        // The trial switch is about a cursor that moves; a press is a question, and is answered.
+        var m = speakingAtT05(yields: false)
+        XCTAssertEqual(m.refused(.fold, reasonLasts: 4, at: 202).first, .hush(fade: 0.15))
+        XCTAssertEqual(m.phase, .yielded(.main))
+    }
+
+    func testAReasonTakesBackAPhraseThatHasNotStartedYet() {
+        var m = machine(at: "T05")
+        XCTAssertEqual(m.phase, .due(.main))
+        let serial = m.phraseSerial
+        let effects = m.refused(.fold, reasonLasts: 4, at: 100)
+        XCTAssertFalse(effects.contains(.hush(fade: 0.15)), "nothing is sounding yet")
+        XCTAssertNotEqual(m.phraseSerial, serial, "whoever holds the phrase takes it back")
+        XCTAssertEqual(m.phase, .yielded(.main))
+        XCTAssertEqual(says(m.tick(at: 105.4)), [])
+        XCTAssertEqual(says(m.tick(at: 105.5)), ["tutorial.texas.t05.main"])
+    }
+
+    func testAReasonCannotHushAPhraseVoiceOverIsSaying() {
+        var m = speakingAtT05(isClip: false)
+        let effects = m.refused(.fold, reasonLasts: 4, at: 202)
+        XCTAssertFalse(effects.contains(.hush(fade: 0.15)))
+        XCTAssertEqual(m.phase, .speaking(.main), "the reason follows it on the same voice")
+    }
+
+    func testTheReasonIsSaidAfterTheElementTheCursorIsOn() {
+        // The touch that precedes the press makes VoiceOver read the button: the reason comes
+        // after that reading, and the phrase after the reason.
+        var m = speakingAtT05()
+        _ = m.cursorArrived(on: "action.fold", readFor: 6, ours: false, at: 201)      // read until 207
+        _ = m.refused(.fold, reasonLasts: 4, at: 201.4)                               // said until 211
+        XCTAssertEqual(says(m.tick(at: 212.4)), [])
+        XCTAssertEqual(says(m.tick(at: 212.5)), ["tutorial.texas.t05.main"])
+    }
+
+    func testStillnessStartsWhenTheReasonHasBeenSaid() {
+        var m = listeningAtT05()
+        _ = m.refused(.fold, reasonLasts: 5, at: 110)                                 // said until 115
+        XCTAssertEqual(says(m.tick(at: 126.9)), [])
+        XCTAssertEqual(says(m.tick(at: 127)), ["tutorial.texas.t05.rep1"])
+    }
+
     func testAPhraseGivesWayTwiceAtMostThenGoesThrough() {
         var m = speakingAtT05()
         var now = 203.0

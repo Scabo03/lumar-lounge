@@ -65,6 +65,12 @@ public final class TutorialDirector: ObservableObject {
     private var stopped = false
     /// The clip sounding now, so that it can be hushed.
     private var sounding: SoundID?
+    /// A reason has been handed to VoiceOver and has not been said yet; and the one that
+    /// came after it, if any (only the last one waits).
+    private var reasonInFlight = false
+    private var reasonWaiting: (text: String, step: String?)?
+    private var reasonSerial = 0
+    private var reasonDeadline: TimeInterval = 0
     private var subtitleTask: Task<Void, Never>?
     private var cardTask: Task<Void, Never>?
 
@@ -167,7 +173,9 @@ public final class TutorialDirector: ObservableObject {
 
     /// A dimmed control was pressed: it does not act, it says why.
     func refuse(_ control: TutorialControl) {
-        apply(machine.refused(control, at: now))
+        var lasts: TimeInterval = 0
+        if case let .refused(key) = machine.verdict(for: control) { lasts = AnnouncementQueue.speakTime(said(key)) }
+        apply(machine.refused(control, reasonLasts: lasts, at: now))
     }
 
     /// The control the step asks for was pressed, and the game took the press.
@@ -290,9 +298,18 @@ public final class TutorialDirector: ObservableObject {
     /// The screen answers, not the croupier: the refusal cue, then the reason as a promised
     /// line of VoiceOver — so the reasons cost no credits and can be rewritten without audio
     /// (meccanismo, §9). Whoever plays by sight reads it on the card.
+    ///
+    /// ONE reason at a time. A reason answers a press, and only the last press is still a
+    /// question: while one reason is on its way to the player's ear a newer one waits, and
+    /// replaces whichever was waiting before it; a reason whose step is over is not said at
+    /// all. Without this a player who tried three dimmed buttons heard three reasons in a row,
+    /// the last of them two steps later (bench trace, December 2026).
     private func refuse(_ control: TutorialControl, reasonKey: String) {
         audio?.play(SoundCatalog.uiCancel, category: .ui)
-        announcements?.enqueue(said(reasonKey), priority: .high)
+        let reason = (text: said(reasonKey), step: machine.step?.id)
+        // Every wait has a ceiling (principle 6): a reason whose end never came back does not
+        // keep the next one waiting for ever.
+        if reasonInFlight, now < reasonDeadline { reasonWaiting = reason } else { say(reason: reason) }
         let text = uiLocalized(reasonKey)
         card = text
         cardTask?.cancel()
@@ -300,6 +317,22 @@ public final class TutorialDirector: ObservableObject {
             let seconds = max(3.0, AnnouncementQueue.speakTime(text))
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             if !Task.isCancelled { self?.card = "" }
+        }
+    }
+
+    private func say(reason: (text: String, step: String?)) {
+        guard let announcements, !stopped else { return }
+        reasonInFlight = true
+        reasonSerial += 1
+        let mine = reasonSerial
+        reasonDeadline = now + AnnouncementQueue.longestHold + AnnouncementQueue.speakTime(reason.text) * 2
+        Diagnostics.shared.record("t.reason", ["step": reason.step ?? "", "text": reason.text])
+        announcements.enqueue(reason.text, priority: .high) { [weak self] in
+            guard let self, self.reasonSerial == mine else { return }       // a later one took over
+            self.reasonInFlight = false
+            // The one that waited is said only if it still answers something: same step.
+            if let next = self.reasonWaiting, next.step == self.machine.step?.id { self.say(reason: next) }
+            self.reasonWaiting = nil
         }
     }
 

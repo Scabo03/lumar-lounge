@@ -103,6 +103,19 @@ repo.
 In corso.
 <!-- prove:fine -->
 
+### Un difetto trovato dal banco con le voci vere, e corretto
+
+Nel primo giro con le clip il giudice promuoveva tutto, ma un numero non tornava: righe promesse
+dette fino a trentacinque secondi dopo essere state chieste. Erano le **ragioni dei pulsanti
+oscurati**. Il banco preme ogni pulsante oscurato di ogni passo; ogni ragione, promessa, si
+accodava dietro la frase del croupier e dietro le altre, e l'ultima si sentiva due passi più
+avanti, a rispondere a una domanda che nessuno faceva più. Un giocatore vero ne preme uno alla
+volta, ma anche lui avrebbe aspettato la fine della frase per sapere perché il pulsante non andava.
+
+Corretto così ([D-150](../../decisions/D-150.md); meccanismo, §16 punto 11): la frase cede alla
+ragione e riparte dopo; in volo c'è una ragione sola; una ragione il cui passo è finito non si dice.
+Una regola nuova del giudice, `reason-answers-its-press`, lo sorveglia.
+
 ## 6. Dove la richiesta è stata cambiata, e perché
 
 1. **T08, «adesso sei sulle tue fiches».** A quel punto non è vero: il giocatore ha appena premuto
