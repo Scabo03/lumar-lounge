@@ -92,6 +92,25 @@ public struct FiveCardDrawHand {
                 seed: UInt64,
                 carryPot: Int = 0,
                 maxRaisesPerRound: Int = 3) {
+        var deck = Deck()
+        deck.shuffle(seed: seed)
+        self.init(seats: seatConfigs, buttonIndex: buttonIndex, ante: ante, smallBet: smallBet, bigBet: bigBet,
+                  deck: deck, carryPot: carryPot, maxRaisesPerRound: maxRaisesPerRound)
+    }
+
+    /// Sets up a deal from `deck` as it stands, top card first: the form every deal goes
+    /// through (the seeded initializer shuffles a deck and calls this one), and the one a
+    /// prepared deal uses directly (D-142). The engine deals one card each for five rounds
+    /// starting from the seat left of the button; the draw then takes its replacements from
+    /// the top of what is left, in the order the seats draw.
+    public init(seats seatConfigs: [DrawSeat],
+                buttonIndex: Int,
+                ante: Int,
+                smallBet: Int,
+                bigBet: Int,
+                deck: Deck,
+                carryPot: Int = 0,
+                maxRaisesPerRound: Int = 3) {
         precondition((2...7).contains(seatConfigs.count), "Five-Card Draw seats 2–7 players.")
         precondition(seatConfigs.indices.contains(buttonIndex), "Button index out of range.")
         precondition(ante > 0 && smallBet > 0 && bigBet >= smallBet, "Invalid ante/bet sizes.")
@@ -119,8 +138,6 @@ public struct FiveCardDrawHand {
         self.aggressiveCount = 0
         self.actionReopened = true
         self.openerSeatID = nil
-        var deck = Deck()
-        deck.shuffle(seed: seed)
         self.deck = deck
 
         postAntes()

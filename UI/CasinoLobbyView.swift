@@ -45,6 +45,20 @@ struct CasinoLobbyView: View {
                 ForEach(casino.tables) { table in
                     tableRow(table)
                 }
+
+                // The tutorials of this casino (D-150), under its tables: one row per game that
+                // has one. A casino with none has no section at all — it is data, so nothing
+                // here comes and goes while the lobby is on screen.
+                if !casino.tutorials.isEmpty {
+                    Text(verbatim: uiLocalized("tutorial.section.header"))
+                        .font(.headline).foregroundStyle(theme.secondaryText)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("\(casino.id).tutorials.header")
+                        .padding(.top, 8)
+                    ForEach(casino.tutorials) { tutorial in
+                        tutorialRow(tutorial)
+                    }
+                }
             }
             .padding(.horizontal, 18).padding(.bottom, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -58,7 +72,8 @@ struct CasinoLobbyView: View {
         let freeSeats = 1
         let affordable = app.canAfford(buyIn)
         return Button {
-            if affordable { app.sitDown(table) }
+            // The first time at a game with a tutorial the croupier offers it (D-150).
+            if affordable { app.enter(table) }
         } label: {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -87,5 +102,40 @@ struct CasinoLobbyView: View {
         .accessibilityLabel(Text(verbatim: affordable
             ? uiLocalized("table.row.a11y", title, styleName, buyIn, freeSeats)
             : uiLocalized("table.row.a11y.locked", title, styleName, buyIn)))
+    }
+
+    /// One tutorial: the game it teaches, that the fiches are not the player's, and whether
+    /// it has been done already. Always open: it costs nothing.
+    private func tutorialRow(_ tutorial: CasinoTutorial) -> some View {
+        let table = casino.tables.first { $0.id == tutorial.tableID }
+        let title = uiLocalized(table?.titleKey ?? "tutorial.section.header")
+        let done = app.tutorialIsDone(tutorial, at: casino)
+        return Button {
+            app.openTutorial(tutorial)
+        } label: {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: uiLocalized("tutorial.row.title", title))
+                        .font(.system(.title3, design: theme.titleDesign).weight(.semibold))
+                        .foregroundStyle(theme.primaryText)
+                    Text(verbatim: uiLocalized(done ? "tutorial.row.info.done" : "tutorial.row.info"))
+                        .font(.subheadline)
+                        .foregroundStyle(theme.secondaryText)
+                }
+                Spacer()
+                Image(systemName: done ? "checkmark.circle" : "graduationcap")
+                    .foregroundStyle(theme.accent)
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(theme.panel.opacity(0.55))
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(theme.panelEdge.opacity(0.7), lineWidth: 1))
+            )
+        }
+        .accessibilityIdentifier(tutorial.id)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: uiLocalized(done ? "tutorial.row.a11y.done" : "tutorial.row.a11y", title)))
     }
 }

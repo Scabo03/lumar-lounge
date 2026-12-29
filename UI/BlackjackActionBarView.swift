@@ -27,7 +27,11 @@ private struct BlackjackActionButton: View {
     let sortPriority: Double
     let kind: BlackjackButtonKind
     let enabled: Bool
+    /// How the button looks and reads in a tutorial; nil at a table played for chips.
+    var face: TutorialButtonFace? = nil
     let action: () -> Void
+
+    private var lit: Bool { face.map { !$0.isDimmed } ?? enabled }
 
     private var background: Color {
         switch kind {
@@ -44,14 +48,18 @@ private struct BlackjackActionButton: View {
                 .font(.headline)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .foregroundColor(enabled ? TablePalette.primaryText : TablePalette.foldedDim)
+                .foregroundColor(lit ? TablePalette.primaryText : TablePalette.foldedDim)
                 .frame(maxWidth: .infinity, minHeight: 46)
-                .background(background.opacity(enabled ? 1 : 0.35))
+                .background(background.opacity(lit ? 1 : 0.35))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(TutorialHighlight(on: face?.isHighlighted ?? false, cornerRadius: 10))
         }
-        .disabled(!enabled)
+        // The same modifier with another value (D-119): in a tutorial the button is always
+        // enabled, and the move is stopped in the model.
+        .disabled(face == nil && !enabled)
         .accessibilityIdentifier(identifier)
-        .accessibilityLabel(Text(verbatim: a11yLabel))
+        .accessibilityLabel(Text(verbatim: face?.label ?? a11yLabel))
+        .accessibilityHint(Text(verbatim: face?.hint ?? ""))
         .accessibilitySortPriority(sortPriority)
     }
 }
@@ -68,29 +76,34 @@ struct BlackjackActionBarView: View {
                 BlackjackActionButton(title: uiLocalized("blackjack.action.hit"),
                                       a11yLabel: uiLocalized("blackjack.action.hit.a11y"),
                                       identifier: "action.hit", sortPriority: 70, kind: .accent,
-                                      enabled: model.decisionIsShown && (turn?.legal.canHit ?? false)) { model.hit() }
+                                      enabled: model.decisionIsShown && (turn?.legal.canHit ?? false),
+                                      face: model.tutorialFace(.hit, name: uiLocalized("blackjack.action.hit.a11y"))) { model.hit() }
 
                 BlackjackActionButton(title: uiLocalized("blackjack.action.stand"),
                                       a11yLabel: uiLocalized("blackjack.action.stand.a11y"),
                                       identifier: "action.stand", sortPriority: 69, kind: .neutral,
-                                      enabled: model.decisionIsShown && (turn?.legal.canStand ?? false)) { model.stand() }
+                                      enabled: model.decisionIsShown && (turn?.legal.canStand ?? false),
+                                      face: model.tutorialFace(.stand, name: uiLocalized("blackjack.action.stand.a11y"))) { model.stand() }
             }
 
             WrappingRow(minItemWidth: narrowest, lineSpacing: 6) {
                 BlackjackActionButton(title: uiLocalized("blackjack.action.double"),
                                       a11yLabel: uiLocalized("blackjack.action.double.a11y"),
                                       identifier: "action.double", sortPriority: 68, kind: .quiet,
-                                      enabled: model.decisionIsShown && (turn?.legal.canDouble ?? false)) { model.double() }
+                                      enabled: model.decisionIsShown && (turn?.legal.canDouble ?? false),
+                                      face: model.tutorialFace(.double, name: uiLocalized("blackjack.action.double.a11y"))) { model.double() }
 
                 BlackjackActionButton(title: uiLocalized("blackjack.action.split"),
                                       a11yLabel: uiLocalized("blackjack.action.split.a11y"),
                                       identifier: "action.split", sortPriority: 67, kind: .quiet,
-                                      enabled: model.decisionIsShown && (turn?.legal.canSplit ?? false)) { model.split() }
+                                      enabled: model.decisionIsShown && (turn?.legal.canSplit ?? false),
+                                      face: model.tutorialFace(.split, name: uiLocalized("blackjack.action.split.a11y"))) { model.split() }
 
                 BlackjackActionButton(title: uiLocalized("blackjack.action.surrender"),
                                       a11yLabel: uiLocalized("blackjack.action.surrender.a11y"),
                                       identifier: "action.surrender", sortPriority: 66, kind: .danger,
-                                      enabled: model.decisionIsShown && (turn?.legal.canSurrender ?? false)) { model.surrender() }
+                                      enabled: model.decisionIsShown && (turn?.legal.canSurrender ?? false),
+                                      face: model.tutorialFace(.surrender, name: uiLocalized("blackjack.action.surrender.a11y"))) { model.surrender() }
             }
         }
     }
@@ -123,27 +136,34 @@ struct BlackjackBetBoxView: View {
             HStack(spacing: 10) {
                 stepButton("−", identifier: "bet.minus",
                            a11yLabel: uiLocalized("blackjack.bet.minus.a11y"),
-                           enabled: !box.isAtMin) { model.betMinus() }
+                           enabled: !box.isAtMin,
+                           face: model.tutorialFace(.betMinus, name: uiLocalized("blackjack.bet.minus.a11y"))) { model.betMinus() }
 
                 stepButton("+", identifier: "bet.plus",
                            a11yLabel: uiLocalized("blackjack.bet.plus.a11y"),
-                           enabled: !box.isAtMax) { model.betPlus() }
+                           enabled: !box.isAtMax,
+                           face: model.tutorialFace(.betPlus, name: uiLocalized("blackjack.bet.plus.a11y"))) { model.betPlus() }
 
                 stepButton(uiLocalized("blackjack.bet.max"), identifier: "bet.max",
                            a11yLabel: uiLocalized("blackjack.bet.max.a11y"),
-                           enabled: !box.isAtMax, wide: true) { model.betMax() }
+                           enabled: !box.isAtMax, wide: true,
+                           face: model.tutorialFace(.betMax, name: uiLocalized("blackjack.bet.max.a11y"))) { model.betMax() }
             }
 
+            let confirmName = uiLocalized("blackjack.bet.confirm.a11y", box.value)
+            let confirmFace = model.tutorialFace(.betConfirm, name: confirmName)
             Button(action: { model.confirmBet() }) {
                 Text(verbatim: uiLocalized("blackjack.bet.confirm"))
                     .font(.headline)
                     .foregroundColor(TablePalette.primaryText)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(Color(red: 0.16, green: 0.38, blue: 0.24))
+                    .background(Color(red: 0.16, green: 0.38, blue: 0.24).opacity(confirmFace?.isDimmed == true ? 0.4 : 1))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .overlay(TutorialHighlight(on: confirmFace?.isHighlighted ?? false, cornerRadius: 10))
             }
             .accessibilityIdentifier("bet.confirm")
-            .accessibilityLabel(Text(verbatim: uiLocalized("blackjack.bet.confirm.a11y", box.value)))
+            .accessibilityLabel(Text(verbatim: confirmFace?.label ?? confirmName))
+            .accessibilityHint(Text(verbatim: confirmFace?.hint ?? ""))
         }
         .padding(20)
         .frame(maxWidth: 360)
@@ -165,17 +185,21 @@ struct BlackjackBetBoxView: View {
                             a11yLabel: String,
                             enabled: Bool,
                             wide: Bool = false,
+                            face: TutorialButtonFace? = nil,
                             action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+        // In a tutorial a button of the box that the step holds still stays reachable and
+        // says why (D-139): it is dimmed, never disabled.
+        let lit = face.map { !$0.isDimmed && enabled } ?? enabled
+        return Button(action: action) {
             Text(verbatim: title)
                 .font(.title3.weight(.semibold))
-                .foregroundColor(enabled ? TablePalette.primaryText : TablePalette.foldedDim)
+                .foregroundColor(lit ? TablePalette.primaryText : TablePalette.foldedDim)
                 .frame(maxWidth: wide ? .infinity : 64, minHeight: 46)
-                .background(Color.white.opacity(enabled ? 0.12 : 0.05))
+                .background(Color.white.opacity(lit ? 0.12 : 0.05))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
         }
-        .disabled(!enabled)
+        .disabled(face?.isDimmed == true ? false : !enabled)
         .accessibilityIdentifier(identifier)
-        .accessibilityLabel(Text(verbatim: a11yLabel))
+        .accessibilityLabel(Text(verbatim: face?.label ?? a11yLabel))
     }
 }

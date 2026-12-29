@@ -260,6 +260,8 @@ struct WrappingRow: Layout {
 struct LeaveTableBar: View {
     let pending: Bool
     var accent: Color = TablePalette.accent
+    /// In a tutorial the hint says the fiches are not the player's (D-142).
+    var inATutorial = false
     let leave: () -> Void
 
     var body: some View {
@@ -275,7 +277,7 @@ struct LeaveTableBar: View {
             }
             .disabled(pending)
             .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(uiLocalized("table.leave.hint")))
+            .accessibilityHint(Text(uiLocalized(inATutorial ? "tutorial.leave.hint" : "table.leave.hint")))
             Spacer()
             if pending {
                 Text(verbatim: uiLocalized("table.leave.pending"))

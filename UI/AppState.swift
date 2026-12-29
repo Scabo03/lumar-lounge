@@ -25,15 +25,28 @@ public final class AppState: ObservableObject {
         case table(CasinoTable)
     }
 
+    /// How the player came to the table on screen (D-150).
+    public enum TableEntry: Equatable, Sendable {
+        /// Sat down, buy-in paid: a table played for chips.
+        case play
+        /// A tutorial: the table's own fiches, no buy-in, nothing cashed out. With `offer` the
+        /// croupier first asks whether the player wants the lesson at all.
+        case tutorial(offer: Bool)
+    }
+
     @Published public var screen: Screen = .home
     @Published public private(set) var chips: Int
+    /// Meaningful while `screen` is a table.
+    @Published public private(set) var tableEntry: TableEntry = .play
 
     private let account: PlayerAccount
+    private let tutorials: TutorialProgress
     /// The casino a table was entered from, so leaving returns there (D-065).
     private var casinoContext: Casino?
 
-    public init(account: PlayerAccount) {
+    public init(account: PlayerAccount, tutorials: TutorialProgress = .shared) {
         self.account = account
+        self.tutorials = tutorials
         self.chips = account.chips
     }
 
@@ -57,13 +70,68 @@ public final class AppState: ObservableObject {
     public func sitDown(_ table: CasinoTable) -> Int? {
         guard account.buyIn(table.buyIn) else { return nil }
         chips = account.chips
+        tableEntry = .play
         screen = .table(table)
         return table.buyIn
+    }
+
+    // MARK: - Tutorials (D-150)
+
+    /// The game a tutorial teaches, as the UI knows it.
+    public static func tutorialGame(_ tutorial: CasinoTutorial) -> TutorialGame? {
+        TutorialGame(rawValue: tutorial.game)
+    }
+
+    /// The tutorial the croupier still has to offer at this table: the game has one in this
+    /// casino, and it has never been offered.
+    public func tutorialToOffer(at table: CasinoTable) -> CasinoTutorial? {
+        guard let casino = Casinos.casino(hosting: table.id), let tutorial = casino.tutorial(for: table),
+              let game = Self.tutorialGame(tutorial), !tutorials.wasOffered(game, at: casino.id) else { return nil }
+        return tutorial
+    }
+
+    /// The player picks a table in the lobby. The first time at a game that has a tutorial,
+    /// the table opens on its THRESHOLD: the croupier offers the lesson, and the chips are not
+    /// touched until the player has answered. Otherwise it is a sit-down like any other.
+    public func enter(_ table: CasinoTable) {
+        guard account.canAfford(table.buyIn) else { return }
+        guard tutorialToOffer(at: table) != nil else { sitDown(table); return }
+        tableEntry = .tutorial(offer: true)
+        screen = .table(table)
+    }
+
+    /// Opens a tutorial from the lobby's list. No buy-in: the fiches are the table's.
+    public func openTutorial(_ tutorial: CasinoTutorial) {
+        guard let table = Casinos.casino(hosting: tutorial.tableID)?.tables.first(where: { $0.id == tutorial.tableID })
+        else { return }
+        tableEntry = .tutorial(offer: false)
+        screen = .table(table)
+    }
+
+    /// The player turned the lesson down at the offer: the buy-in is paid NOW, and the same
+    /// table starts again as a table played for chips.
+    public func declineTutorial(at table: CasinoTable) {
+        guard account.buyIn(table.buyIn) else { leaveTutorial(); return }
+        chips = account.chips
+        tableEntry = .play
+    }
+
+    /// Leaves a tutorial. The account is not touched: no buy-in was paid, nothing is cashed
+    /// out, and the chips are what they were — whenever the player leaves (D-142).
+    public func leaveTutorial() {
+        tableEntry = .play
+        screen = casinoContext.map(Screen.casino) ?? .home
+    }
+
+    public func tutorialIsDone(_ tutorial: CasinoTutorial, at casino: Casino) -> Bool {
+        Self.tutorialGame(tutorial).map { tutorials.isDone($0, at: casino.id) } ?? false
     }
 
     /// Stands up: converts the remaining table fiches back to chips and returns to the
     /// casino the table belongs to. A bust cashes out 0.
     public func leaveTable(cashingOut remaining: Int) {
+        // A tutorial's fiches never reach the account, whoever calls this (D-142).
+        if case .tutorial = tableEntry { leaveTutorial(); return }
         account.cashOut(remaining)
         chips = account.chips
         screen = casinoContext.map(Screen.casino) ?? .home

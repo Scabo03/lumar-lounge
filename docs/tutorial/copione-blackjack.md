@@ -70,6 +70,7 @@ Valgono per i cinque pulsanti insieme.
 |---|---|
 | `nessuna-mano` | «Non c'è ancora una mano: prima si punta.» |
 | `carte-appena-date` | «Un momento: le carte sono appena state date.» |
+| `tocca-al-banco` | «Hai finito: adesso tocca al banco.» |
 | `giro-finito` | «Il giro è finito: aspetta le prossime carte.» |
 | `lezione-finita` | «La lezione è finita. Per giocare davvero, siediti a un tavolo dalla lista.» |
 

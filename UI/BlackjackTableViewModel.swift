@@ -63,6 +63,12 @@ public final class BlackjackTableViewModel: ObservableObject {
     private let mode: AppVoiceOverMode
     private let casinoAudio: CasinoAudio
     private let onLeave: (Int) -> Void
+    /// The tutorial played at this table, or nil at a table played for chips (D-150): a
+    /// prepared shoe, and a consumer that asks before presenting.
+    public let tutorial: TutorialDirector?
+    private let preparedShoe: PreparedBlackjackShoe?
+    /// Bumped whenever what the tutorial shows on the buttons may have changed.
+    @Published public private(set) var tutorialRevision = 0
 
     private var eventQueue: [BlackjackEventPayload] = []
     /// How much of what just happened the player has NOT been shown yet. This is
@@ -97,9 +103,14 @@ public final class BlackjackTableViewModel: ObservableObject {
                 rules: BlackjackTableRules = .riverwood,
                 returnLabel: String,
                 casinoAudio: CasinoAudio = .riverwood,
+                tutorial: TutorialDirector? = nil,
+                onDeclineTutorial: @escaping () -> Void = {},
                 onLeave: @escaping (Int) -> Void = { _ in }) {
         // D-047: a fixed seed in tests, a genuinely random one in production.
         let rootSeed = seed ?? UInt64.random(in: .min ... .max)
+        self.tutorial = tutorial
+        let prepared = tutorial == nil ? nil : RiverwoodTutorialHands.blackjack
+        self.preparedShoe = prepared
 
         self.fastMode = fastMode
         self.readiness = InputReadiness(settle: fastMode ? 0 : InputReadiness.defaultSettle)
@@ -111,10 +122,15 @@ public final class BlackjackTableViewModel: ObservableObject {
         self.minimumBet = rules.minimumBet
         self.maximumBet = rules.maximumBet
 
-        self.session = OwnedSlot(BlackjackSessionDriver(chips: rules.buyIn,
-                                                        rules: rules,
-                                                        provider: human,
-                                                        seed: seed))
+        if let prepared {
+            // The prepared shoe, and the table's own fiches: not the player's (D-142).
+            self.session = OwnedSlot(prepared.makeDriver(rules: rules, provider: human))
+        } else {
+            self.session = OwnedSlot(BlackjackSessionDriver(chips: rules.buyIn,
+                                                            rules: rules,
+                                                            provider: human,
+                                                            seed: seed))
+        }
         self.audioDirector = BlackjackAudioDirector(audio: audio,
                                                     fastMode: fastMode,
                                                     seed: rootSeed,
@@ -123,9 +139,19 @@ public final class BlackjackTableViewModel: ObservableObject {
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
 
         // Seeded synchronously so the first frame is never empty.
-        self.state = BlackjackTableState(chips: rules.buyIn,
+        self.state = BlackjackTableState(chips: prepared?.chips ?? rules.buyIn,
                                          minimumBet: rules.minimumBet,
                                          maximumBet: rules.maximumBet)
+
+        if let tutorial {
+            // A line takes its time even with nobody listening: the croupier's words may be
+            // all there is, written in the subtitles (D-141).
+            announcements.pacedWhenSilent = true
+            tutorial.attach(conductor: conductor, announcements: announcements, audio: audio,
+                            labelOf: { [weak self] identifier in self?.tutorialLabel(of: identifier) },
+                            onDeclined: onDeclineTutorial)
+            tutorial.onChange = { [weak self] in self?.tutorialRevision &+= 1 }
+        }
     }
 
     // MARK: - Lifecycle
@@ -142,7 +168,8 @@ public final class BlackjackTableViewModel: ObservableObject {
         async let producing: Void = produce(driver)
         async let consuming: Void = consume()
         async let narrating: Void = audioDirector.run(audioStream)
-        _ = await (relaying, producing, consuming, narrating)
+        async let teaching: Void = tutorial?.run() ?? ()
+        _ = await (relaying, producing, consuming, narrating, teaching)
     }
 
     private func relay(_ stream: AsyncStream<BlackjackSessionEvent>) async {
@@ -153,6 +180,21 @@ public final class BlackjackTableViewModel: ObservableObject {
     }
 
     private func produce(_ driver: sending BlackjackSessionDriver) async {
+        if let preparedShoe {
+            // The tutorial's rounds, as many as the shoe was prepared for (D-142). After the
+            // last one no wager is asked: the table stays until the player stands up.
+            for _ in preparedShoe.rounds.indices {
+                await gate.acquire()
+                if Task.isCancelled || leaveRequested { break }
+                guard let _ = try? await driver.playRound() else { break }
+                if leaveRequested { break }
+            }
+            while !Task.isCancelled, !leaveRequested {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            await driver.endSession()
+            return
+        }
         while !Task.isCancelled && driver.canDealNextRound {
             await gate.acquire()
             if Task.isCancelled || leaveRequested { break }
@@ -186,7 +228,26 @@ public final class BlackjackTableViewModel: ObservableObject {
 
     // MARK: - Presenting
 
+    /// The moment of the game an event is, for a tutorial that may be waiting for it.
+    static func tutorialMoment(_ payload: BlackjackEventPayload) -> TutorialMoment {
+        switch payload {
+        case .roundBegan: return .handStarted
+        case .dealt: return .dealt
+        case .playerActed: return .acted
+        case .dealerPlayed, .handSettled: return .showdown
+        case .roundEnded: return .handEnded
+        default: return .other
+        }
+    }
+
     private func present(_ payload: BlackjackEventPayload) async {
+        // In a tutorial nothing is presented in the middle of a step: the consumer asks first (D-140).
+        let moment = Self.tutorialMoment(payload)
+        if let tutorial {
+            await tutorial.hold(until: moment, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
+        defer { tutorial?.presented(moment) }
         diag("ui.present", ["event": String(describing: payload).prefix(200).description])
         switch payload {
         case .roundBegan:
@@ -275,8 +336,16 @@ public final class BlackjackTableViewModel: ObservableObject {
             } else {
                 speak(payload)   // single hand: silent (D-091)
             }
-            await gate.release()
-            await pace(payload)
+            if let tutorial {
+                // The next round comes when the croupier has finished with this one.
+                await pace(payload)
+                tutorial.presented(.handEnded)
+                await tutorial.hold(until: .nextDeal, unless: { self.hasLeft })
+                await gate.release()
+            } else {
+                await gate.release()
+                await pace(payload)
+            }
 
         case .sessionEnded:
             state = BlackjackTableReducer.reduce(state, payload)
@@ -306,24 +375,31 @@ public final class BlackjackTableViewModel: ObservableObject {
 
         // The casino-palette resolution idiom (D-067): the croupier and its
         // register fallback both come from the place, not from the game.
-        let (lead, fallbackKey) = casinoAudio.croupier(plan.croupier)
+        var (lead, fallbackKey) = casinoAudio.croupier(plan.croupier)
+        // In a tutorial the table's own clip sounds only with the voice of the tutorial's
+        // phrases (D-140); a cue with no file is VoiceOver's, and stays.
+        if tutorial != nil, !casinoAudio.tableSpeaksInTutorials, let clip = lead, audio.isAvailable(clip) {
+            lead = nil; fallbackKey = nil
+        }
         let fallback = fallbackKey.map(uiLocalized) ?? plan.croupierFallback.map { BlackjackSpeechMap.text(for: $0) }
 
         conductor.say(lead: lead,
                       synthesis: plan.synthesis.map { BlackjackSpeechMap.text(for: $0) },
                       fallback: fallback,
                       trailing: trailing,
-                      priority: plan.synthesis.map(BlackjackSpeechMap.priority) ?? .medium,
+                      // At a tutorial's table every line is promised (D-140).
+                      priority: plan.synthesis.map { tutorial != nil ? .high : BlackjackSpeechMap.priority(for: $0) } ?? .medium,
                       reason: "blackjack")
     }
 
     // MARK: - Pacing
 
     private func pace(_ payload: BlackjackEventPayload) async {
-        announcements.pacedWhenSilent = mode.isEnabled
+        announcements.pacedWhenSilent = mode.isEnabled || tutorial != nil
         // Wait for the channel whenever anyone is listening (iOS VoiceOver too), not only
-        // the app toggle (D-108) — so the round is never rushed past its own narration.
-        if isListening {
+        // the app toggle (D-108) — so the round is never rushed past its own narration. In a
+        // tutorial always: the croupier speaks anyway.
+        if isListening || tutorial != nil {
             await awaitSpokenChannelQuiet()
         } else {
             await pause(BlackjackPacing.seconds(for: payload))
@@ -382,23 +458,40 @@ public final class BlackjackTableViewModel: ObservableObject {
             await awaitSpokenChannelQuiet()
         }
         if hasLeft { return }
+        if let tutorial {
+            // The box opens when the croupier has finished with what came before.
+            await tutorial.hold(until: .boxOpened, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         // The instant the box actually opens: if the channel is not ~quiet here, the
         // box is interrupting a line the player has not finished hearing (D-098).
         diag("ui.suspend", ["kind": "bet.open", "listening": isListening])
         betBox = BlackjackBetBox(minimum: context.minimumBet,
                                  maximum: min(context.maximumBet, context.chips),
                                  opening: context.lastBet)
+        if let tutorial, let box = betBox {
+            // The box lands VoiceOver on its amount: declared now, so the phrase that explains
+            // the box waits for that reading (D-122, D-128).
+            AnnouncementQueue.landingAsked()
+            tutorial.valueChanged(.amount(box.value))
+            tutorial.presented(.boxOpened)
+        }
         await withCheckedContinuation { betContinuation = $0 }
         betBox = nil
     }
 
     private func runTurn(_ context: BlackjackTurnContext) async {
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .turn, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         turn = context
         state.activeHandIndex = context.handIndex
         diag("ui.suspend", ["kind": "turn", "handIndex": context.handIndex])
         // A time-critical prompt must not queue behind stale narration.
         conductor.flushPending()
+        tutorial?.presented(.turn)
         await withCheckedContinuation { turnContinuation = $0 }
         turn = nil
     }
@@ -406,31 +499,34 @@ public final class BlackjackTableViewModel: ObservableObject {
     // MARK: - Intents
 
     public func betPlus() {
-        guard var box = betBox else { return }
+        guard tutorialAllows(.betPlus), var box = betBox else { return }
         box.increase()
         betBox = box
         playUI(SoundCatalog.uiRaisePlus)
         announceBetValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func betMinus() {
-        guard var box = betBox else { return }
+        guard tutorialAllows(.betMinus), var box = betBox else { return }
         box.decrease()
         betBox = box
         playUI(SoundCatalog.uiRaiseMinus)
         announceBetValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func betMax() {
-        guard var box = betBox else { return }
+        guard tutorialAllows(.betMax), var box = betBox else { return }
         box.toMax()
         betBox = box
         playUI(SoundCatalog.uiAllInTrigger)
         announceBetValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func confirmBet() {
-        guard let box = betBox, let continuation = betContinuation else { return }
+        guard tutorialAllows(.betConfirm), let box = betBox, let continuation = betContinuation else { return }
         // The same belt on the other committing input (D-106): a wager is money.
         guard undeliveredCount == 0, readiness.isSettled else {
             playUI(SoundCatalog.uiCancel)
@@ -440,9 +536,12 @@ public final class BlackjackTableViewModel: ObservableObject {
             return
         }
         diag("ui.action", ["name": "confirmBet", "accepted": true, "value": box.value])
+        tutorial?.accepted(.betConfirm)
         readiness.accept()
         betContinuation = nil
         betBox = nil
+        tutorial?.valueChanged(nil)
+        tutorial?.presented(.boxClosed)
         lastBet = box.value
         playUI(SoundCatalog.uiConfirm)
         Task {
@@ -474,7 +573,54 @@ public final class BlackjackTableViewModel: ObservableObject {
         return state.hands[turn.handIndex].cards == turn.cards
     }
 
+    /// The tutorial's name for a move.
+    private static func control(for action: BlackjackAction) -> TutorialControl {
+        switch action {
+        case .hit: return .hit
+        case .stand: return .stand
+        case .double: return .double
+        case .split: return .split
+        case .surrender: return .surrender
+        }
+    }
+
+    /// Whether the game may act on a press, in a tutorial (D-150). A dimmed control does not
+    /// act: it says why. A choice is the tutorial's own press, and the game never sees it.
+    private func tutorialAllows(_ control: TutorialControl) -> Bool {
+        guard let tutorial else { return true }
+        switch tutorial.verdict(for: control) {
+        case .refused:
+            tutorial.refuse(control)
+            return false
+        case .expected(consumed: true):
+            playUI(SoundCatalog.uiButtonTap)
+            tutorial.accepted(control)
+            return false
+        case .expected(consumed: false), .free:
+            return true
+        }
+    }
+
+    /// How a button looks and reads while a tutorial is on; nil at a table played for chips.
+    public func tutorialFace(_ control: TutorialControl, name: String) -> TutorialButtonFace? {
+        tutorial?.face(for: control, name: name)
+    }
+
+    /// What the element with this identifier reads right now (see the Texas table's).
+    private func tutorialLabel(of identifier: String) -> String? {
+        switch identifier {
+        case "blackjack.dealer":
+            return BlackjackReadout.dealer(cards: state.dealerCards, holeCardHidden: state.holeCardHidden,
+                                           hasNatural: state.dealerHasNatural, didBust: state.dealerBusted)
+        case "blackjack.stakes":
+            return BlackjackReadout.stakes(chips: state.chips, atStake: state.totalAtStake)
+        default:
+            return nil
+        }
+    }
+
     private func act(_ action: BlackjackAction) {
+        guard tutorialAllows(Self.control(for: action)) else { return }
         // Nothing on offer at all: silent, as before — this is an ordinary stray tap.
         guard turn != nil, turnContinuation != nil else { return }
         // Something IS on offer but is not safe to act on. Refuse, and say so with
@@ -490,6 +636,7 @@ public final class BlackjackTableViewModel: ObservableObject {
         }
         guard let continuation = turnContinuation else { return }
         diag("ui.action", ["name": "\(action)", "accepted": true])
+        tutorial?.accepted(Self.control(for: action))
         turnContinuation = nil
         turn = nil
         readiness.accept()
@@ -540,6 +687,14 @@ public final class BlackjackTableViewModel: ObservableObject {
         guard !hasLeft else { return }
         hasLeft = true
         leaveRequested = true
+        if let tutorial {
+            // Leaving is always allowed. The fiches were the table's: nothing is cashed out (D-142).
+            tutorial.accepted(.leave)
+            tutorial.stop()
+            Task { await human.abandon() }
+            onLeave(0)
+            return
+        }
         let remaining = state.chips
         Task { await human.abandon() }
         onLeave(remaining)

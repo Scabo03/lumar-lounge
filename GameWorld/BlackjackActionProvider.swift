@@ -134,7 +134,7 @@ public actor HumanBlackjackActionProvider: BlackjackActionProvider {
 
 /// A provider that plays a fixed script — for tests and for driving a session
 /// at code speed without an interface.
-public struct ScriptedBlackjackActionProvider: BlackjackActionProvider {
+public struct ScriptedBlackjackActionProvider: BlackjackActionProvider, Sendable {
     private let bet: Int
     private let rounds: Int
     private let decide: @Sendable (BlackjackTurnContext) -> BlackjackAction

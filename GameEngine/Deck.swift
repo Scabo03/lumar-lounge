@@ -47,6 +47,21 @@ public struct Deck: Sendable {
         self.cards = cards
     }
 
+    /// A deck that is NOT shuffled: `top` first, in the order given, then every other card of
+    /// the fifty-two in the fixed order of `init()`.
+    ///
+    /// It exists for the tutorials (D-142): a recorded phrase says "two aces", so the cards
+    /// must be those. The engines stay what they are — values, synchronous, deterministic
+    /// given what they receive — and take a deck where they took a seed. No table that is
+    /// played for chips ever gets one: production play draws a fresh random seed (D-047).
+    ///
+    /// - Parameter top: the cards to deal first; none may appear twice.
+    public init(arranged top: [Card]) {
+        precondition(Set(top).count == top.count, "An arranged deck cannot hold the same card twice.")
+        let placed = Set(top)
+        self.cards = top + Deck().cards.filter { !placed.contains($0) }
+    }
+
     /// Number of cards still in the deck.
     public var count: Int { cards.count }
 

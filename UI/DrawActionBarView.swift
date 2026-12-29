@@ -19,22 +19,28 @@ struct DrawActionBarView: View {
 
     var body: some View {
         let turn = model.bettingTurn
+        // In a tutorial a button is never disabled (D-139): it is the one the croupier asks
+        // for, or it stays in its place, dimmed, and says why it does not act.
         WrappingRow(minItemWidth: narrowest) {
             DrawActionButton(title: checkCallTitle(turn), a11yLabel: checkCallLabel(turn),
                              identifier: "action.checkcall", kind: .neutral,
-                             enabled: turn != nil) { model.checkOrCall() }
+                             enabled: turn != nil,
+                             face: model.tutorialFace(.checkCall, name: checkCallLabel(turn))) { model.checkOrCall() }
 
             DrawActionButton(title: uiLocalized("action.fold"), a11yLabel: uiLocalized("action.fold.a11y"),
                              identifier: "action.fold", kind: .danger,
-                             enabled: turn?.canFold ?? false) { model.fold() }
+                             enabled: turn?.canFold ?? false,
+                             face: model.tutorialFace(.fold, name: uiLocalized("action.fold.a11y"))) { model.fold() }
 
             DrawActionButton(title: betTitle(turn), a11yLabel: betLabel(turn),
                              identifier: "action.bet", kind: .accent,
-                             enabled: turn?.canBet ?? false) { model.betOpen() }
+                             enabled: turn?.canBet ?? false,
+                             face: model.tutorialFace(.bet, name: betLabel(turn))) { model.betOpen() }
 
             DrawActionButton(title: raiseTitle(turn), a11yLabel: raiseLabel(turn),
                              identifier: "action.raise", kind: .accent,
-                             enabled: turn?.canRaise ?? false) { model.raise() }
+                             enabled: turn?.canRaise ?? false,
+                             face: model.tutorialFace(.raise, name: raiseLabel(turn))) { model.raise() }
         }
         .padding(.vertical, 4)
     }
@@ -47,17 +53,22 @@ struct DrawActionBarView: View {
         guard let turn else { return uiLocalized("action.checkcall.idle.a11y") }   // phonetic (D-054)
         return turn.canCheck ? uiLocalized("action.check.a11y") : uiLocalized("action.call.a11y", turn.callAmount)
     }
+    // Out of a turn Bet and Raise read "bett 0" and "Raise a 0". In a tutorial the croupier
+    // names them before any turn — the two choices of the threshold are made with them — so
+    // there, and only there, they carry no amount until there is one (D-148).
+    private var namesOnly: Bool { model.tutorial != nil && model.bettingTurn == nil }
+
     private func betTitle(_ turn: DrawBettingTurn?) -> String {
-        uiLocalized("draw.action.bet", turn?.betTo ?? 0)
+        namesOnly ? uiLocalized("tutorial.name.bet") : uiLocalized("draw.action.bet", turn?.betTo ?? 0)
     }
     private func betLabel(_ turn: DrawBettingTurn?) -> String {
-        uiLocalized("draw.action.bet.a11y", turn?.betTo ?? 0)
+        namesOnly ? uiLocalized("tutorial.name.bet.a11y") : uiLocalized("draw.action.bet.a11y", turn?.betTo ?? 0)
     }
     private func raiseTitle(_ turn: DrawBettingTurn?) -> String {
-        uiLocalized("draw.action.raise", turn?.raiseTo ?? 0)
+        namesOnly ? uiLocalized("tutorial.name.raise") : uiLocalized("draw.action.raise", turn?.raiseTo ?? 0)
     }
     private func raiseLabel(_ turn: DrawBettingTurn?) -> String {
-        uiLocalized("draw.action.raise.a11y", turn?.raiseTo ?? 0)
+        namesOnly ? uiLocalized("tutorial.name.raise.a11y") : uiLocalized("draw.action.raise.a11y", turn?.raiseTo ?? 0)
     }
 }
 
@@ -69,22 +80,30 @@ private struct DrawActionButton: View {
     let identifier: String
     let kind: DrawButtonKind
     let enabled: Bool
+    /// How the button looks and reads in a tutorial; nil at a table played for chips.
+    var face: TutorialButtonFace? = nil
     let action: () -> Void
+
+    private var lit: Bool { face.map { !$0.isDimmed } ?? enabled }
 
     var body: some View {
         Button(action: action) {
             Text(verbatim: title)
                 .font(.subheadline.weight(.semibold)).minimumScaleFactor(0.5).lineLimit(1)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .foregroundStyle(enabled ? Color.white : TablePalette.foldedDim)
+                .foregroundStyle(lit ? Color.white : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(enabled ? background : Color.white.opacity(0.08)))
+                    .fill(lit ? background : Color.white.opacity(0.08)))
                 .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(enabled ? background.opacity(0.9) : Color.white.opacity(0.12), lineWidth: 1))
+                    .strokeBorder(lit ? background.opacity(0.9) : Color.white.opacity(0.12), lineWidth: 1))
+                .overlay(TutorialHighlight(on: face?.isHighlighted ?? false))
         }
-        .disabled(!enabled)
+        // The same modifier with another value (D-119): in a tutorial the button is always
+        // enabled, and the move is stopped in the model.
+        .disabled(face == nil && !enabled)
         .accessibilityIdentifier(identifier)
-        .accessibilityLabel(Text(verbatim: a11yLabel))
+        .accessibilityLabel(Text(verbatim: face?.label ?? a11yLabel))
+        .accessibilityHint(Text(verbatim: face?.hint ?? ""))
     }
 
     private var background: Color {

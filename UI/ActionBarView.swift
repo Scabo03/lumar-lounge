@@ -19,25 +19,30 @@ struct ActionBarView: View {
 
     var body: some View {
         let turn = model.humanTurn
+        // In a tutorial a button is never disabled (D-139): it is the one the croupier asks
+        // for, or it stays in its place, dimmed, and says why it does not act.
         WrappingRow(minItemWidth: narrowest, spacing: 10) {
             ActionButton(title: checkCallTitle(turn),
                          a11yLabel: checkCallLabel(turn),
                          identifier: "action.checkcall",
                          kind: .neutral,
-                         enabled: turn != nil) { model.checkOrCall() }
+                         enabled: turn != nil,
+                         face: model.tutorialFace(.checkCall, name: checkCallLabel(turn))) { model.checkOrCall() }
 
             ActionButton(title: uiLocalized("action.fold"),
                          a11yLabel: uiLocalized("action.fold.a11y"),
                          identifier: "action.fold",
                          kind: .danger,
-                         enabled: turn?.canFold ?? false) { model.fold() }
+                         enabled: turn?.canFold ?? false,
+                         face: model.tutorialFace(.fold, name: uiLocalized("action.fold.a11y"))) { model.fold() }
 
             ActionButton(title: uiLocalized("action.raise"),
                          // EAR-VERIFIED plain render "Raise" (D-060) — no IPA.
                          a11yLabel: uiLocalized("action.raise.a11y"),
                          identifier: "action.raise",
                          kind: .accent,
-                         enabled: turn?.canBetOrRaise ?? false) { model.openRaiseBox() }
+                         enabled: turn?.canBetOrRaise ?? false,
+                         face: model.tutorialFace(.raise, name: uiLocalized("action.raise.a11y"))) { model.openRaiseBox() }
         }
         .padding(.vertical, 4)
         // No identifier on this container: the buttons (action.*) are the leaves.
@@ -64,7 +69,12 @@ private struct ActionButton: View {
     let identifier: String
     let kind: ButtonKind
     let enabled: Bool
+    /// How the button looks and reads in a tutorial; nil at a table played for chips.
+    var face: TutorialButtonFace? = nil
     let action: () -> Void
+
+    /// Drawn lit: on the player's turn at a real table; when not dimmed in a tutorial.
+    private var lit: Bool { face.map { !$0.isDimmed } ?? enabled }
 
     var body: some View {
         Button(action: action) {
@@ -74,20 +84,24 @@ private struct ActionButton: View {
                 .lineLimit(1)
                 .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .foregroundStyle(enabled ? foreground : TablePalette.foldedDim)
+                .foregroundStyle(lit ? foreground : TablePalette.foldedDim)
                 .background(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(enabled ? background : Color.white.opacity(0.08))
+                        .fill(lit ? background : Color.white.opacity(0.08))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(enabled ? background.opacity(0.9) : Color.white.opacity(0.12),
+                        .strokeBorder(lit ? background.opacity(0.9) : Color.white.opacity(0.12),
                                       lineWidth: 1)
                 )
+                .overlay(TutorialHighlight(on: face?.isHighlighted ?? false))
         }
-        .disabled(!enabled)
+        // The same modifier with another value, never a modifier that comes and goes (D-119):
+        // in a tutorial the button is always enabled, and the move is stopped in the model.
+        .disabled(face == nil && !enabled)
         .accessibilityIdentifier(identifier)
-        .accessibilityLabel(Text(verbatim: a11yLabel))
+        .accessibilityLabel(Text(verbatim: face?.label ?? a11yLabel))
+        .accessibilityHint(Text(verbatim: face?.hint ?? ""))
     }
 
     private var background: Color {
@@ -145,27 +159,33 @@ struct RaiseBoxView: View {
 
                 stepButton(uiLocalized("raise.allin"), identifier: "raise.allin",
                            a11yLabel: uiLocalized("raise.allin.a11y"),
-                           enabled: true, wide: true) { model.raiseAllIn() }
+                           enabled: true, wide: true,
+                           face: model.tutorialFace(.raiseAllIn, name: uiLocalized("raise.allin.a11y"))) { model.raiseAllIn() }
             }
 
             HStack(spacing: 12) {
+                let cancelFace = model.tutorialFace(.raiseCancel, name: uiLocalized("raise.cancel.a11y"))
                 Button { model.cancelRaise() } label: {
                     Text(verbatim: uiLocalized("raise.cancel"))
                         .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(cancelFace?.isDimmed == true ? TablePalette.foldedDim : .white)
                         .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.14)))
                 }
                 .accessibilityIdentifier("raise.cancel")
-                .accessibilityLabel(Text(verbatim: uiLocalized("raise.cancel.a11y")))
+                .accessibilityLabel(Text(verbatim: cancelFace?.label ?? uiLocalized("raise.cancel.a11y")))
 
+                let confirmFace = model.tutorialFace(.raiseConfirm, name: confirmLabel)
                 Button { model.confirmRaise() } label: {
                     Text(verbatim: confirmTitle)
                         .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 48)
                         .foregroundStyle(.black)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(TablePalette.accent))
+                        .background(RoundedRectangle(cornerRadius: 12)
+                            .fill(TablePalette.accent.opacity(confirmFace?.isDimmed == true ? 0.4 : 1)))
+                        .overlay(TutorialHighlight(on: confirmFace?.isHighlighted ?? false))
                 }
                 .accessibilityIdentifier("raise.confirm")
-                .accessibilityLabel(Text(verbatim: confirmLabel))
+                .accessibilityLabel(Text(verbatim: confirmFace?.label ?? confirmLabel))
+                .accessibilityHint(Text(verbatim: confirmFace?.hint ?? ""))
             }
         }
         .padding(20)
@@ -188,18 +208,20 @@ struct RaiseBoxView: View {
     }
 
     private func stepButton(_ title: String, identifier: String, a11yLabel: String,
-                            enabled: Bool, wide: Bool = false, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+                            enabled: Bool, wide: Bool = false, face: TutorialButtonFace? = nil,
+                            action: @escaping () -> Void) -> some View {
+        let lit = enabled && face?.isDimmed != true
+        return Button(action: action) {
             Text(verbatim: title)
                 .font(.title2.weight(.bold)).minimumScaleFactor(0.5).lineLimit(1)
                 .padding(.horizontal, wide ? 4 : 0)
                 .frame(minWidth: wide ? 72 : 52, minHeight: 52)
-                .foregroundStyle(enabled ? .white : TablePalette.foldedDim)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(enabled ? 0.16 : 0.05)))
+                .foregroundStyle(lit ? .white : TablePalette.foldedDim)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(lit ? 0.16 : 0.05)))
         }
         .disabled(!enabled)
         .accessibilityIdentifier(identifier)
-        .accessibilityLabel(Text(verbatim: a11yLabel))
+        .accessibilityLabel(Text(verbatim: face?.label ?? a11yLabel))
     }
 }
 

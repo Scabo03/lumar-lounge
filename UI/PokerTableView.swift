@@ -28,26 +28,43 @@ import Audio
 struct TableScreen: View {
     @StateObject private var model: TableViewModel
 
+    /// - Parameter tutorial: the tutorial to play at this table (D-150), or nil for a table
+    ///   played for chips.
     init(rules: TableRules, audio: AudioEngine, mode: AppVoiceOverMode,
          returnLabel: String = uiLocalized("endgame.return"),
-         casinoAudio: CasinoAudio = .riverwood, onLeave: @escaping (Int) -> Void) {
+         casinoAudio: CasinoAudio = .riverwood, tutorial: TutorialLaunch? = nil,
+         onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every hand in production (D-047).
         _model = StateObject(wrappedValue: TableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                           rules: rules, returnLabel: returnLabel,
-                                                          casinoAudio: casinoAudio, onLeave: onLeave))
+                                                          casinoAudio: casinoAudio,
+                                                          tutorial: tutorial?.director(for: .texas),
+                                                          onDeclineTutorial: tutorial?.onDeclined ?? {},
+                                                          onLeave: onLeave))
     }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 ZoneColumn {
-                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
+                    LeaveTableBar(pending: model.pendingLeave, inATutorial: model.tutorial != nil) { model.requestLeave() }
                         .padding(.horizontal, 2)
                     OpponentBadgesView(state: model.state, names: model.names)
                         .tableZone(.band(height: geometry.size.height * 0.20))
-                    TableCenterView(state: model.state, names: model.names)
-                        .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
+                    // A tutorial's table has the subtitle band above the felt, in the felt's own
+                    // zone: it takes its height from the felt, and nothing above or below moves
+                    // (D-141). The model's tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 6) {
+                            TutorialBand(director: director)
+                            TableCenterView(state: model.state, names: model.names)
+                        }
+                        .tableZone(.filling, shrinks: true)
+                    } else {
+                        TableCenterView(state: model.state, names: model.names)
+                            .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
+                    }
                     ActionBarView(model: model)
                     HeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
                         .tableZone(.band(height: geometry.size.height * 0.28), shrinks: true)
@@ -85,6 +102,8 @@ struct TableScreen: View {
                     EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() },
                                returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }

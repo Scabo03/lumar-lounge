@@ -52,7 +52,7 @@ public struct Shoe: Sendable {
     /// Internal on purpose: the frontier cases of blackjack (soft seventeen,
     /// split aces, a natural against a natural) are not reachable by shuffling
     /// and waiting, so the tests stack the shoe instead. Production always goes
-    /// through the seeded initialiser.
+    /// through the seeded initialiser; the tutorial through `init(arranged:)`.
     init(stacked: [Card], deckCount: Int = 6, penetration: Double = 0.75) {
         self.deckCount = deckCount
         self.penetration = penetration
@@ -62,6 +62,27 @@ public struct Shoe: Sendable {
     }
 
     /// Cards remaining.
+    /// A shoe that deals `top` first, in the order given, over a whole fresh shoe in its
+    /// fixed, unshuffled order (D-142): the tutorial's prepared rounds. With a full shoe
+    /// underneath, the cut card is never reached while the prepared cards last, so no
+    /// reshuffle interrupts them. No table played for chips ever gets one (D-047).
+    public init(arranged top: [Card], deckCount: Int = 6, penetration: Double = 0.75) {
+        precondition(deckCount >= 1, "A shoe needs at least one deck.")
+        precondition(penetration > 0 && penetration < 1, "Penetration must be strictly between 0 and 1.")
+        self.deckCount = deckCount
+        self.penetration = penetration
+        self.generator = SeededGenerator(seed: 0)
+        var fresh: [Card] = []
+        fresh.reserveCapacity(deckCount * 52)
+        for _ in 0 ..< deckCount {
+            for suit in Suit.allCases {
+                for rank in Rank.allCases { fresh.append(Card(rank, suit)) }
+            }
+        }
+        self.cards = top + fresh
+        self.shuffleCount = 1
+    }
+
     public var count: Int { cards.count }
 
     /// Whether the cut card has been reached and the shoe should be reshuffled

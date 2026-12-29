@@ -723,6 +723,31 @@
 "table.roulette.riverwood" = "The Saloon Wheel";
 "table.roulette.skypool" = "The Glass Wheel";
 
+/* ------------------------------------------------------------------ */
+/* Tutorials (D-139…D-150) — the interface. The croupier's phrases and the educational labels
+   are in the generated block below, written from the scripts in docs/tutorial/. */
+"tutorial.label.format" = "%1$@. %2$@";
+"tutorial.band.a11y" = "The croupier: %@";
+"tutorial.section.header" = "Tutorials";
+"tutorial.row.title" = "%@ — lesson with the croupier";
+"tutorial.row.info" = "Chips on the house · your balance does not change";
+"tutorial.row.info.done" = "Done · chips on the house";
+"tutorial.row.a11y" = "%@ tutorial: a game guided by the croupier. The chips are on the house and your balance does not change. Tap to start.";
+"tutorial.row.a11y.done" = "%@ tutorial, already done. A game guided by the croupier, with chips on the house. Tap to do it again.";
+"tutorial.leave.hint" = "Leave the lesson. The chips were on the house: your own do not change.";
+"tutorial.name.bet" = "Bet";
+"tutorial.name.bet.a11y" = "bet";
+"tutorial.name.raise" = "Raise";
+"tutorial.name.raise.a11y" = "raise";
+"settings.tutorial.header" = "Tutorials (trial)";
+"settings.tutorial.yields.label" = "The croupier stops if I swipe";
+"settings.tutorial.yields.a11y" = "In tutorials the croupier stops if I swipe, and starts again when I stop";
+"settings.tutorial.reoffer" = "Offer the tutorials again";
+"settings.tutorial.reoffer.done" = "Done: the tutorials will be offered again";
+"settings.tutorial.footer" = "Trial controls. On: if you move VoiceOver's cursor while the croupier speaks, the phrase fades and starts again when you stop. Off: the phrase goes on, and VoiceOver talks over it. The second control makes the croupier offer each game's tutorial again, the next time you sit down.";
+"draw.announce.carried.amount" = "%d chips";
+"draw.announce.disqualified.who" = "player %d disqualified";
+
 /* tutorial:inizio — scritto da docs/tutorial/strumenti/stringhe.py: non modificare a mano */
 "tutorial.texas.label.carte-non-date" = "The cards have not been dealt yet: there is nothing to play.";
 "tutorial.texas.label.carte-appena-date" = "It is not your turn yet: the cards have only just been dealt.";
@@ -962,6 +987,7 @@
 "tutorial.draw.d43.rep2" = "Leave table is in the top left corner, above the opponents. Swiping right it comes just before the Novice.";
 "tutorial.blackjack.label.nessuna-mano" = "There is no hand yet: you bet first.";
 "tutorial.blackjack.label.carte-appena-date" = "One moment: the cards have only just been dealt.";
+"tutorial.blackjack.label.tocca-al-banco" = "You have finished: now it is the dealer's turn.";
 "tutorial.blackjack.label.giro-finito" = "The round is over: wait for the next cards.";
 "tutorial.blackjack.label.lezione-finita" = "The lesson is over. To play for real, sit at a table from the list.";
 "tutorial.blackjack.b00.main" = "First time at the Blackjack table, right? If you want me to teach you the game, press Hit. If you know it already, press Stand and we start.";

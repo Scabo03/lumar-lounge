@@ -197,9 +197,13 @@ public final class SessionDriver {
     ///     (additive; default = the session's configured blinds). Used by GameWorld's
     ///     decisive-hand boost to double the blinds for a single hand (D-037), without
     ///     changing the driver's structure.
+    ///   - deck: a prepared deck for THIS hand, dealt as it stands (D-142). Another per-hand
+    ///     override, used only by a tutorial: a table played for chips never passes one, and
+    ///     deals from a seed as always (D-047).
     @discardableResult
     public func playHand(overrideSmallBlind: Int? = nil,
-                         overrideBigBlind: Int? = nil) async throws -> HandOutcome {
+                         overrideBigBlind: Int? = nil,
+                         deck: Deck? = nil) async throws -> HandOutcome {
         guard !hasEnded else { throw SessionError.sessionEnded }
         guard !isHandInProgress else { throw SessionError.handInProgress }
         let participants = eligibleParticipants()
@@ -220,11 +224,13 @@ public final class SessionDriver {
 
         let sb = overrideSmallBlind ?? smallBlind
         let bb = overrideBigBlind ?? bigBlind
-        var hand = HoldemHand(seats: engineSeats,
-                              buttonIndex: engineButtonIndex,
-                              smallBlind: sb,
-                              bigBlind: bb,
-                              seed: handSeed(handNumber))
+        var hand = deck.map { HoldemHand(seats: engineSeats, buttonIndex: engineButtonIndex,
+                                         smallBlind: sb, bigBlind: bb, deck: $0) }
+            ?? HoldemHand(seats: engineSeats,
+                          buttonIndex: engineButtonIndex,
+                          smallBlind: sb,
+                          bigBlind: bb,
+                          seed: handSeed(handNumber))
 
         // The engine's blind positions (mirrors HoldemHand's own rule).
         let count = participants.count

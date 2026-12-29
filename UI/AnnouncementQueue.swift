@@ -108,7 +108,10 @@ public final class AnnouncementQueue {
             let element = note.userInfo?[UIAccessibility.focusedElementUserInfoKey] as? NSObject
             let read = [element?.accessibilityLabel, element?.accessibilityValue]
                 .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
-            if !read.isEmpty { AnnouncementQueue.cursorArrived(on: read) }
+            // WHICH element, where it says so (D-140): a tutorial step that asks the player to
+            // find something goes on when the cursor gets there.
+            let identifier = (element as? UIAccessibilityIdentification)?.accessibilityIdentifier
+            if !read.isEmpty { AnnouncementQueue.cursorArrived(on: read, identifier: identifier) }
         }
     }
     #endif
@@ -448,14 +451,44 @@ public final class AnnouncementQueue {
     /// being read, the cursor has moved on and the reading starts again from the new
     /// element. Otherwise the player moved, and nothing waits — after a landing that never
     /// came, too: once its time is up it has no claim on what the player does later.
-    static func cursorArrived(on text: String) {
+    static func cursorArrived(on text: String, identifier: String? = nil) {
         cursorArrivals += 1
         let asked = landingIsPending
         var stillReading = false
         if case let .reading(until) = landing { stillReading = until > now }
-        Diagnostics.shared.record("focus.landed", ["text": text, "ours": asked, "estDur": speakTime(text)])
+        Diagnostics.shared.record("focus.landed", ["text": text, "ours": asked, "estDur": speakTime(text),
+                                                   "id": identifier ?? ""])
         // A live value cannot be interrupted once started: the reading comes after it.
-        landing = asked || stillReading ? .reading(until: reading(text, from: max(now, liveValueEnds))) : .none
+        let readUntil = reading(text, from: max(now, liveValueEnds))
+        landing = asked || stillReading ? .reading(until: readUntil) : .none
+        // Whoever moved it, VoiceOver is reading this element until about then (D-140). Nothing
+        // of the ordinary channel looks at this: only an item that asks to wait for the player.
+        cursorReadingEnds = readUntil
+        cursorElement = (identifier, text)
+        cursorObserver?(identifier, text, asked || stillReading)
+    }
+
+    // MARK: - What the PLAYER put under the cursor (D-140)
+
+    /// WHAT THIS IS FOR. The wait above covers the landings the APP asks for; where the player
+    /// moves the cursor on their own, a line is posted when it always was (D-122). A tutorial
+    /// phrase asks for more: VoiceOver must never talk over the croupier, so the phrase waits
+    /// for the element the player has just landed on to be read. This is that second deadline,
+    /// estimated like the first — and only an item that asks for it looks at it
+    /// (`SpeechConductor.say(waitsForThePlayer:)`). Every table without a tutorial posts and
+    /// plays exactly when it did before.
+    private static var cursorReadingEnds: UInt64 = 0
+    /// The element VoiceOver's cursor is on, as far as the app can tell: its accessibility
+    /// identifier, where the notification carries one, and what it reads.
+    private(set) static var cursorElement: (identifier: String?, text: String)?
+    /// Told of every arrival of the cursor: the element's identifier, what it reads, and
+    /// whether the app itself had asked for that landing. One listener: the tutorial in play.
+    static var cursorObserver: ((_ identifier: String?, _ text: String, _ ours: Bool) -> Void)?
+
+    /// Seconds for which VoiceOver is still reading the element its cursor last arrived on.
+    static var cursorReadingLeft: TimeInterval {
+        let now = now
+        return cursorReadingEnds > now ? Double(cursorReadingEnds - now) / 1_000_000_000 : 0
     }
 
     /// Whether the last landing asked for is still on its way.
@@ -478,7 +511,10 @@ public final class AnnouncementQueue {
     }
 
     /// Test seam: forget whatever is in play, so one test cannot hold up the next.
-    static func forgetLandings() { landing = .none; liveValueEnds = 0; posts = [] }
+    static func forgetLandings() {
+        landing = .none; liveValueEnds = 0; posts = []
+        cursorReadingEnds = 0; cursorElement = nil
+    }
     /// Test seam: no line waits for the live values said so far, though VoiceOver is still
     /// saying them — what happens when their estimate runs short (D-137).
     static func forgetLiveValueWait() { liveValueEnds = 0 }

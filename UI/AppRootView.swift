@@ -78,7 +78,9 @@ public struct AppRootView: View {
                 GameChrome(voMode: voMode, background: theme.background,
                            largestText: TableText.largest(in: space.size)) {
                     tableScreen(table)
-                        .id(table.id)   // a fresh session per sit-down
+                        // A fresh session per sit-down — and a fresh one when the player turns
+                        // the tutorial down at the offer and the same table starts for chips.
+                        .id("\(table.id)|\(app.tableEntry)")
                 }
             }
         }
@@ -91,12 +93,21 @@ public struct AppRootView: View {
         // attribute of the CASINO, not the game, so all its tables share one voice (D-067).
         let palette = CasinoAudio.hosting(table: table.id)
         let onLeave: (Int) -> Void = { remaining in app.leaveTable(cashingOut: remaining) }
+        // A tutorial at this table (D-150): the croupier's, with the table's own fiches.
+        let tutorial: TutorialLaunch? = {
+            guard case let .tutorial(offer) = app.tableEntry else { return nil }
+            return TutorialLaunch(casinoID: Casinos.casino(hosting: table.id)?.id ?? "riverwood", offer: offer,
+                                  onDeclined: { app.declineTutorial(at: table) })
+        }()
         switch table.game {
         case let .texas(rules):
-            TableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
-                        casinoAudio: palette, onLeave: onLeave)
+            // A tutorial is played at the plain stakes its script names, whichever Texas table
+            // the player sat at when the croupier offered it.
+            TableScreen(rules: tutorial == nil ? rules : .classic, audio: audio, mode: voMode, returnLabel: returnLabel,
+                        casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)
         case let .draw(rules):
-            DrawTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel, onLeave: onLeave)
+            DrawTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
+                            tutorial: tutorial, onLeave: onLeave)
         case let .omaha(rules):
             OmahaTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
                              casinoAudio: palette, onLeave: onLeave)
@@ -108,7 +119,7 @@ public struct AppRootView: View {
                             casinoAudio: palette, onLeave: onLeave)
         case let .blackjack(rules):
             BlackjackTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
-                                 casinoAudio: palette, onLeave: onLeave)
+                                 casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)
         case let .roulette(rules):
             RouletteTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
                                 casinoAudio: palette, onLeave: onLeave)

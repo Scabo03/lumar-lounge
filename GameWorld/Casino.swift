@@ -69,6 +69,26 @@ public struct CasinoTable: Identifiable, Equatable, Sendable {
     }
 }
 
+/// A tutorial a casino offers (D-150): a guided game at one of its tables, told by its
+/// croupier, with fiches that are the table's and not the player's. Which games have one is
+/// DATA of the casino: a game without an entry here offers none — neither in the lobby's
+/// list nor the first time the player sits down (the Riverwood's Roulette, D-149).
+public struct CasinoTutorial: Identifiable, Equatable, Sendable {
+    /// Stable id — e.g. "riverwood.tutorial.texas". Doubles as the row's accessibility
+    /// identifier in the lobby.
+    public let id: String
+    /// Which game it teaches: "texas", "draw", "blackjack".
+    public let game: String
+    /// The table it is played at: its felt, its rules, its croupier.
+    public let tableID: String
+
+    public init(id: String, game: String, tableID: String) {
+        self.id = id
+        self.game = game
+        self.tableID = tableID
+    }
+}
+
 /// A casino: an id, its display name (a proper noun, not localized), the localized
 /// keys for its tagline and its home-screen blurb, the key for its return label, and
 /// the tables it hosts.
@@ -87,9 +107,12 @@ public struct Casino: Identifiable, Equatable, Sendable {
     /// overlay — Italian articles differ per name, so each casino names its own.
     public let returnLabelKey: String
     public let tables: [CasinoTable]
+    /// The tutorials this casino offers, in the order the lobby lists them (D-150).
+    public let tutorials: [CasinoTutorial]
 
     public init(id: String, displayName: String, spokenNameKey: String? = nil,
-                taglineKey: String, blurbKey: String, returnLabelKey: String, tables: [CasinoTable]) {
+                taglineKey: String, blurbKey: String, returnLabelKey: String, tables: [CasinoTable],
+                tutorials: [CasinoTutorial] = []) {
         self.id = id
         self.displayName = displayName
         self.spokenNameKey = spokenNameKey
@@ -97,6 +120,24 @@ public struct Casino: Identifiable, Equatable, Sendable {
         self.blurbKey = blurbKey
         self.returnLabelKey = returnLabelKey
         self.tables = tables
+        self.tutorials = tutorials
+    }
+
+    /// The tutorial of the game a table plays, if this casino has one for it.
+    public func tutorial(for table: CasinoTable) -> CasinoTutorial? {
+        tutorials.first { $0.game == table.game.tutorialKey }
+    }
+}
+
+public extension CasinoGame {
+    /// The game's name as the tutorials know it, or nil for a game that has none built.
+    var tutorialKey: String? {
+        switch self {
+        case .texas: return "texas"
+        case .draw: return "draw"
+        case .blackjack: return "blackjack"
+        case .omaha, .machiavelli, .stud, .roulette: return nil
+        }
     }
 }
 
@@ -129,6 +170,13 @@ public enum Casinos {
             CasinoTable(id: "riverwood.table.roulette",
                         titleKey: "table.roulette.title", subtitleKey: "table.roulette.riverwood",
                         game: .roulette(.riverwood)),
+        ],
+        // Three tutorials, told by the Riverwood's croupier (D-150). The Roulette has none
+        // for now (D-149): no entry, so no row in the lobby and no offer at its table.
+        tutorials: [
+            CasinoTutorial(id: "riverwood.tutorial.texas", game: "texas", tableID: "riverwood.table.classic"),
+            CasinoTutorial(id: "riverwood.tutorial.draw", game: "draw", tableID: "riverwood.table.draw"),
+            CasinoTutorial(id: "riverwood.tutorial.blackjack", game: "blackjack", tableID: "riverwood.table.blackjack"),
         ])
 
     /// The Skypool: a modern, urban, marble-and-water city casino (D-065/D-066). Its

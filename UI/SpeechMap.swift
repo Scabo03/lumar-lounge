@@ -325,6 +325,14 @@ public enum SpeechMap {
         return priority(for: line)
     }
 
+    /// The same, at a tutorial's table: there EVERY line is promised (D-140). The croupier's
+    /// script counts on the player having heard "giocatore 2 chiama", and at that table there
+    /// is no burst and no hurry to shed it for. The map still decides, not the point of
+    /// delivery (D-094).
+    public static func priority(for line: SynthLine, answeringThePlayer: Bool, inATutorial: Bool) -> AnnouncementPriority {
+        inATutorial ? .high : priority(for: line, answeringThePlayer: answeringThePlayer)
+    }
+
     /// The announcement priority of a synthesis line (D-032): personal/critical =
     /// high (never dropped); opponent info = medium; secondary description = low.
     public static func priority(for line: SynthLine) -> AnnouncementPriority {

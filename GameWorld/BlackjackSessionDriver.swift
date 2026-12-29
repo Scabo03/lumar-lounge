@@ -74,6 +74,20 @@ public final class BlackjackSessionDriver {
                          seed: seed ?? UInt64.random(in: .min ... .max))
     }
 
+    /// A session dealt from a PREPARED shoe (D-142): the tutorial's rounds, card for card.
+    /// A table played for chips never gets one — it shuffles from a seed as above (D-047).
+    public init(chips: Int,
+                rules: BlackjackTableRules,
+                provider: BlackjackActionProvider,
+                shoe: Shoe) {
+        self.chips = chips
+        self.minimumBet = rules.minimumBet
+        self.maximumBet = rules.maximumBet
+        self.houseRules = rules.rules
+        self.provider = provider
+        self.shoe = shoe
+    }
+
     // MARK: Queries
 
     public var canDealNextRound: Bool {

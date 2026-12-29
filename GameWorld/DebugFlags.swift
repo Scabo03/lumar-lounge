@@ -34,4 +34,13 @@ public enum DebugFlags {
     /// file) e va spenta nella build di correzione. L'app mostra un badge e una voce
     /// nelle Impostazioni per fermarla ed esportare la traccia.
     public static let diagnostics = true
+
+    /// ⚠️ TEMPORANEO (D-147, D-150) — **rimuovere / mettere a `false` prima del rilascio**.
+    ///
+    /// **Comandi di prova dei tutorial** nelle Impostazioni, per la prima build che ne porta
+    /// uno: un interruttore per sentire le due strade della scelta 1 del meccanismo (se il
+    /// giocatore scorre mentre il croupier parla, la frase cede e riparte, oppure continua), e
+    /// un comando che fa ripresentare l'offerta della prima volta. Non cambiano il gioco:
+    /// servono solo a provare i tutorial sul telefono.
+    public static let tutorialTrials = true
 }

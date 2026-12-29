@@ -28,6 +28,13 @@
 //                               lifted (D-133): a short session then puts the colour on the
 //                               spoken channel many times, so the judge can see that it never
 //                               lands over a promised line. Every other rule of the colour holds
+//   -benchTutorial offer|none   which tutorials the croupier still has to offer (D-150). A bench
+//                               run starts from a throwaway store in which every tutorial has
+//                               ALREADY been offered — otherwise the first session of every game
+//                               would open on the offer instead of on a hand; `offer` makes them
+//                               all due again, to play the offer itself. Never the player's own
+//                               preferences
+//   -benchTutorialYields on|off whether a phrase gives way to the cursor, for this launch (D-147)
 //   -benchTextCeiling off       let the text of a table grow past the ceiling of D-129. The
 //                               table does not stand up then: it is for the accessibility
 //                               audit, which can only judge whether a text follows the
@@ -76,6 +83,34 @@ public enum BenchLaunch {
 
     /// Whether the tables' text ceiling is lifted (D-129). false → the app as shipped.
     static let textCeilingLifted = value(after: "-benchTextCeiling") == "off"
+
+    /// Where the tutorials' progress is read from and written to (D-150). The player's own
+    /// preferences, except in a run driven by a program — the bench, or the older structural
+    /// tests (`-uiTesting`): those play against a throwaway domain in which every tutorial has
+    /// been offered already, unless the run asks for the offer (`-benchTutorial offer`).
+    @MainActor public static let tutorialStore: UserDefaults = {
+        let arguments = ProcessInfo.processInfo.arguments
+        let asked = value(after: "-benchTutorial")
+        guard label != nil || asked != nil || arguments.contains("-uiTesting") else { return .standard }
+        let domain = "lumar.bench.tutorial"
+        guard let store = UserDefaults(suiteName: domain) else { return .standard }
+        store.removePersistentDomain(forName: domain)
+        if asked != "offer" {
+            for game in TutorialGame.allCases {
+                for casino in ["riverwood", "skypool", "clocktower"] {
+                    store.set(true, forKey: "lumar.tutorial.\(casino).\(game.rawValue).offered")
+                }
+            }
+        }
+        if let yields = value(after: "-benchTutorialYields") {
+            store.set(yields == "on", forKey: "lumar.tutorial.trial.yields")
+        }
+        return store
+    }()
+
+    /// Whether this is a run of the bench: the tutorial then shows where it stands to the
+    /// program that plays it (`TutorialProbe`). Nothing of it exists for a player.
+    static var isBenchRun: Bool { label != nil || value(after: "-benchTutorial") != nil }
 
     /// The argument following `flag`, if both are present.
     static func value(after flag: String,

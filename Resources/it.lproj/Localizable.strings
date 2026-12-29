@@ -780,6 +780,35 @@
 "table.roulette.riverwood" = "La Ruota del Saloon";
 "table.roulette.skypool" = "La Ruota di Vetro";
 
+/* ------------------------------------------------------------------ */
+/* Tutorial (D-139…D-150) — l'interfaccia. Le frasi del croupier e le etichette educative
+   stanno nel blocco generato qui sotto, scritto dai copioni di docs/tutorial/. */
+/* Il nome del pulsante, poi perché non agisce: «fohld. Non fouldare: …» */
+"tutorial.label.format" = "%1$@. %2$@";
+"tutorial.band.a11y" = "Il croupier: %@";
+"tutorial.section.header" = "Tutorial";
+"tutorial.row.title" = "%@ — lezione col croupier";
+"tutorial.row.info" = "Fiches della casa · il tuo saldo non cambia";
+"tutorial.row.info.done" = "Già fatto · fiches della casa";
+"tutorial.row.a11y" = "Tutorial di %@: una partita guidata dal croupier. Le fiches sono della casa e il tuo saldo non cambia. Tocca per cominciare.";
+"tutorial.row.a11y.done" = "Tutorial di %@, già fatto. Una partita guidata dal croupier, con le fiches della casa. Tocca per rifarlo.";
+"tutorial.leave.hint" = "Esci dalla lezione. Le fiches erano della casa: i tuoi gettoni non cambiano.";
+/* Al Draw, nel tutorial, finché non c'è un turno Bet e Raise non portano la cifra (D-148) */
+"tutorial.name.bet" = "Bet";
+"tutorial.name.bet.a11y" = "bett";
+"tutorial.name.raise" = "Raise";
+"tutorial.name.raise.a11y" = "Raise";
+/* ⚠️ TEMPORANEO (D-147, D-150): i comandi di prova dei tutorial nelle Impostazioni */
+"settings.tutorial.header" = "Tutorial (prova)";
+"settings.tutorial.yields.label" = "Il croupier si ferma se scorro";
+"settings.tutorial.yields.a11y" = "Nei tutorial il croupier si ferma se scorro, e ricomincia quando mi fermo";
+"settings.tutorial.reoffer" = "Ripresenta l'offerta dei tutorial";
+"settings.tutorial.reoffer.done" = "Fatto: i tutorial verranno offerti di nuovo";
+"settings.tutorial.footer" = "Comandi di prova. Acceso: se sposti il cursore di VoiceOver mentre il croupier parla, la frase sfuma e riparte da capo quando ti fermi. Spento: la frase continua, e VoiceOver le parla sopra. Il secondo comando fa ripresentare al croupier l'offerta del tutorial, la prossima volta che ti siedi a ogni gioco.";
+/* Draw: ciò che VoiceOver aggiunge dopo due clip del croupier che non possono dirlo (D-151) */
+"draw.announce.carried.amount" = "%d fiches";
+"draw.announce.disqualified.who" = "giocatore %d squalificato";
+
 /* tutorial:inizio — scritto da docs/tutorial/strumenti/stringhe.py: non modificare a mano */
 /* --- texas --- */
 "tutorial.texas.label.carte-non-date" = "Le carte non sono ancora state date: non c'è niente da giocare.";
@@ -1269,6 +1298,7 @@
 /* --- blackjack --- */
 "tutorial.blackjack.label.nessuna-mano" = "Non c'è ancora una mano: prima si punta.";
 "tutorial.blackjack.label.carte-appena-date" = "Un momento: le carte sono appena state date.";
+"tutorial.blackjack.label.tocca-al-banco" = "Hai finito: adesso tocca al banco.";
 "tutorial.blackjack.label.giro-finito" = "Il giro è finito: aspetta le prossime carte.";
 "tutorial.blackjack.label.lezione-finita" = "La lezione è finita. Per giocare davvero, siediti a un tavolo dalla lista.";
 "tutorial.blackjack.b00.main" = "Prima volta al tavolo del Blackjack, vero? Se vuoi che ti insegni il gioco, premi Hit. Se lo conosci già, premi Stand e si comincia.";

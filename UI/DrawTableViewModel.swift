@@ -86,6 +86,8 @@ public final class DrawTableViewModel: ObservableObject {
             guard oldValue != nil, drawBox == nil else { return }
             focusReturnToken += 1
             AnnouncementQueue.landingAsked()
+            tutorial?.valueChanged(nil)
+            tutorial?.presented(.boxClosed)
         }
     }
     /// Bumped when a modal box closes, so the hero zone can claim VoiceOver
@@ -121,6 +123,14 @@ public final class DrawTableViewModel: ObservableObject {
     private let mode: AppVoiceOverMode
     private let rules: DrawTableRules
     private let onLeave: (Int) -> Void
+    /// The tutorial played at this table, or nil at a table played for chips (D-150): the
+    /// prepared deals, the scripted opponents, and a consumer that asks before presenting.
+    public let tutorial: TutorialDirector?
+    private let preparedDeals: PreparedDrawTable?
+    /// Bumped whenever what the tutorial shows on the buttons may have changed.
+    @Published public private(set) var tutorialRevision = 0
+    /// The Whiskey table is the Riverwood's: its croupier, its palette (D-067).
+    private let casinoAudio = CasinoAudio.riverwood
 
     private var leaveAfterHand = false
     /// Set once the player has stood up: stop narrating, never offer another turn (D-086).
@@ -149,6 +159,8 @@ public final class DrawTableViewModel: ObservableObject {
                 mode: AppVoiceOverMode,
                 rules: DrawTableRules = .riverwoodWhiskey,
                 returnLabel: String,
+                tutorial: TutorialDirector? = nil,
+                onDeclineTutorial: @escaping () -> Void = {},
                 onLeave: @escaping (Int) -> Void = { _ in }) {
         self.fastMode = fastMode
         self.readiness = InputReadiness(settle: fastMode ? 0 : InputReadiness.defaultSettle)
@@ -157,12 +169,16 @@ public final class DrawTableViewModel: ObservableObject {
         self.rules = rules
         self.returnLabel = returnLabel
         self.onLeave = onLeave
+        self.tutorial = tutorial
+        let prepared = tutorial == nil ? nil : RiverwoodTutorialHands.draw
+        self.preparedDeals = prepared
 
         // Concrete root seed for bots/audio (random per session in production); the
         // DRIVER gets the optional `seed`, so nil makes it draw a fresh random seed
         // for every deal.
         let rootSeed = seed ?? UInt64.random(in: .min ... .max)
-        let startingChips = rules.buyIn
+        // In a tutorial the fiches are the table's own, and not the player's (D-142).
+        let startingChips = prepared?.chips ?? rules.buyIn
         let nameKeys = ["seat.name.novice", "seat.name.rock", "seat.name.aggressor"]
         let bots = zip(1...3, rules.personalities).map { (id: $0.0, personality: $0.1) }
         var assignments = [DrawSeatAssignment(position: 0, playerID: 0, chips: startingChips, provider: human)]
@@ -174,9 +190,14 @@ public final class DrawTableViewModel: ObservableObject {
                                                   provider: DrawBotActionProvider(HeuristicDrawBot(personality: bot.personality,
                                                                                                    seed: UInt64(bot.id) * 101 &+ rootSeed))))
         }
-        self.session = OwnedSlot(DrawSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
-                                                   ante: rules.ante, smallBet: rules.smallBet, bigBet: rules.bigBet, seed: seed,
-                                                   progressiveAnte: rules.progressiveAnte, decisiveHands: rules.decisiveHands))
+        if let prepared {
+            // The prepared table: scripted opponents, the script's stakes and button (D-142).
+            self.session = OwnedSlot(prepared.makeDriver(hero: human))
+        } else {
+            self.session = OwnedSlot(DrawSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
+                                                       ante: rules.ante, smallBet: rules.smallBet, bigBet: rules.bigBet, seed: seed,
+                                                       progressiveAnte: rules.progressiveAnte, decisiveHands: rules.decisiveHands))
+        }
 
         var names = [0: uiLocalized("seat.name.you")]
         for (bot, key) in zip(bots, nameKeys) { names[bot.id] = uiLocalized(key) }
@@ -188,12 +209,23 @@ public final class DrawTableViewModel: ObservableObject {
                                                chipSet: TableChipSet.forNewSession(seed: rootSeed))
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
         // The Whiskey table is the Riverwood's: its bots have the Riverwood's colour (D-067).
+        // In a tutorial the opponents' colour is off: an empty palette is silence (D-140).
         self.botColour = BotColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 777,
-                                   voices: CasinoAudio.riverwood.botVoices)
+                                   voices: tutorial == nil ? CasinoAudio.riverwood.botVoices : BotVoices())
 
         self.state = DrawTableState(
             seats: ([0] + bots.map { $0.id }).map { DrawSeatPresentation(id: $0, position: $0, chips: startingChips) },
             phase: .idle, heroSeatID: 0)
+
+        if let tutorial {
+            // A line takes its time even with nobody listening: the croupier's words may be
+            // all there is, written in the subtitles (D-141).
+            announcements.pacedWhenSilent = true
+            tutorial.attach(conductor: conductor, announcements: announcements, audio: audio,
+                            labelOf: { [weak self] identifier in self?.tutorialLabel(of: identifier) },
+                            onDeclined: onDeclineTutorial)
+            tutorial.onChange = { [weak self] in self?.tutorialRevision &+= 1 }
+        }
     }
 
     // MARK: - Leaving
@@ -208,6 +240,14 @@ public final class DrawTableViewModel: ObservableObject {
         hasLeft = true
         leaveAfterHand = true
         pendingLeave = false
+        if let tutorial {
+            // Leaving is always allowed. The fiches were the table's: nothing is cashed out (D-142).
+            tutorial.accepted(.leave)
+            tutorial.stop()
+            Task { await human.abandon() }
+            onLeave(0)
+            return
+        }
         // Leaving EARLY forfeits part of the stack, scaled by how well the player was
         // doing (D-099); the natural end keeps everything.
         let opponents = state.seats.filter { $0.id != heroSeatID }
@@ -237,7 +277,8 @@ public final class DrawTableViewModel: ObservableObject {
         async let producing: Void = produce(driver)
         async let consuming: Void = consume()
         async let narrating: Void = audioDirector.run(audioStream)
-        _ = await (relaying, producing, consuming, narrating)
+        async let teaching: Void = tutorial?.run() ?? ()
+        _ = await (relaying, producing, consuming, narrating, teaching)
     }
 
     private func relay(_ stream: AsyncStream<DrawSessionEvent>) async {
@@ -246,6 +287,21 @@ public final class DrawTableViewModel: ObservableObject {
     }
 
     private func produce(_ driver: sending DrawSessionDriver) async {
+        if let preparedDeals {
+            // The tutorial's deals, in order, each from its prepared deck (D-142). After the
+            // last one nothing more is dealt: the table stays until the player stands up.
+            for index in preparedDeals.deals.indices {
+                await gate.acquire()
+                if Task.isCancelled || leaveAfterHand { break }
+                _ = try? await driver.playHand(deck: preparedDeals.deck(forDeal: index))
+                if leaveAfterHand { break }
+            }
+            while !Task.isCancelled, !leaveAfterHand {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            await driver.endSession()
+            return
+        }
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }
@@ -281,7 +337,29 @@ public final class DrawTableViewModel: ObservableObject {
 
     // MARK: - Presenting events (human paced)
 
+    /// The moment of the game an event is, for a tutorial that may be waiting for it.
+    func tutorialMoment(_ payload: DrawEventPayload) -> TutorialMoment {
+        switch payload {
+        case .handBegan: return .handStarted
+        case let .privateCards(seat, _) where seat == heroSeatID: return .dealt
+        case .playerActed: return .acted
+        case .drawPhaseBegan: return .drawPhase
+        case let .playerDrew(seat, _) where seat != heroSeatID: return .opponentDrew
+        case let .privateDrawnCards(seat, _) where seat == heroSeatID: return .newCards
+        case .handShown, .potAwarded, .openersDisqualified, .passedIn: return .showdown
+        case .handEnded: return .handEnded
+        default: return .other
+        }
+    }
+
     private func present(_ payload: DrawEventPayload) async {
+        // In a tutorial nothing is presented in the middle of a step: the consumer asks first (D-140).
+        let moment = tutorialMoment(payload)
+        if let tutorial {
+            await tutorial.hold(until: moment, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
+        defer { tutorial?.presented(moment) }
         diag("ui.present", ["event": String(describing: payload).prefix(200).description])
         switch payload {
         case let .handBegan(_, _, _, _, _, _, carriedPot, seats):
@@ -371,8 +449,16 @@ public final class DrawTableViewModel: ObservableObject {
             state = DrawTableReducer.reduce(state, payload)
             // A bot's reaction, after the pot conclusion, on a free channel only (D-133).
             sayColour(botColour.handEnded(chips: chips), .toAnyLine)
-            await gate.release()
-            await pace(payload, human: 1.2)
+            if let tutorial {
+                // The next deal comes when the croupier has finished with this one.
+                await pace(payload, human: 1.2)
+                tutorial.presented(.handEnded)
+                await tutorial.hold(until: .nextDeal, unless: { self.hasLeft })
+                await gate.release()
+            } else {
+                await gate.release()
+                await pace(payload, human: 1.2)
+            }
 
         case .sessionEnded:
             state = DrawTableReducer.reduce(state, payload)
@@ -392,8 +478,9 @@ public final class DrawTableViewModel: ObservableObject {
     private func pace(_ payload: DrawEventPayload, human: Double) async {
         // Fast-forwarding after the human folded: no pause until the payoff (D-087).
         if fastForward, !Self.isPayoff(payload) { return }
-        announcements.pacedWhenSilent = mode.isEnabled
-        if isListening { await awaitSpokenChannelQuiet() } else { await pause(human) }
+        announcements.pacedWhenSilent = mode.isEnabled || tutorial != nil
+        // In a tutorial the table waits for the spoken channel always: the croupier speaks anyway.
+        if isListening || tutorial != nil { await awaitSpokenChannelQuiet() } else { await pause(human) }
     }
 
     /// Bounded by a safeguard so a stuck voice can never freeze the UI (D-056).
@@ -421,9 +508,18 @@ public final class DrawTableViewModel: ObservableObject {
     private func speak(_ payload: DrawEventPayload, _ reason: String = "") {
         if fastForward, !Self.isPayoff(payload) { return }
         let plan = DrawSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
-        conductor.say(lead: plan.croupier, synthesis: plan.synthesis.map(DrawSpeechMap.text),
+        conductor.say(lead: tableCroupier(plan.croupier), synthesis: plan.synthesis.map(DrawSpeechMap.text),
                       fallback: plan.croupierFallback.map(DrawSpeechMap.text),
                       priority: priority(of: plan), reason: reason)
+    }
+
+    /// The table croupier's clip for a cue. In a tutorial it sounds only if the table's
+    /// announcements have the voice of the tutorial's phrases (D-140). Only a CLIP is another
+    /// voice: a cue with no file is said by VoiceOver like any other line, and stays.
+    private func tableCroupier(_ id: SoundID?) -> SoundID? {
+        guard let id else { return nil }
+        if tutorial != nil, !casinoAudio.tableSpeaksInTutorials, audio.isAvailable(id) { return nil }
+        return id
     }
 
     private func speakAction(seatID: Int, action: DrawActedAction, answers: Bool) {
@@ -432,9 +528,11 @@ public final class DrawTableViewModel: ObservableObject {
         let synth = plan.synthesis.map(DrawSpeechMap.text)
         // The map decides the priority (D-094), and the one action that answers the
         // player is promised (D-120).
-        let level = plan.synthesis.map { DrawSpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
+        let level = plan.synthesis.map {
+            DrawSpeechMap.priority(for: $0, answeringThePlayer: answers, inATutorial: tutorial != nil)
+        } ?? .medium
         if plan.croupier != nil {
-            conductor.say(lead: plan.croupier, leadCategory: .croupier, synthesis: synth,
+            conductor.say(lead: tableCroupier(plan.croupier), leadCategory: .croupier, synthesis: synth,
                           priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {
             // The attribution alone: the colour went on the channel with the bot's thinking
@@ -452,8 +550,9 @@ public final class DrawTableViewModel: ObservableObject {
     }
 
     private func priority(of plan: DrawSpeechPlan) -> AnnouncementPriority {
-        if let s = plan.synthesis { return DrawSpeechMap.priority(for: s) }
-        if let f = plan.croupierFallback { return DrawSpeechMap.priority(for: f) }
+        let taught = tutorial != nil
+        if let s = plan.synthesis { return DrawSpeechMap.priority(for: s, answeringThePlayer: false, inATutorial: taught) }
+        if let f = plan.croupierFallback { return DrawSpeechMap.priority(for: f, answeringThePlayer: false, inATutorial: taught) }
         return .medium
     }
 
@@ -462,8 +561,8 @@ public final class DrawTableViewModel: ObservableObject {
         potAnnounced = true
         let plan = DrawSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
         let line = DrawSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
-        let prio = line.map(DrawSpeechMap.priority) ?? .high
-        conductor.say(lead: plan.croupier, synthesis: line.map(DrawSpeechMap.text), priority: prio, reason: "pot")
+        let prio = line.map { DrawSpeechMap.priority(for: $0, answeringThePlayer: false, inATutorial: tutorial != nil) } ?? .high
+        conductor.say(lead: tableCroupier(plan.croupier), synthesis: line.map(DrawSpeechMap.text), priority: prio, reason: "pot")
     }
 
     // MARK: - The human's betting turn
@@ -471,6 +570,10 @@ public final class DrawTableViewModel: ObservableObject {
     private func runBettingTurn(_ context: DrawBotContext) async {
         // The player has left: never offer a turn again (D-086).
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .turn, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         let info = DrawBettingTurn(from: context)
         bettingTurn = info
         state.activeSeatID = heroSeatID
@@ -478,7 +581,8 @@ public final class DrawTableViewModel: ObservableObject {
         // Just the "it's your turn" mp3 — no "to call X, pot Y" synthesis (D-055): the
         // Call button shows and speaks the amount itself, so the context was redundant.
         conductor.flushPending()
-        conductor.say(lead: SoundCatalog.voYourTurn, synthesis: nil, priority: .high, reason: "your-turn")
+        conductor.say(lead: tableCroupier(SoundCatalog.voYourTurn), synthesis: nil, priority: .high, reason: "your-turn")
+        tutorial?.presented(.turn)
         await withCheckedContinuation { turnContinuation = $0 }
         bettingTurn = nil
         if state.activeSeatID == heroSeatID { state.activeSeatID = nil }
@@ -518,25 +622,77 @@ public final class DrawTableViewModel: ObservableObject {
     }
 
     public func fold() {
-        guard acceptsInput() else { return }
+        guard tutorialAllows(.fold), acceptsInput() else { return }
+        tutorial?.accepted(.fold)
         playUI(SoundCatalog.uiButtonTap)
         fastForward = true      // run straight to the showdown (D-087)
         act(.fold)
     }
     public func checkOrCall() {
-        guard let turn = bettingTurn, acceptsInput() else { return }
+        guard tutorialAllows(.checkCall), let turn = bettingTurn, acceptsInput() else { return }
+        tutorial?.accepted(.checkCall)
         playUI(SoundCatalog.uiButtonTap)
         act(turn.canCheck ? .check : .call)
     }
     public func betOpen() {
-        guard bettingTurn?.canBet == true, acceptsInput() else { return }
+        guard tutorialAllows(.bet), bettingTurn?.canBet == true, acceptsInput() else { return }
+        tutorial?.accepted(.bet)
         playUI(SoundCatalog.uiConfirm)
         act(.bet)
     }
     public func raise() {
-        guard bettingTurn?.canRaise == true, acceptsInput() else { return }
+        guard tutorialAllows(.raise), bettingTurn?.canRaise == true, acceptsInput() else { return }
+        tutorial?.accepted(.raise)
         playUI(SoundCatalog.uiConfirm)
         act(.raise)
+    }
+
+    // MARK: - The tutorial at this table (D-150)
+
+    /// Whether the game may act on a press. A dimmed control does not act: it says why. A
+    /// choice is the tutorial's own press, and the game never sees it.
+    private func tutorialAllows(_ control: TutorialControl) -> Bool {
+        guard let tutorial else { return true }
+        switch tutorial.verdict(for: control) {
+        case .refused:
+            tutorial.refuse(control)
+            return false
+        case .expected(consumed: true):
+            playUI(SoundCatalog.uiButtonTap)
+            tutorial.accepted(control)
+            return false
+        case .expected(consumed: false), .free:
+            return true
+        }
+    }
+
+    /// How a button looks and reads while a tutorial is on; nil at a table played for chips.
+    public func tutorialFace(_ control: TutorialControl, name: String) -> TutorialButtonFace? {
+        tutorial?.face(for: control, name: name)
+    }
+
+    /// Which of the box's two kinds a card is in a tutorial: one the script changes, or one it keeps.
+    func tutorialControl(for card: Card) -> TutorialControl {
+        tutorial?.cardsToChange?.contains(card) == true ? .drawCardToChange : .drawCardToKeep
+    }
+
+    /// What the element with this identifier reads right now (see the Texas table's).
+    private func tutorialLabel(of identifier: String) -> String? {
+        switch identifier {
+        case "hero.stack": return uiLocalized("hero.stack.a11y", state.seat(heroSeatID)?.chips ?? 0)
+        case "drawtable.pot": return uiLocalized("pot.a11y", state.pot)
+        case "hero.cards":
+            return state.heroCards.flatMap { $0.count == 5 ? uiLocalized("hero.cards.a11y", CardText.spoken($0)) : nil }
+                ?? uiLocalized("hero.nocards.a11y")
+        case "drawtable.phase":
+            switch state.phase {
+            case .firstBet: return uiLocalized("draw.phase.firstbet")
+            case .draw: return uiLocalized("draw.phase.draw")
+            case .secondBet: return uiLocalized("draw.phase.secondbet")
+            case .idle, .finished: return nil
+            }
+        default: return nil
+        }
     }
 
     // MARK: - The human's draw turn
@@ -544,8 +700,19 @@ public final class DrawTableViewModel: ObservableObject {
     private func runDrawTurn(_ context: DrawDrawContext) async {
         // The player has left: never offer a turn again (D-086).
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .boxOpened, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         diag("ui.suspend", ["kind": "drawBox"])
         drawBox = DrawBoxState(cards: context.cards)
+        if let tutorial {
+            // The box lands VoiceOver on its title: declared now, so the phrase that explains
+            // the box waits for that reading (D-122, D-128).
+            AnnouncementQueue.landingAsked()
+            tutorial.valueChanged(.cards([]))
+            tutorial.presented(.boxOpened)
+        }
         state.activeSeatID = heroSeatID
         conductor.flushPending()
         // The box's own focus reads the title + count; no separate croupier line.
@@ -557,7 +724,8 @@ public final class DrawTableViewModel: ObservableObject {
     /// Toggles a card's selection in the draw box (max four). Announces the new
     /// state; a rejected fifth selection is announced too (D-044).
     public func toggleDrawCard(_ card: Card) {
-        guard var box = drawBox else { return }
+        guard tutorial == nil || tutorialAllows(tutorialControl(for: card)), var box = drawBox else { return }
+        defer { if let selected = drawBox?.selected { tutorial?.valueChanged(.cards(selected)) } }
         if box.selected.contains(card) {
             box.selected.remove(card)
             playUI(SoundCatalog.uiRaiseMinus)
@@ -575,7 +743,7 @@ public final class DrawTableViewModel: ObservableObject {
     }
 
     public func confirmDraw() {
-        guard let box = drawBox, let continuation = drawContinuation else { return }
+        guard tutorialAllows(.drawConfirm), let box = drawBox, let continuation = drawContinuation else { return }
         // The exchange is committing too, and irreversible (D-106).
         guard undeliveredCount == 0, readiness.isSettled else {
             playUI(SoundCatalog.uiCancel)
@@ -584,6 +752,7 @@ public final class DrawTableViewModel: ObservableObject {
             return
         }
         diag("ui.action", ["name": "confirmDraw", "accepted": true])
+        tutorial?.accepted(.drawConfirm)
         readiness.accept()
         drawContinuation = nil
         let discards = box.orderedDiscards

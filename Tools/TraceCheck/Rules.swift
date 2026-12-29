@@ -83,6 +83,21 @@ public enum Rule: String, Sendable, CaseIterable {
     /// A line that has been said is not said again: no re-post on somebody else's finish,
     /// and no third hearing (D-137).
     case saidLineIsNotRepeated = "said-line-is-not-repeated"
+    /// In a tutorial nothing talks over the croupier: while one of his phrases is sounding no
+    /// line of the queue starts and the app asks for no landing of the cursor (D-140).
+    case nothingOverTheCroupier = "nothing-over-the-croupier"
+    /// A phrase of the croupier does not begin while a line is being said, or while VoiceOver
+    /// is still reading the element its cursor has just arrived on — unless it had waited
+    /// as long as anything is ever made to wait (D-140).
+    case phraseWaitsForTheVoice = "phrase-waits-for-the-voice"
+    /// A repetition comes only after stillness: not while the player is moving the cursor
+    /// from element to element (D-139).
+    case repeatWaitsForStillness = "repeat-waits-for-stillness"
+    /// Two repetitions a step, then silence: the croupier never nags (D-139).
+    case repeatsAreFinite = "repeats-are-finite"
+    /// A dimmed control never acts: after it is pressed nothing is accepted and no step
+    /// closes (D-139).
+    case dimmedNeverActs = "dimmed-never-acts"
 }
 
 /// What a run is expected to contain. A rule that needs a threshold takes it
@@ -127,6 +142,22 @@ public struct Expectations: Sendable, Equatable {
     /// Minimum live values the raise box must have said: the run was launched to put a line
     /// behind a burst of them (`-benchRaiseBurst`, D-137).
     public var minLiveValues: Int = 0
+    /// Minimum steps of a tutorial that must have begun (D-150).
+    public var minTutorialSteps: Int = 0
+    /// The run must have gone through a whole tutorial, to its last step.
+    public var tutorialIsFinished: Bool = false
+    /// Minimum unasked repetitions the croupier must have made, and whether he must then
+    /// have gone silent: the run was launched to leave him waiting.
+    public var minRepeats: Int = 0
+    public var expectsSilence: Bool = false
+    /// Minimum dimmed controls that must have been pressed and refused.
+    public var minRefusedControls: Int = 0
+    /// Stillness, in seconds, before the first and before the second repetition — a little
+    /// under the tutorial's own twelve and eighteen, to leave the clock some slack.
+    public var firstRepeatStillness: Double = 11.0
+    public var secondRepeatStillness: Double = 17.0
+    /// How long anything is ever made to wait for the voice (`AnnouncementQueue.longestHold`).
+    public var longestHold: Double = 10.0
 
     public init() {}
 
@@ -172,6 +203,25 @@ public struct Expectations: Sendable, Equatable {
             // confirmations came later proves nothing, however green.
             e.minQuickWagers = 3
             e.minHighLinesSpoken = 3
+        case "lesson":
+            // A whole tutorial, from the offer to the exit (D-150): every step begun, the last
+            // one reached, the dimmed controls pressed on the way and refused, and the table
+            // heard — its own lines are all promised there.
+            e.minTutorialSteps = 40
+            e.tutorialIsFinished = true
+            e.minAcceptedActions = 3
+            e.minRefusedControls = 6
+            e.expectsRefusals = true
+            e.minHighLinesSpoken = 3
+        case "idle":
+            // The run leaves the croupier waiting: both repetitions, then silence.
+            e.minTutorialSteps = 1
+            e.minRepeats = 2
+            e.expectsSilence = true
+            e.stallLimit = 60
+        case "explore":
+            // The run keeps the cursor moving: the rule about stillness has something to judge.
+            e.minTutorialSteps = 1
         default:
             break
         }
@@ -195,7 +245,7 @@ public enum TraceRules {
 
     /// The `ui.suspend` kinds during which the PLAYER holds the initiative: the app
     /// is waiting for a decision, so silence there is not a stall.
-    static let humanSuspensions: Set<String> = ["turn", "bet.open", "drawBox", "raiseBox", "betSlip"]
+    static let humanSuspensions: Set<String> = ["turn", "bet.open", "drawBox", "raiseBox", "betSlip", "tutorial"]
 
     public static func check(_ trace: Trace, expectations: Expectations? = nil) -> Verdict {
         let label = BenchLabel(trace.label)
@@ -221,6 +271,11 @@ public enum TraceRules {
         findings += drawnCardComesFirst(lines, trace.records)
         findings += colourNeverOverAPromisedLine(lines, trace.records, e)
         findings += saidLineIsNotRepeated(trace.records)
+        findings += nothingOverTheCroupier(trace.records)
+        findings += phraseWaitsForTheVoice(trace.records, e)
+        findings += repeatWaitsForStillness(trace.records, e)
+        findings += repeatsAreFinite(trace.records)
+        findings += dimmedNeverActs(trace.records)
 
         return Verdict(label: trace.label, findings: findings, metrics: Metrics(trace: trace, lines: lines))
     }
@@ -345,7 +400,8 @@ public enum TraceRules {
         // Only records the GAME produces count as signs of life, and only while a
         // table is on screen: the time a player spends in a lobby is not a stall.
         let alive: Set<String> = ["ui.present", "ui.suspend", "ui.action", "q.speak.start", "q.speak.end",
-                                  "c.lead.start", "c.lead.end", "c.say", "q.enqueue", "q.retry", "a.play"]
+                                  "c.lead.start", "c.lead.end", "c.say", "q.enqueue", "q.retry", "a.play",
+                                  "t.step", "t.phrase.start", "t.phrase.end", "t.repeat", "t.refused"]
         var out: [Finding] = []
         var atTable = false
         var waitingOnPlayer = false
@@ -801,6 +857,156 @@ public enum TraceRules {
         }
     }
 
+    // MARK: - The tutorials (D-139, D-140, D-150)
+
+    /// A phrase of the croupier that sounded as a CLIP: when it started, when it ended, and
+    /// which it was. A phrase with no file is a line of VoiceOver, and the queue's own rules
+    /// judge it.
+    static func croupierPhrases(_ records: [TraceRecord]) -> [(key: String, start: Double, end: Double)] {
+        var open: [String: Double] = [:]
+        var out: [(key: String, start: Double, end: Double)] = []
+        for record in records {
+            guard let key = record.string("key") else { continue }
+            if record.kind == "t.phrase.start", !(record.string("clip") ?? "").isEmpty {
+                open[key] = record.t
+            } else if record.kind == "t.phrase.end", let start = open.removeValue(forKey: key) {
+                out.append((key, start, record.t))
+            }
+        }
+        return out
+    }
+
+    /// NOTHING OVER THE CROUPIER (D-140). While one of his phrases is sounding, no line of the
+    /// queue starts and the app asks for no landing. The last instants of a phrase are left
+    /// out: the player who makes the right move in the middle of it hushes it, and what
+    /// their move sets off — a box that opens — falls inside the fade.
+    ///
+    /// Where the PLAYER moves the cursor is their own choice, and VoiceOver reads what they
+    /// land on: that is reported, not failed.
+    static func nothingOverTheCroupier(_ records: [TraceRecord]) -> [Finding] {
+        let fadeTail = 0.35
+        var out: [Finding] = []
+        for phrase in croupierPhrases(records) {
+            for record in records where record.t > phrase.start + 0.02 && record.t < phrase.end - fadeTail {
+                switch record.kind {
+                case "q.speak.start":
+                    out.append(Finding(.failure, .nothingOverTheCroupier,
+                        "the line «\(String((record.string("text") ?? "").prefix(50)))» started while the croupier was saying \(phrase.key)",
+                        t: record.t))
+                case "focus.screenChanged", "focus.layoutChanged":
+                    out.append(Finding(.failure, .nothingOverTheCroupier,
+                        "the app moved VoiceOver's cursor (\(record.kind)) while the croupier was saying \(phrase.key)", t: record.t))
+                case "focus.landed" where record.bool("ours") != true:
+                    out.append(Finding(.warning, .nothingOverTheCroupier,
+                        "the player moved the cursor onto «\(String((record.string("text") ?? "").prefix(40)))» while the croupier was saying \(phrase.key)",
+                        t: record.t))
+                default:
+                    break
+                }
+            }
+        }
+        return out
+    }
+
+    /// THE PHRASE WAITS FOR THE VOICE (D-140). A phrase does not begin while a line of the
+    /// queue is being said, nor while VoiceOver is still reading the element its cursor has
+    /// just arrived on — the app's landing or the player's own. The one way out is the cap:
+    /// a phrase that has waited as long as anything is made to wait starts anyway.
+    static func phraseWaitsForTheVoice(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        var out: [Finding] = []
+        // When each phrase was asked for: the conductor's own record of it.
+        let asked = records.filter { $0.kind == "c.say" && $0.string("reason") == "tutorial" }.map(\.t)
+        var speaking: [(text: String, start: Double, end: Double)] = []
+        var started: [String: Double] = [:]
+        for record in records {
+            guard let text = record.string("text") else { continue }
+            if record.kind == "q.speak.start" { started[text] = record.t }
+            if record.kind == "q.speak.end", let start = started.removeValue(forKey: text) { speaking.append((text, start, record.t)) }
+        }
+        let readings = records.filter { $0.kind == "focus.landed" }.map { (t: $0.t, until: $0.t + ($0.number("estDur") ?? 0), text: $0.string("text") ?? "") }
+
+        for record in records where record.kind == "t.phrase.start" && !(record.string("clip") ?? "").isEmpty {
+            let waited = asked.last { $0 <= record.t }.map { record.t - $0 } ?? 0
+            if waited >= e.longestHold - 0.5 { continue }           // the cap: it starts anyway
+            let key = record.string("key") ?? ""
+            if let line = speaking.first(where: { $0.start < record.t - 0.02 && record.t < $0.end - 0.05 }) {
+                out.append(Finding(.failure, .phraseWaitsForTheVoice,
+                    "the croupier began \(key) while «\(String(line.text.prefix(50)))» was still being said", t: record.t))
+            }
+            if let reading = readings.last(where: { $0.t <= record.t }), record.t < reading.until - 0.05 {
+                out.append(Finding(.failure, .phraseWaitsForTheVoice,
+                    "the croupier began \(key) \(fmt(reading.until - record.t)) s before VoiceOver had read «\(String(reading.text.prefix(40)))»",
+                    t: record.t))
+            }
+        }
+        return out
+    }
+
+    /// A REPETITION WAITS FOR STILLNESS (D-139). The croupier repeats himself to someone who
+    /// has stopped, never to someone who is exploring: an unasked repetition does not start
+    /// unless the cursor has been still for the whole of its wait.
+    static func repeatWaitsForStillness(_ records: [TraceRecord], _ e: Expectations) -> [Finding] {
+        var out: [Finding] = []
+        for record in records where record.kind == "t.repeat" {
+            let which = record.string("which") ?? ""
+            guard which == "first" || which == "second" else { continue }       // an asked one follows a press
+            let needed = which == "first" ? e.firstRepeatStillness : e.secondRepeatStillness
+            guard let moved = records.last(where: { $0.kind == "focus.landed" && $0.t <= record.t }) else { continue }
+            let still = record.t - (moved.t + (moved.number("estDur") ?? 0))
+            if still < needed {
+                out.append(Finding(.failure, .repeatWaitsForStillness,
+                    "the \(which) repetition of step \(record.string("step") ?? "?") came \(fmt(still)) s after the cursor stopped; "
+                    + "it waits for \(fmt(needed)) s of stillness", t: record.t))
+            }
+        }
+        return out
+    }
+
+    /// REPETITIONS ARE FINITE (D-139): two unasked ones a step at most, and one asked for.
+    static func repeatsAreFinite(_ records: [TraceRecord]) -> [Finding] {
+        var unasked: [String: Int] = [:]
+        var askedFor: [String: Int] = [:]
+        var out: [Finding] = []
+        for record in records where record.kind == "t.repeat" {
+            let step = record.string("step") ?? "?"
+            if record.string("which") == "asked" {
+                askedFor[step, default: 0] += 1
+                if askedFor[step] == 2 {
+                    out.append(Finding(.failure, .repeatsAreFinite,
+                        "step \(step): the croupier repeated himself on request a second time", t: record.t))
+                }
+            } else {
+                unasked[step, default: 0] += 1
+                if unasked[step] == 3 {
+                    out.append(Finding(.failure, .repeatsAreFinite,
+                        "step \(step): a third repetition — after the second the croupier is silent", t: record.t))
+                }
+            }
+        }
+        return out
+    }
+
+    /// A DIMMED CONTROL NEVER ACTS (D-139). It gives its reason and that is all: in the
+    /// instants after it is pressed the game accepts no action and no step closes.
+    static func dimmedNeverActs(_ records: [TraceRecord]) -> [Finding] {
+        let window = 0.25
+        var out: [Finding] = []
+        for refusal in records where refusal.kind == "t.refused" {
+            let control = refusal.string("control") ?? "?"
+            for record in records where record.t >= refusal.t && record.t <= refusal.t + window {
+                if record.kind == "ui.action", record.bool("accepted") == true {
+                    out.append(Finding(.failure, .dimmedNeverActs,
+                        "\(control) is dimmed at step \(refusal.string("step") ?? "?"), and pressing it was accepted as an action", t: record.t))
+                }
+                if record.kind == "t.advance", record.string("why") == "press" {
+                    out.append(Finding(.failure, .dimmedNeverActs,
+                        "\(control) is dimmed at step \(refusal.string("step") ?? "?"), and pressing it closed the step", t: record.t))
+                }
+            }
+        }
+        return out
+    }
+
     // MARK: - Not vacuous
 
     static func runIsNotVacuous(_ trace: Trace, _ ledger: LineLedger, _ e: Expectations) -> [Finding] {
@@ -848,6 +1054,31 @@ public enum TraceRules {
         if spokenHigh < e.minHighLinesSpoken {
             out.append(Finding(.failure, .runIsNotVacuous,
                 "only \(spokenHigh) HIGH line(s) were spoken; the run expected at least \(e.minHighLinesSpoken)"))
+        }
+        // A tutorial that was meant to be played through.
+        let steps = Set(trace.records.filter { $0.kind == "t.step" }.compactMap { $0.string("step") }).count
+        if steps < e.minTutorialSteps {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(steps) step(s) of the tutorial began; the run expected at least \(e.minTutorialSteps)"))
+        }
+        if e.tutorialIsFinished {
+            let left = trace.records.contains { $0.kind == "t.advance" && $0.string("why") == "press" && $0.string("last") == "true" }
+            if !left {
+                out.append(Finding(.failure, .runIsNotVacuous, "the tutorial never reached its end: the last step was not closed"))
+            }
+        }
+        let repeats = trace.records.filter { $0.kind == "t.repeat" && $0.string("which") != "asked" }.count
+        if repeats < e.minRepeats {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "the croupier repeated himself \(repeats) time(s); the run expected at least \(e.minRepeats)"))
+        }
+        if e.expectsSilence, !trace.records.contains(where: { $0.kind == "t.silent" }) {
+            out.append(Finding(.failure, .runIsNotVacuous, "the croupier never went silent after his second repetition"))
+        }
+        let refused = trace.records.filter { $0.kind == "t.refused" }.count
+        if refused < e.minRefusedControls {
+            out.append(Finding(.failure, .runIsNotVacuous,
+                "only \(refused) dimmed control(s) were pressed; the run expected at least \(e.minRefusedControls)"))
         }
         return out
     }

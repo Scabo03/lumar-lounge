@@ -42,6 +42,8 @@ public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate 
     /// Play id + monotonic start for the trace, so completion latency (the D-056
     /// failure mode) is captured per clip (D-107).
     private var diagPlays: [ObjectIdentifier: (id: String, start: UInt64)] = [:]
+    /// Which sound each live one-shot is, so that one of them can be stopped by name (D-140).
+    private var oneShotIDs: [ObjectIdentifier: String] = [:]
 
     private var masterVolume: Float = 1.0
     private var muted: Bool = false
@@ -162,10 +164,28 @@ public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate 
             }
         }
         oneShots.append(player)
-        if oneShots.count > maxOverlap { oneShots.removeFirst() }
+        oneShotIDs[key] = id.rawValue
+        if oneShots.count > maxOverlap { oneShotIDs[ObjectIdentifier(oneShots.removeFirst())] = nil }
         if category.isSpoken {
             spokenPlayers.append(player)
             if spokenPlayers.count > 4 { spokenPlayers.removeFirst() }
+        }
+    }
+
+    /// Stops one playing one-shot by name, with a short fade, and lets whoever awaits its end
+    /// go on (D-140). `AVAudioPlayer.stop()` never calls the finish delegate, so the completion
+    /// is fired here; the lookup that guards it makes the later timeout a no-op (D-056).
+    public func stop(_ id: SoundID, fade: TimeInterval) {
+        let playing = oneShots.filter { oneShotIDs[ObjectIdentifier($0)] == id.rawValue && $0.isPlaying }
+        guard !playing.isEmpty else { return }
+        Diagnostics.shared.record("a.stop", ["id": id.rawValue, "fade": fade])
+        for player in playing {
+            let key = ObjectIdentifier(player)
+            player.setVolume(0, fadeDuration: fade)
+            DispatchQueue.main.asyncAfter(deadline: .now() + fade) { [weak self] in
+                player.stop()
+                self?.fireCompletionFallback(key)
+            }
         }
     }
 
@@ -190,6 +210,7 @@ public final class AudioEngine: NSObject, AudioServicing, AVAudioPlayerDelegate 
         currentAmbientID = nil
         oneShots.forEach { $0.stop() }
         oneShots.removeAll()
+        oneShotIDs.removeAll()
         spokenPlayers.removeAll()
         // Fire any pending completions so callers waiting on a sequence unblock.
         let pending = completions

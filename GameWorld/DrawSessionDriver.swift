@@ -221,7 +221,7 @@ public final class DrawSessionDriver {
     /// does not rotate, and `wasPlayed` is false. Otherwise chips are updated, busts
     /// marked, the progressive pot cleared, and the button advances one position.
     @discardableResult
-    public func playHand() async throws -> DrawHandOutcome {
+    public func playHand(deck: Deck? = nil) async throws -> DrawHandOutcome {
         guard !hasEnded else { throw DrawSessionError.sessionEnded }
         guard !isDealInProgress else { throw DrawSessionError.handInProgress }
         let participants = eligibleParticipants()
@@ -249,11 +249,16 @@ public final class DrawSessionDriver {
         let aggressionBonus = isDecisive ? Self.decisiveAggressionBonus : 0
         let trashFoldScale = isDecisive ? Self.decisiveTrashFoldScale : 1
 
-        var hand = FiveCardDrawHand(seats: engineSeats,
-                                    buttonIndex: engineButtonIndex,
-                                    ante: dealAnte, smallBet: dealSmallBet, bigBet: dealBigBet,
-                                    seed: dealSeed(dealIndex), carryPot: carriedPot,
-                                    maxRaisesPerRound: dealMaxRaises)
+        // A prepared deck (D-142) is another override of the single deal: only a tutorial
+        // passes one, and a table played for chips deals from a seed as always (D-047).
+        var hand = deck.map { FiveCardDrawHand(seats: engineSeats, buttonIndex: engineButtonIndex,
+                                               ante: dealAnte, smallBet: dealSmallBet, bigBet: dealBigBet,
+                                               deck: $0, carryPot: carriedPot, maxRaisesPerRound: dealMaxRaises) }
+            ?? FiveCardDrawHand(seats: engineSeats,
+                                buttonIndex: engineButtonIndex,
+                                ante: dealAnte, smallBet: dealSmallBet, bigBet: dealBigBet,
+                                seed: dealSeed(dealIndex), carryPot: carriedPot,
+                                maxRaisesPerRound: dealMaxRaises)
         dealIndex += 1
 
         // Deal announced: hand began, antes posted, (decisive cue,) cards dealt.

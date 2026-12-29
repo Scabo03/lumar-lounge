@@ -89,6 +89,12 @@ public protocol AudioServicing: AnyObject {
     func play(_ id: SoundID, category: SoundCategory, completion: (@MainActor () -> Void)?)
     /// Stops the ambient bed and all one-shots.
     func stopAll()
+    /// Stops ONE one-shot that is playing, fading it out over `fade` seconds, and fires its
+    /// completion: whoever was waiting for the clip to end goes on, as if it had ended.
+    /// Nothing happens if the sound is not playing. The layer still does not know what the
+    /// sound means — a tutorial phrase the player has already answered (D-140), in the one
+    /// caller there is.
+    func stop(_ id: SoundID, fade: TimeInterval)
     /// Master volume 0…1 applied on top of per-category volumes.
     func setMasterVolume(_ volume: Float)
     /// Mutes/unmutes everything.
@@ -124,6 +130,8 @@ public extension AudioServicing {
     func spokenAudioRemaining() -> TimeInterval { 0 }
     /// Default: assume present (null/preview services don't gate on the bundle).
     func isAvailable(_ id: SoundID) -> Bool { true }
+    /// Default: nothing is ever playing in a silent implementation, so nothing is stopped.
+    func stop(_ id: SoundID, fade: TimeInterval) {}
     func duration(of id: SoundID) -> TimeInterval? { nil }
     /// Default: forward to the plain play and report completion at once.
     func play(_ id: SoundID, category: SoundCategory, completion: (@MainActor () -> Void)?) {

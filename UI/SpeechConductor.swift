@@ -45,6 +45,15 @@ public final class SpeechConductor {
         let priority: AnnouncementPriority
         let reason: String
         let yield: Yield
+        /// The item also waits for VoiceOver to finish the element the PLAYER has just landed
+        /// on (D-140): a tutorial phrase. No other item asks, and none of them waits.
+        var waitsForThePlayer = false
+        /// Asked at the item's turn: true → whoever queued it no longer wants it said.
+        var withdrawn: (() -> Bool)?
+        /// Told the instant the item starts to sound, with the clip's length where there is one.
+        var started: ((TimeInterval?) -> Void)?
+        /// Told when it has been said — or when it turned out there was nothing to say.
+        var finished: (() -> Void)?
     }
 
     private let audio: AudioServicing
@@ -179,11 +188,20 @@ public final class SpeechConductor {
 
     /// Enqueues a spoken item: a LEAD sound (croupier/vob) then a SYNTHESIS line
     /// (either optional), with an optional mp3-missing fallback and a priority.
+    ///
+    /// The last four parameters are for a TUTORIAL PHRASE (D-140) and change nothing for any
+    /// other item: `waitsForThePlayer` holds the item until VoiceOver has read the element
+    /// the player moved to; `withdrawn` lets the caller take it back before its turn;
+    /// `started` and `finished` report when it sounds.
     public func say(lead: SoundID?, leadCategory: SoundCategory = .croupier,
                     synthesis: String? = nil, fallback: String? = nil,
                     trailing: SoundID? = nil, trailingCategory: SoundCategory = .effect,
                     priority: AnnouncementPriority = .medium, reason: String = "",
-                    yield: Yield = .never) {
+                    yield: Yield = .never,
+                    waitsForThePlayer: Bool = false,
+                    withdrawn: (() -> Bool)? = nil,
+                    started: ((TimeInterval?) -> Void)? = nil,
+                    finished: (() -> Void)? = nil) {
         var lead = lead
         var dedupSuppressed = false
         if let c = lead, leadCategory == .croupier, Self.oncePerHand.contains(c.rawValue) {
@@ -199,7 +217,9 @@ public final class SpeechConductor {
              "channelOwes": channelRemaining, "yield": yield.rawValue])
         pending.append(Item(lead: lead, leadCategory: leadCategory, synthesis: synthesis,
                             fallback: fallback, trailing: trailing, trailingCategory: trailingCategory,
-                            priority: priority, reason: reason, yield: yield))
+                            priority: priority, reason: reason, yield: yield,
+                            waitsForThePlayer: waitsForThePlayer, withdrawn: withdrawn,
+                            started: started, finished: finished))
         enforceChannelBudget()
         pump()
     }
@@ -297,7 +317,17 @@ public final class SpeechConductor {
         let item = pending.removeFirst()
         busyEstimate = estimate(item)
         guard let lead = item.lead, audio.isAvailable(lead) else {
-            Task { await self.process(item) }
+            // The ordinary road, untouched: an item that does not ask to wait for the player
+            // is handed on exactly as it always was (D-116).
+            guard item.waitsForThePlayer else {
+                Task { await self.process(item) }
+                return
+            }
+            let queue = queue
+            Task { [weak self] in
+                await Self.waitForThePlayer(of: queue, before: item) { self == nil }
+                await self?.process(item)
+            }
             return
         }
         let queue = queue
@@ -310,6 +340,13 @@ public final class SpeechConductor {
             // even a turn of the runloop. Held WEAKLY: a player who stands up meanwhile
             // must not hear this table's croupier in the lobby.
             if queue.voiceOwed > 0 { await Self.waitForTheReading(of: queue, before: item) { self == nil } }
+            // A tutorial phrase waits for the element the PLAYER landed on, too (D-140).
+            if item.waitsForThePlayer { await Self.waitForThePlayer(of: queue, before: item) { self == nil } }
+            // Taken back while it waited: the player has already done what it was about to ask.
+            if let self, item.withdrawn?() == true {
+                self.withdraw(item)
+                return
+            }
             // A colour gives up its turn rather than stand in front of what matters (D-133).
             // Judged NOW, when the line before it has finished: what waits now is what it
             // would delay.
@@ -362,10 +399,44 @@ public final class SpeechConductor {
         }
     }
 
+    /// Waits, before a tutorial phrase, until VoiceOver has read the element its cursor last
+    /// arrived on — whoever moved it there (D-140). The same shape and the same cap as the wait
+    /// for a landing: it looks again every few hundredths of a second, because the player
+    /// may move on meanwhile, and past the cap the phrase starts anyway (principle 6).
+    private static func waitForThePlayer(of queue: AnnouncementQueue, before item: Item,
+                                         unless gone: () -> Bool) async {
+        guard queue.isVoiceOverRunning, AnnouncementQueue.cursorReadingLeft > 0 else { return }
+        let began = DispatchTime.now().uptimeNanoseconds
+        let cap = UInt64(AnnouncementQueue.longestHold * 1_000_000_000)
+        Diagnostics.shared.record("c.wait.player",
+            ["id": item.lead?.rawValue ?? "", "reason": item.reason, "upTo": AnnouncementQueue.cursorReadingLeft])
+        while !gone(), AnnouncementQueue.cursorReadingLeft > 0, item.withdrawn?() != true,
+              DispatchTime.now().uptimeNanoseconds &- began < cap {
+            try? await Task.sleep(nanoseconds: 40_000_000)
+        }
+    }
+
+    /// Drops an item its caller has taken back, at its turn: the queue resumes, the next goes.
+    private func withdraw(_ item: Item) {
+        Diagnostics.shared.record("c.withdrawn", ["id": item.lead?.rawValue ?? "", "reason": item.reason])
+        queue.endExternalSpeech()
+        isBusy = false
+        busyEstimate = 0
+        pump()
+    }
+
     private func process(_ item: Item) async {
+        if item.withdrawn?() == true, item.lead.map(audio.isAvailable) != true {
+            // A phrase with no clip, taken back before it was handed to VoiceOver.
+            isBusy = false
+            busyEstimate = 0
+            pump()
+            return
+        }
         if let lead = item.lead {
             if audio.isAvailable(lead) {
                 let nominal = audio.duration(of: lead) ?? -1
+                item.started?(nominal >= 0 ? nominal : nil)
                 let started = DispatchTime.now().uptimeNanoseconds
                 Diagnostics.shared.record("c.lead.start",
                     ["id": lead.rawValue, "cat": item.leadCategory.rawValue,
@@ -378,6 +449,7 @@ public final class SpeechConductor {
                     ["id": lead.rawValue, "elapsed": elapsed, "nominal": nominal,
                      "overhead": nominal >= 0 ? elapsed - nominal : -1])
                 queue.endExternalSpeech()
+                item.finished?()
             } else if let fallback = item.fallback, item.leadCategory.fallsBackToSynthesis {
                 Diagnostics.shared.record("c.lead.fallback",
                     ["id": lead.rawValue, "fallback": fallback, "reason": item.reason])
@@ -385,7 +457,10 @@ public final class SpeechConductor {
                 // but ONLY for INFORMATIVE voices (croupier). An AMBIENT voice (bot
                 // colour) falls back to SILENCE, never synthesis (D-066): a missing
                 // colour line must never become an intrusive announcement.
-                queue.enqueue(fallback, priority: item.priority)
+                item.started?(nil)
+                queue.enqueue(fallback, priority: item.priority, completion: item.finished)
+            } else {
+                item.finished?()
             }
         }
         // ORDER CARRIES INFORMATION (D-085): a trailing cue — the win/lose sting —

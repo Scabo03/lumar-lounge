@@ -216,6 +216,11 @@ public enum DrawSpeechMap {
         return priority(for: line)
     }
 
+    /// The same, at a tutorial's table: there every line is promised (D-140).
+    public static func priority(for line: DrawSynthLine, answeringThePlayer: Bool, inATutorial: Bool) -> AnnouncementPriority {
+        inATutorial ? .high : priority(for: line, answeringThePlayer: answeringThePlayer)
+    }
+
     /// The announcement priority of a synthesis line (D-032).
     public static func priority(for line: DrawSynthLine) -> AnnouncementPriority {
         switch line {

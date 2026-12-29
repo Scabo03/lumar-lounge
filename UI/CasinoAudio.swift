@@ -178,15 +178,28 @@ public struct CasinoAudio: Sendable {
     /// listening. Keyed by game key (`CasinoGame.audioKey`); absent → the default bed.
     private let ambientByGame: [String: AmbientBeds]
     public let botVoices: BotVoices
+    /// The recipe the croupier's TABLE announcements were made with ("nuova mano", "flop",
+    /// "tocca a te"), and the one the phrases of this casino's TUTORIALS were made with
+    /// (docs/audio/). One voice per casino in the same hand (D-140): while the two differ, the
+    /// table's clips keep quiet in a tutorial — two croupiers in one hand would be worse than
+    /// a silent one. A casino with no tutorial has no tutorial voice.
+    public let tableVoice: String
+    public let tutorialVoice: String?
+
+    /// Whether the table's own croupier clips sound during a tutorial.
+    public var tableSpeaksInTutorials: Bool { tutorialVoice == tableVoice }
 
     public init(id: String, croupierRemap: [String: SoundID] = [:], fallbackKeys: [String: String] = [:],
-                ambient: AmbientBeds, ambientByGame: [String: AmbientBeds] = [:], botVoices: BotVoices) {
+                ambient: AmbientBeds, ambientByGame: [String: AmbientBeds] = [:], botVoices: BotVoices,
+                tableVoice: String = "original", tutorialVoice: String? = nil) {
         self.id = id
         self.croupierRemap = croupierRemap
         self.fallbackKeys = fallbackKeys
         self.ambient = ambient
         self.ambientByGame = ambientByGame
         self.botVoices = botVoices
+        self.tableVoice = tableVoice
+        self.tutorialVoice = tutorialVoice
     }
 
     /// The ambient bed for a specific game at this casino — the per-game override if the
@@ -211,7 +224,10 @@ public struct CasinoAudio: Sendable {
     /// croupier ids and its own fallbacks; this changes nothing for it.
     public static let riverwood = CasinoAudio(
         id: "riverwood", croupierRemap: [:], fallbackKeys: [:],
-        ambient: .riverwood, botVoices: .riverwood)
+        ambient: .riverwood, botVoices: .riverwood,
+        // The table's announcements are still the ones recorded before the tutorials: in a
+        // tutorial they keep quiet until they are redone with the same recipe (D-151).
+        tableVoice: "original", tutorialVoice: "riverwood-croupier-v1")
 
     /// The Skypool — its OWN croupier (cooler, cynical, urban register), remapping every
     /// default croupier cue to a `vo_it_sky_*` voice with a register fallback key, plus

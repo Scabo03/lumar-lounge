@@ -77,6 +77,7 @@ STARTED=$(date +%s)
 
 # game:TestClass:scenarios — heaviest first, so the shards come out even. The last three
 # play nothing: they walk the tables with VoiceOver, and look at them at every text size.
+# The three `tutorial…` rows play the Riverwood's tutorials from the offer to the exit (D-150).
 ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
 draw:DrawBenchTests:session,doublePress,colour
@@ -84,6 +85,9 @@ omaha:OmahaBenchTests:session,doublePress,colour
 texas:TexasBenchTests:session,doublePress,colour,raiseBurst
 blackjack:BlackjackBenchTests:session,doublePress,quickWager
 roulette:RouletteBenchTests:session,doublePress
+tutorialtexas:TexasTutorialBenchTests:lesson,idle,explore
+tutorialdraw:DrawTutorialBenchTests:lesson
+tutorialblackjack:BlackjackTutorialBenchTests:lesson
 screens:ScreensBenchTests:audit
 readingorder:ReadingOrderBenchTests:
 textsizepoker:PokerTextSizeBenchTests:

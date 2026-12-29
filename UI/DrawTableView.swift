@@ -20,24 +20,40 @@ import Audio
 struct DrawTableScreen: View {
     @StateObject private var model: DrawTableViewModel
 
+    /// - Parameter tutorial: the tutorial to play at this table (D-150), or nil for a table
+    ///   played for chips.
     init(rules: DrawTableRules, audio: AudioEngine, mode: AppVoiceOverMode,
-         returnLabel: String = uiLocalized("endgame.return"), onLeave: @escaping (Int) -> Void) {
+         returnLabel: String = uiLocalized("endgame.return"), tutorial: TutorialLaunch? = nil,
+         onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every deal in production (D-047).
         _model = StateObject(wrappedValue: DrawTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
-                                                              rules: rules, returnLabel: returnLabel, onLeave: onLeave))
+                                                              rules: rules, returnLabel: returnLabel,
+                                                              tutorial: tutorial?.director(for: .draw),
+                                                              onDeclineTutorial: tutorial?.onDeclined ?? {},
+                                                              onLeave: onLeave))
     }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 ZoneColumn {
-                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
+                    LeaveTableBar(pending: model.pendingLeave, inATutorial: model.tutorial != nil) { model.requestLeave() }
                         .padding(.horizontal, 2)
                     DrawOpponentBadgesView(state: model.state, names: model.names)
                         .tableZone(.band(height: geometry.size.height * 0.20))
-                    DrawTableCenterView(state: model.state, names: model.names)
+                    // A tutorial's table has the subtitle band above the felt, in the felt's own
+                    // zone (D-141). The model's tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 6) {
+                            TutorialBand(director: director)
+                            DrawTableCenterView(state: model.state, names: model.names)
+                        }
                         .tableZone(.filling)
+                    } else {
+                        DrawTableCenterView(state: model.state, names: model.names)
+                            .tableZone(.filling)
+                    }
                     DrawActionBarView(model: model)
                     DrawHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
                         .tableZone(.band(height: geometry.size.height * 0.30), shrinks: true)
@@ -58,6 +74,8 @@ struct DrawTableScreen: View {
                     EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() },
                                returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }

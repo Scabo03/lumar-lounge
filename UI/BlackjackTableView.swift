@@ -32,6 +32,7 @@ struct BlackjackTableScreen: View {
          mode: AppVoiceOverMode,
          returnLabel: String = uiLocalized("endgame.return"),
          casinoAudio: CasinoAudio = .riverwood,
+         tutorial: TutorialLaunch? = nil,
          onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         _model = StateObject(wrappedValue: BlackjackTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode,
@@ -40,6 +41,8 @@ struct BlackjackTableScreen: View {
                                                                    rules: rules,
                                                                    returnLabel: returnLabel,
                                                                    casinoAudio: casinoAudio,
+                                                                   tutorial: tutorial?.director(for: .blackjack),
+                                                                   onDeclineTutorial: tutorial?.onDeclined ?? {},
                                                                    onLeave: onLeave))
     }
 
@@ -50,8 +53,19 @@ struct BlackjackTableScreen: View {
                     leaveBar
                     BlackjackDealerZoneView(state: model.state)
                         .tableZone(.band(height: geometry.size.height * 0.26), shrinks: true)
-                    Color.clear.frame(minHeight: 0, idealHeight: 0, maxHeight: .infinity)
+                    // A tutorial's table has the subtitle band in the space between the dealer
+                    // and the hand — the zone that has room to give (D-141). The model's
+                    // tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 0) {
+                            TutorialBand(director: director)
+                            Color.clear.frame(minHeight: 0, idealHeight: 0, maxHeight: .infinity)
+                        }
                         .tableZone(.filling)
+                    } else {
+                        Color.clear.frame(minHeight: 0, idealHeight: 0, maxHeight: .infinity)
+                            .tableZone(.filling)
+                    }
                     BlackjackHeroZoneView(state: model.state, dealFocusToken: model.dealFocusToken)
                         .tableZone(.hugging, shrinks: true)
                     BlackjackActionBarView(model: model)
@@ -79,6 +93,8 @@ struct BlackjackTableScreen: View {
                                onReturn: { model.returnToCasino() },
                                returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }
@@ -94,7 +110,7 @@ struct BlackjackTableScreen: View {
                     .frame(minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityIdentifier("table.leave")
-            .accessibilityHint(Text(verbatim: uiLocalized("table.leave.hint")))
+            .accessibilityHint(Text(verbatim: uiLocalized(model.tutorial != nil ? "tutorial.leave.hint" : "table.leave.hint")))
             .accessibilitySortPriority(5)
             Spacer()
         }

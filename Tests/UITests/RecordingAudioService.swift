@@ -37,6 +37,9 @@ final class RecordingAudioService: AudioServicing {
         log.append(Entry(id: id, category: category)); onPlay?(id, category); completion?()
     }
     func stopAll() { stoppedAll += 1 }
+    /// The clips stopped by name, with their fade (D-140).
+    private(set) var stopped: [(id: SoundID, fade: TimeInterval)] = []
+    func stop(_ id: SoundID, fade: TimeInterval) { stopped.append((id, fade)) }
     func setMasterVolume(_ volume: Float) {}
     func setMuted(_ muted: Bool) {}
     func spokenAudioRemaining() -> TimeInterval { 0 }

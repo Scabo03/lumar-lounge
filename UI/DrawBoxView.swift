@@ -57,14 +57,18 @@ struct DrawBoxView: View {
                 .accessibilityIdentifier("draw.box.count")
                 .accessibilityLabel(Text(verbatim: countText))
 
+            let confirmFace = model.tutorialFace(.drawConfirm, name: confirmLabel)
             Button { model.confirmDraw() } label: {
                 Text(verbatim: confirmTitle)
                     .font(.headline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 50)
                     .foregroundStyle(.black)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(TablePalette.accent))
+                    .background(RoundedRectangle(cornerRadius: 12)
+                        .fill(TablePalette.accent.opacity(confirmFace?.isDimmed == true ? 0.4 : 1)))
+                    .overlay(TutorialHighlight(on: confirmFace?.isHighlighted ?? false))
             }
             .accessibilityIdentifier("draw.confirm")
-            .accessibilityLabel(Text(verbatim: confirmLabel))
+            .accessibilityLabel(Text(verbatim: confirmFace?.label ?? confirmLabel))
+            .accessibilityHint(Text(verbatim: confirmFace?.hint ?? ""))
         }
         .padding(Self.margin)
         .frame(maxWidth: Self.widest)
@@ -106,7 +110,10 @@ struct DrawBoxView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("draw.card.\(index)")
-        .accessibilityLabel(Text(verbatim: cardLabel(card, selected: selected)))
+        // In a tutorial a card the script keeps says why it is not to be discarded (D-139).
+        .accessibilityLabel(Text(verbatim: model.tutorialFace(model.tutorialControl(for: card),
+                                                              name: cardLabel(card, selected: selected))?.label
+                                 ?? cardLabel(card, selected: selected)))
     }
 
     private func cardLabel(_ card: Card, selected: Bool) -> String {
