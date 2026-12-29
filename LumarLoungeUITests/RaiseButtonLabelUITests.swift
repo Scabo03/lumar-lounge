@@ -20,7 +20,7 @@ final class RaiseButtonLabelUITests: XCTestCase {
     private func enter(_ tableIdentifier: String) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
         app.buttons["home.casino.riverwood"].tap()
         let table = app.buttons[tableIdentifier]

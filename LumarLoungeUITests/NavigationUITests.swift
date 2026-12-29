@@ -18,7 +18,7 @@ final class NavigationUITests: XCTestCase {
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]   // fresh 5000 chips
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
         return app
     }

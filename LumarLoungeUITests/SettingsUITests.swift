@@ -16,7 +16,7 @@ final class SettingsUITests: XCTestCase {
 
     func testSettingsButtonOpensScreenTogglesSwitchAndKeepsItsState() {
         let app = XCUIApplication()
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
 
         // The settings button is permanent (top-right chrome).

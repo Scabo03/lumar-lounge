@@ -21,7 +21,7 @@ final class DrawTableUITests: XCTestCase {
     private func launchAtDrawTable() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet", "-uiTesting"]
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
         XCTAssertTrue(app.staticTexts["home.title"].waitForExistence(timeout: 20), "did not open on Home")
         app.buttons["home.casino.riverwood"].tap()

@@ -15,9 +15,9 @@
 //     than the 44-point target. (Found and fixed by this audit: the seven
 //     "leave table" buttons were 36 points tall or a bare line of text.)
 //   • contrast, on the roulette and the blackjack table while no box is open
-//     (D-123). Nothing there is dimmed on purpose but a disabled button, which the
-//     audit exempts by itself. The roulette's felt was black on black for anyone
-//     with the phone in light appearance; this is what keeps it from coming back.
+//     (D-123). Nothing there is dimmed on purpose but a disabled button. The
+//     roulette's felt was black on black for anyone with the phone in light
+//     appearance; this is what keeps it from coming back.
 //
 // RECORDED AS DEBT — counted and logged, never silently dropped.
 //   • Dynamic Type, text clipped: what is left after the tables were repaired (D-129).
@@ -38,6 +38,13 @@
 //     the element next to it already says it (a box title, a result caption).
 //
 // SET ASIDE — logged under a name of its own, and not debt.
+//   • contrast ON A DISABLED CONTROL: a button that cannot be pressed now is dimmed on
+//     purpose, and an inactive control is outside the contrast criterion. The audit
+//     used to leave such a button alone by itself. Since the buttons of a table carry
+//     the border a tutorial lights up (D-150) it judges the TEXT inside a disabled
+//     button as a text of its own — the blackjack's Split, 3.2 to 1 — though not one
+//     pixel of it changed: the two screenshots were compared. So the exemption is
+//     stated here instead of being left to what the audit happens to do.
 //   • contrast OUT OF SIGHT: text the player cannot see, because a box's darkening
 //     layer covers it or because it lies past the end of what scrolls. The audit
 //     samples the screen where the text would be, and does not find it there. It
@@ -63,12 +70,14 @@ enum BenchAudit {
 
     /// Whether a finding of this kind, on this element, fails the test. `inSight`: the
     /// player can see the element. `temporary`: it belongs to a debug badge, which goes
-    /// away with its flag.
+    /// away with its flag. `disabled`: it is, or is the text of, a control that cannot be
+    /// pressed now.
     @MainActor
-    static func fails(_ issue: XCUIAccessibilityAuditIssue, on screen: String, inSight: Bool, temporary: Bool) -> Bool {
+    static func fails(_ issue: XCUIAccessibilityAuditIssue, on screen: String, inSight: Bool, temporary: Bool,
+                      disabled: Bool = false) -> Bool {
         let type = issue.auditType
         if type == .sufficientElementDescription || type == .trait { return true }
-        if type == .contrast { return inSight && !temporary && contrastMustHold.contains(screen) }
+        if type == .contrast { return inSight && !temporary && !disabled && contrastMustHold.contains(screen) }
         if type == .hitRegion, let element = issue.element {
             switch element.elementType {
             case .button, .switch, .toggle, .slider, .stepper, .link, .textField, .segmentedControl:

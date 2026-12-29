@@ -21,4 +21,12 @@ enum UITestEnvironment {
     /// Italian, whatever language the device is set to: several tests pin the
     /// Italian labels VoiceOver reads.
     static let italian = ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
+
+    /// What every structural test launches with: Italian, and a table that opens as a TABLE.
+    /// These tests start from a fresh install, and on a fresh install the croupier offers the
+    /// tutorial the first time the player sits at the Texas, the Draw or the Blackjack
+    /// (D-150): the first hand would never come, and the buttons would read the offer's
+    /// reasons. `-benchTutorial none` makes the app keep the tutorials' progress in a throwaway
+    /// store where every one has been offered already. The offer itself is played by the bench.
+    static let launch = italian + ["-benchTutorial", "none"]
 }

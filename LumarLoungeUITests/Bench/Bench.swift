@@ -472,9 +472,15 @@ final class Bench {
                 let contrast = issue.auditType == .contrast
                 let inSight = !contrast || self.isInSight(issue.element)
                 let temporary = contrast && self.isOnADebugBadge(issue.element)
+                let disabled = contrast && inSight && self.isOnADisabledControl(issue.element)
                 let kind = issue.auditType.benchName + (inSight ? "" : " out of sight")
+                    + (disabled ? " on a disabled control" : "")
                 let line = "\(kind)|\(subject)|\(issue.compactDescription)"
-                if BenchAudit.fails(issue, on: screen, inSight: inSight, temporary: temporary) { failing.append(line) } else { debt.append(line) }
+                if BenchAudit.fails(issue, on: screen, inSight: inSight, temporary: temporary, disabled: disabled) {
+                    failing.append(line)
+                } else {
+                    debt.append(line)
+                }
                 return true     // handled here: failures are reported once, below, all together
             }
         } catch {
@@ -500,6 +506,17 @@ final class Bench {
             area.frame.contains(centre)
                 || !area.descendants(matching: element.elementType).matching(sameText).firstMatch.exists
         }
+    }
+
+    /// Whether an element is a control that cannot be pressed now, or the text of one: the
+    /// audit reports the text inside a button as an element of its own, which is enabled
+    /// whatever its button is — so the button is found by where it stands.
+    private func isOnADisabledControl(_ element: XCUIElement?) -> Bool {
+        guard let element, element.exists else { return false }
+        if !element.isEnabled { return true }
+        let frame = element.frame
+        return app.buttons.allElementsBoundByIndex
+            .contains { $0.exists && !$0.isEnabled && $0.frame.insetBy(dx: -2, dy: -2).contains(frame) }
     }
 
     /// Whether an element is part of one of the two temporary debug badges.

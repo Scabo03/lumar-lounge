@@ -21,7 +21,7 @@ final class SkypoolUITests: XCTestCase {
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet", "-uiTesting"]
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
         return app
     }

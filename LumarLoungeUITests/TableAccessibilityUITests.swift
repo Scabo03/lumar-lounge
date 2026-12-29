@@ -44,7 +44,7 @@ final class TableAccessibilityUITests: XCTestCase {
     func testLayoutAndHumanInteraction() {
         let app = XCUIApplication()
         app.launchArguments += ["-resetWallet"]   // deterministic fresh 5000 chips (M2.1)
-        app.launchArguments += UITestEnvironment.italian
+        app.launchArguments += UITestEnvironment.launch
         app.launch()
 
         // 0. Navigate Home → Riverwood → Classic table (the app no longer opens on

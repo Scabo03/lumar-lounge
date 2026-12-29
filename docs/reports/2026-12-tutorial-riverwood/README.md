@@ -100,7 +100,63 @@ repo.
 ## 5. Le prove
 
 <!-- prove:inizio -->
-In corso.
+Tutto sul simulatore: **da confermare sul telefono** (principio 11).
+
+**Livello rapido** (`scripts/test-fast.sh`): 986 test, verde. I test nuovi: la macchina dei passi
+(37), i tre copioni confrontati con i documenti (15), le mani preparate giocate dal driver (8), il
+conto intatto e l'offerta (14), il regista (13), le regole nuove del giudice (26), il cablaggio delle
+voci (7).
+
+**Il banco sui tre tutorial, iOS 27 con VoiceOver acceso** — tre giri prima del giro completo:
+
+| Giro | Che cosa | Test | Tracce |
+|---|---|---|---|
+| `20261229-201009` | Texas, **senza clip** (ripiego di sintesi) | 3 verdi, 1 rosso | 3 su 3 promosse |
+| `20261229-204124` | Texas, Draw, Blackjack **con le voci** | 5 verdi, 1 rosso | 5 su 5 promosse, 3 avvisi |
+| `20261229-214619` | Blackjack, dopo la correzione delle ragioni | 1 verde | 1 su 1 promossa |
+
+I due rossi erano del banco, non dell'app: leggeva la sonda dopo che il tavolo era già chiuso, e
+alla seconda visita cercava «Lascia il tavolo» dietro il riquadro della puntata del Blackjack.
+Corretti nel banco. I tre avvisi sono il cursore che il banco stesso sposta mentre il croupier
+parla: il giudice li riporta e non li fa fallire.
+
+**Il giro completo** (`scripts/test-full.sh`, 2 ore e 3 minuti), sull'app del commit `295929e`:
+
+| Passo | Esito |
+|---|---|
+| Livello rapido; ogni test da solo (nessuno oltre 4 s); suite intera con le calibrazioni; misure di tempo | verde |
+| Test d'interfaccia strutturali, iOS 18 e 27 | 24 verdi, **6 rossi** (tre per versione) |
+| Banco, iOS 18.6 (VoiceOver spento: lì non si può accendere) | 39 verdi, **1 rosso** · 32 tracce su 32 promosse |
+| Banco, iOS 27.2 (VoiceOver acceso) | 39 verdi, **1 rosso** · 39 tracce su 39 promosse, 1 avviso |
+
+Le 71 tracce comprendono i tre tutorial su tutte e due le versioni, e i sette giochi normali con le
+clip nuove del croupier del Riverwood.
+
+I rossi avevano due cause, **nessuna nell'app**, e sono stati rigiocati da soli dopo la correzione:
+
+1. **I test strutturali partono da un'installazione nuova**, e su un'installazione nuova il croupier
+   offre il tutorial: tre test si sedevano al Texas o al Draw e trovavano l'offerta invece della
+   prima mano. Ora ogni test strutturale lancia l'app con `UITestEnvironment.launch`
+   (`-benchTutorial none`: i tutorial risultano già offerti, in un registro a perdere). Rilanciati:
+   **30 verdi su 30**, sulle due versioni.
+2. **Un rilievo di contrasto sul pulsante Split disattivato del Blackjack**, sulle due versioni.
+   L'aspetto non è cambiato: la schermata dell'audit di oggi e quella di un giro di dicembre sono
+   state confrontate, e il pulsante è **identico pixel per pixel** (3,2 a 1, com'era). È l'audit di
+   Xcode che, da quando i pulsanti portano il bordo che il tutorial accende, giudica il testo
+   dentro un pulsante disattivato come un testo a sé; prima lo esentava da solo, e la politica del
+   banco lo dava per scontato. Ora l'esenzione è scritta nella politica
+   (`LumarLoungeUITests/Bench/BenchAudit.swift`): il contrasto su un controllo disattivato si
+   registra a parte e non fa fallire. Rilanciato il banco del Blackjack sulle due versioni
+   (`20261230-001316`): **6 verdi su 6, 6 tracce su 6 promosse**, e il rilievo compare nel registro
+   come «contrast on a disabled control».
+
+Poiché le due correzioni toccano solo i test, il giro completo non è stato rifatto per intero: le
+due parti rosse sono state rigiocate sulla stessa app.
+
+**Il carico del Mac.** Un altro agente lavorava sullo stesso Mac. I giri del banco sono partiti con
+un simulatore solo quando c'era poco posto, muti, e sorvegliati fino alla fine; durante i test
+strutturali il carico è stato alto (la compilazione più i simulatori dell'altro progetto). Le
+compilazioni lanciate a mano hanno usato sei processi su quindici.
 <!-- prove:fine -->
 
 ### Un difetto trovato dal banco con le voci vere, e corretto
