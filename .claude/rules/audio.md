@@ -36,6 +36,12 @@ paths:
   sola per casinò fra tutorial e tavolo. Per una frase al più un tag di tono in testa, mai un tag di verso davanti
   a delle parole; si produce con `docs/reports/2026-12-tutorial/strumenti/produci-frasi.py`, che ha un tetto di
   crediti. (D-144)
+- **Ogni clip di voce ha la sua richiesta e il suo esito in `docs/audio/<voce>/`** (testo, seme, misure): rifare un
+  file vuol dire cambiare il seme lì, non altrove. Le clip dei tutorial (`tut_…`) non stanno in `SoundCatalog`: le
+  nomina la stringa `<chiave>.clip` della frase. Frasi e annunci del Riverwood sono collegati **senza ascolto
+  preventivo**, e solo quelli (D-145, D-151).
+- **La chiave di ElevenLabs non entra mai nel repo**: gli strumenti la leggono dal file indicato da
+  `ELEVENLABS_KEY_FILE`, e non la stampano.
 - Nessun cambio a file, volumi o mappature audio se la sessione non lo chiede: ogni scelta
   qui è stata approvata all'ascolto.
 

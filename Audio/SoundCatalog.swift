@@ -100,10 +100,10 @@ public enum SoundCatalog {
     public static let voHandStart = SoundID("vo_it_hand_start")
     public static let voBlindSmall = SoundID("vo_it_blind_small")
     public static let voBlindBig = SoundID("vo_it_blind_big")
-    /// Human-is-on-the-button role cue. NOT delivered yet → covered by a synthesis
-    /// fallback ("sei sul bàtton") declared in the UI mapping (D-030).
+    /// Human-is-on-the-button role cue. Delivered in December 2026 (D-151); the synthesis
+    /// fallback ("sei sul bàtton") declared in the UI mapping stays for a missing file (D-030).
     public static let voRoleButton = SoundID("vo_it_role_button")
-    /// Fast-table decisive-hand cue — NOT delivered yet → synthesis fallback
+    /// Fast-table decisive-hand cue. Delivered in December 2026 (D-151); synthesis fallback
     /// "mano decisiva" declared in the UI mapping (D-037/D-030).
     public static let voHighStakes = SoundID("vo_it_high_stakes")
     public static let voFlop = SoundID("vo_it_flop")
@@ -118,17 +118,18 @@ public enum SoundCatalog {
     public static let voPotAwarded = SoundID("vo_it_pot_awarded")
     public static let voSplitPot = SoundID("vo_it_split_pot")
 
-    // MARK: Croupier voices — Five-Card Draw (5, NOT delivered yet)
-    // Each declares a VoiceOver synthesis fallback in the UI mapping (D-030), so it
-    // speaks until the mp3 is produced and dropped into Resources/Audio/.
-    public static let voAnte = SoundID("vo_it_ante")                         // not delivered
-    public static let voDrawPhase = SoundID("vo_it_draw_phase")              // not delivered
-    public static let voPassAndOut = SoundID("vo_it_pass_and_out")           // not delivered
-    public static let voCarriedPot = SoundID("vo_it_carried_pot")            // not delivered
-    public static let voOpenersDisqualified = SoundID("vo_it_openers_disqualified") // not delivered
-    /// Whiskey-table decisive-hand cue (D-053) — NOT delivered yet → synthesis
-    /// fallback "mano decisiva" declared in the UI mapping (D-030).
-    public static let voHighStakesDraw = SoundID("vo_it_high_stakes_draw")   // not delivered
+    // MARK: Croupier voices — Five-Card Draw (6, delivered in December 2026, D-151)
+    // Each still declares a VoiceOver synthesis fallback in the UI mapping (D-030), which
+    // speaks if its mp3 is ever missing from Resources/Audio/.
+    public static let voAnte = SoundID("vo_it_ante")
+    public static let voDrawPhase = SoundID("vo_it_draw_phase")
+    public static let voPassAndOut = SoundID("vo_it_pass_and_out")
+    /// "Piatto progressivo." — the amount follows by synthesis (`DrawSpeechPlan.afterClip`).
+    public static let voCarriedPot = SoundID("vo_it_carried_pot")
+    /// "Apertura senza i fanti." — who is disqualified follows by synthesis.
+    public static let voOpenersDisqualified = SoundID("vo_it_openers_disqualified")
+    /// Whiskey-table decisive-hand cue (D-053); synthesis fallback "mano decisiva" (D-030).
+    public static let voHighStakesDraw = SoundID("vo_it_high_stakes_draw")
 
     // MARK: Croupier voices — Skypool (D-066, NOT delivered yet)
     // The Skypool's own croupier — a distinct, cooler urban voice. None produced yet;
@@ -210,12 +211,13 @@ public enum SoundCatalog {
     // ClockTower
     public static let vobClockProfessorAmused1 = SoundID("vob_clock_professor_amused_01") // il Professore — "[amused] Ah."
 
-    // MARK: Blackjack — croupier voice (D-090, NOT delivered yet)
+    // MARK: Blackjack — croupier voice (D-090)
     // Blackjack keeps the croupier deliberately QUIET: the game is fast and every
     // spoken line is time the player spends waiting. The only voice wired is the
     // shuffle, which lands roughly once every sixty rounds and explains a real
-    // pause. Both carry a synthesis fallback (informative → D-030/D-066).
-    public static let voBjShuffle = SoundID("vo_it_bj_shuffle")               // not delivered
+    // pause. A clip or nothing: it has NO synthesis fallback, so the casino whose
+    // file does not exist stays silent (D-151).
+    public static let voBjShuffle = SoundID("vo_it_bj_shuffle")               // delivered (D-151)
     public static let voSkyBjShuffle = SoundID("vo_it_sky_bj_shuffle")        // not delivered
 
     // MARK: Blackjack — the presence of other players (D-090, NOT delivered yet)

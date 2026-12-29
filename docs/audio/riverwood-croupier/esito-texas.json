@@ -1,0 +1,1586 @@
+{
+ "_": "Esito della produzione di frasi-texas.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 83,
+ "delivered": 83,
+ "credits": 7691,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_rw_texas_t00_m",
+   "text": "Prima volta al tavolo del Texas, vero? Se vuoi che ti insegni il gioco, premi Raise. Se lo conosci già, premi Check o Call e do le carte.",
+   "seed": 5000,
+   "delivered": true,
+   "credits": 137,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.607,
+    "rate": 15.9,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 176,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t00_r1",
+   "text": "Vuoi la lezione? Raise per sì, Check o Call per giocare subito.",
+   "seed": 5001,
+   "delivered": true,
+   "credits": 63,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.971,
+    "rate": 12.7,
+    "gap": 0.41,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 143,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t00_r2",
+   "text": "I pulsanti sono tre, tra il tavolo verde e le tue carte. Dalle tue fiches, scorri verso sinistra: le tue carte, poi Raise, Fold, e Check o Call. Raise per la lezione, Check o Call per giocare.",
+   "seed": 5002,
+   "delivered": true,
+   "credits": 192,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 14.52,
+    "rate": 13.2,
+    "gap": 0.32,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 146,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t01_m",
+   "text": "[warm] Benvenuto al Riverwood. Io sono il croupier. Stasera si gioca per imparare, e le fiches le mette la casa.",
+   "seed": 5010,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.803,
+    "rate": 15.4,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t02_m",
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Raise. Se ti basta la mia voce, premi Check o Call.",
+   "seed": 5020,
+   "delivered": true,
+   "credits": 106,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.362,
+    "rate": 14.4,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 14.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t02_r1",
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno.",
+   "seed": 5021,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.455,
+    "rate": 12.6,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 17.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t02_r2",
+   "text": "I pulsanti sono tre, tra il tavolo verde e le tue carte: Check o Call a sinistra, Raise a destra. Scorrendo vengono subito prima delle tue carte. Raise per i sottotitoli, Check o Call senza.",
+   "seed": 5022,
+   "delivered": true,
+   "credits": 190,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 13.269,
+    "rate": 14.3,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t03_m",
+   "text": "Ti faccio fare il giro del tavolo. Tu ascolta soltanto: dopo lo esplori da solo.",
+   "seed": 5030,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.192,
+    "rate": 15.4,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 16.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t04_m",
+   "text": "In alto siedono i tuoi tre avversari: il Novizio, il Sasso e l'Aggressivo.",
+   "seed": 5040,
+   "delivered": true,
+   "credits": 74,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.429,
+    "rate": 13.6,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 162,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t05_m",
+   "text": "Al centro c'è il tavolo verde. Lì stanno le carte comuni e, sotto di loro, il piatto.",
+   "seed": 5050,
+   "delivered": true,
+   "credits": 85,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.081,
+    "rate": 14.0,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t06_m",
+   "text": "Tra il tavolo verde e le tue carte ci sono i tre pulsanti: Check o Call, Fold e Raise.",
+   "seed": 5060,
+   "delivered": true,
+   "credits": 86,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.364,
+    "rate": 13.5,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t07_m",
+   "text": "In basso ci sono le tue carte. Subito sopra, a destra, le tue fiches.",
+   "seed": 5070,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.595,
+    "rate": 15.0,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 14.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t08_m",
+   "text": "Scorrendo verso destra li incontri così: avversari, tavolo verde, pulsanti, le tue carte, le tue fiches.",
+   "seed": 5080,
+   "delivered": true,
+   "credits": 104,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.581,
+    "rate": 13.7,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t09_m",
+   "text": "Adesso esplora tu. Vai in fondo: scorri verso destra finché senti le tue fiches.",
+   "seed": 5090,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.427,
+    "rate": 14.7,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 16.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t09_r1",
+   "text": "Cerca le tue fiches: sono l'ultimo elemento.",
+   "seed": 5091,
+   "delivered": true,
+   "credits": 44,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.782,
+    "rate": 15.8,
+    "gap": 0.29,
+    "lufs": -18.5,
+    "tp": -3.3,
+    "f0": 143,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t09_r2",
+   "text": "Le tue fiches sono in basso, subito sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento, dopo le tue carte. VoiceOver dice: il tuo stack.",
+   "seed": 5092,
+   "delivered": true,
+   "credits": 161,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.255,
+    "rate": 14.3,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t10_m",
+   "text": "Adesso sei sulle tue fiches, in fondo: per tornare indietro scorri verso sinistra.",
+   "seed": 5100,
+   "delivered": true,
+   "credits": 82,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.969,
+    "rate": 16.5,
+    "gap": 0.33,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 16.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t11_m",
+   "text": "Ora trova il piatto. VoiceOver lo chiama pot: piatto e pot sono la stessa cosa.",
+   "seed": 5110,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.083,
+    "rate": 13.0,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 176,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t11_r1",
+   "text": "Cerca il piatto: è sul tavolo verde. VoiceOver dice pot.",
+   "seed": 5111,
+   "delivered": true,
+   "credits": 56,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.526,
+    "rate": 12.4,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t11_r2",
+   "text": "Il piatto è al centro del tavolo verde, sotto le carte comuni. Scorrendo verso sinistra dai pulsanti incontri il tavolo e poi il piatto. VoiceOver dice: pot.",
+   "seed": 5112,
+   "delivered": true,
+   "credits": 157,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.782,
+    "rate": 14.6,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t12_m",
+   "text": "Eccolo: il piatto, o pot. Adesso è vuoto: qui finiscono le puntate di tutti, e chi vince la mano se lo prende.",
+   "seed": 5120,
+   "delivered": true,
+   "credits": 110,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.911,
+    "rate": 13.9,
+    "gap": 0.39,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t13_m",
+   "text": "Ora trova le tue carte.",
+   "seed": 5130,
+   "delivered": true,
+   "credits": 23,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.623,
+    "rate": 14.2,
+    "gap": 0.22,
+    "lufs": -18.5,
+    "tp": -3.2,
+    "f0": 207,
+    "f0_spread_st": 10.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t13_r1",
+   "text": "Cerca le tue carte: sono in basso.",
+   "seed": 5131,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.183,
+    "rate": 15.6,
+    "gap": 0.29,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 176,
+    "f0_spread_st": 7.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t13_r2",
+   "text": "Le tue carte sono in basso, sotto i tre pulsanti. Scorrendo verso destra vengono subito dopo Raise.",
+   "seed": 5132,
+   "delivered": true,
+   "credits": 99,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.176,
+    "rate": 16.0,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t14_m",
+   "text": "Qui arrivano le tue due carte. Tieni a mente il posto: ci tornerai spesso. Adesso do le carte.",
+   "seed": 5140,
+   "delivered": true,
+   "credits": 94,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.647,
+    "rate": 14.1,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 14.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t15_m",
+   "text": "Queste due carte le vedi solo tu. Re e donna dello stesso seme: una buona mano.",
+   "seed": 5150,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.521,
+    "rate": 14.3,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 188,
+    "f0_spread_st": 11.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t16_m",
+   "text": "Prima delle carte, due giocatori hanno puntato per obbligo: venti il Sasso, quaranta l'Aggressivo. Sono i bui: small blind e big blind.",
+   "seed": 5160,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.841,
+    "rate": 13.7,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 10.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t17_m",
+   "text": "Adesso il primo pulsante ha un nome solo. Quando restare costa si chiama Call, e dice quanto. Quando restare è gratis si chiama Check.",
+   "seed": 5170,
+   "delivered": true,
+   "credits": 134,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.174,
+    "rate": 14.6,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t18_m",
+   "text": "Parli tu per primo. Per restare devi mettere quanto il big blind: quaranta fiches. Si dice chiamare. Premi Call.",
+   "seed": 5180,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.24,
+    "rate": 13.6,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t18_r1",
+   "text": "Restare costa quaranta fiches, e la tua mano le vale. Premi Call.",
+   "seed": 5181,
+   "delivered": true,
+   "credits": 65,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.663,
+    "rate": 13.9,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t18_r2",
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte. Dalle tue carte, scorri tre volte verso sinistra. VoiceOver dice: Call quaranta.",
+   "seed": 5182,
+   "delivered": true,
+   "credits": 162,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.85,
+    "rate": 13.7,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t19_m",
+   "text": "Giocatore uno, due e tre: al tavolo li senti chiamare per numero. Sono il Novizio, il Sasso e l'Aggressivo, nell'ordine in cui li trovi in alto.",
+   "seed": 5190,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.011,
+    "rate": 14.4,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t20_m",
+   "text": "Questo è il flop: tre carte comuni, scoperte sul tavolo verde. Valgono per tutti, insieme alle due che hai in mano.",
+   "seed": 5200,
+   "delivered": true,
+   "credits": 115,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.603,
+    "rate": 15.1,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t21_m",
+   "text": "Trovale: le carte comuni sono sul tavolo verde, sopra il piatto.",
+   "seed": 5210,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.982,
+    "rate": 16.1,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t21_r1",
+   "text": "Cerca le carte comuni, al centro.",
+   "seed": 5211,
+   "delivered": true,
+   "credits": 33,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.258,
+    "rate": 14.6,
+    "gap": 0.26,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 122,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t21_r2",
+   "text": "Le carte comuni sono al centro del tavolo verde, sopra il piatto. Scorrendo verso sinistra da Check o Call incontri il tavolo, il piatto e poi le carte comuni.",
+   "seed": 5212,
+   "delivered": true,
+   "credits": 159,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.585,
+    "rate": 15.0,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t22_m",
+   "text": "Quando vuoi risentirle, sono sempre lì.",
+   "seed": 5220,
+   "delivered": true,
+   "credits": 39,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.378,
+    "rate": 16.4,
+    "gap": 0.2,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 162,
+    "f0_spread_st": 11.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t23_m",
+   "text": "Il flop non ti ha dato niente, per ora. Ma nessuno ha puntato: restare è gratis, e il primo pulsante adesso si chiama Check. Si dice passare. Premi Check.",
+   "seed": 5230,
+   "delivered": true,
+   "credits": 154,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.096,
+    "rate": 13.9,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t23_r1",
+   "text": "Nessuno ha puntato: puoi restare senza pagare. Premi Check.",
+   "seed": 5231,
+   "delivered": true,
+   "credits": 59,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.229,
+    "rate": 14.0,
+    "gap": 0.38,
+    "lufs": -18.6,
+    "tp": -2.2,
+    "f0": 194,
+    "f0_spread_st": 17.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t23_r2",
+   "text": "Check è il primo dei tre pulsanti, a sinistra: lo stesso di prima. Quando restare è gratis si chiama Check, quando costa si chiama Call.",
+   "seed": 5232,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.967,
+    "rate": 15.2,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t24_m",
+   "text": "Quarta carta, il turn: un re. Con il tuo fa una coppia di re.",
+   "seed": 5240,
+   "delivered": true,
+   "credits": 61,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.915,
+    "rate": 12.4,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 9.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t25_m",
+   "text": "Il Sasso ha puntato sessanta. Tu hai una coppia fatta con la carta più alta del tavolo: vale la spesa. Premi Call.",
+   "seed": 5250,
+   "delivered": true,
+   "credits": 114,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.282,
+    "rate": 15.7,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t25_r1",
+   "text": "Sessanta fiches per restare, e la tua coppia di re le vale. Premi Call.",
+   "seed": 5251,
+   "delivered": true,
+   "credits": 71,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.732,
+    "rate": 15.0,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t25_r2",
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte. Adesso VoiceOver dice: Call sessanta.",
+   "seed": 5252,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.872,
+    "rate": 13.4,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t26_m",
+   "text": "Quinta e ultima carta, il river: un tre. Non cambia niente.",
+   "seed": 5260,
+   "delivered": true,
+   "credits": 59,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.699,
+    "rate": 12.6,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 16.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t27_m",
+   "text": "Il Sasso ha passato. Passa anche tu, e si scoprono le carte. Premi Check.",
+   "seed": 5270,
+   "delivered": true,
+   "credits": 73,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.176,
+    "rate": 14.1,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 140,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t27_r1",
+   "text": "Ultimo giro, e nessuno ha puntato. Premi Check per vedere le carte.",
+   "seed": 5271,
+   "delivered": true,
+   "credits": 67,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.733,
+    "rate": 14.2,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 133,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t27_r2",
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo verde e le tue carte.",
+   "seed": 5272,
+   "delivered": true,
+   "credits": 82,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.513,
+    "rate": 14.9,
+    "gap": 0.35,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t28_m",
+   "text": "Questo è lo showdown: si scoprono le carte e vince la combinazione più alta. La tua coppia di re batte la coppia di nove del Sasso.",
+   "seed": 5280,
+   "delivered": true,
+   "credits": 131,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.389,
+    "rate": 15.6,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 10.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t29_m",
+   "text": "Il piatto è tuo. Trova le tue fiches: sono subito sopra le tue carte, a destra.",
+   "seed": 5290,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.843,
+    "rate": 16.3,
+    "gap": 0.31,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 167,
+    "f0_spread_st": 16.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t30_m",
+   "text": "Millecentoquaranta. Eri partito da mille.",
+   "seed": 5300,
+   "delivered": true,
+   "credits": 41,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.161,
+    "rate": 13.0,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -3.4,
+    "f0": 154,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t31_m",
+   "text": "Seconda mano. I bui girano: stavolta il big blind tocca a te. Quaranta fiches, prima ancora di vedere le carte.",
+   "seed": 5310,
+   "delivered": true,
+   "credits": 111,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.83,
+    "rate": 14.2,
+    "gap": 0.44,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 11.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t32_m",
+   "text": "Sette e due di semi diversi: le carte più deboli che ci siano. E il Novizio ha rilanciato: restare ti costa altre ottanta fiches. Non ne vale la pena. Premi Fold.",
+   "seed": 5320,
+   "delivered": true,
+   "credits": 162,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.883,
+    "rate": 14.9,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 140,
+    "f0_spread_st": 14.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t32_r1",
+   "text": "Con sette e due non si va da nessuna parte. Lascia la mano: premi Fold.",
+   "seed": 5321,
+   "delivered": true,
+   "credits": 71,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.95,
+    "rate": 14.3,
+    "gap": 0.36,
+    "lufs": -18.4,
+    "tp": -3.0,
+    "f0": 140,
+    "f0_spread_st": 13.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t32_r2",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "seed": 5322,
+   "delivered": true,
+   "credits": 110,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.624,
+    "rate": 14.4,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t33_m",
+   "text": "Hai lasciato. La mano va avanti senza di te: il tavolo corre fino in fondo e ti dice solo com'è finita.",
+   "seed": 5330,
+   "delivered": true,
+   "credits": 103,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.302,
+    "rate": 14.1,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 128,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t34_m",
+   "text": "Ha vinto il Novizio. A te è costato solo il buio. Saper lasciare vale quanto saper puntare.",
+   "seed": 5340,
+   "delivered": true,
+   "credits": 91,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.99,
+    "rate": 13.0,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 140,
+    "f0_spread_st": 11.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t35_m",
+   "text": "Trova il Novizio: è in alto, il primo dei tre avversari.",
+   "seed": 5350,
+   "delivered": true,
+   "credits": 56,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.822,
+    "rate": 14.7,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 158,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t35_r1",
+   "text": "Cerca il Novizio, in alto.",
+   "seed": 5351,
+   "delivered": true,
+   "credits": 26,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.921,
+    "rate": 13.5,
+    "gap": 0.22,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t35_r2",
+   "text": "Il Novizio è in alto, il primo dei tre avversari, a sinistra. Scorrendo verso destra viene subito dopo Lascia il tavolo.",
+   "seed": 5352,
+   "delivered": true,
+   "credits": 120,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.23,
+    "rate": 14.6,
+    "gap": 0.35,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t36_m",
+   "text": "Lì senti quante fiches ha. Durante la mano senti anche che cosa ha fatto.",
+   "seed": 5360,
+   "delivered": true,
+   "credits": 73,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.643,
+    "rate": 15.7,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -3.0,
+    "f0": 171,
+    "f0_spread_st": 8.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t37_m",
+   "text": "Terza mano, l'ultima. Stavolta hai lo small blind: venti fiches.",
+   "seed": 5370,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.956,
+    "rate": 12.9,
+    "gap": 0.35,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 154,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t38_m",
+   "text": "Due assi: la mano di partenza più forte che esista. Con queste non si aspetta: si alza la posta, e chi vuole restare paga. Premi Raise.",
+   "seed": 5380,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.76,
+    "rate": 13.8,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t38_r1",
+   "text": "Con due assi si rilancia. Premi Raise.",
+   "seed": 5381,
+   "delivered": true,
+   "credits": 38,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.162,
+    "rate": 12.0,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 194,
+    "f0_spread_st": 8.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t38_r2",
+   "text": "Raise è l'ultimo dei tre pulsanti: a destra, subito sopra le tue carte. Dalle tue carte, scorri una volta verso sinistra.",
+   "seed": 5382,
+   "delivered": true,
+   "credits": 121,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.266,
+    "rate": 14.6,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t39_m",
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: ottanta fiches, il minimo.",
+   "seed": 5390,
+   "delivered": true,
+   "credits": 81,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.516,
+    "rate": 14.7,
+    "gap": 0.31,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 146,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t40_m",
+   "text": "Subito prima della cifra c'è meno, subito dopo c'è più. Porta la cifra a centodieci.",
+   "seed": 5400,
+   "delivered": true,
+   "credits": 84,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.03,
+    "rate": 13.9,
+    "gap": 0.5,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t40_r1",
+   "text": "Alza la cifra fino a centodieci: usa più.",
+   "seed": 5401,
+   "delivered": true,
+   "credits": 41,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.144,
+    "rate": 13.0,
+    "gap": 0.44,
+    "lufs": -18.4,
+    "tp": -3.4,
+    "f0": 200,
+    "f0_spread_st": 10.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t40_r2",
+   "text": "Più è a destra della cifra: scorri una volta verso destra. Premilo tre volte: novanta, cento, centodieci. Se vai oltre, torna indietro con meno, a sinistra della cifra.",
+   "seed": 5402,
+   "delivered": true,
+   "credits": 168,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.218,
+    "rate": 13.8,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t41_m",
+   "text": "Centodieci. Subito dopo più c'è all-in: trovalo, senza premerlo.",
+   "seed": 5410,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.085,
+    "rate": 12.6,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 17.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t41_r1",
+   "text": "Cerca all-in: è nel riquadro, dopo più.",
+   "seed": 5411,
+   "delivered": true,
+   "credits": 39,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.381,
+    "rate": 11.5,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 171,
+    "f0_spread_st": 15.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t41_r2",
+   "text": "All-in è a destra di più, l'ultimo della prima riga del riquadro. Da più, scorri una volta verso destra.",
+   "seed": 5412,
+   "delivered": true,
+   "credits": 104,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.433,
+    "rate": 14.0,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 143,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t42_m",
+   "text": "Quello mette sul piatto tutte le tue fiches in un colpo solo. Stasera lascialo dov'è.",
+   "seed": 5420,
+   "delivered": true,
+   "credits": 85,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.015,
+    "rate": 16.9,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t43_m",
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra.",
+   "seed": 5430,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.435,
+    "rate": 14.9,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 16.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t43_r1",
+   "text": "La cifra è giusta. Premi conferma.",
+   "seed": 5431,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.421,
+    "rate": 14.0,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 154,
+    "f0_spread_st": 18.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t43_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro: in basso a destra, dopo Annulla. VoiceOver dice: conferma Raise a centodieci fiches.",
+   "seed": 5432,
+   "delivered": true,
+   "credits": 127,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.339,
+    "rate": 13.6,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.8,
+    "f0": 146,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t44_m",
+   "text": "Il riquadro si è chiuso e sei di nuovo sulle tue carte. Succede ogni volta.",
+   "seed": 5440,
+   "delivered": true,
+   "credits": 75,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.867,
+    "rate": 15.4,
+    "gap": 0.3,
+    "lufs": -18.4,
+    "tp": -2.9,
+    "f0": 162,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t45_m",
+   "text": "Hanno lasciato tutti e due. Il piatto è tuo senza scoprire le carte: anche così si vince.",
+   "seed": 5450,
+   "delivered": true,
+   "credits": 89,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.535,
+    "rate": 16.1,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 17.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t46_m",
+   "text": "Hai visto tutto quello che serve: chiamare, passare, lasciare, rilanciare.",
+   "seed": 5460,
+   "delivered": true,
+   "credits": 74,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.893,
+    "rate": 15.1,
+    "gap": 0.3,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t47_m",
+   "text": "Un'ultima cosa. Al tavolo vero, se ti alzi a metà mano, le fiches già puntate restano nel piatto.",
+   "seed": 5470,
+   "delivered": true,
+   "credits": 97,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.558,
+    "rate": 14.8,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 140,
+    "f0_spread_st": 15.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t48_m",
+   "text": "Qui le fiches erano della casa: i tuoi gettoni sono quelli di prima. Quando sei pronto, trova Lascia il tavolo e premilo. Ti aspetto al tavolo vero.",
+   "seed": 5480,
+   "delivered": true,
+   "credits": 148,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.351,
+    "rate": 15.8,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 15.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t48_r1",
+   "text": "Per uscire, premi Lascia il tavolo.",
+   "seed": 5481,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.629,
+    "rate": 13.3,
+    "gap": 0.23,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 11.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t48_r2",
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra, sopra gli avversari. Scorrendo verso destra viene subito prima del Novizio.",
+   "seed": 5482,
+   "delivered": true,
+   "credits": 126,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.491,
+    "rate": 16.8,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 158,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  }
+ ]
+}

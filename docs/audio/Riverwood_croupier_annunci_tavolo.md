@@ -67,6 +67,23 @@ secondi. È scritto file per file nella richiesta (`"breve": true`).
 
 ## Che cosa è uscito
 
-Semi usati, crediti, misure e prese scartate:
-`riverwood-croupier/esito-annunci-tavolo.json`, e
+**Venti file su venti al primo colpo, 337 crediti**, il 29 dicembre 2026. Nessuna presa scartata
+dai controlli. Durate fra 0,57 s («Turn.») e 4,64 s (il passaggio generale); «Tocca a te.» dura
+0,68 s, dove la clip vecchia ne durava quasi tre.
+
+Semi usati, crediti e misure file per file:
+[`riverwood-croupier/esito-annunci-tavolo.json`](riverwood-croupier/esito-annunci-tavolo.json), e
 il [rapporto della sessione](../reports/2026-12-tutorial-riverwood/README.md).
+
+**Collegati senza ascolto preventivo** ([D-145](../decisions/D-145.md)): da ascoltare giocando. Ciò
+che suona male si rifà file per file, cambiando il seme nella richiesta.
+
+## Dove sono collegati
+
+- Texas: `SpeechMap`; Draw: `DrawSpeechMap` (il piatto progressivo e la squalifica con
+  `DrawSpeechPlan.afterClip`, che fa aggiungere a VoiceOver la cifra o il giocatore solo quando la
+  clip suona); Blackjack: `BlackjackSpeechMap`, il rimescolo.
+- `CasinoAudio.riverwood` dichiara che tavolo e tutorial hanno la stessa voce
+  (`tableVoice == tutorialVoice`): per questo nel tutorial gli annunci del tavolo suonano.
+- Lo Skypool rimappa ogni annuncio sulle sue voci, come prima: niente di questo elenco si sente
+  lì.

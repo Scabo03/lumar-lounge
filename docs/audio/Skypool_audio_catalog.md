@@ -124,6 +124,11 @@ Campioni in `~/Desktop/lumar-phonetics/skypool-marble/`.
 ---
 
 ## 6. Quadro unico — voci del RIVERWOOD ancora non prodotte (per completezza)
+> **Aggiornamento, dicembre 2026 (D-151).** Le voci del Riverwood e del Draw di questa tabella sono
+> state **prodotte e collegate**: stato e testi in
+> [Riverwood_croupier_annunci_tavolo.md](Riverwood_croupier_annunci_tavolo.md). La tabella resta
+> com'era, per la storia.
+
 Non fanno parte dello Skypool, ma restano da produrre; elencate qui per avere un quadro
 unico. Categoria informativa → fallback di sintesi già dichiarato.
 

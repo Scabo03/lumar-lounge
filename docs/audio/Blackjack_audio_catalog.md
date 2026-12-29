@@ -26,10 +26,15 @@ porta l'identità di un luogo, che continua ad arrivare dalla palette del casin�
 
 ---
 
-## 1. Voce del croupier — informativa → fallback a SINTESI
+## 1. Voce del croupier — una clip o niente
 
-Categoria `.croupier`. Se il file manca, il testo viene **sintetizzato** da
-VoiceOver: è informazione di gioco e non può sparire (D-066).
+Categoria `.croupier`.
+
+> **Stato, dicembre 2026 (D-151).** `vo_it_bj_shuffle` è **prodotto e collegato**, con la voce
+> nuova del croupier del Riverwood ([annunci del tavolo](Riverwood_croupier_annunci_tavolo.md)).
+> `vo_it_sky_bj_shuffle` non è prodotto. Questa riga **non ha ripiego di sintesi**: dove il file
+> manca il rimescolo resta un suono e basta, com'era nel gioco fino a dicembre. Fino a D-151 questo
+> catalogo dava la voce per cablata con ripiego di sintesi; nel codice la riga taceva.
 
 | File | Casinò | Testo (italiano) | Carattere |
 |---|---|---|---|

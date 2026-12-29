@@ -289,3 +289,16 @@ Alzarsi (D-086) non ha richiesto casi speciali: la posta è già uscita dalle fi
 quando la mano è cominciata, quindi incassare ciò che resta **è** la confisca. Perché
 regga, `playerActed` porta le fiches **residue** a ogni mossa, altrimenti raddoppio e
 divisione lascerebbero il numero stantio.
+
+## Mani preparate per i tutorial (D-142, D-150)
+
+`PreparedHands.swift`: le mani dei tutorial come **dati** — per ogni mano il mazzo in ordine, il
+bàtton, le fiches, e che cosa fa ogni avversario (`ScriptedActionProvider`,
+`ScriptedDrawActionProvider`). I driver di sessione prendono un mazzo già ordinato
+(`playHand(deck:)`, il sabot preparato del Blackjack) e per il resto giocano come sempre: nessun
+driver sa di essere in un tutorial, e la strada di produzione resta il seme casuale (principio 13).
+`RiverwoodTutorialHands` contiene le tre partite dei copioni di `docs/tutorial/`; un test le gioca
+dal driver e confronta carte, azioni e fiches con ciò che il copione promette.
+
+`Casino.tutorials` dice, come dato, quali giochi di un casinò hanno un tutorial e a quale tavolo
+si offre: il Riverwood ne ha tre, gli altri nessuno.

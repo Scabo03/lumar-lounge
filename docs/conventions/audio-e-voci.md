@@ -108,6 +108,26 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   per ogni frase: ogni carattere è un credito. E resta la regola di sempre: nessun file si collega prima che
   l'utente lo abbia ascoltato.
 
+- **Un'eccezione all'ascolto preventivo, con un perimetro stretto (D-145).** Le frasi dei tre tutorial del Riverwood
+  e i venti annunci del suo tavolo, fatti con la ricetta approvata `riverwood-croupier-v1`, si collegano senza che
+  l'utente le abbia ascoltate una per una: le ascolta giocando, e ciò che suona male si rifà. Fuori da quel
+  perimetro la regola resta intera: un'altra voce, un altro casinò, una ricetta cambiata vogliono i loro campioni.
+  Dentro, i controlli automatici sono l'unico giudice, e **collegato non vuol dire verificato**.
+
+- **Ogni file di voce ha la richiesta che lo rifà identico, e l'esito scritto accanto (D-151).** Testo e seme stanno
+  in `docs/audio/<voce>/` (`frasi-*.json`, `annunci-tavolo.json`), le impostazioni in `ricetta.json`, ciò che è uscito
+  in `esito-*.json`. Un test confronta richieste, esiti e file nel bundle: un testo che cambia fa fallire il test
+  finché la clip non è rifatta. Frasi identiche sono un file solo.
+
+- **Una clip che non può dire tutto dice che cosa succede, e VoiceOver aggiunge il resto (D-151).** Una cifra o un
+  giocatore non stanno in una frase registrata. La mappa dichiara la parte che segue la clip
+  (`DrawSpeechPlan.afterClip`): si dice solo quando la clip suona; se il file manca, il ripiego dice tutto in una
+  riga. Mai tutte e due (D-051).
+
+- **Un annuncio può essere «una clip o niente» (D-151).** Senza ripiego di sintesi una voce si sente solo nel casinò
+  che l'ha registrata, e negli altri il gioco resta com'era: è il modo di aggiungere una voce a un casinò senza
+  cambiare gli altri (il rimescolo del Blackjack).
+
 - **Il colore degli avversari è raro, è un item del canale parlato e cede il passo (D-133).** Al massimo un suono
   per mano a tavolo, poi due mani di silenzio; mai lo stesso file due volte di fila; mai sull'azione che risponde al
   giocatore né sull'all-in; casuale, mai legato alle carte. Va sul `SpeechConductor` come item suo, a priorità bassa,

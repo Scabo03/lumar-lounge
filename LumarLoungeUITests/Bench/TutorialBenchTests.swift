@@ -24,8 +24,12 @@ struct TutorialPlayer {
     let casino = "riverwood"
 
     /// Where the tutorial stands: "step=T18;kind=premi;phase=listening;expect=action.checkcall;…".
+    ///
+    /// Read from ONE snapshot of the element, and empty when there is none: the probe goes
+    /// away with the table, and asking a missing element for its label is a test failure of
+    /// its own — the last step of every tutorial is the one that closes the table.
     func probe() -> [String: String] {
-        let text = bench.element("tutorial.probe").label
+        guard let text = try? bench.element("tutorial.probe").snapshot().label else { return [:] }
         var fields: [String: String] = [:]
         for part in text.split(separator: ";") {
             let pair = part.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
@@ -44,7 +48,7 @@ struct TutorialPlayer {
     func waitToLeave(_ step: String, _ timeout: TimeInterval = 90) -> Bool {
         bench.wait(timeout) {
             let now = probe()
-            return now["step"] != step || now["over"] != nil || now["declined"] != nil || !bench.element("tutorial.probe").exists
+            return now["step"] != step || now["over"] != nil || now["declined"] != nil
         }
     }
 
@@ -201,12 +205,14 @@ class TutorialBenchTestCase: BenchTestCase {
         XCTAssertEqual(player.lobbyChips(), chipsBefore, "the player's chips changed over a tutorial")
         bench.note("tutorial done; chips \(chipsBefore) before and after")
 
-        // Offered once: the same table now opens as a table, on its first hand.
+        // Offered once: the same table now opens as a table, on its first hand. The test ends
+        // there, at the table: how each game is left in the middle of play is its own bench's
+        // business (the blackjack opens on its wager box, with the leave button behind it).
         bench.press(bench.app.buttons[Self.table], "table \(Self.table), again")
         XCTAssertTrue(bench.wait(30) { self.bench.element("table.leave").exists }, "the table did not open")
-        bench.listenFor(4)
+        bench.listenFor(6)
         XCTAssertFalse(bench.element("tutorial.probe").exists, "the tutorial was offered a second time")
-        bench.leaveTable(to: "riverwood")
+        bench.note("second visit: the table, and no offer")
     }
 
     /// Opens the tutorial from the lobby's list, and waits for the croupier's first step.

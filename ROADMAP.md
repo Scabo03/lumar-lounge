@@ -26,6 +26,10 @@ L'app è in fase di **prova sul dispositivo**: i due flag temporanei
 `DebugFlags.freePlay` e `DebugFlags.diagnostics` sono accesi, e ogni build su TestFlight
 registra una traccia diagnostica. Nessun altro gioco né casinò è in programma.
 
+Da fine dicembre 2026 i tre giochi del Riverwood che hanno un croupier — Texas Hold'em, Five-Card
+Draw, Blackjack — hanno un **tutorial**: una partita guidata al tavolo vero, raccontata dal croupier
+con la sua voce nuova (D-150, D-151).
+
 Da dicembre 2026 c'è un **banco di test** che gioca sessioni vere di tutti e sette i giochi
 con VoiceOver acceso e ne giudica la traccia (D-114). **Si prova in proporzione a ciò che è
 cambiato** (D-143): `scripts/test-fast.sh` a ogni sessione; il banco sui soli giochi toccati quando
@@ -50,27 +54,40 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build 1798310742
+### ⏭️ 1-bis. Da provare sul telefono: la build @@BUILD@@
 
-**La build è la 1798310742** (26 dicembre 2026), con i due flag accesi. Sostituisce la 1798303224 dello stesso giorno, da cui
-differisce solo per le parole dello showdown (D-138). Rispetto alla 1797807482 corregge i due difetti sentiti
-lì ([rapporto](docs/reports/2026-12-showdown-ripetizioni/README.md), §6):
+**La build è la @@BUILD@@** (@@DATA@@), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
+`tutorialTrials`). Porta i **tre tutorial del Riverwood** e la **voce nuova del croupier**, e contiene tutto ciò
+che c'era nella 1798310742, che non era ancora stata provata.
+
+**Nuovo in questa build** — che cosa provare, passo per passo, è nel
+[rapporto](docs/reports/2026-12-tutorial-riverwood/README.md), §8:
+
+- **I tre tutorial**: Texas Hold'em, Five-Card Draw, Blackjack. La prima volta che ci si siede il croupier offre
+  la lezione; poi stanno in fondo alla lista dei tavoli, sotto «Tutorial» (D-150).
+- **La voce**: 208 frasi e venti annunci del tavolo, **collegati senza ascolto preventivo** (D-145, D-151). Ciò
+  che suona male si rifà file per file: basta dire il passo o l'annuncio.
+- **La scelta 1**, da decidere all'ascolto: se si scorre mentre il croupier parla, la frase cede e riparte, oppure
+  continua. L'interruttore è in Impostazioni, «Tutorial (prova)», accanto al pulsante che fa riproporre l'offerta
+  della prima volta (D-147).
+- **Da confermare** (principio 11): i tempi delle ripetizioni (dodici e diciotto secondi di quiete), e che il
+  croupier non si sovrapponga a VoiceOver dopo una pressione. Sul simulatore il banco li trova in regola.
+
+**Già nella 1798310742, ancora da provare:**
 
 - **Showdown ai quattro poker:** se chi vince e chi perde hanno la stessa mano a parole, la riga del vincitore elenca i
   kicker fino a quello che decide: «…con carta alta asso, kicker re», «…con coppia di assi, kicker re e nove» (D-136, D-138).
 - **Annunci:** la stessa riga non si ripete più volte di fila (D-137). Provato sul simulatore, **da confermare sul telefono**, con
   una traccia nuova: `q.finish` dirà di chi era ogni fine.
-
-Il resto era già nella 1797807482, che conteneva tutto ciò che c'era nella 1797713453
-(il [rapporto](docs/reports/2026-12-voce-e-testo/README.md), §6) e in più i suoni degli avversari
-([che cosa sentire](docs/reports/2026-12-voci-in-gioco/README.md), §5). In breve:
-
 - **Machiavelli:** dopo «Pesca» si sente subito quale carta è arrivata, e solo dopo la mossa
   dell'avversario (D-126).
 - **Roulette:** piazzata una puntata, il cursore resta sulla casella (D-127).
 - **Texas, Omaha e Stud, sedendosi:** prima lo stack, poi il croupier, mai insieme (D-128).
 - **Con il testo grande:** nessun tavolo si rompe, e le fiches stanno sopra le carte (D-129).
 - **Gli avversari:** i nove suoni approvati, rari, mai sopra una riga che serve al giocatore (D-133, D-134).
+
+Rapporti delle build precedenti: [showdown e ripetizioni](docs/reports/2026-12-showdown-ripetizioni/README.md), §6;
+[voce e testo](docs/reports/2026-12-voce-e-testo/README.md), §6; [voci in gioco](docs/reports/2026-12-voci-in-gioco/README.md), §5.
 
 ### ⏭️ 1-ter. Voci degli avversari: la seconda serie da ascoltare
 
@@ -101,44 +118,40 @@ Da sapere:
 - **Al Machiavelli il Professore si siede solo dalla settima partita** (D-070), e con un file solo il suo suono non si
   ripete nella stessa partita (D-134).
 
-### ⏭️ 1-quinquies. Tutorial: testi da approvare, poi si costruisce
+### ⏭️ 1-quinquies. Tutorial: il Riverwood è fatto, gli altri quattro no
 
-Un tutorial per ogni gioco, raccontato dal croupier del casinò: sette in tutto (D-139). **Nell'app non è
-costruito niente.** Ci sono il progetto e i testi, in [`docs/tutorial/`](docs/tutorial/README.md):
-
-- il [meccanismo comune](docs/tutorial/meccanismo.md): regole di scrittura per chi non vede, mani preparate e
-  avversari a copione (D-142), la macchina dei passi, la precedenza del croupier sulla pipeline che c'è (D-140),
-  i pulsanti oscurati con le etichette educative (D-139), i sottotitoli (D-141), le prove al banco;
-- il [copione del Texas](docs/tutorial/copione-texas.md): tre mani, 46 passi, 80 frasi, 7.230 caratteri;
-- le [scalette](docs/tutorial/scalette.md) degli altri sei, circa 49.000 caratteri in tutto.
+Un tutorial per ogni gioco, raccontato dal croupier del casinò: sette in tutto (D-139). **Tre sono nell'app**, quelli
+del Riverwood: Texas Hold'em, Five-Card Draw, Blackjack (D-150). Tutto sta in
+[`docs/tutorial/`](docs/tutorial/README.md): il [meccanismo](docs/tutorial/meccanismo.md) (com'è costruito: §16), i
+tre copioni, le [scalette](docs/tutorial/scalette.md) degli altri quattro.
 
 Che cosa serve dall'utente, in ordine:
 
-1. **Approvare o correggere il copione del Texas.** Nessun audio si produce prima: un testo ritoccato dopo
-   costa di nuovo tutti i suoi crediti.
-2. **Decidere le otto scelte aperte** del meccanismo, §14. Una si decide solo sul telefono: che cosa fa la frase
-   del croupier se il giocatore scorre mentre parla.
-3. **Poi la sessione di costruzione**, che parte dal meccanismo e usa il ripiego di sintesi finché l'audio non
-   c'è. Dopo il Texas, i copioni degli altri sei.
+1. **Giocarli sul telefono** (punto 1-bis) e dire che cosa non va: nei testi, nei tempi, nella voce.
+2. **Decidere la scelta 1** con l'interruttore di prova. Decisa, l'interruttore e `DebugFlags.tutorialTrials` si
+   tolgono.
+3. **Gli altri quattro tutorial**, quando l'utente li chiede: la Roulette del Riverwood (rimandata, D-149: la scaletta
+   c'è, e al tavolo la Roulette non ha croupier), Omaha allo Skypool, Machiavelli e Stud al ClockTower. Ognuno vuole il
+   suo copione scritto dalla scaletta, e la voce nuova del suo croupier (punto 1-quater). Il meccanismo è pronto: un
+   tutorial nuovo è un copione, le sue mani preparate e una voce in `Casino.tutorials`.
 
-### ⏭️ 1-quater. Le voci dei croupier: il secondo giro è cominciato, dal Riverwood
+Non costruito, e scritto nel meccanismo (§15, §16): `startsMediaSession` sul pulsante atteso; il tocco nei passi
+«trova» con VoiceOver spento; l'allineamento parola per parola dei sottotitoli.
 
-Le voci dei croupier cambiano a partire dal tutorial e poi si rifanno al tavolo (D-144). **Nel bundle non è cambiato
-niente**, e niente cambia prima dell'ascolto. Voci scelte dall'utente: Chris Basetta al Riverwood, Violetta allo
-Skypool, entrambe con Eleven v4; al ClockTower resta Spuds Oxley, con Eleven v3 se la v4 non rende in italiano.
+### ⏭️ 1-quater. Le voci dei croupier: il Riverwood è fatto, poi Skypool e ClockTower
 
-1. **Ascoltare i quindici campioni del Riverwood** e i due di verifica del custode, in
-   `~/Downloads/lumar-lounge-campioni-tutorial/`: ordine e domande in
-   [campioni](docs/reports/2026-12-tutorial/campioni.md).
-2. **Completare la [ricetta](docs/audio/Riverwood_croupier_ricetta_voce.md)**: stabilità, tag promossi, parole da
-   riscrivere per la voce, ritmo. Con Eleven v4 la velocità non si regola dal parametro.
-3. **Produrre**, a testi approvati: il tutorial del Texas e, nella stessa produzione, gli annunci del tavolo del
-   Riverwood (circa 570 caratteri), perché tutorial e tavolo abbiano la stessa voce. Finché non l'hanno, nel
-   tutorial gli annunci del tavolo tacciono (D-140).
-4. **Il piano dei crediti**: questo mese circa 50.000. I sette tutorial sono circa 49.000 caratteri, 76.000 crediti
-   alla stima di lavoro: due mesi, Riverwood per primo. Tabella in fondo al
-   [copione del Texas](docs/tutorial/copione-texas.md).
-5. Poi le ricette dello Skypool e del ClockTower.
+Le voci dei croupier cambiano a partire dal tutorial e poi si rifanno al tavolo (D-144). Voci scelte dall'utente:
+Chris Basetta al Riverwood, Violetta allo Skypool, entrambe con Eleven v4; al ClockTower resta Spuds Oxley, con Eleven
+v3 se la v4 non rende in italiano.
+
+- **Riverwood: fatto** (D-151). 208 frasi dei tutorial e venti annunci del tavolo con la
+  [ricetta](docs/audio/Riverwood_croupier_ricetta_voce.md) `riverwood-croupier-v1`: 20.400 crediti, nessuna presa
+  rifatta. **Collegati senza ascolto preventivo** (D-145): si ascoltano giocando, e ciò che suona male si rifà con il
+  seme successivo ([come](docs/reports/2026-12-tutorial-riverwood/README.md), §4).
+- **Ancora con la voce vecchia:** le quattro clip `vo_it_action_fold`, `_check`, `_call`, `_raise`, che il gioco non usa.
+- **Poi:** le ricette dello Skypool e del ClockTower, ognuna con i suoi campioni da ascoltare prima (l'eccezione di
+  D-145 vale solo per la ricetta approvata del Riverwood). Stima dei caratteri in
+  [conteggio](docs/tutorial/conteggio.md).
 
 ### ⏭️ 2. Il banco sul telefono
 
@@ -236,16 +249,16 @@ produzione in [`docs/audio/`](docs/audio/).
 
 - **Mondo:** `amb_home_neutral`, `amb_riverwood_calm_*`, `ui_navigation`,
   `amb_crowd_distant`, `fx_hand_neutral`.
-- **Croupier del Riverwood:** `vo_it_role_button`, `vo_it_high_stakes`.
-- **Croupier del Draw:** `vo_it_ante`, `vo_it_draw_phase`, `vo_it_pass_and_out`,
-  `vo_it_carried_pot`, `vo_it_openers_disqualified`, `vo_it_high_stakes_draw`.
+- **Croupier del Riverwood e del Draw:** niente. I nove annunci che mancavano sono stati prodotti con la voce nuova
+  (D-151).
 - **Skypool:** `vo_it_sky_hand_start`, `vo_it_sky_pot_limit`.
 - **ClockTower:** `vo_it_clock_player_drew` (sotto il secondo, D-126), `vo_it_tower_your_turn`,
   `vo_it_tower_house_prize`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
   tavolo che le usi.
 - **Colore degli avversari:** nove suoni in gioco, i momenti vuoti in prova (punto 1-ter,
   [catalogo](docs/audio/Avversari_audio_catalog.md)).
-- **Blackjack:** nessun file prodotto (voce del rimescolo, presenza degli avventori).
+- **Blackjack:** la voce del rimescolo del Riverwood c'è (D-151); mancano quella dello Skypool
+  (`vo_it_sky_bj_shuffle`, senza ripiego: lì il rimescolo resta un suono) e la presenza degli avventori.
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
 
@@ -342,11 +355,14 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ Contrasto della Roulette; giri automatici muti, graduali e sorvegliati (D-123, D-124)
 
 **Tutorial, dicembre 2026**
-- 🔨 Progetto comune, copione del Texas, scalette degli altri sei: testi da approvare, niente di costruito
-  (D-139…D-142, punto 1-quinquies)
+- ✅ Progetto comune, copione del Texas, scalette degli altri sei (D-139…D-142)
 - ✅ Si prova in proporzione a ciò che è cambiato (D-143)
-- 🔨 Voce nuova del croupier del Riverwood: ricetta scritta, quindici campioni in attesa d'ascolto (D-144,
-  punto 1-quater)
+- ✅ Voce nuova del croupier del Riverwood: ricetta, campioni ascoltati e approvati (D-144, D-146)
+- ✅ Le otto scelte del meccanismo decise; i tre copioni del Riverwood, fonte delle stringhe (D-147, D-148)
+- ✅ I tre tutorial del Riverwood nell'app: mazzi preparati, macchina dei passi, precedenza del croupier, pulsanti
+  oscurati, sottotitoli, offerta della prima volta, banco e cinque regole del giudice (D-150)
+- ✅ Le voci: 208 frasi e venti annunci del tavolo, collegati senza ascolto preventivo (D-145, D-151)
+- 🔭 Roulette, Skypool e ClockTower: tutorial non costruiti (D-149, punto 1-quinquies)
 
 **Voci degli avversari, dicembre 2026**
 - ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)

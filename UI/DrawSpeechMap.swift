@@ -17,16 +17,30 @@ import Audio
 
 /// The spoken output for one draw event: at most a croupier line and a synthesis
 /// line, plus a synthesis fallback if the croupier mp3 isn't bundled yet (D-030).
+///
+/// `afterClip` is for the two cues a recorded phrase cannot say whole (D-151): the carried
+/// pot has an AMOUNT and the disqualification has a SEAT. When the croupier's clip sounds
+/// ("Piatto progressivo.") VoiceOver adds what it could not know ("50 fiches"); when there
+/// is no file the fallback says everything in one line, as it always did, and `afterClip`
+/// is not said. Never both: that would be the repeat D-051 removed.
 public struct DrawSpeechPlan: Equatable, Sendable {
     public var croupier: SoundID?
     public var synthesis: DrawSynthLine?
     public var croupierFallback: DrawSynthLine?
-    public init(croupier: SoundID? = nil, synthesis: DrawSynthLine? = nil, croupierFallback: DrawSynthLine? = nil) {
+    public var afterClip: DrawSynthLine?
+    public init(croupier: SoundID? = nil, synthesis: DrawSynthLine? = nil, croupierFallback: DrawSynthLine? = nil,
+                afterClip: DrawSynthLine? = nil) {
         self.croupier = croupier
         self.synthesis = synthesis
         self.croupierFallback = croupierFallback
+        self.afterClip = afterClip
     }
     public static let silent = DrawSpeechPlan()
+
+    /// What VoiceOver says after the croupier, knowing whether his clip will sound.
+    public func synthesis(clipSounds: Bool) -> DrawSynthLine? {
+        synthesis ?? (clipSounds ? afterClip : nil)
+    }
 }
 
 /// A synthesis line for the draw table, resolved to concrete data but not yet
@@ -34,6 +48,8 @@ public struct DrawSpeechPlan: Equatable, Sendable {
 public enum DrawSynthLine: Equatable, Sendable {
     case ante
     case carriedPot(Int)
+    /// Only the amount of the carried pot: what follows the croupier's own "piatto progressivo".
+    case carriedAmount(Int)
     case heroCards([Card])
     case heroDrewCards([Card])
     case opponentAction(seat: Int, action: DrawActedAction)
@@ -47,6 +63,8 @@ public enum DrawSynthLine: Equatable, Sendable {
     /// relevant kicker, never card-by-card (D-045).
     case shown(who: String, category: HandCategory, bestFive: [Card])
     case openersDisqualified(seat: Int)
+    /// Only who is disqualified: what follows the croupier's own "apertura senza i fanti".
+    case disqualifiedWho(seat: Int)
     case heroWon(category: HandCategory?, bestFive: [Card]?, decider: Rank? = nil)   // decider: D-136
     case otherWon(who: String, category: HandCategory?, bestFive: [Card]?, decider: Rank? = nil)
     case splitWon(who: String, category: HandCategory?, bestFive: [Card]?)
@@ -97,7 +115,8 @@ public enum DrawSpeechMap {
             // its declared synthesis fallback. NOT a separate synthesis too, or the
             // fallback and the synthesis would both speak the same text (the repeat bug).
             return DrawSpeechPlan(croupier: SoundCatalog.voOpenersDisqualified,
-                                  croupierFallback: .openersDisqualified(seat: seatID))
+                                  croupierFallback: .openersDisqualified(seat: seatID),
+                                  afterClip: .disqualifiedWho(seat: seatID))
 
         case .decisiveHandStarted:
             // The croupier announces the decisive hand (D-053); mp3 not produced yet →
@@ -117,6 +136,13 @@ public enum DrawSpeechMap {
             // secondBetBegan, hero's own action/draw, busts, joins/leaves → silent.
             return .silent
         }
+    }
+
+    /// The progressive pot a hand starts with (D-040): ONE line (D-051) — the croupier and the
+    /// amount after him, or the whole line by synthesis while there is no file (D-151).
+    public static func carriedPotPlan(amount: Int) -> DrawSpeechPlan {
+        DrawSpeechPlan(croupier: SoundCatalog.voCarriedPot, croupierFallback: .carriedPot(amount),
+                       afterClip: .carriedAmount(amount))
     }
 
     /// The pot's line, knowing the hands turned up at this showdown: who won, with what
@@ -150,6 +176,8 @@ public enum DrawSpeechMap {
             return uiLocalized("draw.announce.ante")
         case let .carriedPot(amount):
             return uiLocalized("draw.announce.carried", amount)
+        case let .carriedAmount(amount):
+            return uiLocalized("draw.announce.carried.amount", amount)
         case let .heroCards(cards):
             return uiLocalized("draw.announce.hero.cards", CardText.spoken(cards))
         case let .heroDrewCards(cards):
@@ -172,6 +200,8 @@ public enum DrawSpeechMap {
             return uiLocalized("announce.shown", who, SpeechMap.handDescription(category: category, bestFive: bestFive))
         case let .openersDisqualified(seat):
             return uiLocalized("draw.announce.disqualified", seat)
+        case let .disqualifiedWho(seat):
+            return uiLocalized("draw.announce.disqualified.who", seat)
         case let .heroWon(category, bestFive, decider):
             if let category, let bestFive {
                 return uiLocalized("announce.hero.won.category",
@@ -225,7 +255,7 @@ public enum DrawSpeechMap {
     public static func priority(for line: DrawSynthLine) -> AnnouncementPriority {
         switch line {
         case .heroCards, .heroDrewCards, .yourTurnContext, .heroWon, .splitWon, .sessionWon, .sessionLost,
-             .openersDisqualified, .passedIn, .carriedPot, .decisiveHand:
+             .openersDisqualified, .disqualifiedWho, .passedIn, .carriedPot, .carriedAmount, .decisiveHand:
             return .high
         case .otherWon, .opponentAction, .opponentDrew, .shown, .ante, .drawPhase:
             return .medium

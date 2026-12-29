@@ -62,6 +62,11 @@ completo di 77 minuti per un cambio di sole parole.
   promessa, provato dallo scenario `colour` (`-benchColour always`) (D-133);
   `said-line-is-not-repeated`, una riga già detta non torna, provato dallo scenario `raiseBurst`
   (`-benchRaiseBurst`) (D-137).
+- **I tutorial hanno le loro regole del giudice** (D-150): `nothing-over-the-croupier`,
+  `phrase-waits-for-the-voice`, `repeat-waits-for-stillness`, `repeats-are-finite`,
+  `dimmed-never-acts`. Le prime due giudicano le **clip**: senza i file audio il croupier è una riga
+  di VoiceOver, e lo giudicano le regole della coda. Gli scenari sono `lesson` (uno per gioco),
+  `idle`, `explore`; il banco legge `tutorial.probe` e non conosce i copioni.
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
   tavolo a più dimensioni del testo e misurano che nulla esca dallo schermo, si sovrapponga o si
   spezzi; `ReadingOrderBenchTests` percorre con VoiceOver l'ordine di lettura. (D-129)

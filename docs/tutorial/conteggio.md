@@ -43,8 +43,11 @@ controllo ([D-145](../decisions/D-145.md)).
 Prima di ogni tutorial si controlla che la stima stia nel tetto; se non ci sta si finisce il
 tutorial in corso, ci si ferma con l'audio e quelle frasi restano alla sintesi. Con una presa per
 frase i quattro lotti stanno nel tetto con più di diciassettemila crediti di margine per le prese
-da rifare. Che cosa è stato speso davvero è nel
-[rapporto della sessione](../reports/2026-12-tutorial-riverwood/README.md).
+da rifare.
+
+**Speso davvero: 20.400 crediti** (7.691 + 5.956 + 6.416 + 337), il 29 dicembre 2026. Nessuna presa
+rifatta: i controlli non ne hanno scartata nessuna. Dettaglio nel
+[rapporto della sessione](../reports/2026-12-tutorial-riverwood/README.md), §4.
 
 ## Gli altri quattro, stimati
 

@@ -174,3 +174,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   `SpeechConductor`, in un punto solo, e vale per **ogni** clip: chi ne aggiunge una non deve ricordarsene.
   Dove nessun atterraggio è in corso la clip parte quando partiva prima. Una clip in attesa muore col suo
   tavolo: chi si alza non sente il croupier nella lobby.
+
+- **In un tutorial il croupier ha la precedenza su VoiceOver, non sul giocatore (D-140, D-147, D-150).** Ogni frase
+  è una riga del `SpeechConductor` del tavolo, quindi passa da dove passa tutto il resto: la clip se c'è, altrimenti
+  lo stesso testo detto da VoiceOver attraverso la coda. Una frase **aspetta che VoiceOver abbia letto l'elemento
+  sotto il cursore**, anche quando ce l'ha portato il giocatore (`waitsForThePlayer`), con il tetto di sempre; se il
+  giocatore sposta il cursore mentre il croupier parla, la frase **cede e riparte** quando si è fermato, due volte
+  al più e mai nell'ultimo secondo; la mossa giusta **vale subito**, a metà frase, e la frase sfuma. Durante un
+  passo il gioco è trattenuto **nel consumatore** (`tutorial.hold`), mai nel driver. Al tavolo di un tutorial ogni
+  riga è promessa (`.high`): in una partita guidata non c'è chiacchiericcio da scartare.

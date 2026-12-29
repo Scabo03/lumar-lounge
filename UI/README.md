@@ -356,3 +356,28 @@ predisposta per l'mp3 vero senza teardown. `RouletteSpeechMap` per l'esito compa
   La carta pescata si annuncia subito, e prima della mossa dell'avversario (D-126).
 - **Le clip del croupier** aspettano la lettura di un atterraggio come le righe: la regola è nel
   `SpeechConductor`, per tutte (D-128).
+
+## Tutorial (D-139 … D-142, D-150)
+
+Una partita guidata **al tavolo vero**: stessi modelli, stesse viste, stessa pipeline vocale.
+In `UI/Tutorial/`:
+
+- `TutorialScript` / `RiverwoodTutorialScripts` — il copione come **dato**: i passi (`dice`,
+  `trova`, `premi`, `regola`, `scegli`), i controlli con gli identificatori d'accessibilità che
+  esistono già, i momenti del gioco che fanno partire un passo, che cosa è oscurato e perché.
+  I testi non stanno qui: vengono dai copioni di `docs/tutorial/`, attraverso le stringhe.
+- `TutorialMachine` — la macchina dei passi, **pura** (D-017): riceve fatti (frase finita,
+  cursore arrivato, controllo attivato, tempo passato) e restituisce richieste. Tiene le regole:
+  due ripetizioni dopo la quiete e poi silenzio, il controllo oscurato che non agisce, la frase
+  che cede al cursore, la mossa giusta che vale subito.
+- `TutorialDirector` — sul main actor: fa parlare il croupier dal `SpeechConductor` del tavolo,
+  ascolta gli arrivi del cursore dalla `AnnouncementQueue`, trattiene il gioco nei consumatori
+  (`hold(until:)`), dà ai pulsanti etichetta, suggerimento e bordo (`face(for:)`).
+- `TutorialViews` — la fascia dei sottotitoli, la scheda con la ragione di un pulsante
+  oscurato, il bordo del pulsante atteso, e `tutorial.probe`, che esiste solo nei giri del banco.
+- `TutorialProgress` — che cosa è già stato offerto e fatto, per gioco e per casinò.
+
+I tre modelli dei tavoli (`TableViewModel`, `DrawTableViewModel`, `BlackjackTableViewModel`)
+hanno un `tutorial: TutorialDirector?`: quando c'è, giocano le mani preparate di
+`GameWorld/PreparedHands.swift` e chiedono al regista prima di ogni evento. Com'è fatto e
+perché: `docs/tutorial/meccanismo.md`, §16.

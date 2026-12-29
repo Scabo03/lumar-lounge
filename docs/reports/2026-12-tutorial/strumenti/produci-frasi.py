@@ -20,6 +20,12 @@ Usage:
 Writes OUTDIR/<file>.mp3 (cleaned), OUTDIR/originali-non-ripuliti/, OUTDIR/scartati-dai-controlli/
 and OUTDIR/esito.json (requests, seeds, credits, measures, verdicts). The key is read from a file
 outside the repo and never printed.
+
+A spec that names a RECIPE ("ricetta": …, D-146) takes voice, model and settings from the
+`ricetta.json` that lies next to it: that is how the files of docs/audio/riverwood-croupier/ are
+written, one request per phrase and nothing repeated. A request marked "breve" — an announcement of
+a word or two — is judged with the thresholds of a short clip. `--riassunto FILE` writes what came
+out (seed used, credits, measures, warnings, rejected takes) in a form that goes in the repo.
 """
 import importlib.util
 import json
@@ -27,6 +33,7 @@ import math
 import pathlib
 import re
 import sys
+import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 SHARED = HERE.parent.parent / "2026-12-voci-avversari" / "strumenti"
@@ -52,6 +59,11 @@ LEVEL_RANGE = (-19.5, -16.5)  # LUFS after cleaning: speech lands on the -18 tar
 TP_MAX = -1.5                # dBTP
 GAIN_WARN = 15.0             # dB of cleaning gain: the noise floor came up too
 MAX_CHARS = 220              # a phrase longer than this is two phrases (docs/tutorial/meccanismo.md)
+# A SHORT announcement ("Flop.", "Tocca a te."): one word lasts half a second however it is said,
+# so characters per second mean little. The rate only catches a clip that says something else,
+# and the length catches one that drags or adds words (D-146).
+SHORT_RATE_FAIL = (3.0, 24.0)
+SHORT_MAX_SECONDS = 3.0
 
 
 def spoken(text):
@@ -146,9 +158,14 @@ def measure(path, text, duration):
             "f0": f0, "f0_spread_st": spread}
 
 
-def verdict(m, gain):
+def verdict(m, gain, short=False):
     fails, warns = [], []
-    if not (RATE_FAIL[0] <= m["rate"] <= RATE_FAIL[1]):
+    if short:
+        if not (SHORT_RATE_FAIL[0] <= m["rate"] <= SHORT_RATE_FAIL[1]):
+            fails.append(f"ritmo {m['rate']} caratteri al secondo: il testo detto non e quello scritto")
+        if m["duration"] > SHORT_MAX_SECONDS:
+            fails.append(f"dura {m['duration']:.2f} s: un annuncio breve non supera {SHORT_MAX_SECONDS:.0f} s")
+    elif not (RATE_FAIL[0] <= m["rate"] <= RATE_FAIL[1]):
         fails.append(f"ritmo {m['rate']} caratteri al secondo: il testo detto non e quello scritto")
     elif not (RATE_WARN[0] <= m["rate"] <= RATE_WARN[1]):
         warns.append(f"ritmo {m['rate']} caratteri al secondo")
@@ -175,9 +192,46 @@ def request_body(spec, s, seed):
     return body
 
 
+def with_recipe(spec, path):
+    """A spec that names a recipe gets voice, model and settings from ricetta.json beside it."""
+    if "ricetta" not in spec:
+        return spec
+    recipe = json.loads((pathlib.Path(path).resolve().parent / "ricetta.json").read_text())
+    if recipe["ricetta"] != spec["ricetta"]:
+        raise SystemExit(f"{path}: asks for recipe {spec['ricetta']}, ricetta.json is {recipe['ricetta']}")
+    merged = {k: v for k, v in recipe.items() if k not in ("_", "stability", "who")}
+    merged.update(spec)
+    for s in merged["samples"]:
+        s.setdefault("who", recipe["who"])
+        s.setdefault("stability", recipe["stability"])
+    return merged
+
+
+def summary(results, spec_name):
+    """What came out, in a form for the repo: no raw audio, no request bodies beyond the text."""
+    rows = []
+    for name, r in results.items():
+        good = next((a for a in r["attempts"] if a.get("file") and not a.get("fails")), None)
+        rows.append({
+            "file": name, "text": r["request"]["text"], "seed": good["seed"] if good else None,
+            "delivered": bool(r["delivered"]),
+            "credits": sum(a.get("credits", 0) for a in r["attempts"]),
+            "takes": len(r["attempts"]),
+            "rejected": [{"seed": a["seed"], "why": a.get("fails") or [a.get("error", "")]}
+                         for a in r["attempts"] if a.get("fails") or a.get("error")],
+            "measures": good["measures"] if good else None,
+            "warnings": good["warnings"] if good else [],
+        })
+    return {"_": f"Esito della produzione di {spec_name}: per ogni file il seme che lo rigenera, i crediti, "
+                 "le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+            "files": len(rows), "delivered": sum(1 for r in rows if r["delivered"]),
+            "credits": sum(r["credits"] for r in rows),
+            "retaken": [r["file"] for r in rows if r["takes"] > 1], "samples": rows}
+
+
 def main():
     args = sys.argv[1:]
-    spec = json.loads(pathlib.Path(args[0]).read_text())
+    spec = with_recipe(json.loads(pathlib.Path(args[0]).read_text()), args[0])
     samples = spec["samples"]
     broken = {s["file"]: lint_phrase(s) for s in samples if lint_phrase(s)}
     planned = sum(len(s["text"]) for s in samples)
@@ -197,7 +251,7 @@ def main():
             for a in r["attempts"]:
                 if a.get("file") and (out / f"{a['file']}.mp3").exists():
                     a["measures"] = measure(str(out / f"{a['file']}.mp3"), r["request"]["text"], a["levels"]["duration"])
-                    a["fails"], a["warnings"] = verdict(a["measures"], a["levels"]["gain_dB"])
+                    a["fails"], a["warnings"] = verdict(a["measures"], a["levels"]["gain_dB"], r["request"].get("breve", False))
                     m = a["measures"]
                     print(f"{a['file']:60s} {m['duration']:5.2f} s  {m['rate']:4.1f} car/s  pausa {m['gap']:.2f}  "
                           f"f0 {m['f0']} Hz  ±{m['f0_spread_st']} st  {m['lufs']} LUFS  {m['tp']} dBTP"
@@ -207,6 +261,12 @@ def main():
         return
     ceiling, already = option("--tetto", 2000), option("--gia-spesi", 0)
     only = set(args[args.index("--solo") + 1:]) if "--solo" in args else set()
+    if "--riassunto" in args:        # only write what is already known: no request, no credit
+        results = json.loads((out / "esito.json").read_text())
+        target = pathlib.Path(args[args.index("--riassunto") + 1])
+        target.write_text(json.dumps(summary(results, pathlib.Path(args[0]).name), indent=1, ensure_ascii=False) + "\n")
+        print(f"riassunto: {target}")
+        return
     if broken:
         for f, errs in broken.items():
             print(f"REFUSED {f}: {'; '.join(errs)}")
@@ -228,7 +288,10 @@ def main():
         voice = spec["voices"][s["who"]]
         attempts = results.get(s["file"], {}).get("attempts", [])
         delivered = None
-        for k in range(len(attempts), 1 + s.get("retries", spec.get("retries", 1))):
+        # The seed moves on only with a TAKE that was judged: a request the service refused or
+        # that never arrived is asked again with the same seed, in this run or in the next.
+        takes = sum(1 for a in attempts if a.get("file"))
+        for k in range(takes, 1 + s.get("retries", spec.get("retries", 1))):
             if spent() + len(s["text"]) > ceiling:
                 print(f"TETTO   {s['file']}: {spent()} crediti spesi, la richiesta ne costa "
                       f"{len(s['text'])}, il tetto e {ceiling}. Mi fermo.")
@@ -238,7 +301,15 @@ def main():
             body = request_body(spec, s, seed)
             url = (f"{genera.API}/v1/text-to-speech/{voice['voice_id']}"
                    f"?output_format={spec.get('output_format', 'mp3_44100_128')}")
-            status, headers, data = genera.post(url, body, key)
+            status, headers, data = 0, {}, b""
+            for wait in (0, 5, 20, 60):          # a busy service or a dropped line: wait and ask again
+                time.sleep(wait)
+                try:
+                    status, headers, data = genera.post(url, body, key)
+                except OSError as error:         # no answer at all: nothing was spent
+                    status, headers, data = 0, {}, str(error).encode()
+                if status == 200 or status not in (0, 429, 500, 502, 503, 504):
+                    break
             cost = int({h.lower(): v for h, v in headers.items()}.get("character-cost", 0) or 0)
             if status != 200:
                 attempts.append({"seed": seed, "status": status, "credits": cost,
@@ -252,7 +323,7 @@ def main():
             final = out / f"{name}.mp3"
             levels = ripulisci.clean_one(raw_dir / f"{name}.mp3", final, out / "_tmp")
             m = measure(str(final), s["text"], levels["duration"])
-            fails, warns = verdict(m, levels["gain_dB"])
+            fails, warns = verdict(m, levels["gain_dB"], s.get("breve", False))
             attempts.append({"seed": seed, "file": name, "credits": cost, "levels": levels,
                              "measures": m, "fails": fails, "warnings": warns})
             if not fails:
@@ -261,8 +332,11 @@ def main():
                       f"f0 {m['f0']} Hz{'  ~ ' + '; '.join(warns) if warns else ''}")
                 break
             rejected.mkdir(parents=True, exist_ok=True)
-            final.rename(rejected / f"{name}.mp3")
-            (rejected / f"{name}.txt").write_text("\n".join(fails) + "\n")
+            if "seme-" not in name:              # the next take has the same name: keep this raw one apart
+                (raw_dir / f"{name}.mp3").rename(raw_dir / f"{name}_seme-{seed}.mp3")
+                (raw_dir / f"{name}.json").rename(raw_dir / f"{name}_seme-{seed}.json")
+            final.rename(rejected / f"{name}_seme-{seed}.mp3")
+            (rejected / f"{name}_seme-{seed}.txt").write_text("\n".join(fails) + "\n")
             print(f"SCARTO  {name}  ({cost} cr): {'; '.join(fails)}")
         results[s["file"]] = {"request": s, "voice": voice, "attempts": attempts, "delivered": delivered}
         out.mkdir(parents=True, exist_ok=True)

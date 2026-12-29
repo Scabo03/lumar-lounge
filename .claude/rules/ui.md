@@ -50,6 +50,23 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   `ConsumerHandoff`, `SpokenChannelPacing`, i ritardi del Blackjack) **non si ritoccano senza
   una traccia diagnostica che lo giustifichi.** Sono tarati su misure fatte sul telefono.
 
+## Tutorial (D-139…D-142, D-147, D-150)
+
+- **Il tavolo è quello vero.** Il tutorial è un regista (`TutorialDirector`) che il modello interroga
+  nel **consumatore**: `tutorial.hold(until:)` prima di presentare un evento, di offrire un turno, di
+  aprire la mano successiva. Nessun driver e nessun motore sa che cosa sia un passo.
+- **La macchina dei passi è pura** (`TutorialMachine`): fatti in ingresso, richieste in uscita, il
+  tempo come argomento. Una regola nuova si prova lì, nel livello rapido.
+- **Ogni frase del croupier passa dal `SpeechConductor`** (`waitsForThePlayer: true`): clip se c'è,
+  altrimenti lo stesso testo dalla coda. Mai un `audio.play` diretto di una clip `tut_`.
+- **Un pulsante oscurato resta attivo**: non esegue, suona il rifiuto, dice la sua ragione, che è
+  anche il suo suggerimento. Mai `.disabled` in un tutorial; «Lascia il tavolo» non è mai oscurato.
+- **I testi vengono dai copioni** (`docs/tutorial/copione-*.md` → `stringhe.py`): il blocco
+  generato delle stringhe non si modifica a mano. Un passo nuovo si scrive nel copione **e** in
+  `RiverwoodTutorialScripts.swift`; un test li confronta.
+- **Il conto del giocatore non si tocca**: un tutorial non passa dal buy-in.
+- Una modifica al meccanismo si passa dal banco: `--only tutorialtexas,tutorialdraw,tutorialblackjack`.
+
 ## Ritmo e input
 
 - Il consumatore aspetta il canale parlato **quando qualcuno ascolta**:

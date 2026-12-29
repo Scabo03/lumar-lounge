@@ -1,0 +1,1301 @@
+{
+ "_": "Esito della produzione di frasi-blackjack.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 68,
+ "delivered": 68,
+ "credits": 6416,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_rw_blackjack_b00_m",
+   "text": "Prima volta al tavolo del Blackjack, vero? Se vuoi che ti insegni il gioco, premi Carta. Se lo conosci già, premi Stand e si comincia.",
+   "seed": 25000,
+   "delivered": true,
+   "credits": 134,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.168,
+    "rate": 16.4,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b00_r1",
+   "text": "Vuoi la lezione? Carta per sì, Stand per giocare subito.",
+   "seed": 25001,
+   "delivered": true,
+   "credits": 56,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.338,
+    "rate": 12.9,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 158,
+    "f0_spread_st": 14.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b00_r2",
+   "text": "I pulsanti sono in fondo allo schermo. Dalle tue fiches, scorri verso sinistra: Resa, Split, Double, poi Stand e Carta. Carta per la lezione, Stand per giocare.",
+   "seed": 25002,
+   "delivered": true,
+   "credits": 160,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.061,
+    "rate": 13.3,
+    "gap": 0.33,
+    "lufs": -18.6,
+    "tp": -2.1,
+    "f0": 154,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b01_m",
+   "text": "[warm] Benvenuto al Tavolo del Saloon. Sono il croupier del Riverwood. Qui si gioca a Blackjack: stasera per imparare, con le fiches della casa.",
+   "seed": 25010,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.326,
+    "rate": 16.5,
+    "gap": 0.31,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b02_m",
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Carta. Se ti basta la mia voce, premi Stand.",
+   "seed": 25020,
+   "delivered": true,
+   "credits": 99,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.461,
+    "rate": 15.3,
+    "gap": 0.38,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b02_r1",
+   "text": "Sottotitoli sì o no? Carta per averli, Stand per farne a meno.",
+   "seed": 25021,
+   "delivered": true,
+   "credits": 62,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.05,
+    "rate": 12.3,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 17.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b02_r2",
+   "text": "Carta e Stand sono i primi due pulsanti, in fondo allo schermo: Carta a sinistra, Stand subito a destra. Carta per i sottotitoli, Stand senza.",
+   "seed": 25022,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.317,
+    "rate": 13.8,
+    "gap": 0.36,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b03_m",
+   "text": "Una cosa sui nomi. Il primo pulsante sullo schermo è scritto Hit: VoiceOver lo chiama carta, e così lo chiamo io. L'ultimo è scritto Surrender: per noi è resa.",
+   "seed": 25030,
+   "delivered": true,
+   "credits": 159,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.767,
+    "rate": 13.5,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b05_m",
+   "text": "In alto c'è il banco: sono io, con le mie carte. Qui non ci sono avversari: giochi tu contro il banco.",
+   "seed": 25050,
+   "delivered": true,
+   "credits": 102,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.997,
+    "rate": 14.6,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 146,
+    "f0_spread_st": 17.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b06_m",
+   "text": "Al centro c'è la tua mano: prima il totale, un numero solo, e sotto le carte che lo compongono.",
+   "seed": 25060,
+   "delivered": true,
+   "credits": 95,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.422,
+    "rate": 14.8,
+    "gap": 0.41,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 17.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b07_m",
+   "text": "Sotto le carte ci sono le tue fiches, e quante ne hai in gioco.",
+   "seed": 25070,
+   "delivered": true,
+   "credits": 63,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.817,
+    "rate": 16.5,
+    "gap": 0.24,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 182,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b08_m",
+   "text": "In fondo ci sono cinque pulsanti. Sulla prima riga Carta e Stand; sotto, Double, Split e Resa.",
+   "seed": 25080,
+   "delivered": true,
+   "credits": 94,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.754,
+    "rate": 12.1,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 182,
+    "f0_spread_st": 12.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b09_m",
+   "text": "Scorrendo verso destra li incontri così: il banco, la tua mano, i cinque pulsanti, le tue carte, le tue fiches. Lascia il tavolo viene quasi per ultimo.",
+   "seed": 25090,
+   "delivered": true,
+   "credits": 152,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.616,
+    "rate": 14.3,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b10_m",
+   "text": "Adesso esplora tu. Trova il banco: è in alto, ed è il primo elemento.",
+   "seed": 25100,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.168,
+    "rate": 13.4,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 18.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b10_r1",
+   "text": "Cerca il banco, in alto.",
+   "seed": 25101,
+   "delivered": true,
+   "credits": 24,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.835,
+    "rate": 13.1,
+    "gap": 0.27,
+    "lufs": -19.0,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 19.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b10_r2",
+   "text": "Il banco è in alto, sopra la tua mano. Scorrendo verso sinistra è il primo elemento: torna indietro finché lo senti.",
+   "seed": 25102,
+   "delivered": true,
+   "credits": 116,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.351,
+    "rate": 15.8,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b11_m",
+   "text": "Eccolo. Durante il giro, qui senti la mia carta scoperta.",
+   "seed": 25110,
+   "delivered": true,
+   "credits": 57,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.808,
+    "rate": 15.0,
+    "gap": 0.31,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b12_m",
+   "text": "Ora trova le tue fiches: sono sotto la tua mano.",
+   "seed": 25120,
+   "delivered": true,
+   "credits": 48,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.191,
+    "rate": 15.0,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 130,
+    "f0_spread_st": 17.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b12_r1",
+   "text": "Cerca le tue fiches, sopra i pulsanti.",
+   "seed": 25121,
+   "delivered": true,
+   "credits": 38,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.34,
+    "rate": 16.2,
+    "gap": 0.25,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 200,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b12_r2",
+   "text": "Le tue fiches sono sotto la tua mano, sopra i pulsanti. Scorrendo verso destra vengono dopo i cinque pulsanti. VoiceOver dice: le tue fiches.",
+   "seed": 25122,
+   "delivered": true,
+   "credits": 141,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.768,
+    "rate": 14.4,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b13_m",
+   "text": "Mille fiches, della casa. A Blackjack si punta prima di vedere le carte: adesso si apre il riquadro della puntata.",
+   "seed": 25130,
+   "delivered": true,
+   "credits": 114,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.812,
+    "rate": 14.6,
+    "gap": 0.58,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b14_m",
+   "text": "Questo è il riquadro della puntata. Sei sulla cifra: venti fiches, il minimo di questo tavolo.",
+   "seed": 25140,
+   "delivered": true,
+   "credits": 94,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.275,
+    "rate": 15.0,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b15_m",
+   "text": "Subito dopo la cifra ci sono meno e più. Porta la puntata a quaranta.",
+   "seed": 25150,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.925,
+    "rate": 14.0,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b15_r1",
+   "text": "Alza la puntata a quaranta: usa più.",
+   "seed": 25151,
+   "delivered": true,
+   "credits": 36,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.607,
+    "rate": 13.8,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 188,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b15_r2",
+   "text": "Più è il secondo pulsante dopo la cifra: scorri due volte verso destra, poi doppio tocco. Una volta sola: da venti a quaranta. Se vai oltre, torna indietro con meno.",
+   "seed": 25152,
+   "delivered": true,
+   "credits": 165,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.594,
+    "rate": 14.2,
+    "gap": 0.5,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b16_m",
+   "text": "Quaranta. Ora premi Punta: è l'ultimo pulsante del riquadro, in basso.",
+   "seed": 25160,
+   "delivered": true,
+   "credits": 70,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.122,
+    "rate": 13.7,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 17.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b16_r1",
+   "text": "La puntata è giusta. Premi Punta.",
+   "seed": 25161,
+   "delivered": true,
+   "credits": 33,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.389,
+    "rate": 13.8,
+    "gap": 0.29,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 182,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b16_r2",
+   "text": "Punta è l'ultimo pulsante del riquadro: in basso, dopo Puntata massima. VoiceOver dice: punta quaranta fiches.",
+   "seed": 25162,
+   "delivered": true,
+   "credits": 110,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.175,
+    "rate": 13.5,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b17_m",
+   "text": "Hai tredici, e il banco mostra un otto. Vince chi si avvicina di più a ventuno senza superarlo. Le figure valgono dieci.",
+   "seed": 25170,
+   "delivered": true,
+   "credits": 120,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.963,
+    "rate": 15.1,
+    "gap": 0.36,
+    "lufs": -18.6,
+    "tp": -2.2,
+    "f0": 158,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b18_m",
+   "text": "Il banco ha anche una carta coperta. La scopre solo quando hai finito tu.",
+   "seed": 25180,
+   "delivered": true,
+   "credits": 73,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.387,
+    "rate": 16.6,
+    "gap": 0.3,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 162,
+    "f0_spread_st": 9.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b19_m",
+   "text": "Con tredici sei lontano da ventuno, e il banco con un otto arriva spesso a diciotto. Chiedi una carta: premi Carta.",
+   "seed": 25190,
+   "delivered": true,
+   "credits": 115,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.113,
+    "rate": 14.2,
+    "gap": 0.46,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 167,
+    "f0_spread_st": 14.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b19_r1",
+   "text": "Tredici è poco contro un otto. Premi Carta.",
+   "seed": 25191,
+   "delivered": true,
+   "credits": 43,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.259,
+    "rate": 13.2,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b19_r2",
+   "text": "Carta è il primo dei cinque pulsanti: in fondo, a sinistra. Dal totale della tua mano, scorri una volta verso destra.",
+   "seed": 25192,
+   "delivered": true,
+   "credits": 117,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.915,
+    "rate": 14.8,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b20_m",
+   "text": "Un sei: diciannove. È un buon totale, e quasi ogni altra carta ti farebbe superare ventuno. Fermati: premi Stand.",
+   "seed": 25200,
+   "delivered": true,
+   "credits": 113,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.897,
+    "rate": 14.3,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b20_r1",
+   "text": "Con diciannove ci si ferma. Premi Stand.",
+   "seed": 25201,
+   "delivered": true,
+   "credits": 40,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.897,
+    "rate": 13.8,
+    "gap": 0.43,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 194,
+    "f0_spread_st": 17.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b20_r2",
+   "text": "Stand è il secondo dei cinque pulsanti, subito a destra di Carta. Dal totale della tua mano, scorri due volte verso destra.",
+   "seed": 25202,
+   "delivered": true,
+   "credits": 123,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.231,
+    "rate": 14.9,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b21_m",
+   "text": "Ho scoperto la mia carta: un dieci, diciotto in tutto. Il banco si ferma sempre da diciassette in su. Il tuo diciannove vince: quaranta fiches.",
+   "seed": 25210,
+   "delivered": true,
+   "credits": 143,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.071,
+    "rate": 15.8,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b22_m",
+   "text": "Secondo giro. Il riquadro si riapre sulla puntata di prima: quaranta.",
+   "seed": 25220,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.01,
+    "rate": 13.8,
+    "gap": 0.5,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b23_m",
+   "text": "La puntata è già quaranta. Premi Punta.",
+   "seed": 25230,
+   "delivered": true,
+   "credits": 39,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.642,
+    "rate": 14.8,
+    "gap": 0.31,
+    "lufs": -18.5,
+    "tp": -2.8,
+    "f0": 158,
+    "f0_spread_st": 17.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b24_m",
+   "text": "Undici contro un sei. Con undici nessuna carta ti fa sballare, e il sei è una carta debole per il banco. È il momento di raddoppiare: premi Double.",
+   "seed": 25240,
+   "delivered": true,
+   "credits": 147,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.13,
+    "rate": 14.5,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 15.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b24_r1",
+   "text": "Undici contro sei: si raddoppia. Premi Double.",
+   "seed": 25241,
+   "delivered": true,
+   "credits": 46,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.671,
+    "rate": 12.5,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 188,
+    "f0_spread_st": 10.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b24_r2",
+   "text": "Double è il terzo dei cinque pulsanti: il primo della seconda riga, sotto Carta. Dal totale della tua mano, scorri tre volte verso destra.",
+   "seed": 25242,
+   "delivered": true,
+   "credits": 138,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.425,
+    "rate": 14.6,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 14.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b25_m",
+   "text": "Double raddoppia la puntata e ti dà una carta sola, poi tocca al banco. È arrivato un re: ventuno.",
+   "seed": 25250,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.009,
+    "rate": 14.0,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b26_m",
+   "text": "Il banco aveva sedici: sotto diciassette deve chiedere carta. È andato oltre ventuno: ha sballato, e vinci ottanta fiches.",
+   "seed": 25260,
+   "delivered": true,
+   "credits": 122,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.641,
+    "rate": 14.1,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b27_m",
+   "text": "Terzo giro, ancora quaranta. Premi Punta.",
+   "seed": 25270,
+   "delivered": true,
+   "credits": 41,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.351,
+    "rate": 12.2,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 16.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b28_m",
+   "text": "Due otto: sedici, il totale peggiore che ci sia. Ma due carte uguali si possono dividere: diventano due mani, ognuna con la sua puntata. Premi Split.",
+   "seed": 25280,
+   "delivered": true,
+   "credits": 149,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.112,
+    "rate": 13.4,
+    "gap": 0.56,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 14.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b28_r1",
+   "text": "Due otto si dividono. Premi Split.",
+   "seed": 25281,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.631,
+    "rate": 12.9,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 194,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b28_r2",
+   "text": "Split è il quarto dei cinque pulsanti, subito a destra di Double. Dal totale della tua mano, scorri quattro volte verso destra.",
+   "seed": 25282,
+   "delivered": true,
+   "credits": 127,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.398,
+    "rate": 15.1,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.2,
+    "f0": 150,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b29_m",
+   "text": "Adesso hai due mani, ognuna con quaranta fiches, e si giocano una alla volta. La prima ha un otto e un dieci: diciotto. Fermati: premi Stand.",
+   "seed": 25290,
+   "delivered": true,
+   "credits": 141,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.257,
+    "rate": 13.7,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 162,
+    "f0_spread_st": 15.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b29_r1",
+   "text": "Prima mano, diciotto: ci si ferma. Premi Stand.",
+   "seed": 25291,
+   "delivered": true,
+   "credits": 47,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.174,
+    "rate": 11.3,
+    "gap": 0.48,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 16.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b29_r2",
+   "text": "Stand è il secondo dei cinque pulsanti, subito a destra di Carta: in fondo allo schermo.",
+   "seed": 25292,
+   "delivered": true,
+   "credits": 88,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.77,
+    "rate": 15.3,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -3.2,
+    "f0": 150,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b30_m",
+   "text": "Seconda mano: un otto e un quattro, dodici. È poco: premi Carta.",
+   "seed": 25300,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.52,
+    "rate": 11.6,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 16.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b30_r1",
+   "text": "Dodici contro un sette: serve una carta. Premi Carta.",
+   "seed": 25301,
+   "delivered": true,
+   "credits": 53,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.238,
+    "rate": 12.5,
+    "gap": 0.37,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b30_r2",
+   "text": "Carta è il primo dei cinque pulsanti: in fondo allo schermo, a sinistra.",
+   "seed": 25302,
+   "delivered": true,
+   "credits": 72,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.801,
+    "rate": 15.0,
+    "gap": 0.36,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b31_m",
+   "text": "Un sette: diciannove. Fermati anche qui: premi Stand.",
+   "seed": 25310,
+   "delivered": true,
+   "credits": 53,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.3,
+    "rate": 12.3,
+    "gap": 0.41,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 167,
+    "f0_spread_st": 15.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b32_m",
+   "text": "Il banco si è fermato a diciassette. Diciotto e diciannove: vincono tutte e due le mani. Da un sedici ne hai fatte due buone.",
+   "seed": 25320,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.162,
+    "rate": 15.3,
+    "gap": 0.48,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b33_m",
+   "text": "Quarto giro. Premi Punta.",
+   "seed": 25330,
+   "delivered": true,
+   "credits": 25,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.161,
+    "rate": 11.6,
+    "gap": 0.48,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 15.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b34_m",
+   "text": "Asso e re: ventuno con due carte. Si chiama blackjack, e paga una volta e mezza: sessanta fiches invece di quaranta. Non c'è niente da premere.",
+   "seed": 25340,
+   "delivered": true,
+   "credits": 143,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.928,
+    "rate": 14.4,
+    "gap": 0.36,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b35_m",
+   "text": "L'asso vale uno oppure undici: quello che ti serve. Quando vale undici VoiceOver dice morbido: è un totale che una carta sola non può far sballare.",
+   "seed": 25350,
+   "delivered": true,
+   "credits": 147,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.093,
+    "rate": 14.6,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 120,
+    "f0_spread_st": 16.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b36_m",
+   "text": "Ultimo giro. Premi Punta.",
+   "seed": 25360,
+   "delivered": true,
+   "credits": 25,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.19,
+    "rate": 11.4,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 176,
+    "f0_spread_st": 17.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b37_m",
+   "text": "Sedici contro un re, che vale dieci: la mano peggiore contro la carta più forte. Qui ci si può arrendere: perdi metà della puntata invece di rischiarla tutta. Premi Resa.",
+   "seed": 25370,
+   "delivered": true,
+   "credits": 170,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.484,
+    "rate": 14.8,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b37_r1",
+   "text": "Sedici contro dieci: si perde metà. Premi Resa.",
+   "seed": 25371,
+   "delivered": true,
+   "credits": 47,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.795,
+    "rate": 12.4,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b37_r2",
+   "text": "Resa è l'ultimo dei cinque pulsanti, in fondo allo schermo. Dal totale della tua mano, scorri cinque volte verso destra.",
+   "seed": 25372,
+   "delivered": true,
+   "credits": 120,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.824,
+    "rate": 15.3,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b38_m",
+   "text": "Ti sei arreso: venti fiches invece di quaranta. Il banco aveva diciannove: restando a sedici le avresti perse tutte. La resa vale solo sulle prime due carte.",
+   "seed": 25380,
+   "delivered": true,
+   "credits": 157,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.49,
+    "rate": 15.0,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 143,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b39_m",
+   "text": "Hai visto tutte e cinque le mosse: chiedere carta, stare, raddoppiare, dividere, arrendersi.",
+   "seed": 25390,
+   "delivered": true,
+   "credits": 92,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.93,
+    "rate": 13.3,
+    "gap": 0.35,
+    "lufs": -18.6,
+    "tp": -2.1,
+    "f0": 136,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b40_m",
+   "text": "Al tavolo vero nessuno ti dice quale mossa fare: senti il tuo totale e la carta del banco, e scegli tu.",
+   "seed": 25400,
+   "delivered": true,
+   "credits": 103,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.536,
+    "rate": 15.8,
+    "gap": 0.39,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 171,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b41_m",
+   "text": "Un'ultima cosa. Se ti alzi a metà giro, la puntata resta sul tavolo.",
+   "seed": 25410,
+   "delivered": true,
+   "credits": 68,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.588,
+    "rate": 14.8,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.8,
+    "f0": 154,
+    "f0_spread_st": 15.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_blackjack_b42_r2",
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra, sopra il banco. Scorrendo verso destra viene dopo le tue fiches, quasi per ultimo.",
+   "seed": 25422,
+   "delivered": true,
+   "credits": 133,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.094,
+    "rate": 16.4,
+    "gap": 0.51,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  }
+ ]
+}

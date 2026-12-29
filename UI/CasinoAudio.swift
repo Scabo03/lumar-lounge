@@ -225,9 +225,9 @@ public struct CasinoAudio: Sendable {
     public static let riverwood = CasinoAudio(
         id: "riverwood", croupierRemap: [:], fallbackKeys: [:],
         ambient: .riverwood, botVoices: .riverwood,
-        // The table's announcements are still the ones recorded before the tutorials: in a
-        // tutorial they keep quiet until they are redone with the same recipe (D-151).
-        tableVoice: "original", tutorialVoice: "riverwood-croupier-v1")
+        // The table's announcements were redone with the recipe of the tutorials' phrases
+        // (D-151): one croupier, at the table and in the lesson.
+        tableVoice: "riverwood-croupier-v1", tutorialVoice: "riverwood-croupier-v1")
 
     /// The Skypool — its OWN croupier (cooler, cynical, urban register), remapping every
     /// default croupier cue to a `vo_it_sky_*` voice with a register fallback key, plus
@@ -249,6 +249,9 @@ public struct CasinoAudio: Sendable {
             SoundCatalog.voPotAwarded.rawValue:   SoundCatalog.voSkyPotAwarded,
             SoundCatalog.voSplitPot.rawValue:     SoundCatalog.voSkySplitPot,
             SoundCatalog.voHighStakes.rawValue:   SoundCatalog.voSkyStakesUp,
+            // The Skypool's own shuffle line: not recorded, and with no fallback — its
+            // blackjack table stays silent there, as it was (D-151).
+            SoundCatalog.voBjShuffle.rawValue:    SoundCatalog.voSkyBjShuffle,
         ],
         fallbackKeys: [
             // handStart stays a chime → no fallback text (silent, like the Riverwood).

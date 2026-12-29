@@ -1,0 +1,389 @@
+{
+ "_": "Esito della produzione di annunci-tavolo.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 20,
+ "delivered": 20,
+ "credits": 337,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "vo_it_hand_start",
+   "text": "Nuova mano.",
+   "seed": 35000,
+   "delivered": true,
+   "credits": 11,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.929,
+    "rate": 11.8,
+    "gap": 0.0,
+    "lufs": -18.4,
+    "tp": -3.0,
+    "f0": 150,
+    "f0_spread_st": 14.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_blind_small",
+   "text": "Sei small blind.",
+   "seed": 35010,
+   "delivered": true,
+   "credits": 16,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.351,
+    "rate": 11.8,
+    "gap": 0.0,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 150,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_blind_big",
+   "text": "Sei big blind.",
+   "seed": 35020,
+   "delivered": true,
+   "credits": 14,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.346,
+    "rate": 10.4,
+    "gap": 0.0,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_role_button",
+   "text": "Sei sul button.",
+   "seed": 35030,
+   "delivered": true,
+   "credits": 15,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.073,
+    "rate": 14.0,
+    "gap": 0.08,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 15.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_high_stakes",
+   "text": "Mano decisiva: tutti puntano forte.",
+   "seed": 35040,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.966,
+    "rate": 11.8,
+    "gap": 0.42,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_flop",
+   "text": "Flop.",
+   "seed": 35050,
+   "delivered": true,
+   "credits": 5,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.669,
+    "rate": 7.5,
+    "gap": 0.11,
+    "lufs": -19.2,
+    "tp": -2.4,
+    "f0": 353,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_turn",
+   "text": "Turn.",
+   "seed": 35060,
+   "delivered": true,
+   "credits": 5,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.571,
+    "rate": 8.8,
+    "gap": 0.0,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 94,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_river",
+   "text": "River.",
+   "seed": 35070,
+   "delivered": true,
+   "credits": 6,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.576,
+    "rate": 10.4,
+    "gap": 0.0,
+    "lufs": -18.5,
+    "tp": -2.7,
+    "f0": 128,
+    "f0_spread_st": 9.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_showdown",
+   "text": "Showdown.",
+   "seed": 35080,
+   "delivered": true,
+   "credits": 9,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.837,
+    "rate": 10.8,
+    "gap": 0.0,
+    "lufs": -18.4,
+    "tp": -4.4,
+    "f0": 146,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_action_all_in",
+   "text": "All-in.",
+   "seed": 35090,
+   "delivered": true,
+   "credits": 7,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.759,
+    "rate": 9.2,
+    "gap": 0.01,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 140,
+    "f0_spread_st": 10.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_pot_awarded",
+   "text": "Piatto assegnato.",
+   "seed": 35100,
+   "delivered": true,
+   "credits": 17,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.162,
+    "rate": 14.6,
+    "gap": 0.07,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 188,
+    "f0_spread_st": 8.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_split_pot",
+   "text": "Piatto diviso.",
+   "seed": 35110,
+   "delivered": true,
+   "credits": 14,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.029,
+    "rate": 13.6,
+    "gap": 0.08,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 14.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_your_turn",
+   "text": "Tocca a te.",
+   "seed": 35120,
+   "delivered": true,
+   "credits": 11,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.683,
+    "rate": 16.1,
+    "gap": 0.04,
+    "lufs": -18.5,
+    "tp": -3.7,
+    "f0": 171,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_ante",
+   "text": "Tutti versano l'ante.",
+   "seed": 35130,
+   "delivered": true,
+   "credits": 21,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.391,
+    "rate": 15.1,
+    "gap": 0.07,
+    "lufs": -18.4,
+    "tp": -3.4,
+    "f0": 140,
+    "f0_spread_st": 17.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_draw_phase",
+   "text": "Fase di scambio.",
+   "seed": 35140,
+   "delivered": true,
+   "credits": 16,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.169,
+    "rate": 13.7,
+    "gap": 0.05,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_pass_and_out",
+   "text": "Nessuno può aprire. L'ante resta nel piatto, e si ridanno le carte.",
+   "seed": 35150,
+   "delivered": true,
+   "credits": 67,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.644,
+    "rate": 14.4,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 15.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_carried_pot",
+   "text": "Piatto progressivo.",
+   "seed": 35160,
+   "delivered": true,
+   "credits": 19,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.306,
+    "rate": 14.5,
+    "gap": 0.1,
+    "lufs": -18.4,
+    "tp": -2.6,
+    "f0": 146,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_openers_disqualified",
+   "text": "Apertura senza i fanti.",
+   "seed": 35170,
+   "delivered": true,
+   "credits": 23,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.753,
+    "rate": 13.1,
+    "gap": 0.08,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 176,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_high_stakes_draw",
+   "text": "Mano decisiva.",
+   "seed": 35180,
+   "delivered": true,
+   "credits": 14,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.167,
+    "rate": 12.0,
+    "gap": 0.0,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_bj_shuffle",
+   "text": "Mazzo nuovo.",
+   "seed": 35190,
+   "delivered": true,
+   "credits": 12,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 0.988,
+    "rate": 12.1,
+    "gap": 0.0,
+    "lufs": -18.5,
+    "tp": -2.8,
+    "f0": 158,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  }
+ ]
+}

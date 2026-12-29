@@ -1,14 +1,17 @@
 # Il meccanismo dei tutorial
 
-Progetto comune ai sette tutorial di Lumar Lounge. **Niente di ciò che è scritto qui è costruito**:
-è il punto di partenza della sessione di costruzione. Dove il progetto lascia una scelta all'utente,
-le alternative sono al §14, ognuna con un parere.
+Progetto comune ai sette tutorial di Lumar Lounge. **È costruito, per i tre giochi del Riverwood**
+(Texas Hold'em, Five-Card Draw, Blackjack: [D-150](../decisions/D-150.md)). Le otto scelte del §14
+sono state decise dall'utente ([D-147](../decisions/D-147.md)). Dove la costruzione ha cambiato o
+precisato il progetto è scritto al **§16**: per il resto questo documento descrive ciò che c'è
+nell'app.
 
-Tempi e soglie sono **proposte**: nessuno è stato misurato. Si tarano sul telefono con una traccia,
-come ogni altro tempo della pipeline vocale (principio 9 di `CLAUDE.md`).
+Tempi e soglie sono **proposte**: nessuno è stato misurato sul telefono. Si tarano lì con una
+traccia, come ogni altro tempo della pipeline vocale (principio 9 di `CLAUDE.md`).
 
 Decisioni: [D-139](../decisions/D-139.md), [D-140](../decisions/D-140.md),
-[D-141](../decisions/D-141.md), [D-142](../decisions/D-142.md).
+[D-141](../decisions/D-141.md), [D-142](../decisions/D-142.md) (il progetto);
+[D-145](../decisions/D-145.md)…[D-151](../decisions/D-151.md) (la costruzione del Riverwood).
 
 ---
 
@@ -474,14 +477,21 @@ Un tutorial tocca **come e quando parla la voce**: si passa dal banco, sui gioch
 proporzione, D-143). Il tutorial è deterministico, quindi il banco può pretendere righe esatte.
 Gira anche **senza i file audio**, col ripiego di sintesi.
 
+Com'è costruito (`LumarLoungeUITests/Bench/TutorialBenchTests.swift`,
+`scripts/bench.sh --only tutorialtexas,tutorialdraw,tutorialblackjack`):
+
 | Scenario | Che cosa fa | Che cosa pretende |
 |---|---|---|
-| `tutorial` (uno per gioco) | Segue il copione dall'offerta all'uscita, premendo come preme chi ascolta | Ogni passo va avanti; nessun controllo è disattivato; il conto è intatto |
-| `tutorialIdle` | A un passo non fa niente | Prima ripetizione, seconda, poi nessuna frase; l'app non è ferma: l'azione giusta va ancora avanti |
-| `tutorialExplore` | Durante l'attesa sposta il cursore ogni pochi secondi | Nessuna ripetizione finché il cursore si muove |
-| `tutorialWrong` | Preme ogni controllo oscurato di ogni passo | La mossa non parte, la ragione viene detta, l'albero non cambia |
-| `tutorialFind` | Nei passi «trova» scorre fino all'elemento | Il passo va avanti all'arrivo, e non prima |
-| `tutorialSubtitles` | Sceglie i sottotitoli, a più dimensioni del testo | Il testo è quello della frase; nulla esce dallo schermo né si sovrappone; con i sottotitoli spenti l'ordine di lettura è quello del tavolo vero |
+| `lesson` (uno per gioco) | Si siede per la prima volta, accetta l'offerta e segue il tutorial fino all'uscita, premendo come preme chi ascolta. A ogni passo preme **prima ogni controllo oscurato**; nei passi «trova» scorre con VoiceOver fino all'elemento | Ogni passo va avanti; nessun controllo è disattivato; un oscurato non sposta il passo e resta al suo posto; il conto del giocatore è lo stesso prima e dopo; la lista ha la voce «Tutorial» e non ne ha per la Roulette; la seconda volta il tavolo si apre senza offerta |
+| `idle` (Texas) | Alla prima scelta non fa niente | Prima ripetizione, seconda, poi nessuna frase per quarantacinque secondi; il controllo giusto risponde ancora |
+| `explore` (Texas) | Durante l'attesa sposta il cursore ogni tre secondi e mezzo | Nessuna ripetizione finché il cursore si muove; una quando si ferma |
+| `subtitles` (Texas, VoiceOver spento) | Sceglie i sottotitoli e poi no, al testo normale e al più grande | La fascia è dentro lo schermo, fra gli avversari e il panno, e non spinge il panno sui pulsanti; senza sottotitoli non occupa spazio |
+
+**Il banco non conosce i copioni.** Il tutorial scrive dove si trova in un elemento che esiste solo
+nei giri del banco (`tutorial.probe`: passo, tipo, che cosa aspetta, che cosa è oscurato, valore del
+riquadro), e il banco lo legge e fa ciò che farebbe chi ascolta. Così un copione può cambiare senza
+toccare il banco, e lo stesso codice gioca tutti e tre i giochi. Gli scenari `tutorialWrong` e
+`tutorialFind` del progetto sono dentro `lesson`.
 
 Regole nuove del giudice della traccia, ognuna con un test che la fa scattare e uno che no:
 
@@ -506,6 +516,11 @@ Le voci, le fonetiche e i tempi si dichiarano confermati solo dopo l'ascolto (pr
 prima build con un tutorial porta l'interruttore temporaneo della scelta 1.
 
 ## 14. Scelte lasciate all'utente, con un parere
+
+**Decise il 29 dicembre 2026 ([D-147](../decisions/D-147.md)): valgono i pareri.** Sulla settima
+l'utente ha precisato che il croupier nomina tutti e due i nomi, «piatto» e «pot». L'interruttore
+temporaneo della scelta 1 è in Impostazioni, sotto «Tutorial (prova)». Il testo che segue è quello
+del progetto, lasciato com'era.
 
 **1. Se il giocatore scorre mentre il croupier parla.**
 
@@ -554,10 +569,69 @@ decidere dopo averlo giocato.
 
 ## 15. Non deciso, o da verificare costruendo
 
-- Che la notifica d'arrivo del cursore esponga l'identificatore dell'elemento (§6.1).
-- I tempi del §6.3 e della scelta 1.B: proposte.
-- Se `startsMediaSession`, messo fisso su un pulsante, cambia qualcosa al tavolo quando nessuna
-  frase parte: va provato col banco prima di lasciarlo fisso.
-- La voce in inglese: i testi avranno la loro traduzione, le clip no. Con l'app in inglese le frasi
-  ricadono sulla sintesi, come ogni voce senza file. Non è stato chiesto altro.
-- Le voci nuove dei croupier dello Skypool e del ClockTower: le sceglie l'utente, dopo il Riverwood.
+- **I tempi** del §6.3 e della scelta 1.B restano proposte: si tarano sul telefono, con una traccia.
+- **`startsMediaSession` non è stato usato.** Nella prima versione il croupier aspetta che VoiceOver
+  abbia letto l'elemento sotto il cursore (§7.2) e questo basta al banco. Se sul telefono la lettura
+  del pulsante appena premuto risulta ancora sopra la frase, è il primo strumento da provare.
+- **La voce in inglese:** i testi hanno la loro traduzione, le clip no. Con l'app in inglese le
+  frasi ricadono sulla sintesi, come ogni voce senza file. Non è stato chiesto altro.
+- **Le voci nuove dei croupier dello Skypool e del ClockTower:** le sceglie l'utente, dopo il
+  Riverwood. I loro tutorial e quello della Roulette non sono costruiti
+  ([D-149](../decisions/D-149.md)).
+
+## 16. Com'è stato costruito, e che cosa è cambiato rispetto al progetto
+
+Dove sta: i mazzi preparati in `GameEngine` (`Deck(arranged:)`, `Shoe(arranged:)`); le mani dei
+copioni e gli avversari a copione in `GameWorld/PreparedHands.swift`; tutto il resto in
+`UI/Tutorial/`. I tre modelli dei tavoli restano quelli veri.
+
+| Pezzo | File | Che cosa fa |
+|---|---|---|
+| Il copione, come dato | `TutorialScript.swift`, `RiverwoodTutorialScripts.swift` | Passi, controlli, momenti del gioco, che cosa è oscurato e perché |
+| La macchina dei passi | `TutorialMachine.swift` | Stato e riduzione puri: riceve fatti, restituisce richieste. Il tempo è un argomento |
+| Il regista | `TutorialDirector.swift` | Sul main actor: fa parlare il croupier dal `SpeechConductor` del tavolo, ascolta il cursore, trattiene il gioco |
+| Ciò che si vede | `TutorialViews.swift` | La fascia dei sottotitoli, la scheda con la ragione, il bordo del pulsante atteso |
+| Che cosa è già stato offerto | `TutorialProgress.swift` | Offerta e tutorial fatto, per gioco e per casinò; l'interruttore della scelta 1 |
+
+**Che cosa è cambiato o si è precisato costruendo.**
+
+1. **La mossa giusta vale anche nella frase che la prepara** (§6.4). Se un passo «dice» è seguito da
+   un passo «premi», il controllo che il secondo chiederà è già attivo durante il primo: chi sa che
+   cosa fare non aspetta due frasi (`TutorialMachine.acceptingIndex`). Non si salta mai oltre un
+   passo che aspetta un momento del gioco.
+2. **Mentre il gioco va da sé, i pulsanti dicono che si aspetta.** Fra un passo e il successivo (gli
+   avversari agiscono, il banco gira le carte) ogni pulsante è oscurato con un'etichetta d'attesa
+   («Non è il tuo turno: aspetta le prossime carte.», «Hai finito: adesso tocca al banco.»): mai un
+   pulsante muto. Sono le «etichette di stato» in testa a ogni copione.
+3. **Il passo «guarda» non esiste come tipo.** È il trigger d'inizio di un passo qualsiasi
+   (`start: .after(momento)` o `.before(momento)`): il passo comincia quando il tavolo ha
+   presentato quel momento, o subito prima che lo presenti.
+4. **Il gioco è trattenuto nei consumatori** (principio 4): prima di presentare un evento, prima di
+   offrire un turno e prima di aprire la mano successiva il modello chiede al regista
+   (`tutorial.hold(until:)`). Nessun driver e nessun motore sa del tutorial.
+5. **Il passo «trova» riconosce l'elemento dall'identificatore d'accessibilità** della notifica
+   d'arrivo del cursore, e dove non c'è dal confronto fra il testo letto e l'etichetta attesa
+   (`TutorialDirector.reads`). **Con VoiceOver spento non rileva il tocco**: il passo va avanti da
+   sé quattro secondi dopo la frase, e il bordo mostra dov'è l'elemento. Chi vede non ha bisogno di
+   cercare con il dito ciò che ha davanti.
+6. **Il copione del Texas ha tre passi in più** (T09, T10, T17: [D-148](../decisions/D-148.md)): dopo
+   una pressione il cursore è sul pulsante premuto, quindi «Adesso sei sulle tue fiches» si può dire
+   solo dopo aver chiesto di trovarle.
+7. **I sottotitoli seguono la voce a stima.** Una frase lunga è divisa in righe e ogni riga resta
+   sullo schermo per la sua parte della durata della clip, in proporzione ai caratteri; senza file,
+   per la durata stimata della sintesi. Non c'è allineamento parola per parola.
+8. **Gli annunci del tavolo in un tutorial sono tutti promessi** (`.high`): in una partita guidata
+   non c'è chiacchiericcio da scartare, e una riga persa lascerebbe il giocatore senza il fatto che
+   il croupier sta per commentare. Le clip del tavolo suonano nel tutorial perché hanno la stessa
+   voce (`CasinoAudio.tableSpeaksInTutorials`, [D-151](../decisions/D-151.md)).
+9. **Uscire è sempre possibile.** «Lascia il tavolo» non è mai oscurato: nel tutorial chiude la
+   lezione senza conferma e senza toccare i gettoni. Un tutorial conta come fatto quando comincia
+   il suo ultimo passo.
+10. **Due modi per riaverlo.** La voce «Tutorial» della lista dei tavoli, sempre; e, finché
+    `DebugFlags.tutorialTrials` è acceso, il pulsante delle Impostazioni che fa riproporre l'offerta
+    della prima volta.
+
+**Gli eventi della traccia**, com'erano nel progetto, più due campi: `t.advance` porta `last` (è
+l'ultimo passo) e `focus.landed` porta `id` (l'identificatore dell'elemento, quando c'è). Un passo
+che aspetta il giocatore si dichiara con `ui.suspend` di tipo `tutorial`: per il giudice quel
+silenzio è del giocatore, non dell'app.

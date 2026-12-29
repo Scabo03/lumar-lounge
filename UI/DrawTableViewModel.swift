@@ -372,11 +372,9 @@ public final class DrawTableViewModel: ObservableObject {
             state = DrawTableReducer.reduce(state, payload)
             speak(payload, "ante")
             if carriedPot > 0 {                       // the progressive pot grew (D-040)
-                // ONE line (D-051): the croupier voice, or its fallback until the mp3
-                // exists — not a synthesis too, which would double the same text.
-                conductor.say(lead: SoundCatalog.voCarriedPot,
-                              fallback: DrawSpeechMap.text(for: .carriedPot(carriedPot)),
-                              priority: .high, reason: "carried-pot")
+                // ONE line (D-051): the croupier and the amount after him, or the whole
+                // line by synthesis while there is no file — never both (D-151).
+                say(DrawSpeechMap.carriedPotPlan(amount: carriedPot), priority: .high, reason: "carried-pot")
             }
             await pace(payload, human: DrawPacing.seconds(for: payload))
 
@@ -508,9 +506,17 @@ public final class DrawTableViewModel: ObservableObject {
     private func speak(_ payload: DrawEventPayload, _ reason: String = "") {
         if fastForward, !Self.isPayoff(payload) { return }
         let plan = DrawSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
-        conductor.say(lead: tableCroupier(plan.croupier), synthesis: plan.synthesis.map(DrawSpeechMap.text),
+        say(plan, priority: priority(of: plan), reason: reason)
+    }
+
+    /// Hands a plan to the conductor. Whether the croupier's clip will sound decides what
+    /// VoiceOver adds after it (`DrawSpeechPlan.afterClip`, D-151).
+    private func say(_ plan: DrawSpeechPlan, priority: AnnouncementPriority, reason: String) {
+        let lead = tableCroupier(plan.croupier)
+        let clipSounds = lead.map { audio.isAvailable($0) } ?? false
+        conductor.say(lead: lead, synthesis: plan.synthesis(clipSounds: clipSounds).map(DrawSpeechMap.text),
                       fallback: plan.croupierFallback.map(DrawSpeechMap.text),
-                      priority: priority(of: plan), reason: reason)
+                      priority: priority, reason: reason)
     }
 
     /// The table croupier's clip for a cue. In a tutorial it sounds only if the table's

@@ -1,0 +1,1092 @@
+{
+ "_": "Esito della produzione di frasi-draw.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 57,
+ "delivered": 57,
+ "credits": 5956,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_rw_draw_d00_m",
+   "text": "Prima volta al tavolo del Draw, vero? Se vuoi che ti insegni il gioco, premi Raise. Se lo conosci già, premi Check o Call e do le carte.",
+   "seed": 15000,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.418,
+    "rate": 16.2,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.8,
+    "f0": 171,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d00_r2",
+   "text": "I pulsanti sono quattro, tra il tavolo verde e le tue carte. Dalle tue fiches, scorri verso sinistra: le tue carte, la scritta Tu, poi Raise, Bet, Fold, e Check o Call. Raise per la lezione, Check o Call per giocare.",
+   "seed": 15002,
+   "delivered": true,
+   "credits": 216,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 16.609,
+    "rate": 13.0,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d01_m",
+   "text": "[warm] Benvenuto in Sala Whiskey. Sono il croupier del Riverwood. Qui si gioca al Five-Card Draw: stasera per imparare, con le fiches della casa.",
+   "seed": 15010,
+   "delivered": true,
+   "credits": 145,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.271,
+    "rate": 16.7,
+    "gap": 0.3,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 15.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d02_r2",
+   "text": "I pulsanti sono quattro, tra il tavolo verde e le tue carte: Check o Call è il primo, a sinistra, Raise l'ultimo, a destra. Raise per i sottotitoli, Check o Call senza.",
+   "seed": 15022,
+   "delivered": true,
+   "credits": 168,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.048,
+    "rate": 13.9,
+    "gap": 0.32,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 140,
+    "f0_spread_st": 16.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d05_m",
+   "text": "Al centro c'è il tavolo verde. Qui non ci sono carte comuni: ci trovi la fase della mano e, sotto, il piatto.",
+   "seed": 15050,
+   "delivered": true,
+   "credits": 109,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.562,
+    "rate": 14.4,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d06_m",
+   "text": "Tra il tavolo verde e le tue carte ci sono quattro pulsanti: Check o Call, Fold, Bet e Raise.",
+   "seed": 15060,
+   "delivered": true,
+   "credits": 93,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.144,
+    "rate": 13.0,
+    "gap": 0.39,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d07_m",
+   "text": "In basso ci sono le tue carte: al Draw sono cinque. Subito sopra, a destra, le tue fiches.",
+   "seed": 15070,
+   "delivered": true,
+   "credits": 90,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.118,
+    "rate": 14.7,
+    "gap": 0.32,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 154,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d11_r2",
+   "text": "Il piatto è al centro del tavolo verde. Scorrendo verso sinistra dai pulsanti incontri il tavolo e poi il piatto. VoiceOver dice: pot.",
+   "seed": 15112,
+   "delivered": true,
+   "credits": 134,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.448,
+    "rate": 14.2,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 146,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d13_r2",
+   "text": "Le tue carte sono in basso, sotto i quattro pulsanti. Scorrendo verso destra vengono dopo Raise e dopo la scritta Tu.",
+   "seed": 15132,
+   "delivered": true,
+   "credits": 117,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.783,
+    "rate": 15.0,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d14_m",
+   "text": "Qui arrivano le tue cinque carte. Tieni a mente il posto: ci tornerai spesso. Adesso do le carte.",
+   "seed": 15140,
+   "delivered": true,
+   "credits": 97,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.726,
+    "rate": 14.4,
+    "gap": 0.46,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d15_m",
+   "text": "Prima delle carte tutti hanno messo nel piatto venticinque fiches: è l'ante, la quota per giocare la mano.",
+   "seed": 15150,
+   "delivered": true,
+   "credits": 106,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.478,
+    "rate": 16.4,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d16_m",
+   "text": "Le cinque carte sono solo tue: qui non ce ne sono di comuni. Hai due re: una coppia.",
+   "seed": 15160,
+   "delivered": true,
+   "credits": 84,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.17,
+    "rate": 13.6,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d17_m",
+   "text": "Sul tavolo verde adesso c'è scritto a che punto è la mano. Trova la fase: è in cima al tavolo verde.",
+   "seed": 15170,
+   "delivered": true,
+   "credits": 100,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.695,
+    "rate": 14.9,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -3.0,
+    "f0": 158,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d17_r1",
+   "text": "Cerca la fase, sul tavolo verde.",
+   "seed": 15171,
+   "delivered": true,
+   "credits": 32,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.18,
+    "rate": 14.7,
+    "gap": 0.28,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 15.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d17_r2",
+   "text": "La fase è in cima al tavolo verde, sopra il piatto. Scorrendo verso destra viene subito dopo l'Aggressivo. Adesso dice: primo giro di puntate.",
+   "seed": 15172,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.694,
+    "rate": 14.6,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 162,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d18_m",
+   "text": "Primo giro di puntate. Al Draw i giri sono due: uno adesso, uno dopo lo scambio delle carte.",
+   "seed": 15180,
+   "delivered": true,
+   "credits": 92,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.517,
+    "rate": 14.1,
+    "gap": 0.47,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 158,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d19_m",
+   "text": "L'Aggressivo ha passato. Tocca a te: puoi aprire, cioè puntare per primo. Per aprire servono almeno due fanti, e tu hai due re.",
+   "seed": 15190,
+   "delivered": true,
+   "credits": 127,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.037,
+    "rate": 14.1,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 167,
+    "f0_spread_st": 14.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d20_m",
+   "text": "Al Draw le cifre sono fisse: nel primo giro si punta cinquanta. Il pulsante è Bet: premilo.",
+   "seed": 15200,
+   "delivered": true,
+   "credits": 91,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.728,
+    "rate": 13.5,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 167,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d20_r1",
+   "text": "Hai due re: puoi aprire. Premi Bet.",
+   "seed": 15201,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.955,
+    "rate": 11.8,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 188,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d20_r2",
+   "text": "Bet è il terzo dei quattro pulsanti, subito a sinistra di Raise. Dalle tue carte, scorri tre volte verso sinistra. VoiceOver dice: Bet cinquanta.",
+   "seed": 15202,
+   "delivered": true,
+   "credits": 145,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.861,
+    "rate": 13.4,
+    "gap": 0.43,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d21_m",
+   "text": "Il Sasso ha chiamato, gli altri hanno lasciato. Adesso c'è lo scambio: ognuno cambia le carte che non gli servono, da nessuna a quattro.",
+   "seed": 15210,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.887,
+    "rate": 15.3,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d22_m",
+   "text": "Si è aperto il riquadro dello scambio. Dopo il titolo ci sono le tue cinque carte, una per pulsante: i due re, poi il nove, il sei e il tre.",
+   "seed": 15220,
+   "delivered": true,
+   "credits": 140,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.958,
+    "rate": 14.1,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 14.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d23_m",
+   "text": "Tieni i due re e cambia le altre tre. Seleziona il nove, il sei e il tre: un doppio tocco su ciascuna.",
+   "seed": 15230,
+   "delivered": true,
+   "credits": 102,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.384,
+    "rate": 13.8,
+    "gap": 0.57,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 158,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d23_r1",
+   "text": "Seleziona le tre carte che non servono: il nove, il sei e il tre.",
+   "seed": 15231,
+   "delivered": true,
+   "credits": 65,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.718,
+    "rate": 13.8,
+    "gap": 0.3,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d23_r2",
+   "text": "Le carte sono in fila sotto il titolo: scorri verso destra. Le prime due sono i re: lasciale. Le tre dopo sono il nove, il sei e il tre: un doppio tocco su ognuna. VoiceOver dice: selezionato.",
+   "seed": 15232,
+   "delivered": true,
+   "credits": 192,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 14.546,
+    "rate": 13.2,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 158,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d24_m",
+   "text": "Tre carte selezionate. Ora conferma: è l'ultimo pulsante del riquadro, in basso.",
+   "seed": 15240,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.535,
+    "rate": 14.5,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 16.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d24_r1",
+   "text": "La scelta è giusta. Premi conferma.",
+   "seed": 15241,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.432,
+    "rate": 14.4,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -3.1,
+    "f0": 167,
+    "f0_spread_st": 16.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d24_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro: in basso, dopo il conto delle carte. VoiceOver dice: conferma, scarta tre carte.",
+   "seed": 15242,
+   "delivered": true,
+   "credits": 123,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.118,
+    "rate": 13.5,
+    "gap": 0.54,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 14.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d25_m",
+   "text": "È arrivato il terzo re: adesso hai un tris di re, una mano forte.",
+   "seed": 15250,
+   "delivered": true,
+   "credits": 65,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.575,
+    "rate": 14.2,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 154,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d26_m",
+   "text": "Il Sasso ha cambiato due carte. Quante ne cambia un avversario lo senti sempre, e lo ritrovi sul suo nome, in alto.",
+   "seed": 15260,
+   "delivered": true,
+   "credits": 115,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.146,
+    "rate": 16.1,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 167,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d27_m",
+   "text": "Secondo giro di puntate: qui la puntata è doppia, cento fiches. Parli tu per primo, e con un tris si punta. Premi Bet.",
+   "seed": 15270,
+   "delivered": true,
+   "credits": 118,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.546,
+    "rate": 13.8,
+    "gap": 0.41,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d27_r1",
+   "text": "Hai un tris di re: punta. Premi Bet.",
+   "seed": 15271,
+   "delivered": true,
+   "credits": 36,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.11,
+    "rate": 11.6,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d27_r2",
+   "text": "Bet è il terzo dei quattro pulsanti, subito a sinistra di Raise. Adesso VoiceOver dice: Bet cento.",
+   "seed": 15272,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.858,
+    "rate": 12.5,
+    "gap": 0.5,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 15.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d28_m",
+   "text": "Showdown: si scoprono le carte. Il tuo tris di re batte la coppia di dieci del Sasso, e il piatto è tuo: quattrocento fiches.",
+   "seed": 15280,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.475,
+    "rate": 14.7,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 11.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d29_m",
+   "text": "Seconda mano. Tutti rimettono l'ante, e stavolta parli tu per primo.",
+   "seed": 15290,
+   "delivered": true,
+   "credits": 68,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.629,
+    "rate": 14.7,
+    "gap": 0.42,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 162,
+    "f0_spread_st": 17.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d30_m",
+   "text": "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check.",
+   "seed": 15300,
+   "delivered": true,
+   "credits": 164,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.431,
+    "rate": 14.3,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 11.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d30_r1",
+   "text": "Senza una coppia di fanti non si apre. Premi Check.",
+   "seed": 15301,
+   "delivered": true,
+   "credits": 51,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.554,
+    "rate": 14.4,
+    "gap": 0.42,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 188,
+    "f0_spread_st": 7.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d30_r2",
+   "text": "Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.",
+   "seed": 15302,
+   "delivered": true,
+   "credits": 103,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.038,
+    "rate": 14.6,
+    "gap": 0.33,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 15.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d31_m",
+   "text": "L'Aggressivo ha aperto a cinquanta. Adesso restare costa, e il primo pulsante si chiama Call. Ti manca un solo cuore per il colore: vale la spesa. Premi Call.",
+   "seed": 15310,
+   "delivered": true,
+   "credits": 158,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.736,
+    "rate": 14.7,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 15.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d31_r1",
+   "text": "Cinquanta fiches per provare a fare colore. Premi Call.",
+   "seed": 15311,
+   "delivered": true,
+   "credits": 55,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.771,
+    "rate": 14.6,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -3.0,
+    "f0": 188,
+    "f0_spread_st": 15.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d31_r2",
+   "text": "Call è il primo dei quattro pulsanti, a sinistra: lo stesso che prima si chiamava Check. Quando restare è gratis si chiama Check, quando costa si chiama Call.",
+   "seed": 15312,
+   "delivered": true,
+   "credits": 158,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.008,
+    "rate": 15.8,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d32_m",
+   "text": "Di nuovo lo scambio. Stavolta tieni i quattro cuori e cambia una carta sola: il nove di picche, la terza.",
+   "seed": 15320,
+   "delivered": true,
+   "credits": 105,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.058,
+    "rate": 14.9,
+    "gap": 0.33,
+    "lufs": -18.4,
+    "tp": -3.1,
+    "f0": 158,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d32_r1",
+   "text": "Seleziona solo il nove di picche.",
+   "seed": 15321,
+   "delivered": true,
+   "credits": 33,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.189,
+    "rate": 15.1,
+    "gap": 0.1,
+    "lufs": -18.5,
+    "tp": -3.8,
+    "f0": 182,
+    "f0_spread_st": 10.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d32_r2",
+   "text": "Le carte sono in fila sotto il titolo. Il nove di picche è la terza: dal titolo, scorri tre volte verso destra, poi doppio tocco.",
+   "seed": 15322,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.81,
+    "rate": 14.6,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 176,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d33_m",
+   "text": "Una carta selezionata. Conferma.",
+   "seed": 15330,
+   "delivered": true,
+   "credits": 32,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.615,
+    "rate": 12.2,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d33_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro: in basso, dopo il conto delle carte.",
+   "seed": 15332,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.16,
+    "rate": 15.3,
+    "gap": 0.33,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d34_m",
+   "text": "È arrivato il due di cuori: cinque cuori. Hai fatto colore, una mano che batte coppie, tris e scale.",
+   "seed": 15340,
+   "delivered": true,
+   "credits": 100,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.877,
+    "rate": 14.5,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 182,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d35_m",
+   "text": "L'Aggressivo ha cambiato tre carte: chi ne cambia tre di solito ha una coppia. Secondo giro: con un colore si punta. Premi Bet.",
+   "seed": 15350,
+   "delivered": true,
+   "credits": 127,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.016,
+    "rate": 14.1,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 14.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d35_r1",
+   "text": "Hai un colore: punta cento. Premi Bet.",
+   "seed": 15351,
+   "delivered": true,
+   "credits": 38,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.276,
+    "rate": 11.6,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 194,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d36_m",
+   "text": "L'Aggressivo ha rilanciato a duecento. Con un colore all'asso un rilancio non fa paura: rilancia anche tu, a trecento. Premi Raise.",
+   "seed": 15360,
+   "delivered": true,
+   "credits": 131,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.721,
+    "rate": 15.0,
+    "gap": 0.43,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 158,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d36_r1",
+   "text": "Hai un colore all'asso: rilancia. Premi Raise.",
+   "seed": 15361,
+   "delivered": true,
+   "credits": 46,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.538,
+    "rate": 13.0,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 171,
+    "f0_spread_st": 15.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d36_r2",
+   "text": "Raise è l'ultimo dei quattro pulsanti: a destra, subito sopra le tue carte. Dalle tue carte, scorri due volte verso sinistra. VoiceOver dice: Raise a trecento.",
+   "seed": 15362,
+   "delivered": true,
+   "credits": 159,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.577,
+    "rate": 13.7,
+    "gap": 0.38,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d37_m",
+   "text": "Colore all'asso contro una coppia di assi: il piatto è tuo, ottocento fiches.",
+   "seed": 15370,
+   "delivered": true,
+   "credits": 77,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.919,
+    "rate": 15.7,
+    "gap": 0.36,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 188,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d38_m",
+   "text": "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire.",
+   "seed": 15380,
+   "delivered": true,
+   "credits": 82,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.887,
+    "rate": 13.9,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d39_m",
+   "text": "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check.",
+   "seed": 15390,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.193,
+    "rate": 15.8,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d40_m",
+   "text": "Nessuno aveva due fanti: la mano è nulla. Le fiches dell'ante restano nel piatto, e alla mano dopo se ne aggiungono altre. Si chiama piatto progressivo.",
+   "seed": 15400,
+   "delivered": true,
+   "credits": 152,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.226,
+    "rate": 14.9,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d41_m",
+   "text": "Al tavolo vero adesso si ridanno le carte. Noi ci fermiamo qui: hai visto aprire, cambiare le carte, puntare e rilanciare.",
+   "seed": 15410,
+   "delivered": true,
+   "credits": 122,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.169,
+    "rate": 14.9,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 11.4
+   },
+   "warnings": []
+  }
+ ]
+}

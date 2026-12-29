@@ -63,6 +63,36 @@ final class DrawSpeechMapTests: XCTestCase {
         XCTAssertNil(decisive.synthesis)
     }
 
+    /// A recorded phrase cannot know an amount or a seat (D-151): when the croupier's clip
+    /// sounds, VoiceOver adds only what it could not say; when there is no file the fallback
+    /// says the whole line — and never both, which would be the repeat of D-051.
+    func testTheTwoCuesAClipCannotSayWholeAddOnlyWhatIsMissing() {
+        let dq = DrawSpeechMap.plan(for: .openersDisqualified(seatID: 3), heroSeatID: 0, names: names)
+        XCTAssertEqual(dq.afterClip, .disqualifiedWho(seat: 3))
+        XCTAssertEqual(dq.synthesis(clipSounds: true), .disqualifiedWho(seat: 3))
+        XCTAssertNil(dq.synthesis(clipSounds: false), "with no file the fallback is the whole line")
+
+        let carried = DrawSpeechMap.carriedPotPlan(amount: 50)
+        XCTAssertEqual(carried.croupier, SoundCatalog.voCarriedPot)
+        XCTAssertEqual(carried.croupierFallback, .carriedPot(50))
+        XCTAssertEqual(carried.synthesis(clipSounds: true), .carriedAmount(50))
+        XCTAssertNil(carried.synthesis(clipSounds: false))
+
+        // Both are promised, whichever way they are said.
+        for line in [DrawSynthLine.carriedAmount(50), .disqualifiedWho(seat: 3), .carriedPot(50), .openersDisqualified(seat: 3)] {
+            XCTAssertEqual(DrawSpeechMap.priority(for: line), .high)
+        }
+        // The part and the whole are different texts.
+        XCTAssertNotEqual(DrawSpeechMap.text(for: .carriedAmount(50)), DrawSpeechMap.text(for: .carriedPot(50)))
+        XCTAssertNotEqual(DrawSpeechMap.text(for: .disqualifiedWho(seat: 3)), DrawSpeechMap.text(for: .openersDisqualified(seat: 3)))
+
+        // A plan with its own synthesis keeps it, clip or no clip.
+        let shown = DrawSpeechMap.plan(for: .handShown(seatID: 2, cards: [], category: .pair, bestFive: []),
+                                       heroSeatID: 0, names: names)
+        XCTAssertEqual(shown.synthesis(clipSounds: true), shown.synthesis)
+        XCTAssertEqual(shown.synthesis(clipSounds: false), shown.synthesis)
+    }
+
     func testPotAwardedPicksSplitVsSingleAndHeroVsOther() {
         let heroWins = DrawSpeechMap.plan(for: .potAwarded(potIndex: 0, amount: 100, winnerSeatIDs: [0]),
                                           heroSeatID: 0, names: names)

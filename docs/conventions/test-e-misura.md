@@ -165,3 +165,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   quelli che non la seguono. Al testo dei tavoli si chiede quindi **senza** il tetto (`-benchTextCeiling off`), che è
   la domanda giusta — questo testo, da solo, segue la dimensione scelta? — e il tetto si prova altrove, con le
   fotografie. Il rapporto dice entrambi i numeri.
+- **Il banco gioca un tutorial senza conoscerne il copione (D-150).** Il tutorial scrive dove si trova in un elemento
+  che esiste solo nei giri del banco (`tutorial.probe`: passo, tipo, che cosa aspetta, che cosa è oscurato) e il banco
+  fa ciò che farebbe chi ascolta, premendo prima ogni pulsante oscurato. Un copione che cambia non tocca il banco, e
+  un gioco nuovo ha il suo scenario con tre righe. Ciò che un programma legge e un giocatore no sta in un elemento
+  suo, nascosto all'accessibilità: non si deduce dalle etichette, che sono per le persone.
+- **Un controllo automatico su una voce dice che cosa non può vedere (D-151).** Ritmo, pause e livello riconoscono una
+  frase tagliata o detta con altre parole; non una parola pronunciata male. E una misura pensata per le frasi non
+  vale per una parola sola: gli annunci brevi hanno le loro soglie, e l'intonazione stimata su mezzo secondo sbaglia
+  d'ottava.

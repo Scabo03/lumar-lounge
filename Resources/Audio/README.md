@@ -36,3 +36,21 @@ Categories (by file-name prefix): `amb_` ambient · `tbl_` table effects ·
 spoken lines of the Riverwood and the Skypool were removed; the opponents' colour is
 being redone as short human sounds (D-131). State and plan:
 `docs/audio/Avversari_audio_catalog.md`.
+
+## The Riverwood croupier's new voice (D-151, December 2026)
+
+- **`tut_rw_<game>_<step>_<m|r1|r2>.mp3`** — the 208 phrases of the three Riverwood tutorials
+  (Texas Hold'em, Five-Card Draw, Blackjack). They are **not** in `SoundCatalog`: each is
+  named by the `<key>.clip` string of its phrase in `it.lproj`, which
+  `docs/tutorial/strumenti/stringhe.py` writes from the scripts. A phrase said with the same
+  words in several steps or games is one file.
+- **Twenty `vo_it_*` table announcements** made with the same voice: the eleven the game
+  already used were replaced (the old ones stay in git history), nine are new
+  (`vo_it_role_button`, `vo_it_high_stakes`, `vo_it_ante`, `vo_it_draw_phase`,
+  `vo_it_pass_and_out`, `vo_it_carried_pot`, `vo_it_openers_disqualified`,
+  `vo_it_high_stakes_draw`, `vo_it_bj_shuffle`).
+- `vo_it_action_fold`, `_check`, `_call`, `_raise` are bundled but unused, and still have the
+  old voice.
+- Texts, seeds and what came out: `docs/audio/Riverwood_croupier_annunci_tavolo.md`,
+  `docs/audio/riverwood-croupier/`. `RiverwoodCroupierCablingTests` fails if a file a phrase
+  names is missing, or if a tutorial clip is left that no phrase names.

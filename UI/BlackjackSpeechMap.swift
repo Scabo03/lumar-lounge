@@ -74,11 +74,16 @@ public enum BlackjackSpeechMap {
     public static func plan(for payload: BlackjackEventPayload) -> BlackjackSpeechPlan {
         switch payload {
 
-        case .sessionBegan, .roundBegan, .shoeShuffled:
+        case .sessionBegan, .roundBegan:
             // The wager the player just chose does not need saying back: the
-            // button already carries it (D-055). The shuffle is a sound, not
-            // a sentence.
+            // button already carries it (D-055).
             return .silent
+
+        case .shoeShuffled:
+            // The one voice of this table (D-091): about once every sixty rounds, and it
+            // explains a real pause. A CLIP or nothing — no synthesis fallback, so a casino
+            // whose croupier has not recorded it stays as silent as it was (D-151).
+            return BlackjackSpeechPlan(croupier: SoundCatalog.voBjShuffle)
 
         case let .dealt(_, _, _, dealerUpCard, isNatural):
             return BlackjackSpeechPlan(

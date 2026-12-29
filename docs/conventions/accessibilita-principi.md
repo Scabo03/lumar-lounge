@@ -51,8 +51,17 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   mai «il tasto da premere è un altro». Chi vede legge la stessa ragione toccando il pulsante. Il
   confine dell'eccezione è una **chiave**, non un elenco di parole: i guardiani di D-091
   riconoscono le stringhe del tutorial dal prefisso e continuano a fallire su tutte le altre. Al
-  tavolo vero non cambia niente. Il tutorial è un progetto (`docs/tutorial/`): non è ancora
-  costruito.
+  tavolo vero non cambia niente. I tre tutorial del Riverwood sono costruiti (D-150): il
+  meccanismo è in `docs/tutorial/meccanismo.md`.
+
+- **Un tutorial è scritto prima per chi non vede, e i copioni sono la fonte dei testi (D-148).**
+  Dove stanno le cose si dice in due modi e in modo che valga su ogni schermo; il croupier dice
+  dov'è il cursore **solo dopo avercelo fatto portare**, perché una frase registrata dice solo ciò
+  che è vero in quel momento; dopo ogni frase c'è spazio vero per esplorare. Frasi, ripetizioni ed
+  etichette si scrivono nel copione (`docs/tutorial/copione-*.md`) e uno strumento le porta nelle
+  stringhe e nelle richieste per la voce: il blocco generato non si tocca a mano, e
+  `scripts/check-docs.sh` fallisce se diverge. Ogni testo ha tre scritture: quella che si vede,
+  quella che VoiceOver dice (`.say`), il file audio (`.clip`).
 
 - **Uno STALLO deve sempre dichiarare la propria ragione al non vedente (regola
   permanente, D-073).** Quando un'azione (un terminale, un pulsante) è **bloccata** da
