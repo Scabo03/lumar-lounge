@@ -69,6 +69,14 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   in un elenco tenuto altrove. Due tetti la fanno rispettare: il livello rapido ne ha uno sulla
   durata complessiva, e il livello esteso cronometra ogni test rapido da solo — in parallelo un
   test lento si nasconde dietro gli altri, da solo no.
+- **Si prova in proporzione a ciò che è cambiato (D-143).** Un giro completo dura più di un'ora e
+  tiene occupato l'unico Mac dell'utente: farlo per un cambio di sole parole è costato 77 minuti
+  senza poter trovare niente. Tre casi. *Solo parole o testi:* il livello rapido e i test di quella
+  parte, poi la build. *Come o quando parla la voce* (coda degli annunci, priorità, tempi, cursore):
+  il banco, ma solo sui giochi toccati (`scripts/bench.sh --only …`). *Il giro completo*
+  (`scripts/test-full.sh`): solo alla fine delle sessioni grandi e prima della build con la
+  registrazione spenta. Una build su TestFlight non è, da sola, un rilascio. Nel dubbio la domanda
+  è se la modifica può spostare l'istante in cui una riga parte, o chi la dice.
 - **Un test che guarda l'orologio gira da solo (D-114).** Un'asserzione su una durata è onesta
   solo se nient'altro si contende il processore. Le misure di tempo girano in serie, dopo tutto
   il resto.

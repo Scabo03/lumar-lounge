@@ -41,6 +41,7 @@ UI ──▶ GameWorld ──▶ GameEngine        Audio: trasversale, non conos
 | Analisi, misure, inventari | `docs/reports/<sessione>/` |
 | Il banco di test e il giudice della traccia | `LumarLoungeUITests/Bench/`, `Tools/TraceCheck/` · D-114 |
 | Stato dei file audio | `docs/audio/` |
+| Il progetto dei tutorial e i copioni | `docs/tutorial/` · D-139…D-142 |
 | Com'era il progetto fino ad agosto 2026 | `docs/history/` (congelata) |
 | Ambiente, build, pubblicazione in dettaglio | `README.md` |
 | Filosofia e tipi di un modulo | `GameEngine/README.md`, `GameWorld/README.md`, `UI/README.md`, `Audio/README.md` |
@@ -55,7 +56,7 @@ Valgono in ogni sessione e in ogni modulo. Quasi tutti sono costati una caccia a
    Ogni scelta si giudica sull'esperienza di chi gioca con VoiceOver quanto su quella di chi
    guarda — nel contenuto, nel ritmo, nel tempo.
 2. **Il sistema descrive lo stato, non consiglia la mossa.** Al non vedente si dà ciò che il
-   vedente vede, e nulla di più.
+   vedente vede, e nulla di più. Unica eccezione, dichiarata: il tutorial (D-139).
 3. **Nessuna chiamata diretta a `UIAccessibility.post`.** Posta solo `AnnouncementQueue`.
 4. **Il produttore non conosce il ritmo umano.** I driver emettono a velocità di codice; la
    sincronizzazione con occhio e orecchio vive nei consumatori. Un difetto di ritmo non si
@@ -113,6 +114,11 @@ Valgono in ogni sessione e in ogni modulo. Quasi tutti sono costati una caccia a
    eseguirla alla lettera.
 9. **Ai sotto-agenti va passata la regola sulle cartelle personali protette** delle
    istruzioni globali dell'utente, con l'elenco.
+10. **Si prova in proporzione a ciò che è cambiato (D-143).** Solo parole o testi: `test-fast` e
+    i test di quella parte, poi la build. Come o quando parla la voce (coda degli annunci,
+    priorità, tempi, cursore): il banco, ma solo sui giochi toccati. Il giro completo,
+    `test-full`, solo alla fine delle sessioni grandi e prima della build con la registrazione
+    spenta.
 
 ## Comandi
 
@@ -127,8 +133,9 @@ xcodebuild build -project LumarLounge.xcodeproj -scheme LumarLounge \
 
 # Provare
 scripts/test-fast.sh                          # a ogni sessione e prima di un commit: ~20 s
-scripts/test-full.sh                          # prima di un rilascio: tutto (muto di serie)
+scripts/test-full.sh                          # tutto: solo a fine di una sessione grande (D-143)
 scripts/bench.sh --ios 27                     # solo il banco end-to-end (VoiceOver acceso)
+scripts/bench.sh --ios 27 --only texas        # il banco sui soli giochi toccati (D-143)
 swift run trace-check <cartella>              # giudica una traccia diagnostica
 
 # Documentazione
@@ -158,7 +165,7 @@ fine (D-124).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-138.
+- **Ultima decisione:** D-143.
 
 ## Lavori aperti, in breve
 
@@ -173,6 +180,8 @@ fine (D-124).
    più grandi, non è iniziata: si comincia solo su richiesta.
 4. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
    sviluppo, e il banco (`--device`) lì non si lancia.
-5. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
+5. **Tutorial:** progetto e testi scritti (`docs/tutorial/`, D-139…D-142); nell'app non è costruito
+   niente. Aspettano l'approvazione dei testi e l'ascolto dei campioni della voce nuova.
+6. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

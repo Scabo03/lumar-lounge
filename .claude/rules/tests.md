@@ -17,8 +17,8 @@ paths:
 - **Rapido** — `scripts/test-fast.sh`, a ogni sessione e prima di un commit: guardia del
   repo, controlli della documentazione, build, test unitari in parallelo. Secondi, nessun
   simulatore.
-- **Esteso** — `scripts/test-full.sh`, prima di un rilascio e dopo ogni modifica alla
-  pipeline vocale: l'intera suite unitaria, le misure di tempo da sole, i test d'interfaccia
+- **Esteso** — `scripts/test-full.sh`, **solo alla fine delle sessioni grandi e prima della build
+  con la registrazione spenta** (D-143): l'intera suite unitaria, le misure di tempo da sole, i test d'interfaccia
   strutturali, il banco end-to-end su iOS 18 e iOS 27.
 - Un test che simula migliaia di mani o misura il tempo **si dichiara esteso da sé**:
   `try extendedTier("motivo")` come prima riga. Il livello rapido ha un tetto di durata
@@ -26,6 +26,20 @@ paths:
   il limite, finché non viene reso rapido o dichiarato.
 - I test che asseriscono sull'**orologio** girano in serie, da soli (elenco `TIMING` in
   `scripts/test-full.sh`): accanto ad altri quattordici processi non sono onesti.
+
+## Quanto provare (D-143)
+
+Si prova in proporzione a ciò che è cambiato. Deciso dall'utente il 26 dicembre 2026, dopo un giro
+completo di 77 minuti per un cambio di sole parole.
+
+- **Cambiano solo parole o testi:** `scripts/test-fast.sh` e i test di quella parte, poi la build.
+- **Cambia come o quando parla la voce** (coda degli annunci, priorità, tempi, cursore): serve il
+  banco, ma **solo sui giochi toccati**: `scripts/bench.sh --only <giochi>`.
+- **Il giro completo**, `scripts/test-full.sh`: solo alla fine delle sessioni grandi e prima della
+  build con la registrazione spenta. Una build su TestFlight non è, da sola, una ragione per farlo.
+- **Nel dubbio:** la modifica può spostare l'istante in cui una riga parte, o chi la dice? Allora è
+  il secondo caso, anche se non tocca una riga di testo (un `await` in più, un cambio di
+  isolamento).
 
 ## Cosa prova cosa
 

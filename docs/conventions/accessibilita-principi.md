@@ -44,6 +44,16 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   strutturale: un **guardiano che scandisce le stringhe spedite** cercando il lessico del consiglio,
   e un secondo che scandisce le **righe rese davvero**.
 
+- **L'unica eccezione al descrivere senza consigliare è il tutorial, ed è dichiarata (D-139).** Lì
+  il giocatore ha chiesto di imparare: un pulsante che non è quello giusto resta al suo posto,
+  attenuato e mai disattivato, non esegue la mossa, e la sua etichetta dice **perché quella mossa
+  non va bene in quel momento della mano** («non foldare: nessuno ha puntato, restare è gratis»),
+  mai «il tasto da premere è un altro». Chi vede legge la stessa ragione toccando il pulsante. Il
+  confine dell'eccezione è una **chiave**, non un elenco di parole: i guardiani di D-091
+  riconoscono le stringhe del tutorial dal prefisso e continuano a fallire su tutte le altre. Al
+  tavolo vero non cambia niente. Il tutorial è un progetto (`docs/tutorial/`): non è ancora
+  costruito.
+
 - **Uno STALLO deve sempre dichiarare la propria ragione al non vedente (regola
   permanente, D-073).** Quando un'azione (un terminale, un pulsante) è **bloccata** da
   uno stato che il vedente **vede** ma il cieco no, il sistema deve rendere quella

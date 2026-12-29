@@ -56,7 +56,7 @@ file. Una decisione può comparire sotto più temi.
 - Struttura delle schermate e layout: D-017, D-019, D-022, D-033, D-044, D-074, D-089,
   D-103, D-105, D-129
 - Canale parlato — coda, conductor, priorità, budget: D-016, D-024, D-028, D-029, D-031,
-  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128, D-137
+  D-032, D-051, D-085, D-094, D-108, D-117, D-120, D-122, D-128, D-137, D-140
 - Cosa si dice e cosa si tace: D-045, D-055, D-087, D-089, D-091, D-096, D-098, D-120,
   D-121, D-126, D-136, D-138
 - Ritmo e sincronizzazione col gioco: D-018, D-021, D-034, D-056, D-085, D-096, D-097,
@@ -66,8 +66,9 @@ file. Una decisione può comparire sotto più temi.
 - Input del giocatore: D-020, D-106, D-119, D-120
 - Colore, contrasto, dimensione del testo, ciò che si vede: D-123, D-129
 - Stato interrogabile, descrivere senza consigliare: D-072, D-073, D-078, D-083, D-091,
-  D-102
+  D-102, D-139
 - Fonetica: D-016, D-049, D-054, D-059, D-060, D-088, D-095
+- Tutorial (progetto, non ancora costruito): D-139, D-140, D-141, D-142
 
 **Audio**
 - Motore e mappatura: D-023, D-025, D-030
@@ -79,6 +80,7 @@ file. Una decisione può comparire sotto più temi.
 **Strumenti, rilascio, repo**
 - D-001, D-026, D-050, D-111, D-112, D-113, D-115, D-116, D-124, D-125
 - Banco di test e giudice della traccia: D-114, D-137
+- Quanto provare, e quando: D-143
 
 ## Indice
 
@@ -234,4 +236,9 @@ file. Una decisione può comparire sotto più temi.
 - [D-136](D-136.md) — Lo showdown dice la carta che decide, quando le parole da sole non spiegano chi ha vinto
 - [D-137](D-137.md) — Una fine di annuncio appartiene a un annuncio solo: la riga che VoiceOver sta dicendo non si ripubblica
 - [D-138](D-138.md) — La ragione dello showdown si dice con la parola «kicker»: l'elenco fino a quello che decide
+- [D-139](D-139.md) — Il tutorial è una partita guidata dal croupier, ed è l'unica eccezione al «descrive, non consiglia»
+- [D-140](D-140.md) — Nel tutorial il croupier ha la precedenza su VoiceOver, e la ottiene dalla pipeline che c'è
+- [D-141](D-141.md) — I sottotitoli del tutorial si scelgono con due pulsanti del gioco, e stanno in una fascia del tavolo
+- [D-142](D-142.md) — Nel tutorial le mani sono preparate con un mazzo ordinato, gli avversari seguono un copione e le fiches sono finte
+- [D-143](D-143.md) — Quanto si prova dipende da che cosa è cambiato: la regola di proporzione dei test
 <!-- END GENERATED INDEX -->

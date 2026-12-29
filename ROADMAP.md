@@ -27,8 +27,10 @@ L'app è in fase di **prova sul dispositivo**: i due flag temporanei
 registra una traccia diagnostica. Nessun altro gioco né casinò è in programma.
 
 Da dicembre 2026 c'è un **banco di test** che gioca sessioni vere di tutti e sette i giochi
-con VoiceOver acceso e ne giudica la traccia (D-114): `scripts/test-fast.sh` a ogni
-sessione, `scripts/test-full.sh` prima di un rilascio.
+con VoiceOver acceso e ne giudica la traccia (D-114). **Si prova in proporzione a ciò che è
+cambiato** (D-143): `scripts/test-fast.sh` a ogni sessione; il banco sui soli giochi toccati quando
+cambia come o quando parla la voce; `scripts/test-full.sh` solo alla fine delle sessioni grandi e
+prima della build con la registrazione spenta.
 
 ---
 
@@ -97,6 +99,26 @@ Da sapere:
   `user_read` (saldo crediti), `speech_history_read` e `speech_to_text`. Il consumo si conta dalle risposte.
 - **Al Machiavelli il Professore si siede solo dalla settima partita** (D-070), e con un file solo il suo suono non si
   ripete nella stessa partita (D-134).
+
+### ⏭️ 1-quinquies. Tutorial: testi da approvare, poi si costruisce
+
+Un tutorial per ogni gioco, raccontato dal croupier del casinò: sette in tutto (D-139). **Nell'app non è
+costruito niente.** Ci sono il progetto e i testi, in [`docs/tutorial/`](docs/tutorial/README.md):
+
+- il [meccanismo comune](docs/tutorial/meccanismo.md): regole di scrittura per chi non vede, mani preparate e
+  avversari a copione (D-142), la macchina dei passi, la precedenza del croupier sulla pipeline che c'è (D-140),
+  i pulsanti oscurati con le etichette educative (D-139), i sottotitoli (D-141), le prove al banco;
+- il [copione del Texas](docs/tutorial/copione-texas.md): tre mani, 46 passi, 80 frasi, 7.230 caratteri;
+- le [scalette](docs/tutorial/scalette.md) degli altri sei, circa 49.000 caratteri in tutto.
+
+Che cosa serve dall'utente, in ordine:
+
+1. **Approvare o correggere il copione del Texas.** Nessun audio si produce prima: un testo ritoccato dopo
+   costa di nuovo tutti i suoi crediti.
+2. **Decidere le otto scelte aperte** del meccanismo, §14. Una si decide solo sul telefono: che cosa fa la frase
+   del croupier se il giocatore scorre mentre parla.
+3. **Poi la sessione di costruzione**, che parte dal meccanismo e usa il ripiego di sintesi finché l'audio non
+   c'è. Dopo il Texas, i copioni degli altri sei.
 
 ### 🔭 1-quater. Le voci dei croupier, un secondo giro
 
@@ -304,6 +326,11 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ La risposta degli avversari sempre detta, il turno che torna dopo averla sentita, nessun
   valore vecchio, l'atterraggio del focus col suo turno di parola (D-120…D-122)
 - ✅ Contrasto della Roulette; giri automatici muti, graduali e sorvegliati (D-123, D-124)
+
+**Tutorial, dicembre 2026**
+- 🔨 Progetto comune, copione del Texas, scalette degli altri sei: testi da approvare, niente di costruito
+  (D-139…D-142, punto 1-quinquies)
+- ✅ Si prova in proporzione a ciò che è cambiato (D-143)
 
 **Voci degli avversari, dicembre 2026**
 - ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)

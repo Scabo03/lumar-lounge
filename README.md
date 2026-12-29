@@ -452,7 +452,7 @@ Due livelli (D-114):
 
 ```bash
 scripts/test-fast.sh        # a ogni sessione e prima di un commit: una ventina di secondi
-scripts/test-full.sh        # prima di un rilascio: tutto, banco end-to-end compreso
+scripts/test-full.sh        # tutto, banco compreso: solo a fine di una sessione grande e prima della build con la registrazione spenta (D-143)
 scripts/bench.sh --ios 27   # solo il banco: i sette giochi giocati con VoiceOver acceso
 scripts/bench.sh --only textsize,textsizepoker,readingorder   # i tavoli a ogni dimensione del testo, e l'ordine di VoiceOver
 swift run trace-check <cartella>   # giudica una traccia diagnostica, anche del telefono
