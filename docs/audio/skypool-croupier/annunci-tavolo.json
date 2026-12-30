@@ -1,0 +1,118 @@
+{
+ "_": "Gli annunci del tavolo della croupier dello Skypool, con la voce nuova: richieste pronte, da produrre dopo il via sui campioni (D-155). Quattordici file: i dodici che il gioco usa oggi al Texas e all'Omaha, e due che mancavano. Voce e impostazioni: ricetta.json.",
+ "ricetta": "skypool-croupier-v1",
+ "samples": [
+  {
+   "file": "vo_it_sky_hand_start",
+   "seed": 48000,
+   "text": "Nuova mano.",
+   "when": "Texas e Omaha: comincia una mano",
+   "state": "mancava",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_blind_small",
+   "seed": 48010,
+   "text": "Sei in small blind. Metti la piccola e stai sul pezzo.",
+   "when": "Il piccolo buio tocca al giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_blind_big",
+   "seed": 48020,
+   "text": "Big blind è tuo. Difendi, se ne vale la pena.",
+   "when": "Il grande buio tocca al giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_role_button",
+   "seed": 48030,
+   "text": "Button in mano. Ultima parola, usala bene.",
+   "when": "Il bàtton è del giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_your_turn",
+   "seed": 48040,
+   "text": "Tocca a te. Il tavolo aspetta.",
+   "when": "Il turno del giocatore",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_flop",
+   "seed": 48050,
+   "text": "Flop sul tavolo. Leggi le carte.",
+   "when": "Le prime tre carte comuni",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_turn",
+   "seed": 48060,
+   "text": "Turn. La faccenda si complica.",
+   "when": "La quarta carta",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_river",
+   "seed": 48070,
+   "text": "River. Ultima carta, niente più scuse.",
+   "when": "La quinta carta",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_showdown",
+   "seed": 48080,
+   "text": "Showdown. Carte sul marmo.",
+   "when": "Si scoprono le carte",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_action_all_in",
+   "seed": 48090,
+   "text": "All-in. Tutto quanto.",
+   "when": "Qualcuno punta tutto",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_pot_awarded",
+   "seed": 48100,
+   "text": "Il piatto cambia proprietario.",
+   "when": "Prima della riga che dice chi ha vinto",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_split_pot",
+   "seed": 48110,
+   "text": "Piatto diviso. Nessuno esce contento.",
+   "when": "Pareggio",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_stakes_up",
+   "seed": 48120,
+   "text": "Le poste salgono. Chi resta, fa sul serio.",
+   "when": "Omaha: i bui salgono. Texas Rapido: la mano decisiva",
+   "state": "c'era",
+   "breve": true
+  },
+  {
+   "file": "vo_it_sky_bj_shuffle",
+   "seed": 48130,
+   "text": "Carte nuove. Si ricomincia.",
+   "when": "Blackjack: il sabot viene rimescolato",
+   "state": "mancava",
+   "breve": true
+  }
+ ]
+}

@@ -26,9 +26,12 @@ L'app è in fase di **prova sul dispositivo**: i due flag temporanei
 `DebugFlags.freePlay` e `DebugFlags.diagnostics` sono accesi, e ogni build su TestFlight
 registra una traccia diagnostica. Nessun altro gioco né casinò è in programma.
 
-Da fine dicembre 2026 i tre giochi del Riverwood che hanno un croupier — Texas Hold'em, Five-Card
-Draw, Blackjack — hanno un **tutorial**: una partita guidata al tavolo vero, raccontata dal croupier
-con la sua voce nuova (D-150, D-151).
+Da fine dicembre 2026 **sei giochi hanno un tutorial**, una partita guidata al tavolo vero raccontata da
+chi fa gli annunci in quel casinò: Texas Hold'em, Five-Card Draw e Blackjack al Riverwood (D-150, D-151),
+l'Omaha allo Skypool (D-158), il Seven-Card Stud e il Machiavelli al ClockTower (D-159, D-160). La
+Roulette no (D-149). Nella schermata iniziale, sotto i casinò, c'è la sezione **Regole**: otto pagine,
+le combinazioni del poker e una per gioco, con i numeri letti dai motori (D-152). Ogni tutorial finisce
+mandando lì (D-153).
 
 Da dicembre 2026 c'è un **banco di test** che gioca sessioni vere di tutti e sette i giochi
 con VoiceOver acceso e ne giudica la traccia (D-114). **Si prova in proporzione a ciò che è
@@ -89,6 +92,25 @@ che c'era nella 1798310742, che non era ancora stata provata.
 Rapporti delle build precedenti: [showdown e ripetizioni](docs/reports/2026-12-showdown-ripetizioni/README.md), §6;
 [voce e testo](docs/reports/2026-12-voce-e-testo/README.md), §6; [voci in gioco](docs/reports/2026-12-voci-in-gioco/README.md), §5.
 
+### 🔨 1-sexies. Regole, Skypool e ClockTower: costruiti, le voci aspettano l'ascolto
+
+Sessione del 30 dicembre 2026, [rapporto](docs/reports/2026-12-skypool-clocktower/README.md). **Non sono ancora in
+una build.**
+
+- **Sezione Regole** (D-152): fatta. Dove le regole dell'app si scostano da quelle comuni la pagina dice la regola
+  dell'app: l'elenco, con il codice che prova ogni riga, è in
+  [regole-scostamenti](docs/reports/2026-12-skypool-clocktower/regole-scostamenti.md).
+- **Tre tutorial nuovi** (D-158, D-159, D-160): Omaha, Stud, Machiavelli. Offerta la prima volta che ci si siede a
+  quel gioco in quel casinò, voce «Tutorial» nella lista dei tavoli, fiches finte, saldo intatto. Giocati dal banco
+  con VoiceOver. **Parlano con la sintesi di VoiceOver** finché le voci non sono prodotte.
+- **Le due voci nuove** (D-154): la croupier dello Skypool (Violetta) e il custode del ClockTower (Spuds Oxley),
+  tutte e due con Eleven v4. **Quattordici campioni aspettano l'ascolto** in
+  `~/Downloads/lumar-lounge-campioni-skypool-clocktower/`
+  ([che cosa ascoltare](docs/reports/2026-12-skypool-clocktower/campioni.md)). Dopo il via dell'utente si producono
+  le frasi dei tre tutorial e poi gli annunci del tavolo, senza altro ascolto preventivo (D-155), nel tetto di
+  26.000 crediti: il conto è in [conteggio](docs/tutorial/conteggio.md).
+- **La frase delle Regole** (D-153) chiude tutti e sei i tutorial; quella del Riverwood ha già il suo file.
+
 ### ⏭️ 1-ter. Voci degli avversari: la seconda serie da ascoltare
 
 **In gioco ci sono i nove suoni approvati** della prima serie (D-134), con il meccanismo nuovo (D-133): un suono per mano
@@ -118,22 +140,26 @@ Da sapere:
 - **Al Machiavelli il Professore si siede solo dalla settima partita** (D-070), e con un file solo il suo suono non si
   ripete nella stessa partita (D-134).
 
-### ⏭️ 1-quinquies. Tutorial: il Riverwood è fatto, gli altri quattro no
+### ⏭️ 1-quinquies. Tutorial: sei fatti, la Roulette no
 
-Un tutorial per ogni gioco, raccontato dal croupier del casinò: sette in tutto (D-139). **Tre sono nell'app**, quelli
-del Riverwood: Texas Hold'em, Five-Card Draw, Blackjack (D-150). Tutto sta in
-[`docs/tutorial/`](docs/tutorial/README.md): il [meccanismo](docs/tutorial/meccanismo.md) (com'è costruito: §16), i
-tre copioni, le [scalette](docs/tutorial/scalette.md) degli altri quattro.
+Un tutorial per ogni gioco, raccontato da chi fa gli annunci nel casinò: sette in tutto (D-139). **Sei sono
+nell'app**: i tre del Riverwood (D-150), l'Omaha dello Skypool (D-158), lo Stud e il Machiavelli del ClockTower
+(D-159, D-160). Tutto sta in [`docs/tutorial/`](docs/tutorial/README.md): il
+[meccanismo](docs/tutorial/meccanismo.md) (com'è costruito: §16 e §17), i sei copioni, la
+[scaletta](docs/tutorial/scalette.md) della Roulette.
 
 Che cosa serve dall'utente, in ordine:
 
 1. **Giocarli sul telefono** (punto 1-bis) e dire che cosa non va: nei testi, nei tempi, nella voce.
 2. **Decidere la scelta 1** con l'interruttore di prova. Decisa, l'interruttore e `DebugFlags.tutorialTrials` si
    tolgono.
-3. **Gli altri quattro tutorial**, quando l'utente li chiede: la Roulette del Riverwood (rimandata, D-149: la scaletta
-   c'è, e al tavolo la Roulette non ha croupier), Omaha allo Skypool, Machiavelli e Stud al ClockTower. Ognuno vuole il
-   suo copione scritto dalla scaletta, e la voce nuova del suo croupier (punto 1-quater). Il meccanismo è pronto: un
-   tutorial nuovo è un copione, le sue mani preparate e una voce in `Casino.tutorials`.
+3. **La Roulette**, quando l'utente la chiede (rimandata, D-149: la scaletta c'è, e al tavolo la Roulette non ha
+   croupier). Il meccanismo è pronto: un tutorial nuovo è un copione, le sue mani preparate e una voce in
+   `Casino.tutorials`.
+4. **Due cose trovate scrivendo le Regole, da decidere** (D-152): il tutorial del Draw dice «non puoi aprire» senza i
+   due fanti, mentre il motore lascia aprire e giudica allo showdown; alla Roulette l'interfaccia lascia comporre
+   puntate oltre le proprie fiches e il banco toglie le più piccole al via, mentre il commento del driver dice il
+   contrario. Le pagine descrivono ciò che l'app fa.
 
 Non costruito, e scritto nel meccanismo (§15, §16): `startsMediaSession` sul pulsante atteso; il tocco nei passi
 «trova» con VoiceOver spento; l'allineamento parola per parola dei sottotitoli.
@@ -362,7 +388,11 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ I tre tutorial del Riverwood nell'app: mazzi preparati, macchina dei passi, precedenza del croupier, pulsanti
   oscurati, sottotitoli, offerta della prima volta, banco e cinque regole del giudice (D-150)
 - ✅ Le voci: 208 frasi e venti annunci del tavolo, collegati senza ascolto preventivo (D-145, D-151)
-- 🔭 Roulette, Skypool e ClockTower: tutorial non costruiti (D-149, punto 1-quinquies)
+- ✅ La sezione Regole nella schermata iniziale, e la frase che vi manda alla fine di ogni tutorial (D-152, D-153)
+- ✅ I tre tutorial dello Skypool e del ClockTower: Omaha, Stud, Machiavelli, con copioni a misura dei crediti
+  (D-156, D-158…D-160); l'importo di una mossa che chiude un giro letto dalle puntate (D-157)
+- 🔨 Le due voci nuove: ricette scritte, campioni in attesa d'ascolto (D-154, D-155, punto 1-sexies)
+- 🔭 Roulette: tutorial non costruito (D-149, punto 1-quinquies)
 
 **Voci degli avversari, dicembre 2026**
 - ✅ Tolte le quattordici battute parlate dei bot; meccanismo con slot vuoti, silenzio verificato (D-130)

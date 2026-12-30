@@ -41,7 +41,8 @@ UI ──▶ GameWorld ──▶ GameEngine        Audio: trasversale, non conos
 | Analisi, misure, inventari | `docs/reports/<sessione>/` |
 | Il banco di test e il giudice della traccia | `LumarLoungeUITests/Bench/`, `Tools/TraceCheck/` · D-114 |
 | Stato dei file audio, ricette delle voci | `docs/audio/` |
-| I tutorial: meccanismo, copioni, com'è costruito | `docs/tutorial/` · `UI/Tutorial/` · D-139…D-142, D-145…D-151 |
+| I tutorial: meccanismo, copioni, com'è costruito | `docs/tutorial/` · `UI/Tutorial/` · D-139…D-142, D-145…D-160 |
+| La sezione Regole: pagine come dato, numeri dai motori | `UI/Rules/` · D-152 |
 | Com'era il progetto fino ad agosto 2026 | `docs/history/` (congelata) |
 | Ambiente, build, pubblicazione in dettaglio | `README.md` |
 | Filosofia e tipi di un modulo | `GameEngine/README.md`, `GameWorld/README.md`, `UI/README.md`, `Audio/README.md` |
@@ -161,15 +162,17 @@ fine (D-124).
   illimitati), `DebugFlags.diagnostics` (registrazione della traccia) e
   `DebugFlags.tutorialTrials` (i due comandi di prova dei tutorial) sono **accesi di
   proposito** e non vanno spenti senza richiesta.
-- **Tutorial:** Texas, Draw e Blackjack del Riverwood, con la voce nuova del croupier (D-150,
-  D-151). I copioni in `docs/tutorial/` sono la **fonte** delle stringhe: si cambia il copione
-  e si rilancia `docs/tutorial/strumenti/stringhe.py`, mai il blocco generato a mano.
+- **Tutorial:** sei. Texas, Draw e Blackjack del Riverwood con la voce nuova del croupier (D-150,
+  D-151); Omaha dello Skypool, Stud e Machiavelli del ClockTower (D-158…D-160). I copioni in
+  `docs/tutorial/` sono la **fonte** delle stringhe: si cambia il copione e si rilancia
+  `docs/tutorial/strumenti/stringhe.py`, mai il blocco generato a mano.
+- **Regole:** nella schermata iniziale, otto pagine; i numeri li dà `RulesFacts` dai motori (D-152).
 - **Strumenti:** Xcode 27.3, Swift 6.4. **iOS 18 come minimo, Swift 6 in tutti i target,
   zero avvisi** (D-115, D-116).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-151.
+- **Ultima decisione:** D-160.
 
 ## Lavori aperti, in breve
 
@@ -185,8 +188,9 @@ fine (D-124).
    più grandi, non è iniziata: si comincia solo su richiesta.
 4. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
    sviluppo, e il banco (`--device`) lì non si lancia.
-5. **Tutorial:** fatti i tre del Riverwood. Roulette, Skypool e ClockTower no (D-149): si costruiscono su
-   richiesta, ognuno con il suo copione e con la voce nuova del suo croupier, che va ascoltata su campioni prima.
+5. **Tutorial e Regole:** sei tutorial e la sezione Regole sono fatti (D-152…D-160), **non ancora in una build**.
+   I tre nuovi parlano con la sintesi finché l'utente non ha ascoltato i campioni delle due voci (D-154, D-155).
+   La Roulette no (D-149): su richiesta.
 6. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.
