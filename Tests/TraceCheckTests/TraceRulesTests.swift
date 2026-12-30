@@ -873,6 +873,23 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertTrue(found.first?.message.contains("the turn came back") ?? false)
     }
 
+    /// From one draw to the next there can be more than one turn: the player lays and passes,
+    /// and what the opponent does THEN did not lead to the turn the draw closed. The tutorial
+    /// is the plain case (D-160): one draw, and four more moves of the Studente after it.
+    func testAnOpponentsMoveInALaterTurnIsNotWhatLedToTheFirstOne() {
+        var s = machiavelliTurn()
+        let later = "lo Studente cala poker di nove."
+        s.suspend(18.5, "turn")
+        s.action(40, "submit")                                     // the player has laid, and passes: no draw
+        s.present(40.5, "tableChanged(seatID: 0)")
+        s.present(41.0, "tableChanged(seatID: 1)")
+        s.add(41.01, "c.say", ["reason": .string("opp-meld"), "prio": .string("high"), "synthesis": .string(later)])
+        s.spoken(41.1, later, dur: 2.5)                            // heard until 43.6: long after the first turn came back
+        s.add(43.7, "c.say", ["reason": .string("your-turn"), "prio": .string("high"), "fallback": .string("A te la mossa.")])
+        s.add(43.8, "c.lead.start", ["reason": .string("your-turn"), "id": .string("vo_it_clock_your_turn")])
+        XCTAssertEqual(failures(s, .drawnCardComesFirst), [])
+    }
+
     /// Standing up while the card is being said is the player's choice, not a fault.
     func testATableLeftWhileTheCardIsBeingSaidIsNotJudged() {
         var s = Script(label: "run|machiavelli|session|vo=1|mode=0")

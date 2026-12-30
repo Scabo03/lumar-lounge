@@ -588,7 +588,8 @@ public enum TraceRules {
     /// handed them over.
     ///
     /// A turn the player walked away from, or that the recording cuts short, is judged only
-    /// as far as it goes.
+    /// as far as it goes. And only the turn the draw closes is judged: the opponents' moves up
+    /// to the first "your move" after it.
     static func drawnCardComesFirst(_ ledger: LineLedger, _ records: [TraceRecord]) -> [Finding] {
         let draws = records.indices.filter {
             records[$0].kind == "ui.present" && (records[$0].string("event") ?? "").hasPrefix("privateDraw(")
@@ -622,15 +623,23 @@ public enum TraceRules {
                     return $0.kind == "q.speak.start" && words.contains($0.string("text") ?? "")
                 }?.t
             }
-            let replies = turn.filter { $0.kind == "c.say" && ($0.string("reason") ?? "").hasPrefix("opp-") }
+            // What LED TO the turn that comes back is what was handed over before it. From one
+            // draw to the next there can be several turns — the player lays and passes, and
+            // no draw opens the next one — and what an opponent does in a later turn has
+            // nothing to do with this card (D-160: in the tutorial the player draws once, and
+            // the opponent moves four more times before the game is over).
+            let back = turn.first(where: { $0.kind == "c.say" && $0.string("reason") == "your-turn" })
+            let until = back?.t ?? .infinity
+            let replies = turn.filter {
+                $0.kind == "c.say" && ($0.string("reason") ?? "").hasPrefix("opp-") && $0.t <= until
+            }
             for reply in replies {
                 guard let heard = firstHeard(reply), heard < cardHeard - 0.05 else { continue }
                 out.append(Finding(.failure, .drawnCardComesFirst,
                     "an opponent's move was heard \(fmt(cardHeard - heard)) s before the player's own card had been said: "
                     + "«\(reply.string("synthesis") ?? "")» over «\(text)»", t: heard))
             }
-            guard let back = turn.first(where: { $0.kind == "c.say" && $0.string("reason") == "your-turn" }),
-                  let turnHeard = firstHeard(back) else { continue }
+            guard let back, let turnHeard = firstHeard(back) else { continue }
             let spoken = replies.compactMap { reply in
                 ledger.lines.first { $0.text == reply.string("synthesis") && $0.enqueuedAt >= reply.t && $0.fate == .spoken }?.endedAt
             }
