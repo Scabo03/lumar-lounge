@@ -56,6 +56,8 @@ public struct AppRootView: View {
         case .home:                 return "home"
         case let .casino(casino):   return "casino:\(casino.id)"
         case let .table(table):     return "table:\(table.id)"
+        case .rules:                return "rules"
+        case let .rulesPage(page):  return "rules:\(page.rawValue)"
         }
     }
 
@@ -82,6 +84,15 @@ public struct AppRootView: View {
                         // the tutorial down at the offer and the same table starts for chips.
                         .id("\(table.id)|\(app.tableEntry)")
                 }
+            }
+        case let .rules(returningFrom):
+            // The Rules section (D-152): outside every casino, so it wears Home's look.
+            GameChrome(voMode: voMode, leading: backToHome) {
+                RulesIndexView(app: app, returningFrom: returningFrom)
+            }
+        case let .rulesPage(page):
+            GameChrome(voMode: voMode, leading: backToRules) {
+                RulesPageView(page: RulesCatalog.page(page), onBack: app.closeRulesPage)
             }
         }
     }
@@ -131,11 +142,17 @@ public struct AppRootView: View {
                      identifier: "chrome.back") { app.goHome() }
     }
 
+    private var backToRules: ChromeAction {
+        ChromeAction(label: uiLocalized("chrome.back"), systemImage: "chevron.left",
+                     identifier: "chrome.back") { app.closeRulesPage() }
+    }
+
     // MARK: - Ambient per screen (D-035/D-066)
 
     private func applyAmbient() {
         switch app.screen {
-        case .home:
+        case .home, .rules, .rulesPage:
+            // The Rules section is read outside the casinos: Home's bed goes on under it.
             audio.crossfadeAmbient(to: bed(SoundCatalog.ambHomeNeutral, SoundCatalog.ambLoungeCalm1), duration: 1.0)
             audio.setAmbientScale(0.6, duration: 1.0)   // discreet, we're outside the casinos
         case let .casino(casino):

@@ -240,6 +240,401 @@
 "announce.high.stakes" = "mano decisiva, tutti puntano forte";
 
 /* ------------------------------------------------------------------ */
+/* Regole (D-152) — la sezione «Regole» della schermata iniziale, la schermata dei riquadri
+   e le otto pagine. I testi descrivono le regole come le applicano i motori, e non
+   consigliano mai una mossa. I numeri arrivano dai motori (`RulesFacts`): qui sono %d.
+   Una chiave `.a11y` esiste dove VoiceOver deve dire un termine con la grafia del gioco
+   (cek, col, fohld, bett, ol-in, bàtton, blaind, tern, sciodaun; Hit è «carta», Surrender è
+   «resa»): è lo stesso testo, cambiano solo quelle parole. Un test le confronta. */
+
+/* La sezione nella schermata iniziale, e la schermata dei riquadri */
+"rules.home.header" = "Regole";
+"rules.home.tile.title" = "Le regole dei giochi";
+"rules.home.tile.blurb" = "Le combinazioni del poker e una pagina per ognuno dei sette giochi.";
+"rules.home.tile.a11y" = "%1$@. %2$@";
+"rules.home.tile.hint" = "Tocca per aprire";
+"rules.index.title" = "Regole";
+"rules.index.tagline" = "Le regole come le applicano i tavoli di Lumar Lounge.";
+"rules.tile.a11y" = "%1$@. %2$@";
+"rules.tile.hint" = "Tocca per leggere";
+"rules.page.hosts" = "Dove si gioca: %@.";
+"rules.page.back" = "Torna alle Regole";
+
+/* I titoli e i sottotitoli degli otto riquadri */
+"rules.page.hands.title" = "Le combinazioni del poker";
+"rules.page.hands.blurb" = "La classifica delle mani, i kicker, il piatto diviso. Vale per i quattro giochi di poker.";
+"rules.page.texas.title" = "Texas Hold'em";
+"rules.page.texas.blurb" = "Due carte in mano e cinque comuni. Puntate No Limit.";
+"rules.page.omaha.title" = "Omaha";
+"rules.page.omaha.blurb" = "Quattro carte in mano: sempre due dalla mano e tre dal tavolo. Puntate Pot Limit.";
+"rules.page.draw.title" = "Five-Card Draw";
+"rules.page.draw.blurb" = "Cinque carte coperte e uno scambio. Per aprire serve una coppia di fanti.";
+"rules.page.stud.title" = "Seven-Card Stud";
+"rules.page.stud.blurb" = "Sette carte a testa, quattro scoperte e tre coperte. Puntate Pot Limit.";
+"rules.page.blackjack.title" = "Blackjack";
+"rules.page.blackjack.blurb" = "Da soli contro il banco: il più vicino possibile a 21, senza superarlo.";
+"rules.page.roulette.title" = "Roulette";
+"rules.page.roulette.blurb" = "Le puntate che il tappeto offre e quanto pagano.";
+"rules.page.machiavelli.title" = "Machiavelli";
+"rules.page.machiavelli.blurb" = "Combinazioni da calare, attaccare e ricomporre, finché qualcuno resta senza carte.";
+
+/* Gli esempi: le righe di carte e la frase che il gioco dice */
+"rules.example.said" = "Il gioco dice: «%@»";
+"rules.example.said.a11y" = "Il gioco dice: %@.";
+"rules.example.row.a11y" = "%1$@: %2$@.";
+"rules.example.row.cards" = "Esempio";
+"rules.example.row.winner" = "Vince";
+"rules.example.row.loser" = "Perde";
+"rules.example.row.first" = "Prima mano";
+"rules.example.row.second" = "Seconda mano";
+"rules.example.row.hole" = "In mano";
+"rules.example.row.board" = "Sul tavolo";
+
+/* --- Le combinazioni del poker --- */
+"rules.hands.intro.title" = "In breve";
+"rules.hands.intro.1" = "Queste combinazioni valgono per i quattro giochi di poker: Texas Hold'em, Omaha, Five-Card Draw e Seven-Card Stud.";
+"rules.hands.intro.2" = "Una mano di poker è sempre fatta di cinque carte. Vince la combinazione che sta più in alto nella classifica.";
+"rules.hands.intro.3" = "Ogni combinazione ha un esempio, con le parole che il gioco usa allo showdown.";
+"rules.hands.intro.3.a11y" = "Ogni combinazione ha un esempio, con le parole che il gioco usa allo sciodaun.";
+
+"rules.hands.ranking.title" = "La classifica, dalla più alta alla più bassa";
+"rules.hands.entry.title" = "%1$d. %2$@";
+"rules.hands.entry.title.a11y" = "%1$d. %2$@.";
+"rules.hands.rank.9" = "Dieci, fante, donna, re e asso dello stesso seme.";
+"rules.hands.rank.8" = "Cinque carte in fila, tutte dello stesso seme.";
+"rules.hands.rank.7" = "Quattro carte dello stesso valore.";
+"rules.hands.rank.6" = "Un tris e una coppia insieme.";
+"rules.hands.rank.5" = "Cinque carte dello stesso seme, non in fila.";
+"rules.hands.rank.4" = "Cinque carte in fila, non tutte dello stesso seme.";
+"rules.hands.rank.3" = "Tre carte dello stesso valore.";
+"rules.hands.rank.2" = "Due coppie di valore diverso.";
+"rules.hands.rank.1" = "Due carte dello stesso valore.";
+"rules.hands.rank.0" = "Nessuna delle combinazioni più alte: conta la carta più alta.";
+"rules.hands.ranking.ace" = "Nelle scale l'asso sta in cima, dopo il re, oppure in fondo, prima del due: asso, due, tre, quattro e cinque è una scala al cinque. Non fa da ponte: re, asso e due non sono in fila.";
+
+"rules.hands.cards.title" = "Con quali carte si fa la mano";
+"rules.hands.cards.1" = "Al Texas Hold'em: le cinque migliori fra le due carte in mano e le cinque comuni. Si possono usare tutte e due le proprie, una sola o nessuna.";
+"rules.hands.cards.2" = "All'Omaha: sempre due delle quattro carte in mano e tre delle cinque comuni.";
+"rules.hands.cards.3" = "Al Five-Card Draw: le cinque carte che si hanno in mano.";
+"rules.hands.cards.4" = "Al Seven-Card Stud: le cinque migliori fra le proprie sette.";
+
+"rules.hands.kicker.title" = "A parità di combinazione: i kicker";
+"rules.hands.kicker.1" = "Fra due mani con la stessa combinazione vince quella fatta con le carte più alte: una coppia di re batte una coppia di dieci, una scala al re batte una scala al nove.";
+"rules.hands.kicker.2" = "Se anche quelle sono uguali, decidono i kicker: le carte della mano che non fanno parte della combinazione. Si confrontano una alla volta, dalla più alta.";
+"rules.hands.kicker.3" = "Una coppia ha tre kicker, un tris ne ha due, una doppia coppia e un poker ne hanno uno.";
+"rules.hands.kicker.4" = "Con carta alta e con colore si confrontano tutte e cinque le carte, dalla più alta. In un full conta prima il tris, poi la coppia. In una scala conta solo la carta più alta.";
+"rules.hands.kicker.5" = "I semi non decidono mai: nessun seme vale più di un altro.";
+"rules.hands.kicker.6" = "Allo showdown il gioco dice sempre il primo kicker di coppia, doppia coppia e tris. Gli altri li aggiunge solo quando due mani suonerebbero uguali, e si ferma a quello che decide.";
+"rules.hands.kicker.6.a11y" = "Allo sciodaun il gioco dice sempre il primo kicker di coppia, doppia coppia e tris. Gli altri li aggiunge solo quando due mani suonerebbero uguali, e si ferma a quello che decide.";
+"rules.hands.kicker.example" = "Esempio: due coppie di assi, e il re in tutte e due le mani. Decide il nove.";
+
+"rules.hands.split.title" = "Quando il piatto si divide";
+"rules.hands.split.1" = "Se allo showdown le mani migliori sono uguali in tutte e cinque le carte, kicker compresi, il piatto si divide in parti uguali fra chi le ha.";
+"rules.hands.split.1.a11y" = "Se allo sciodaun le mani migliori sono uguali in tutte e cinque le carte, kicker compresi, il piatto si divide in parti uguali fra chi le ha.";
+"rules.hands.split.example" = "Esempio: due scale al dieci, di semi diversi. I semi non contano: è un pareggio.";
+"rules.hands.split.2" = "Se il piatto non si divide in parti uguali, le fiches che avanzano vanno una alla volta ai vincitori, a partire dal primo dopo il button.";
+"rules.hands.split.2.a11y" = "Se il piatto non si divide in parti uguali, le fiches che avanzano vanno una alla volta ai vincitori, a partire dal primo dopo il bàtton.";
+"rules.hands.split.3" = "Al Seven-Card Stud, che non ha button, le fiches che avanzano da un piatto diviso vanno ai vincitori nell'ordine dei posti.";
+"rules.hands.split.3.a11y" = "Al Seven-Card Stud, che non ha bàtton, le fiches che avanzano da un piatto diviso vanno ai vincitori nell'ordine dei posti.";
+"rules.hands.split.4" = "Chi è all-in con meno fiches degli altri può vincere solo la parte di piatto che ha coperto. Il resto è un piatto a parte, fra gli altri giocatori.";
+"rules.hands.split.4.a11y" = "Chi è ol-in con meno fiches degli altri può vincere solo la parte di piatto che ha coperto. Il resto è un piatto a parte, fra gli altri giocatori.";
+
+/* --- Alzarsi da un tavolo di poker: vale per i quattro giochi (D-099) --- */
+"rules.poker.leave.title" = "Alzarsi dal tavolo";
+"rules.poker.leave.1" = "Ci si può alzare in ogni momento. Le fiches già messe nel piatto restano al tavolo.";
+"rules.poker.leave.2" = "Chi si alza prima della fine della partita porta via solo una parte delle fiches che ha davanti. Quanta, dipende da quante ne ha rispetto a tutti gli avversari ancora in gioco, sommati.";
+"rules.poker.leave.3" = "Chi si alza con almeno il doppio delle fiches di tutti gli avversari rimasti le porta via tutte. Sotto il doppio la quota scende in modo graduale.";
+"rules.poker.leave.4" = "Chi si alza con il 30 per cento in più degli avversari porta via il %1$d per cento delle sue fiches; alla pari il %2$d per cento; con la metà o meno il %3$d per cento.";
+"rules.poker.leave.5" = "Chi ha già eliminato almeno un avversario porta via comunque almeno il %d per cento.";
+"rules.poker.leave.6" = "Chi arriva alla fine della partita non subisce trattenute: porta via tutte le fiches che gli restano.";
+
+/* --- Il Pot Limit: vale per Omaha e Seven-Card Stud --- */
+"rules.potlimit.1" = "Nessuna puntata può superare il piatto. Chi punta per primo in un giro può mettere al massimo quanto c'è nel piatto in quel momento.";
+"rules.potlimit.2" = "Chi rilancia può arrivare, al massimo, alla puntata da pareggiare più il piatto com'è dopo averla pareggiata.";
+"rules.potlimit.3" = "Esempio: nel piatto ci sono %1$d fiches e un giocatore ne punta %2$d. Chi parla dopo può rilanciare fino a %3$d: %2$d per chiamare, più %4$d, che è il piatto dopo la chiamata.";
+"rules.potlimit.4" = "Un rilancio deve alzare la puntata almeno di quanto l'ha alzata il rilancio precedente. Non c'è un numero massimo di rilanci.";
+"rules.potlimit.5" = "Chi ha meno fiches del tetto può andare all-in con quelle che ha.";
+"rules.potlimit.5.a11y" = "Chi ha meno fiches del tetto può andare ol-in con quelle che ha.";
+
+/* --- Texas Hold'em --- */
+"rules.texas.goal.title" = "Lo scopo";
+"rules.texas.goal.1" = "Si vince il piatto in due modi: con la combinazione più alta allo showdown, oppure restando l'ultimo in gioco quando tutti gli altri hanno lasciato.";
+"rules.texas.goal.1.a11y" = "Si vince il piatto in due modi: con la combinazione più alta allo sciodaun, oppure restando l'ultimo in gioco quando tutti gli altri hanno lasciato.";
+"rules.texas.goal.2" = "La mano si fa con le cinque carte migliori fra le due che si hanno in mano e le cinque comuni, scoperte sul tavolo per tutti.";
+"rules.texas.goal.3" = "La partita finisce quando si resta senza fiches, oppure quando restano senza fiches tutti gli avversari.";
+
+"rules.texas.flow.title" = "Come va una mano";
+"rules.texas.flow.1" = "Il button indica chi dà le carte, e a ogni mano passa al giocatore seguente. I due giocatori dopo il button mettono i bui, due puntate obbligate: prima lo small blind, poi il big blind.";
+"rules.texas.flow.1.a11y" = "Il bàtton indica chi dà le carte, e a ogni mano passa al giocatore seguente. I due giocatori dopo il bàtton mettono i bui, due puntate obbligate: prima lo smòl blaind, poi il big blaind.";
+"rules.texas.flow.2" = "Quando si resta in due, lo small blind lo mette chi ha il button.";
+"rules.texas.flow.2.a11y" = "Quando si resta in due, lo smòl blaind lo mette chi ha il bàtton.";
+"rules.texas.flow.3" = "Ognuno riceve due carte coperte, che vede solo lui. Primo giro di puntate: parla per primo il giocatore dopo il big blind.";
+"rules.texas.flow.3.a11y" = "Ognuno riceve due carte coperte, che vede solo lui. Primo giro di puntate: parla per primo il giocatore dopo il big blaind.";
+"rules.texas.flow.4" = "Poi escono le carte comuni: tre insieme, il flop; una quarta, il turn; una quinta, il river. Dopo ognuna c'è un giro di puntate, e parla per primo il giocatore ancora in gioco dopo il button.";
+"rules.texas.flow.4.a11y" = "Poi escono le carte comuni: tre insieme, il flop; una quarta, il tern; una quinta, il river. Dopo ognuna c'è un giro di puntate, e parla per primo il giocatore ancora in gioco dopo il bàtton.";
+"rules.texas.flow.5" = "Dopo l'ultimo giro c'è lo showdown: chi è rimasto scopre le carte e vince la combinazione più alta.";
+"rules.texas.flow.5.a11y" = "Dopo l'ultimo giro c'è lo sciodaun: chi è rimasto scopre le carte e vince la combinazione più alta.";
+"rules.texas.flow.6" = "Se tutti gli altri lasciano, il piatto va a chi resta, senza scoprire le carte.";
+
+"rules.texas.moves.title" = "Le mosse";
+"rules.texas.moves.1" = "Check: si passa senza mettere fiches. Si può solo quando non c'è niente da pareggiare.";
+"rules.texas.moves.1.a11y" = "cek: si passa senza mettere fiches. Si può solo quando non c'è niente da pareggiare.";
+"rules.texas.moves.2" = "Call: si chiama, cioè si mette quanto serve per pareggiare la puntata più alta.";
+"rules.texas.moves.2.a11y" = "col: si chiama, cioè si mette quanto serve per pareggiare la puntata più alta.";
+"rules.texas.moves.3" = "Raise: si punta per primi, oppure si rilancia sopra la puntata di un altro.";
+"rules.texas.moves.4" = "Fold: si lascia la mano. Le fiches già messe restano nel piatto.";
+"rules.texas.moves.4.a11y" = "fohld: si lascia la mano. Le fiches già messe restano nel piatto.";
+"rules.texas.moves.5" = "All-in: si puntano tutte le fiches che si hanno. Chi è all-in resta in gioco fino allo showdown, senza più puntare.";
+"rules.texas.moves.5.a11y" = "ol-in: si puntano tutte le fiches che si hanno. Chi è ol-in resta in gioco fino allo sciodaun, senza più puntare.";
+
+"rules.texas.limit.title" = "No Limit: quanto si può puntare";
+"rules.texas.limit.1" = "Non c'è un tetto: in ogni momento si può puntare fino a tutte le proprie fiches.";
+"rules.texas.limit.2" = "La puntata minima è il big blind. Un rilancio deve alzare la puntata almeno di quanto l'ha alzata il rilancio precedente.";
+"rules.texas.limit.2.a11y" = "La puntata minima è il big blaind. Un rilancio deve alzare la puntata almeno di quanto l'ha alzata il rilancio precedente.";
+"rules.texas.limit.3" = "Chi non ha fiches per il minimo può comunque andare all-in. Un all-in più piccolo di un rilancio intero non riapre i rilanci: chi aveva già parlato può solo chiamare o lasciare.";
+"rules.texas.limit.3.a11y" = "Chi non ha fiches per il minimo può comunque andare ol-in. Un ol-in più piccolo di un rilancio intero non riapre i rilanci: chi aveva già parlato può solo chiamare o lasciare.";
+"rules.texas.limit.4" = "Non c'è un numero massimo di rilanci.";
+
+"rules.texas.special.title" = "Ai tavoli dell'app";
+"rules.texas.special.1" = "Si gioca in %d. L'importo dei bui dipende dal tavolo.";
+"rules.texas.special.2" = "Ai tavoli Rapido c'è la mano decisiva: dopo %d mani di fila in cui nessuno ha lasciato prima del flop, la mano seguente si gioca con i bui raddoppiati. Il croupier la annuncia.";
+"rules.texas.special.3" = "Chi resta senza fiches è eliminato dalla partita.";
+
+/* --- Omaha --- */
+"rules.omaha.goal.title" = "Lo scopo";
+"rules.omaha.goal.1" = "Si vince il piatto con la combinazione più alta allo showdown, oppure restando l'ultimo in gioco quando tutti gli altri hanno lasciato.";
+"rules.omaha.goal.1.a11y" = "Si vince il piatto con la combinazione più alta allo sciodaun, oppure restando l'ultimo in gioco quando tutti gli altri hanno lasciato.";
+"rules.omaha.goal.2" = "Le carte in mano sono quattro, e sul tavolo ci sono cinque carte comuni. Vince solo la combinazione più alta: non c'è una parte di piatto per la mano più bassa.";
+
+"rules.omaha.two.title" = "Due dalla mano, tre dal tavolo";
+"rules.omaha.two.1" = "La mano si fa sempre con due delle quattro carte in mano e tre delle cinque comuni. Mai una di più, mai una di meno.";
+"rules.omaha.two.2" = "Quattro carte dello stesso seme sul tavolo non danno colore a chi ha in mano una sola carta di quel seme: gliene servono due.";
+"rules.omaha.two.example" = "Esempio: quattro cuori sul tavolo e un solo cuore in mano. Non è colore.";
+"rules.omaha.two.3" = "Allo stesso modo, tre carte uguali in mano non sono un tris: se ne possono usare solo due.";
+
+"rules.omaha.flow.title" = "Come va una mano";
+"rules.omaha.flow.1" = "Button e bui funzionano come al Texas Hold'em: i due giocatori dopo il button mettono lo small blind e il big blind.";
+"rules.omaha.flow.1.a11y" = "bàtton e bui funzionano come al Texas Hold'em: i due giocatori dopo il bàtton mettono lo smòl blaind e il big blaind.";
+"rules.omaha.flow.2" = "Ognuno riceve quattro carte coperte. I giri di puntate sono quattro: prima del flop, dopo il flop, dopo il turn e dopo il river.";
+"rules.omaha.flow.2.a11y" = "Ognuno riceve quattro carte coperte. I giri di puntate sono quattro: prima del flop, dopo il flop, dopo il tern e dopo il river.";
+"rules.omaha.flow.3" = "Prima del flop parla per primo il giocatore dopo il big blind. Negli altri giri, il primo ancora in gioco dopo il button.";
+"rules.omaha.flow.3.a11y" = "Prima del flop parla per primo il giocatore dopo il big blaind. Negli altri giri, il primo ancora in gioco dopo il bàtton.";
+"rules.omaha.flow.4" = "Dopo l'ultimo giro c'è lo showdown fra chi è rimasto. Se tutti gli altri lasciano prima, il piatto va a chi resta.";
+"rules.omaha.flow.4.a11y" = "Dopo l'ultimo giro c'è lo sciodaun fra chi è rimasto. Se tutti gli altri lasciano prima, il piatto va a chi resta.";
+
+"rules.omaha.pot.title" = "Il Pot Limit";
+"rules.omaha.pot.1" = "La puntata minima è il big blind.";
+"rules.omaha.pot.1.a11y" = "La puntata minima è il big blaind.";
+
+"rules.omaha.special.title" = "Al tavolo dell'app";
+"rules.omaha.special.1" = "Si gioca in %d.";
+"rules.omaha.special.2" = "I bui salgono durante la partita: ogni %1$d mani giocate aumentano del %2$d per cento. Il croupier lo annuncia.";
+
+/* --- Five-Card Draw --- */
+"rules.draw.goal.title" = "Lo scopo";
+"rules.draw.goal.1" = "Si vince il piatto con la combinazione più alta fra le proprie cinque carte, oppure restando l'ultimo in gioco quando tutti gli altri hanno lasciato.";
+"rules.draw.goal.2" = "Non ci sono carte comuni: ognuno gioca solo con le sue, e gli altri non le vedono fino allo showdown.";
+"rules.draw.goal.2.a11y" = "Non ci sono carte comuni: ognuno gioca solo con le sue, e gli altri non le vedono fino allo sciodaun.";
+
+"rules.draw.flow.title" = "Come va una mano";
+"rules.draw.flow.1" = "Prima delle carte ognuno mette nel piatto l'ante: una quota uguale per tutti, che dipende dal tavolo. Non ci sono bui.";
+"rules.draw.flow.2" = "Ognuno riceve cinque carte coperte. Primo giro di puntate: parla per primo il giocatore dopo il button.";
+"rules.draw.flow.2.a11y" = "Ognuno riceve cinque carte coperte. Primo giro di puntate: parla per primo il giocatore dopo il bàtton.";
+"rules.draw.flow.3" = "Poi c'è lo scambio. A turno, dal giocatore dopo il button, chi è ancora in gioco scarta da nessuna a %d carte e ne riceve altrettante nuove.";
+"rules.draw.flow.3.a11y" = "Poi c'è lo scambio. A turno, dal giocatore dopo il bàtton, chi è ancora in gioco scarta da nessuna a %d carte e ne riceve altrettante nuove.";
+"rules.draw.flow.4" = "Secondo giro di puntate: parla ancora per primo il giocatore dopo il button, non chi ha aperto. Poi c'è lo showdown fra chi è rimasto.";
+"rules.draw.flow.4.a11y" = "Secondo giro di puntate: parla ancora per primo il giocatore dopo il bàtton, non chi ha aperto. Poi c'è lo sciodaun fra chi è rimasto.";
+
+"rules.draw.open.title" = "L'apertura";
+"rules.draw.open.1" = "Aprire vuol dire fare la prima puntata della mano. Per aprire serve almeno una coppia di fanti: due fanti, due donne, due re, due assi, oppure una combinazione più alta.";
+"rules.draw.open.2" = "Chi non ha l'apertura può passare con Check. Dopo che un giocatore ha aperto, chiunque può chiamare o rilanciare, con qualsiasi mano.";
+"rules.draw.open.2.a11y" = "Chi non ha l'apertura può passare con cek. Dopo che un giocatore ha aperto, chiunque può chiamare o rilanciare, con qualsiasi mano.";
+
+"rules.draw.dq.title" = "L'apertura squalificata";
+"rules.draw.dq.1" = "Il tavolo non impedisce di aprire senza la coppia di fanti: il controllo si fa allo showdown.";
+"rules.draw.dq.1.a11y" = "Il tavolo non impedisce di aprire senza la coppia di fanti: il controllo si fa allo sciodaun.";
+"rules.draw.dq.2" = "Chi ha aperto senza averla e arriva allo showdown è squalificato: non può vincere, qualunque mano abbia. Le fiches che ha puntato restano nel piatto, che va alla mano migliore fra gli altri.";
+"rules.draw.dq.2.a11y" = "Chi ha aperto senza averla e arriva allo sciodaun è squalificato: non può vincere, qualunque mano abbia. Le fiches che ha puntato restano nel piatto, che va alla mano migliore fra gli altri.";
+"rules.draw.dq.3" = "Se invece tutti gli altri lasciano prima dello showdown, chi ha aperto vince il piatto senza mostrare le carte.";
+"rules.draw.dq.3.a11y" = "Se invece tutti gli altri lasciano prima dello sciodaun, chi ha aperto vince il piatto senza mostrare le carte.";
+"rules.draw.dq.4" = "Conta la mano al momento dell'apertura: chi apre con due fanti e poi li scarta nello scambio resta in regola.";
+
+"rules.draw.prog.title" = "Quando nessuno apre: il piatto progressivo";
+"rules.draw.prog.1" = "Se nel primo giro nessuno apre, la mano è nulla: gli ante restano nel piatto e si ridanno le carte.";
+"rules.draw.prog.2" = "Alla mano seguente tutti rimettono l'ante, che si aggiunge a quello che c'era già: è il piatto progressivo. Lo vince tutto chi vince la prima mano giocata.";
+"rules.draw.prog.3" = "Finché le mani sono nulle il button resta dov'è, e il minimo per aprire resta la coppia di fanti.";
+"rules.draw.prog.3.a11y" = "Finché le mani sono nulle il bàtton resta dov'è, e il minimo per aprire resta la coppia di fanti.";
+
+"rules.draw.limit.title" = "Puntate fisse";
+"rules.draw.limit.1" = "Le cifre le fissa il tavolo. Nel primo giro ogni puntata e ogni rilancio valgono la puntata piccola; nel secondo giro valgono la puntata grande, che è il doppio.";
+"rules.draw.limit.2" = "In ogni giro, dopo la prima puntata sono ammessi al massimo %d rilanci.";
+"rules.draw.limit.3" = "Chi non ha abbastanza fiches mette quelle che ha, ed è all-in.";
+"rules.draw.limit.3.a11y" = "Chi non ha abbastanza fiches mette quelle che ha, ed è ol-in.";
+
+"rules.draw.special.title" = "Al tavolo dell'app";
+"rules.draw.special.1" = "Si gioca in %d, con un mazzo da 52 carte senza jolly.";
+"rules.draw.special.2" = "A ogni mano nulla l'ante della mano seguente cresce del %d per cento. Torna alla cifra di partenza appena una mano viene giocata.";
+"rules.draw.special.3" = "Ogni tanto c'è una mano decisiva: le puntate fisse raddoppiano, e i rilanci ammessi in ogni giro passano da %1$d a %2$d. Il croupier la annuncia prima di dare le carte.";
+"rules.draw.special.4" = "La mano decisiva arriva dopo un numero di mani giocate che cambia ogni volta, da %1$d a %2$d, oppure dopo %3$d mani nulle di fila.";
+
+/* --- Seven-Card Stud --- */
+"rules.stud.goal.title" = "Lo scopo";
+"rules.stud.goal.1" = "Ognuno riceve sette carte solo sue: tre coperte e quattro scoperte, che vedono tutti. Non ci sono carte comuni.";
+"rules.stud.goal.2" = "Vince il piatto la migliore combinazione di cinque carte scelte fra le proprie sette, oppure chi resta l'ultimo in gioco.";
+
+"rules.stud.ante.title" = "L'ante e l'obbligata (bring-in)";
+"rules.stud.ante.title.a11y" = "L'ante e l'obbligata";
+"rules.stud.ante.1" = "Prima delle carte ognuno mette l'ante: una quota uguale per tutti, che dipende dal tavolo. Non ci sono bui né button.";
+"rules.stud.ante.1.a11y" = "Prima delle carte ognuno mette l'ante: una quota uguale per tutti, che dipende dal tavolo. Non ci sono bui né bàtton.";
+"rules.stud.ante.2" = "Ognuno riceve due carte coperte e una scoperta. Chi ha la carta scoperta più bassa mette l'obbligata (bring-in): una puntata forzata, di una cifra fissata dal tavolo.";
+"rules.stud.ante.2.a11y" = "Ognuno riceve due carte coperte e una scoperta. Chi ha la carta scoperta più bassa mette l'obbligata: una puntata forzata, di una cifra fissata dal tavolo.";
+"rules.stud.ante.3" = "L'asso è la carta più alta. A parità di valore decide il seme: il più basso è fiori, poi quadri, cuori e picche.";
+"rules.stud.ante.4" = "Dopo l'obbligata parla il giocatore seguente. Per restare basta chiamarla. Chi rilancia deve arrivare almeno alla puntata minima del tavolo: si dice completare.";
+
+"rules.stud.streets.title" = "Le strade";
+"rules.stud.streets.1" = "I giri di puntate sono cinque, uno dopo ogni distribuzione di carte. Si chiamano strade, e prendono il numero delle carte che ognuno ha in quel momento.";
+"rules.stud.streets.2" = "Terza strada: due carte coperte e una scoperta. Il giro si apre con l'obbligata.";
+"rules.stud.streets.3" = "Quarta, quinta e sesta strada: ogni volta una carta scoperta a testa, e un giro di puntate.";
+"rules.stud.streets.4" = "Settima strada: l'ultima carta, coperta, e l'ultimo giro di puntate. Poi c'è lo showdown fra chi è rimasto.";
+"rules.stud.streets.4.a11y" = "Settima strada: l'ultima carta, coperta, e l'ultimo giro di puntate. Poi c'è lo sciodaun fra chi è rimasto.";
+"rules.stud.streets.5" = "Dalla quarta strada parla per primo chi mostra la combinazione più alta nelle carte scoperte: contano carta alta, coppia, doppia coppia, tris e poker. A parità, il primo nell'ordine dei posti.";
+
+"rules.stud.up.title" = "Le carte scoperte degli altri";
+"rules.stud.up.1" = "Le carte scoperte di ogni giocatore restano in vista per tutta la mano. Le coperte le vede solo chi le ha, fino allo showdown.";
+"rules.stud.up.1.a11y" = "Le carte scoperte di ogni giocatore restano in vista per tutta la mano. Le coperte le vede solo chi le ha, fino allo sciodaun.";
+"rules.stud.up.2" = "Al tavolo ogni carta scoperta viene annunciata quando esce. Quelle di un avversario si ritrovano in ogni momento accanto al suo nome.";
+
+"rules.stud.pot.title" = "Il Pot Limit";
+"rules.stud.pot.1" = "La puntata minima è una cifra del tavolo. Nel piatto contano anche gli ante.";
+
+"rules.stud.special.title" = "Al tavolo dell'app";
+"rules.stud.special.1" = "Si gioca in %d, con un mazzo da 52 carte senza jolly.";
+"rules.stud.special.2" = "Ante, obbligata e puntata minima salgono durante la partita: ogni %1$d mani giocate aumentano del %2$d per cento.";
+"rules.stud.special.3" = "Il Premio della Casa: chi elimina tutti gli avversari riceve %d fiches in più quando lascia il tavolo. Chi si alza prima non lo riceve, nemmeno se è in vantaggio.";
+
+/* --- Blackjack --- */
+"rules.blackjack.goal.title" = "Lo scopo";
+"rules.blackjack.goal.1" = "Si gioca da soli contro il banco. Vince chi ha il totale più vicino a 21 senza superarlo.";
+"rules.blackjack.goal.2" = "Chi supera 21 sballa e perde subito la puntata, anche se poi sballa anche il banco.";
+
+"rules.blackjack.values.title" = "I valori delle carte";
+"rules.blackjack.values.1" = "Le carte dal due al dieci valgono il loro numero. Fante, donna e re valgono 10. I semi non contano.";
+"rules.blackjack.values.2" = "L'asso vale 11 oppure 1: vale 11 finché il totale non supera 21, altrimenti vale 1.";
+"rules.blackjack.values.3" = "Un totale in cui un asso vale 11 si dice morbido: una carta in più non può farlo sballare.";
+"rules.blackjack.values.4" = "Si gioca con %1$d mazzi da 52 carte mescolati insieme. Il banco li rimescola fra un giro e l'altro, quando ne ha distribuito il %2$d per cento.";
+
+"rules.blackjack.flow.title" = "Come va un giro";
+"rules.blackjack.flow.1" = "Si punta prima di vedere le carte, fra la puntata minima e la massima del tavolo.";
+"rules.blackjack.flow.2" = "Il giocatore riceve due carte. Il banco ne prende due: una scoperta e una coperta.";
+"rules.blackjack.flow.3" = "Il giocatore gioca per primo e può chiedere tutte le carte che vuole. A 21 la mano si ferma da sola.";
+"rules.blackjack.flow.4" = "Poi il banco scopre la sua carta coperta e gioca. Vince il totale più alto; una mano vinta paga alla pari, cioè quanto si era puntato.";
+"rules.blackjack.flow.5" = "A parità di totale nessuno vince, e la puntata torna al giocatore.";
+
+"rules.blackjack.natural.title" = "Il blackjack";
+"rules.blackjack.natural.1" = "Un asso e una carta da 10 nelle prime due carte fanno blackjack. Paga %1$d a %2$d: una puntata di %3$d fiches ne vince %4$d.";
+"rules.blackjack.natural.2" = "Se anche il banco ha blackjack è un pareggio, e la puntata torna al giocatore.";
+"rules.blackjack.natural.3" = "Un 21 fatto con tre o più carte, oppure dopo uno Split, non è un blackjack: è un 21 qualsiasi e paga alla pari.";
+"rules.blackjack.natural.4" = "Quando la carta scoperta del banco è un asso o vale 10, il banco guarda subito la sua carta coperta. Se ha blackjack il giro finisce lì, prima che il giocatore faccia una mossa.";
+
+"rules.blackjack.moves.title" = "Le mosse";
+"rules.blackjack.moves.1" = "Hit: si chiede un'altra carta.";
+"rules.blackjack.moves.1.a11y" = "carta: si chiede un'altra carta.";
+"rules.blackjack.moves.2" = "Stand: ci si ferma con il totale che si ha.";
+"rules.blackjack.moves.3" = "Double: si raddoppia la puntata e si riceve una sola carta, poi la mano è finita. Si può solo sulle prime due carte di una mano, con qualsiasi totale.";
+"rules.blackjack.moves.4" = "Split: due carte dello stesso valore si dividono in due mani, ognuna con una puntata uguale alla prima. Valgono anche due carte da 10 diverse, come un re e un dieci.";
+"rules.blackjack.moves.5" = "Si può dividere fino a %1$d volte, per un massimo di %2$d mani. Dopo uno Split si può fare Double.";
+"rules.blackjack.moves.6" = "Due assi divisi ricevono una carta sola a testa: non si può chiedere altro, né fare Double, né dividerli di nuovo.";
+"rules.blackjack.moves.7" = "Surrender: ci si arrende e si riprende metà della puntata. Si può solo come prima mossa, sulle prime due carte, e non dopo uno Split.";
+"rules.blackjack.moves.7.a11y" = "resa: ci si arrende e si riprende metà della puntata. Si può solo come prima mossa, sulle prime due carte, e non dopo uno Split.";
+"rules.blackjack.moves.8" = "Double e Split costano un'altra puntata uguale alla prima: servono le fiches per pagarla.";
+"rules.blackjack.moves.9" = "Non esiste l'assicurazione contro il blackjack del banco.";
+
+"rules.blackjack.dealer.title" = "Come gioca il banco";
+"rules.blackjack.dealer.1" = "Il banco non sceglie: chiede carta finché ha 16 o meno, e si ferma da 17 in su.";
+"rules.blackjack.dealer.2" = "Si ferma anche con un 17 morbido, cioè con un asso che vale 11.";
+"rules.blackjack.dealer.3" = "Se il banco sballa, vincono tutte le mani del giocatore ancora in gioco.";
+"rules.blackjack.dealer.4" = "Se al giocatore non restano mani da battere, perché ha sballato, si è arreso o ha blackjack, il banco scopre la carta e non ne chiede altre.";
+
+"rules.blackjack.special.title" = "Ai tavoli dell'app";
+"rules.blackjack.special.1" = "Puntata minima e massima dipendono dal tavolo. Le puntate sono multipli della minima.";
+"rules.blackjack.special.2" = "Ci si può alzare fra un giro e l'altro con tutte le proprie fiches. Chi si alza durante un giro lascia sul tavolo la puntata.";
+"rules.blackjack.special.3" = "La partita finisce quando non restano fiches per la puntata minima.";
+
+/* --- Roulette --- */
+"rules.roulette.goal.title" = "Lo scopo";
+"rules.roulette.goal.1" = "Si punta su dove si fermerà la pallina: un numero, un gruppo di numeri, un colore. Non ci sono carte né avversari.";
+"rules.roulette.goal.2" = "La ruota ha %1$d caselle: i numeri da 1 a 36, %2$d rossi e %3$d neri, e un solo zero, verde.";
+
+"rules.roulette.flow.title" = "Come va un giro";
+"rules.roulette.flow.1" = "Si mettono sul tappeto tutte le puntate che si vogliono. Ognuna è un multiplo della puntata minima del tavolo e non può superare la massima.";
+"rules.roulette.flow.2" = "In tutto non si gioca più delle fiches che si hanno: se le puntate le superano, quando la ruota parte vengono tolte le più piccole finché il totale rientra.";
+"rules.roulette.flow.3" = "Con Gira la ruota parte. Esce un numero, e ogni puntata si vince o si perde per conto suo.";
+"rules.roulette.flow.4" = "Una puntata vinta torna indietro insieme alla vincita. Poi il tappeto si svuota, e per il giro dopo si punta di nuovo.";
+
+"rules.roulette.bets.title" = "Le puntate e quanto pagano";
+"rules.roulette.bets.1" = "Paga %1$d a 1 vuol dire: chi punta %2$d fiches ne vince %3$d, e riprende anche le %2$d che aveva puntato.";
+"rules.roulette.bet.color" = "Rosso o nero: i %1$d numeri di quel colore. Paga %2$d a 1.";
+"rules.roulette.bet.parity" = "Pari o dispari: i %1$d numeri pari, oppure i %1$d dispari. Paga %2$d a 1.";
+"rules.roulette.bet.half" = "Manque o passe: %1$d numeri, da 1 a 18 oppure da 19 a 36. Paga %2$d a 1.";
+"rules.roulette.bet.dozen" = "Dozzina: %1$d numeri di fila, da 1 a 12, da 13 a 24 oppure da 25 a 36. Paga %2$d a 1.";
+"rules.roulette.bet.column" = "Colonna: i %1$d numeri di una delle tre colonne del tappeto. Paga %2$d a 1.";
+"rules.roulette.bet.split" = "Cavallo: %1$d numeri vicini sul tappeto. Paga %2$d a 1.";
+"rules.roulette.bet.street" = "Terzina: i %1$d numeri di una riga del tappeto. Paga %2$d a 1.";
+"rules.roulette.bet.corner" = "Quartina: %1$d numeri che formano un quadrato sul tappeto. Paga %2$d a 1.";
+"rules.roulette.bet.sixline" = "Sestina: i %1$d numeri di due righe vicine. Paga %2$d a 1.";
+"rules.roulette.bet.straight" = "Pieno: %1$d solo numero, che può essere anche lo zero. Paga %2$d a 1.";
+
+"rules.roulette.zero.title" = "Lo zero";
+"rules.roulette.zero.1" = "Lo zero non è né rosso né nero, né pari né dispari, e non sta in nessuna metà, dozzina o colonna.";
+"rules.roulette.zero.2" = "Quando esce lo zero, le puntate su rosso, nero, pari, dispari, manque e passe non si perdono: tornano indietro per intero.";
+"rules.roulette.zero.3" = "Dozzine e colonne invece perdono, come ogni altra puntata che non comprende lo zero.";
+"rules.roulette.zero.4" = "Sullo zero si può puntare in pieno, oppure a cavallo con l'1, il 2 o il 3: queste puntate vincono come le altre.";
+
+"rules.roulette.special.title" = "Ai tavoli dell'app";
+"rules.roulette.special.1" = "Puntata minima e massima dipendono dal tavolo, e valgono per ogni singola puntata.";
+"rules.roulette.special.2" = "Ci si può alzare prima di girare con tutte le proprie fiches. La partita finisce quando non restano fiches per la puntata minima.";
+
+/* --- Machiavelli --- */
+"rules.machiavelli.goal.title" = "Lo scopo";
+"rules.machiavelli.goal.1" = "Vince chi resta per primo senza carte in mano. Non ci sono puntate né piatto: le carte si calano sul tavolo in combinazioni.";
+"rules.machiavelli.goal.2" = "Si gioca con %1$d mazzi da 52 carte mescolati insieme, senza jolly: %2$d carte, e ogni carta c'è due volte.";
+"rules.machiavelli.goal.3" = "Ognuno riceve %d carte. Le altre formano il tallone, da cui si pesca.";
+"rules.machiavelli.goal.4" = "Una partita è una mano sola.";
+
+"rules.machiavelli.melds.title" = "Le combinazioni";
+"rules.machiavelli.melds.1" = "Le combinazioni sono di due tipi, e hanno sempre almeno %d carte.";
+"rules.machiavelli.melds.2" = "Tris o poker: tre o quattro carte dello stesso valore, tutte di semi diversi. Due carte identiche non possono stare insieme.";
+"rules.machiavelli.melds.3" = "Scala: tre o più carte in fila dello stesso seme, lunga quanto si vuole.";
+"rules.machiavelli.melds.4" = "In una scala l'asso sta dopo il re oppure prima del due. Non fa da ponte: re, asso e due non sono in fila.";
+
+"rules.machiavelli.turn.title" = "Il turno";
+"rules.machiavelli.turn.1" = "Nel proprio turno si possono fare tutte le mosse che si vogliono, in qualsiasi ordine. Il tavolo deve essere in regola solo quando il turno si chiude.";
+"rules.machiavelli.turn.2" = "Calare: si mette sul tavolo una combinazione nuova, fatta con carte della propria mano.";
+"rules.machiavelli.turn.3" = "Attaccare: si aggiungono carte della propria mano a una combinazione che è già sul tavolo, di chiunque sia.";
+"rules.machiavelli.turn.4" = "Ricomporre: si smontano le combinazioni del tavolo e si rimontano in un altro modo, insieme a carte della propria mano. Valgono anche le combinazioni calate dagli avversari.";
+"rules.machiavelli.turn.5" = "Le carte del tavolo restano sul tavolo: si spostano da una combinazione all'altra, ma non si prendono in mano.";
+"rules.machiavelli.turn.6" = "Finché il turno è aperto, una carta appena calata si può riprendere e usare in un altro modo. Ricomincia annulla tutte le mosse del turno.";
+
+"rules.machiavelli.end.title" = "Chiudere il turno";
+"rules.machiavelli.end.1" = "Passa: chiude il turno. Si può solo dopo aver calato almeno una carta della propria mano, e solo se ogni combinazione sul tavolo è valida.";
+"rules.machiavelli.end.2" = "Pesca: chi non ha calato niente chiude il turno pescando una carta dal tallone. Chi ha già calato delle carte non può pescare.";
+"rules.machiavelli.end.3" = "Quando il tallone è finito, chi non cala niente passa il turno senza pescare.";
+
+"rules.machiavelli.out.title" = "Chiudere la partita";
+"rules.machiavelli.out.1" = "Chi cala la sua ultima carta chiude: la partita finisce subito, e l'ha vinta lui.";
+"rules.machiavelli.out.2" = "Se il tallone è finito e per un giro intero nessuno cala niente, la partita finisce lo stesso. Vince chi ha meno carte in mano; a parità, chi viene prima nell'ordine di gioco.";
+
+"rules.machiavelli.points.title" = "I punti";
+"rules.machiavelli.points.1" = "A fine partita ognuno ha un punteggio: i punti delle carte che ha calato, meno i punti delle carte che gli sono rimaste in mano.";
+"rules.machiavelli.points.2" = "Un asso vale %1$d punti, una figura %2$d, ogni altra carta %3$d. Chi chiude ne prende %4$d in più.";
+"rules.machiavelli.points.3" = "I punti non decidono chi vince: servono a chi perde, per riprendere una parte del buy-in.";
+
+"rules.machiavelli.special.title" = "Al tavolo dell'app";
+"rules.machiavelli.special.1" = "Si gioca contro uno o due avversari, che cambiano da una partita all'altra. Il primo turno è sempre del giocatore; poi tocca agli avversari, in ordine.";
+"rules.machiavelli.special.2" = "Chi vince riprende tutto il buy-in. Chi perde ne riprende una parte secondo il suo punteggio: niente fino a %1$d punti, poi sempre di più, fino al %3$d per cento da %2$d punti in su.";
+"rules.machiavelli.special.3" = "Chi si alza prima della fine perde tutto il buy-in.";
+
+/* ------------------------------------------------------------------ */
 /* M2.4 — Five-Card Draw table (Sala Whiskey) — D-042/043/044 */
 "draw.table.a11y" = "Tavolo di Five-Card Draw";
 "draw.phase.firstbet" = "Primo giro di puntate";

@@ -234,3 +234,8 @@ Voci nate dopo D-113: non hanno un vecchio numero di sezione.
 - Il colore degli avversari è fatto di suoni brevi e umani, non di frasi, e non si collega senza ascolto (D-131) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - Un suono degli avversari si scrive con le lettere, e passa i controlli misurati prima dell'orecchio (D-132) → [audio-e-voci](docs/conventions/audio-e-voci.md)
 - Il colore degli avversari è raro, è un item del canale parlato e cede il passo a ciò che conta (D-133) → [audio-e-voci](docs/conventions/audio-e-voci.md)
+- Un testo che enuncia una regola è legato al motore che la applica (D-152) → [test-e-misura](docs/conventions/test-e-misura.md)
+- Le due scritture di un testo lungo: `.a11y` solo dove serve, e uguale a ciò che si vede (D-152) → [fonetica](docs/conventions/fonetica.md)
+- Un testo lungo è fatto di titoli e di voci, e ogni voce è un elemento solo (D-152) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
+- Una schermata che si raggiunge da due parti dichiara due atterraggi (D-152) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)
+- Un pulsante riceve la sua etichetta, non un involucro (D-152) → [focus-e-struttura](docs/conventions/focus-e-struttura.md)

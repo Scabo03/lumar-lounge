@@ -64,6 +64,7 @@ file. Una decisione può comparire sotto più temi.
 - Focus e stabilità del sottoalbero: D-019, D-027, D-046, D-057, D-092, D-109, D-110,
   D-118, D-119, D-121, D-122, D-127
 - Input del giocatore: D-020, D-106, D-119, D-120
+- Le Regole dei giochi — pagine come dato, numeri dei motori, parole dello showdown: D-152
 - Colore, contrasto, dimensione del testo, ciò che si vede: D-123, D-129
 - Stato interrogabile, descrivere senza consigliare: D-072, D-073, D-078, D-083, D-091,
   D-102, D-139
@@ -249,4 +250,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-149](D-149.md) — La Roulette per ora non ha tutorial
 - [D-150](D-150.md) — I tre tutorial del Riverwood, costruiti
 - [D-151](D-151.md) — Le voci del croupier del Riverwood: le frasi dei tutorial e gli annunci del tavolo, con una voce sola
+- [D-152](D-152.md) — La sezione «Regole»: otto pagine come dato, con i numeri dei motori e le parole dello showdown
 <!-- END GENERATED INDEX -->

@@ -77,6 +77,7 @@ STARTED=$(date +%s)
 
 # game:TestClass:scenarios — heaviest first, so the shards come out even. The last three
 # play nothing: they walk the tables with VoiceOver, and look at them at every text size.
+# `rules` walks the Rules section the same way, and looks at it too (D-152).
 # The three `tutorial…` rows play the Riverwood's tutorials from the offer to the exit (D-150).
 ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
@@ -90,6 +91,7 @@ tutorialdraw:DrawTutorialBenchTests:lesson
 tutorialblackjack:BlackjackTutorialBenchTests:lesson
 screens:ScreensBenchTests:audit
 readingorder:ReadingOrderBenchTests:
+rules:RulesBenchTests:pages,walk
 textsizepoker:PokerTextSizeBenchTests:
 textsize:TextSizeBenchTests:"
 

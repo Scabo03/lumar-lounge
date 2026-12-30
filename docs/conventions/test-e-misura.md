@@ -174,3 +174,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   frase tagliata o detta con altre parole; non una parola pronunciata male. E una misura pensata per le frasi non
   vale per una parola sola: gli annunci brevi hanno le loro soglie, e l'intonazione stimata su mezzo secondo sbaglia
   d'ottava.
+- **Un testo che enuncia una regola è legato al motore che la applica (D-152).** Una pagina delle Regole non scrive i
+  suoi numeri: li chiede a `RulesFacts`, che li legge dalle costanti pubbliche dei motori e dai dati dei tavoli, e nella
+  stringa c'è un `%d`. I numeri che il gioco tiene privati dentro un driver stanno lì una volta sola, ognuno col nome del
+  test che **gioca il driver vero** e fallisce se smettono di essere veri (`RulesFactsTests`); lo stesso vale per le
+  affermazioni che sono una parola e non un numero («il banco sta anche sul 17 morbido», «l'apertura si controlla allo
+  showdown»). Un esempio non descrive una mano con parole sue: la fa valutare al motore e la fa dire alle funzioni che
+  parlano allo showdown. Così chi cambia una regola trova un test rosso prima che la pagina dica il falso. Dove l'app si
+  scosta dalle regole comuni la pagina dice quella dell'app, e lo scostamento si annota con il file e la funzione che lo
+  provano.

@@ -11,6 +11,7 @@
 # Usage:
 #   scripts/ui-tests.sh              # iOS 18 and iOS 27
 #   scripts/ui-tests.sh --ios 27
+#   scripts/ui-tests.sh --only RulesUITests,NavigationUITests   # only these classes (D-143)
 #   scripts/ui-tests.sh --sound      # leave the Mac's speakers on (the run mutes them)
 #
 # Two simulators per runtime, the second only if the Mac has room for it; the load is
@@ -21,13 +22,14 @@ set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 . scripts/lib/sim.sh
 
-IOS="18 27"; MUTE="${LUMAR_MUTE:-1}"
+IOS="18 27"; MUTE="${LUMAR_MUTE:-1}"; ONLY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --ios)   IOS="${2:-27}"; shift 2 ;;
+    --only)  ONLY="${2:-}"; shift 2 ;;
     --sound) MUTE=0; shift ;;
     --mute)  MUTE=1; shift ;;     # the default since D-124; still accepted
-    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "ui-tests: unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -36,7 +38,16 @@ trap 'pkill -f -- "-resultBundlePath $OUT/"; load_watch_end > /dev/null 2>&1; [ 
 trap 'exit 130' INT TERM
 if [ "$MUTE" = 1 ]; then mac_quiet_begin; fi
 
-CLASSES="TableAccessibilityUITests DrawTableUITests NavigationUITests StudTableUITests SkypoolUITests RaiseButtonLabelUITests SettingsUITests FreePlayUITests"
+CLASSES="TableAccessibilityUITests DrawTableUITests NavigationUITests StudTableUITests SkypoolUITests RaiseButtonLabelUITests SettingsUITests FreePlayUITests RulesUITests"
+# --only: the classes of the part that was touched, and no others (D-143).
+if [ -n "$ONLY" ]; then
+  WANTED=""
+  for cls in $CLASSES; do
+    if printf ',%s,' "$ONLY" | grep -q ",$cls,"; then WANTED="$WANTED $cls"; fi
+  done
+  CLASSES="${WANTED# }"
+  [ -n "$CLASSES" ] || { echo "ui-tests: --only matched no class" >&2; exit 2; }
+fi
 mkdir -p "$OUT"
 FAILED=0
 
@@ -55,6 +66,9 @@ for major in $IOS; do
   # Up one at a time, the second only if there is room left for it.
   UDIDS=()
   for n in 1 2; do
+    # One class needs one simulator: a second would get no class, and xcodebuild given no
+    # class runs every test there is, the bench included.
+    if [ "$n" = 2 ] && [ "$(printf '%s\n' $CLASSES | wc -l)" -lt 2 ]; then break; fi
     if [ "$n" = 2 ] && ! mac_has_room; then echo "ui-tests: the Mac has no room for a second simulator: going on with one"; break; fi
     udid="$(sim_ensure "$(sim_name "$version" "$n")" "$runtime")" || { echo "ui-tests: could not create a simulator"; FAILED=1; break; }
     sim_boot_calmly "$udid"; UDIDS+=("$udid")

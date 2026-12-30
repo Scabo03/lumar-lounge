@@ -357,6 +357,25 @@ predisposta per l'mp3 vero senza teardown. `RouletteSpeechMap` per l'esito compa
 - **Le clip del croupier** aspettano la lettura di un atterraggio come le righe: la regola è nel
   `SpeechConductor`, per tutte (D-128).
 
+## La sezione Regole (D-152)
+
+Fuori dai casinò e fuori dai tavoli: una sezione «Regole» nella schermata iniziale, una schermata di otto
+riquadri e una pagina per riquadro — le combinazioni del poker, poi i sette giochi. Sta in `UI/Rules/`.
+
+| Componente | A cosa serve |
+|---|---|
+| `RulesPage` / `RulesSection` / `RulesItem` | Le pagine **come dato**: sezioni con un titolo, e voci. Una voce è un'affermazione oppure un esempio con le sue carte (un gradino della classifica, i kicker, un pareggio, una mano di Omaha, una puntata della Roulette, una combinazione del Machiavelli). |
+| `RulesCatalog` | Le otto pagine scritte per esteso: chiavi delle stringhe e numeri. Nessuna parola qui. |
+| `RulesFacts` | Ogni **numero** che le pagine citano, letto dai motori e dai dati dei tavoli. I pochi che il gioco tiene privati sono scritti qui, ognuno col test che gioca il driver vero. |
+| `RulesText` | Che cosa una voce **mostra** e che cosa VoiceOver **dice**: puro, senza SwiftUI. Le due scritture di un testo (`<chiave>` e `<chiave>.a11y`), e le parole del gioco negli esempi — chieste alle stesse funzioni che parlano allo showdown (`SpeechMap.handDescription`, `SpeechMap.potLine`, `MachiavelliSpeechMap.meldTitle`). |
+| `RulesHomeTile`, `RulesIndexView`, `RulesPageView` | Il riquadro sulla schermata iniziale, la schermata dei riquadri (in colonne quante ne consentono schermo e dimensione del testo: `WrappingRow`), la pagina. |
+
+Per VoiceOver una pagina è il suo titolo, i titoli di sezione (intestazioni: il rotore li percorre) e le voci,
+ognuna **un elemento solo** con l'etichetta completa: le carte di un esempio sono disegnate per l'occhio
+(`FittedCardRow`) e dette dentro l'etichetta. All'ingresso il cursore atterra sul titolo; tornando da una pagina,
+sul riquadro di quella pagina (`voiceOverFocusLanding(when:)`). La navigazione è in `AppState`
+(`.rules(returningFrom:)`, `.rulesPage`). Ai tavoli e nelle lobby non c'è niente di nuovo.
+
 ## Tutorial (D-139 … D-142, D-150)
 
 Una partita guidata **al tavolo vero**: stessi modelli, stesse viste, stessa pipeline vocale.

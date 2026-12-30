@@ -74,6 +74,11 @@ completo di 77 minuti per un cambio di sole parole.
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
   tavolo a più dimensioni del testo e misurano che nulla esca dallo schermo, si sovrapponga o si
   spezzi; `ReadingOrderBenchTests` percorre con VoiceOver l'ordine di lettura. (D-129)
+- **La sezione Regole ha la sua riga del banco** (`--only rules`): gli atterraggi all'andata e al
+  ritorno, la pagina delle combinazioni percorsa con VoiceOver **contando le fermate** (una carta
+  che diventa un elemento si vede lì, non nell'albero di XCUITest), le schermate al testo più
+  grande e nell'aspetto scuro. I test strutturali di una parte sola: `scripts/ui-tests.sh --only
+  <Classe>`. (D-152)
 - Ogni regola del giudice ha un test che la fa scattare e uno che non deve farla scattare
   (`Tests/TraceCheckTests`). Una regola che non può fallire non è un controllo.
 
