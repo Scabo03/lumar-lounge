@@ -84,7 +84,8 @@ Dal banco, tutti e due i giri uguali:
 
 Tre cose di questi giri vanno dette. Il secondo giro del banco è durato 637 s perché fotografava gli esempi con
 scorrimenti lenti; quel pezzo è stato riscritto con un trascinamento misurato, **compilato ma non eseguito**: il Mac
-serviva a un altro banco. Le fotografie non asseriscono niente (una che non si riesce a fare viene annotata), quindi
+serviva a un altro banco. L'ultima riga cambiata lì (annotare invece di far fallire) è stata solo controllata nella
+sintassi, non compilata. Le fotografie non asseriscono niente (una che non si riesce a fare viene annotata), quindi
 non possono far fallire il giro; ma degli otto esempi ne è stato guardato intero uno solo, la scala reale, e a metà
 la mano di Omaha: gli altri vanno guardati al prossimo giro. E il giro strutturale su iOS 18 si è
 sovrapposto per un minuto e mezzo all'avvio del banco del tutorial del Machiavelli sull'altro simulatore: se quel
