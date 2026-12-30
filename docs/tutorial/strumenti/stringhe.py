@@ -89,6 +89,12 @@ CONTROLS = {
     "Carta": "hit", "Stand": "stand", "Double": "double", "Split": "split", "Resa": "surrender",
     "Meno": "minus", "Più": "plus", "Puntata massima": "max",
     "Punta, sotto 40": "confirm.low", "Punta, sopra 40": "confirm.high",
+    # Omaha and Stud: the button of the maximum is called "Piatto" at a Pot Limit table.
+    "Piatto": "allin", "La conferma, sotto 120": "confirm.low", "La conferma, sopra 120": "confirm.high",
+    # Machiavelli: the three buttons of the table, and the box of Piazza. "Le altre carte" are the
+    # cards of the ribbon the step does not ask for: they keep their name, and say this when pressed.
+    "Piazza": "piazza", "Passa": "pass", "Pesca": "draw",
+    "Chiudi": "close", "Ricomincia": "restart", "Le altre carte": "othercard",
 }
 
 

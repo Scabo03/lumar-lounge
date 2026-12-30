@@ -36,8 +36,19 @@ struct TutorialBand: View {
                 .fill(Color.black.opacity(empty ? 0 : 0.6)))
             .accessibilityElement(children: .ignore)
             .accessibilityIdentifier("tutorial.band")
-            .accessibilityLabel(Text(verbatim: uiLocalized("tutorial.band.a11y", director.lastPhrase)))
+            .accessibilityLabel(Text(verbatim: uiLocalized(TutorialNarrator.key("tutorial.band.a11y", casinoID: director.casinoID),
+                                                           director.lastPhrase)))
             .accessibilityHidden(!director.bandIsReadable)
+    }
+}
+
+/// Who tells a casino's tutorials, in the few strings that name them: "il croupier" at the
+/// Riverwood, "la croupier" at the Skypool, "il custode" at the ClockTower (D-159).
+enum TutorialNarrator {
+    /// `key.<casino>` where the tables have it, `key` otherwise.
+    static func key(_ key: String, casinoID: String) -> String {
+        let own = "\(key).\(casinoID)"
+        return uiLocalized(own) == own ? key : own
     }
 }
 

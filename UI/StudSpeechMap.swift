@@ -198,6 +198,13 @@ public enum StudSpeechMap {
     /// (`ReplyWatch`) is what the player reacts to, so it is PROMISED — HIGH, never
     /// dropped and re-posted until it is heard (D-120). That one action, and no other:
     /// the rest of the chatter stays where it is.
+    /// The same, at a tutorial's table: there EVERY line is promised (D-140). The keeper's
+    /// next phrase counts on the player having heard what the table said — "lo Studente apre
+    /// a 50" is a low line at the real table — and in a guided game there is no chatter to shed.
+    public static func priority(for line: StudSynthLine, answeringThePlayer: Bool, inATutorial: Bool) -> AnnouncementPriority {
+        inATutorial ? .high : priority(for: line, answeringThePlayer: answeringThePlayer)
+    }
+
     public static func priority(for line: StudSynthLine, answeringThePlayer: Bool) -> AnnouncementPriority {
         if answeringThePlayer, case .opponentAction = line { return .high }
         return priority(for: line)

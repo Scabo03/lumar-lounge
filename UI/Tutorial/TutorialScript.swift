@@ -15,9 +15,9 @@ import Foundation
 import GameEngine
 
 /// The games that have a tutorial built: three at the Riverwood (D-150), the Omaha of the
-/// Skypool (D-158).
+/// Skypool (D-158), the Seven-Card Stud and the Machiavelli of the ClockTower (D-159, D-160).
 public enum TutorialGame: String, CaseIterable, Sendable {
-    case texas, draw, blackjack, omaha
+    case texas, draw, blackjack, omaha, stud, machiavelli
 }
 
 /// A control of a table the tutorial can ask for, dim, or leave alone: its accessibility
@@ -56,9 +56,22 @@ public struct TutorialControl: Hashable, Sendable {
     public static let betPlus = TutorialControl(id: "bet.plus", key: "plus")
     public static let betMax = TutorialControl(id: "bet.max", key: "max")
     public static let betConfirm = TutorialControl(id: "bet.confirm", key: "confirm")
+
+    // Machiavelli: the three buttons of the table, and the box of Piazza. The cards of the
+    // box's ribbon are two controls, as at the Draw: the ones the step asks for, and all the
+    // others — which keep their plain name (D-072) and say why they do not act when pressed.
+    public static let piazza = TutorialControl(id: "machiavelli.action.piazza", key: "piazza")
+    public static let pass = TutorialControl(id: "machiavelli.action.pass", key: "pass")
+    public static let draw = TutorialControl(id: "machiavelli.action.draw", key: "draw")
+    public static let boxClose = TutorialControl(id: "machiavelli.box.close", key: "close")
+    public static let boxRestart = TutorialControl(id: "machiavelli.box.restart", key: "restart")
+    public static let boxConfirm = TutorialControl(id: "machiavelli.box.confirm", key: "confirm")
+    public static let boxCard = TutorialControl(id: "machiavelli.box.card", key: "card")
+    public static let boxOtherCard = TutorialControl(id: "machiavelli.box.othercard", key: "othercard")
 }
 
-/// What a box holds, where a step asks for a value: an amount, or the cards to exchange.
+/// What a box holds, where a step asks for a value: an amount, the cards to exchange, or —
+/// at the Machiavelli — the cards selected in the box of Piazza.
 public enum TutorialValue: Equatable, Sendable {
     case amount(Int)
     case cards(Set<Card>)
@@ -81,13 +94,16 @@ public enum TutorialMoment: String, Sendable {
     case dealt
     /// The player's decision is on offer.
     case turn
-    /// An opponent has acted.
+    /// An opponent has acted — at the Machiavelli, has laid, reworked the table or drawn.
     case acted
-    /// Community cards have been turned.
+    /// Community cards have been turned — or, at the Stud, a street has been DEALT: the last
+    /// of its up cards has been said.
     case street
+    /// Stud: a street is about to be dealt (the table says nothing of it by itself).
+    case streetOpening
     /// Draw: the exchange has been announced.
     case drawPhase
-    /// Draw: the player's new cards have been said.
+    /// Draw: the player's new cards have been said. Machiavelli: the card the player drew has.
     case newCards
     /// Draw: an opponent has exchanged.
     case opponentDrew

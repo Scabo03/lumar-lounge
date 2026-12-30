@@ -30,6 +30,9 @@ struct TutorialScriptBuilder {
         /// A box: the controls that never act, and the confirm button that acts only on the
         /// value the step asks for.
         case box(String?, always: [TutorialControl], confirm: TutorialControl, split: Bool)
+        /// Two of the above together: the reasons of one step for some controls, and of
+        /// another for the rest.
+        indirect case both(Dims, Dims)
         /// As the step before.
         case previous
     }
@@ -58,6 +61,8 @@ struct TutorialScriptBuilder {
                 ? .offTarget(low: ownKey(source, "\(confirm.key).low"), high: ownKey(source, "\(confirm.key).high"))
                 : .offTarget(low: ownKey(source, confirm.key), high: ownKey(source, confirm.key))
             return all
+        case let .both(first, second):
+            return resolve(first, id: id).merging(resolve(second, id: id)) { _, later in later }
         case .previous:
             return steps.last?.dimmed ?? [:]
         }
@@ -79,13 +84,15 @@ struct TutorialScriptBuilder {
 public extension TutorialScript {
 
     /// The script of a game's tutorial. Each game has its tutorial in one casino only, so the
-    /// game names the script: the Riverwood's three, the Skypool's Omaha.
+    /// game names the script: the Riverwood's three, the Skypool's Omaha, the ClockTower's two.
     static func of(_ game: TutorialGame) -> TutorialScript {
         switch game {
         case .texas: return riverwoodTexas
         case .draw: return riverwoodDraw
         case .blackjack: return riverwoodBlackjack
         case .omaha: return skypoolOmaha
+        case .stud: return clockTowerStud
+        case .machiavelli: return clockTowerMachiavelli
         }
     }
 

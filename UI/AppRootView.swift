@@ -113,10 +113,10 @@ public struct AppRootView: View {
                              casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)
         case let .machiavelli(rules):
             MachiavelliTableScreen(rules: rules, audio: audio, mode: voMode, casinoAudio: palette,
-                                   returnLabel: returnLabel, onLeave: onLeave)
+                                   returnLabel: returnLabel, tutorial: tutorial, onLeave: onLeave)
         case let .stud(rules):
             StudTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
-                            casinoAudio: palette, onLeave: onLeave)
+                            casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)
         case let .blackjack(rules):
             BlackjackTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
                                  casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)

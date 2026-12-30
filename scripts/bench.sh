@@ -90,6 +90,8 @@ tutorialtexas:TexasTutorialBenchTests:lesson,idle,explore
 tutorialdraw:DrawTutorialBenchTests:lesson
 tutorialblackjack:BlackjackTutorialBenchTests:lesson
 tutorialomaha:OmahaTutorialBenchTests:lesson
+tutorialstud:StudTutorialBenchTests:lesson
+tutorialmachiavelli:MachiavelliTutorialBenchTests:lesson
 screens:ScreensBenchTests:audit
 readingorder:ReadingOrderBenchTests:
 textsizepoker:PokerTextSizeBenchTests:

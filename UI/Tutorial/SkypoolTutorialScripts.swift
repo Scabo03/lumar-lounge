@@ -73,9 +73,9 @@ public extension TutorialScript {
         // Hand 3 · folding
         s.add("O41", .spoken)
         s.add("O42", .press(.fold), start: .after(.turn), dims: .own([.checkCall, .raise]), waiting: "carte-appena-date")
-        s.add("O43", .spoken, start: .after(.handEnded), dims: .state("mano-finita"), waiting: "hai-lasciato")
+        s.add("O43", .spoken, start: .after(.handEnded), dims: .state("ultima-mano-finita"), waiting: "hai-lasciato")
         // The close
-        s.add("O44", .spoken, dims: .state("lezione-finita"), waiting: "mano-finita")
+        s.add("O44", .spoken, dims: .state("lezione-finita"), waiting: "ultima-mano-finita")
         s.add("O45", .spoken)
         s.add("O46", .press(.leave))
         return s.build()

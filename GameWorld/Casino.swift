@@ -137,7 +137,9 @@ public extension CasinoGame {
         case .draw: return "draw"
         case .blackjack: return "blackjack"
         case .omaha: return "omaha"
-        case .machiavelli, .stud, .roulette: return nil
+        case .stud: return "stud"
+        case .machiavelli: return "machiavelli"
+        case .roulette: return nil
         }
     }
 }
@@ -237,6 +239,12 @@ public enum Casinos {
             CasinoTable(id: "clocktower.table.stud",
                         titleKey: "table.stud.title", subtitleKey: "table.stud.room",
                         game: .stud(.clockTower)),
+        ],
+        // Told by the tower's keeper (D-159).
+        tutorials: [
+            CasinoTutorial(id: "clocktower.tutorial.stud", game: "stud", tableID: "clocktower.table.stud"),
+            CasinoTutorial(id: "clocktower.tutorial.machiavelli", game: "machiavelli",
+                           tableID: "clocktower.table.machiavelli"),
         ])
 
     /// Every casino, in home-screen order.

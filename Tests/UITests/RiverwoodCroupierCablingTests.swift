@@ -52,12 +52,12 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
     /// The lots of tutorial phrases: each game's, in the folder of the voice that tells it.
     private static let lots: [(folder: String, game: String)] = [
         ("riverwood-croupier", "texas"), ("riverwood-croupier", "draw"), ("riverwood-croupier", "blackjack"),
-        ("skypool-croupier", "omaha"),
+        ("skypool-croupier", "omaha"), ("clocktower-custode", "stud"), ("clocktower-custode", "machiavelli"),
     ]
     /// The lots whose phrases are still said by VoiceOver: written, in the app, and not yet
     /// voiced (meccanismo, §7.6). Listed here so that a lot cannot be half made without anyone
     /// noticing: a lot on synthesis has NO file in the bundle, a voiced one has them ALL.
-    private static let onSynthesis: Set<String> = ["omaha"]
+    private static let onSynthesis: Set<String> = ["omaha", "stud", "machiavelli"]
 
     private func clips(of game: String) -> Set<String> {
         Set(Self.italian.filter { $0.key.hasPrefix("tutorial.\(game).") && $0.key.hasSuffix(".clip") }.values)

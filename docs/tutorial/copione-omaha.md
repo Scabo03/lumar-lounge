@@ -105,6 +105,7 @@ Valgono per Check o Call, Fold e Raise insieme.
 | `parlano-gli-altri` | «Non è il tuo turno: prima parlano gli altri.» |
 | `hai-lasciato` | «Hai lasciato questa mano: aspetta la fine.» |
 | `mano-finita` | «La mano è finita: aspetta le prossime carte.» |
+| `ultima-mano-finita` | «La mano è finita, ed era l'ultima.» |
 | `lezione-finita` | «La lezione è finita. Per giocare davvero, siediti a un tavolo dalla lista.» |
 
 ## Le mani preparate
@@ -678,7 +679,7 @@ fondo (D-087): «ha vinto Lo Squalo».
 
 > **Croupier:** «Ha vinto lo Squalo, e a te è costato solo il buio. A Omaha le mani da lasciare sono più di quelle da giocare.»
 
-**Oscurati.** `mano-finita`
+**Oscurati.** `ultima-mano-finita`
 
 ---
 

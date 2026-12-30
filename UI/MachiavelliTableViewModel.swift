@@ -84,6 +84,8 @@ public final class MachiavelliTableViewModel: ObservableObject {
             guard oldValue != nil, box == nil else { return }
             focusReturnToken += 1
             AnnouncementQueue.landingAsked()
+            tutorial?.valueChanged(nil)
+            tutorial?.presented(.boxClosed)
         }
     }
     /// Bumped when a modal box closes, so the hero zone can claim VoiceOver
@@ -121,6 +123,15 @@ public final class MachiavelliTableViewModel: ObservableObject {
     private let buyIn: Int
     private let onLeave: (Int) -> Void
     private let progress: MachiavelliProgressStore
+    private let casinoAudio: CasinoAudio
+
+    /// The tutorial played at this table, or nil at a table played for the buy-in (D-160).
+    /// With one, the table plays the prepared game against a scripted Studente and asks the
+    /// tutorial before presenting anything — nothing else about the table changes.
+    public let tutorial: TutorialDirector?
+    private let prepared: PreparedMachiavelliGame?
+    /// Bumped whenever what the tutorial shows on the buttons may have changed.
+    @Published public private(set) var tutorialRevision = 0
 
     private var leaveAfterHand = false
     /// Set once the player has stood up: stop narrating, never offer another turn (D-086).
@@ -145,8 +156,14 @@ public final class MachiavelliTableViewModel: ObservableObject {
                 casinoAudio: CasinoAudio = .clockTower,
                 progress: MachiavelliProgressStore = InMemoryMachiavelliProgress(),
                 returnLabel: String,
+                tutorial: TutorialDirector? = nil,
+                onDeclineTutorial: @escaping () -> Void = {},
                 onLeave: @escaping (Int) -> Void = { _ in }) {
         self.fastMode = fastMode
+        self.tutorial = tutorial
+        self.casinoAudio = casinoAudio
+        let prepared = tutorial == nil ? nil : ClockTowerTutorialHands.machiavelli
+        self.prepared = prepared
         self.readiness = InputReadiness(settle: fastMode ? 0 : InputReadiness.defaultSettle)
         self.audio = audio
         self.mode = mode
@@ -156,26 +173,38 @@ public final class MachiavelliTableViewModel: ObservableObject {
         self.progress = progress
 
         let rootSeed = seed ?? UInt64.random(in: .min ... .max)
-        // The progressive matchmaker picks ONE or TWO opponents by games played (D-070).
-        let opponents = MachiavelliMatchmaker.opponents(gamesPlayed: progress.loadGamesPlayed(),
-                                                        seed: rootSeed &* 2_654_435_761)
-        var assignments = [MachiavelliSeatAssignment(position: 0, playerID: 0, provider: human)]
         var names = [0: uiLocalized("machiavelli.name.you")]
         var characters: [Int: MachiavelliCharacter] = [:]
-        for (offset, personality) in opponents.enumerated() {
-            let id = offset + 1
-            assignments.append(MachiavelliSeatAssignment(
-                position: id, playerID: id,
-                provider: MachiavelliBotTurnProvider(
-                    HeuristicMachiavelliBot(personality: personality, seed: UInt64(id) * 101 &+ rootSeed))))
-            let character = Self.character(for: personality)
-            characters[id] = character
-            names[id] = uiLocalized(Self.nameKey(for: character))
+        let opponentCount: Int
+        if let prepared {
+            // The tutorial's table: ONE opponent, the Studente, who does what is written for
+            // him (D-142). The matchmaker is not asked, and the games-played counter is
+            // neither read nor advanced: the lesson is not an encounter.
+            opponentCount = 1
+            characters[1] = .student
+            names[1] = uiLocalized(Self.nameKey(for: .student))
+            self.session = OwnedSlot(prepared.makeDriver(hero: human))
+        } else {
+            // The progressive matchmaker picks ONE or TWO opponents by games played (D-070).
+            let opponents = MachiavelliMatchmaker.opponents(gamesPlayed: progress.loadGamesPlayed(),
+                                                            seed: rootSeed &* 2_654_435_761)
+            var assignments = [MachiavelliSeatAssignment(position: 0, playerID: 0, provider: human)]
+            for (offset, personality) in opponents.enumerated() {
+                let id = offset + 1
+                assignments.append(MachiavelliSeatAssignment(
+                    position: id, playerID: id,
+                    provider: MachiavelliBotTurnProvider(
+                        HeuristicMachiavelliBot(personality: personality, seed: UInt64(id) * 101 &+ rootSeed))))
+                let character = Self.character(for: personality)
+                characters[id] = character
+                names[id] = uiLocalized(Self.nameKey(for: character))
+            }
+            opponentCount = opponents.count
+            self.session = OwnedSlot(MachiavelliSessionDriver(capacity: opponents.count + 1, seats: assignments,
+                                                              handSize: rules.handSize, seed: seed))
         }
         self.names = names
 
-        self.session = OwnedSlot(MachiavelliSessionDriver(capacity: opponents.count + 1, seats: assignments,
-                                                          handSize: rules.handSize, seed: seed))
         // The Machiavelli bed is the casino's PER-GAME override (clockwork, D-073): a
         // long cognitive turn is played on the audio channel by the blind player, so a
         // developing classical bed would compete with the listening.
@@ -183,14 +212,25 @@ public final class MachiavelliTableViewModel: ObservableObject {
                                                       beds: casinoAudio.ambient(forGame: "machiavelli"),
                                                       seed: rootSeed, fastMode: fastMode)
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
+        // In a tutorial the opponents' colour is off: an empty palette is silence (D-140).
         self.colour = MachiavelliColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 333,
-                                        voices: .clockTower)
+                                        voices: tutorial == nil ? .clockTower : MachiavelliVoices())
 
         // A placeholder roster until `sessionBegan` rebuilds it (hero + the opponents).
         self.state = MachiavelliTableState(
-            seats: ([0] + opponents.indices.map { $0 + 1 })
-                .map { MachiavelliSeatPresentation(id: $0, position: $0) },
+            seats: Array(0...opponentCount).map { MachiavelliSeatPresentation(id: $0, position: $0) },
             heroSeatID: 0, phase: .idle)
+
+        if let tutorial {
+            // In a tutorial a line takes its time even with nobody listening: the keeper's
+            // words may be all there is, written in the subtitles (D-141).
+            announcements.pacedWhenSilent = true
+            tutorial.attach(conductor: conductor, announcements: announcements, audio: audio,
+                            labelOf: { [weak self] identifier in self?.tutorialLabel(of: identifier) },
+                            onDeclined: onDeclineTutorial)
+            tutorial.elementsToPick = { [weak self] in self?.tutorialPicks ?? ([], nil) }
+            tutorial.onChange = { [weak self] in self?.tutorialRevision &+= 1 }
+        }
     }
 
     private static func character(for p: Personality) -> MachiavelliCharacter {
@@ -220,6 +260,15 @@ public final class MachiavelliTableViewModel: ObservableObject {
         hasLeft = true
         leaveAfterHand = true
         pendingLeave = false
+        if let tutorial {
+            // Leaving is always allowed, at any step. Nothing was staked: the player's own
+            // chips are what they were (D-142), and nothing is cashed out.
+            tutorial.accepted(.leave)
+            tutorial.stop()
+            Task { await human.abandon() }
+            onLeave(0)
+            return
+        }
         // MACHIAVELLI ECONOMY (D-086): here the buy-in IS what is in the pot, and the
         // refund (D-075) is earned by playing the hand OUT — it rewards how well you
         // played, measured on a final score that an abandoned match does not have.
@@ -252,7 +301,8 @@ public final class MachiavelliTableViewModel: ObservableObject {
         async let producing: Void = produce(driver)
         async let consuming: Void = consume()
         async let narrating: Void = audioDirector.run(audioStream)
-        _ = await (relaying, producing, consuming, narrating)
+        async let teaching: Void = tutorial?.run() ?? ()
+        _ = await (relaying, producing, consuming, narrating, teaching)
     }
 
     private func relay(_ stream: AsyncStream<MachiavelliSessionEvent>) async {
@@ -261,6 +311,20 @@ public final class MachiavelliTableViewModel: ObservableObject {
     }
 
     private func produce(_ driver: sending MachiavelliSessionDriver) async {
+        if let prepared {
+            // The tutorial's game: one hand, from its prepared shoe (D-142). After it the table
+            // stays as it is until the player stands up: nothing more is dealt, no end-of-game
+            // sheet comes up, and the session ends when they leave.
+            await gate.acquire()
+            if !Task.isCancelled, !leaveAfterHand {
+                _ = try? await driver.playHand(shoe: prepared.shoe, firstToAct: prepared.firstToAct)
+            }
+            while !Task.isCancelled, !leaveAfterHand {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            await driver.endSession()
+            return
+        }
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }
@@ -289,19 +353,41 @@ public final class MachiavelliTableViewModel: ObservableObject {
 
     // MARK: - Presenting events (human paced)
 
+    /// The moment of the game an event is, for a tutorial that may be waiting for it: the
+    /// card the player drew, what an opponent did with their turn, the end of the game.
+    func tutorialMoment(_ payload: MachiavelliEventPayload) -> TutorialMoment {
+        switch payload {
+        case .handBegan: return .handStarted
+        case let .privateDraw(seatID, _): return seatID == heroSeatID ? .newCards : .other
+        case let .tableChanged(seatID, _, _, _): return seatID == heroSeatID ? .other : .acted
+        case let .playerDrew(seatID, _): return seatID == heroSeatID ? .other : .acted
+        case .handEnded: return .showdown
+        case .matchEnded: return .handEnded
+        default: return .other
+        }
+    }
+
     private func present(_ payload: MachiavelliEventPayload) async {
+        // In a tutorial nothing is presented in the middle of a step: the consumer asks first,
+        // and waits (D-140). The producer has long since run on; rhythm lives here.
+        let moment = tutorialMoment(payload)
+        if let tutorial {
+            await tutorial.hold(until: moment, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
+        defer { tutorial?.presented(moment) }
         diag("ui.present", ["event": String(describing: payload).prefix(200).description])
         switch payload {
         case .handBegan:
             conductor.handBegan()
             colour.handBegan()
             state = MachiavelliTableReducer.reduce(state, payload)
-            let v = MachiavelliSpeechMap.voice(.handStart)
+            let v = tableVoice(.handStart)
             let heroCount = state.seat(heroSeatID)?.handCount ?? 0
             // Specific content → synthesis carries it; the mp3 (when produced) is a
             // spoken flourish before it. No register fallback, so no D-051 double-speak.
             conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.newHand(count: heroCount),
-                          priority: .medium, reason: "hand-start")
+                          priority: taught(.medium), reason: "hand-start")
             await pace(0.8, spoke: true)
 
         case let .tableChanged(seatID, table, placed, rearranged):
@@ -318,9 +404,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
             } else if rearranged {
                 // The HUMAN rearranged existing combinations → an audible confirmation cue
                 // (player-shift, D-081). A plain new meld stays silent (the box confirmed it).
-                let v = MachiavelliSpeechMap.voice(.playerShift)
+                let v = tableVoice(.playerShift)
                 conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.youRearranged(),
-                              priority: .medium, reason: "player-shift")
+                              priority: taught(.medium), reason: "player-shift")
                 spoke = true
             }
             await pace(0.6, spoke: spoke)
@@ -329,7 +415,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             state = MachiavelliTableReducer.reduce(state, payload)
             let spoke = seatID != heroSeatID
             if spoke {
-                let v = MachiavelliSpeechMap.voice(.drew)
+                let v = tableVoice(.drew)
                 conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.opponentDrew(name: name(seatID)),
                               priority: MachiavelliSpeechMap.opponentMovePriority, reason: "opp-drew")
             }
@@ -343,7 +429,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             state = MachiavelliTableReducer.reduce(state, payload)
             let own = seatID == heroSeatID
             if own {
-                let v = MachiavelliSpeechMap.voice(.playerDrew)
+                let v = tableVoice(.playerDrew)
                 conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.youDrew(card),
                               priority: MachiavelliSpeechMap.ownDrawPriority, reason: "own-draw")
             }
@@ -360,7 +446,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             state = MachiavelliTableReducer.reduce(state, payload)
             gameWinnerID = winnerID                       // whoever went out won (D-075)
             heroFinalScore = finalScores[heroSeatID] ?? 0
-            let v = MachiavelliSpeechMap.voice(.matchEnd)
+            let v = tableVoice(.matchEnd)
             conductor.say(lead: v.sound,
                           synthesis: MachiavelliSpeechMap.matchResult(heroWon: winnerID == heroSeatID,
                                                                       winnerName: name(winnerID)),
@@ -397,8 +483,10 @@ public final class MachiavelliTableViewModel: ObservableObject {
     private var isListening: Bool { mode.isEnabled || announcements.isVoiceOverRunning }
 
     private func pace(_ human: Double, spoke: Bool) async {
-        announcements.pacedWhenSilent = mode.isEnabled
-        if isListening || spoke {
+        announcements.pacedWhenSilent = mode.isEnabled || tutorial != nil
+        // In a tutorial the table waits for the spoken channel always, VoiceOver or not: the
+        // keeper speaks anyway.
+        if isListening || spoke || tutorial != nil {
             await awaitSpokenChannelQuiet()
         } else {
             await pause(human)
@@ -414,6 +502,26 @@ public final class MachiavelliTableViewModel: ObservableObject {
     }
 
     // MARK: - Speech helpers
+
+    /// The keeper's table clip for a cue. In a tutorial it sounds only if the table's
+    /// announcements have the voice of the tutorial's phrases: two voices in one game would be
+    /// worse than a silent one, and the script names every moment by itself (D-140).
+    ///
+    /// Only a CLIP is another voice. A cue whose file is not in the bundle is said by
+    /// VoiceOver, like every other line of the table, and stays.
+    private func tableVoice(_ cue: MachiavelliSpeechMap.Cue) -> (sound: SoundID?, fallbackKey: String) {
+        let voice = MachiavelliSpeechMap.voice(cue)
+        if tutorial != nil, !casinoAudio.tableSpeaksInTutorials, audio.isAvailable(voice.sound) {
+            return (nil, voice.fallbackKey)
+        }
+        return (voice.sound, voice.fallbackKey)
+    }
+
+    /// In a tutorial every line of the table is promised: the keeper's next phrase is about
+    /// what it said, and the player has all the time there is to hear it (D-140).
+    private func taught(_ priority: AnnouncementPriority) -> AnnouncementPriority {
+        tutorial == nil ? priority : .high
+    }
 
     /// An opponent's colour sound, as an item of its own: low priority, and only on a
     /// channel with nothing else waiting (D-133).
@@ -437,7 +545,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
                                                        placed: placed.count, rearranged: rearranged)
         // A rearrangement of existing table combinations gets the "shift" cue; a plain new
         // combination the "meld" cue (D-081). The content already says which it is.
-        let v = MachiavelliSpeechMap.voice(rearranged ? .opponentShift : .meld)
+        let v = tableVoice(rearranged ? .opponentShift : .meld)
         conductor.say(lead: v.sound, synthesis: line,
                       priority: MachiavelliSpeechMap.opponentMovePriority, reason: "opp-meld")
     }
@@ -446,7 +554,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
         guard case let .handEnded(_, _, handScores, _) = payload else { return }
         let entries = state.seats.sorted { $0.position < $1.position }
             .map { (name: name($0.id), points: handScores[$0.id] ?? 0) }
-        let v = MachiavelliSpeechMap.voice(.handEnd)
+        let v = tableVoice(.handEnd)
         conductor.say(lead: v.sound, synthesis: MachiavelliSpeechMap.handScores(entries: entries),
                       priority: .high, reason: "hand-end")
     }
@@ -456,13 +564,22 @@ public final class MachiavelliTableViewModel: ObservableObject {
     private func runHumanTurn(_ context: MachiavelliBotContext) async {
         // The player has left: never offer a turn again (D-086).
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .turn, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         turnContext = context
         workspace = MachiavelliWorkspace(hand: context.hand, table: context.table.map { $0.cards })
         state.activeSeatID = heroSeatID
         diag("ui.suspend", ["kind": "turn"])
         conductor.flushPending()
-        let v = MachiavelliSpeechMap.voice(.yourTurn)
-        conductor.say(lead: v.sound, fallback: uiLocalized(v.fallbackKey), priority: .high, reason: "your-turn")
+        let v = tableVoice(.yourTurn)
+        // A clip that keeps quiet in a tutorial (D-140) leaves no lead: the turn is then said
+        // by VoiceOver, with the words the table has for it — never left unsaid.
+        let turnLine = uiLocalized(v.fallbackKey)
+        conductor.say(lead: v.sound, synthesis: tutorial != nil && v.sound == nil ? turnLine : nil,
+                      fallback: turnLine, priority: .high, reason: "your-turn")
+        tutorial?.presented(.turn)
         await withCheckedContinuation { turnContinuation = $0 }
         workspace = nil
         box = nil
@@ -471,7 +588,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
 
     /// Restarts the current turn, discarding all in-progress placements (a safe undo).
     public func restartTurn() {
-        guard let context = turnContext else { return }
+        guard tutorialAllows(.boxRestart), let context = turnContext else { return }
         box = nil
         workspace = MachiavelliWorkspace(hand: context.hand, table: context.table.map { $0.cards })
         playUI(SoundCatalog.uiCancel)
@@ -485,15 +602,17 @@ public final class MachiavelliTableViewModel: ObservableObject {
         workspace != nil && turnContinuation != nil && undeliveredCount == 0
     }
 
-    private func submit(_ terminal: MachiavelliTerminal) {
-        guard let ws = workspace, let continuation = turnContinuation else { return }
+    /// - Returns: whether the game took the terminal.
+    @discardableResult
+    private func submit(_ terminal: MachiavelliTerminal) -> Bool {
+        guard let ws = workspace, let continuation = turnContinuation else { return false }
         // The terminal ENDS the turn irreversibly — passing or drawing cannot be
         // taken back — so it carries the belt (D-106).
         guard decisionIsShown, readiness.isSettled else {
             diag("ui.action", ["name": "submit", "accepted": false])
             playUI(SoundCatalog.uiCancel)
             SpokenLog.log("terminal REFUSED (shown=\(decisionIsShown) settled=\(readiness.isSettled))")
-            return
+            return false
         }
         diag("ui.action", ["name": "submit", "accepted": true])
         readiness.accept()
@@ -505,6 +624,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
             await human.submit(plan)
             continuation.resume()
         }
+        return true
     }
 
     /// Why none of the three moves is available while the turn is someone else's, or `nil`
@@ -554,17 +674,19 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// blocked, it ANNOUNCES the reason (naming a broken combination) so a blind player
     /// is never stuck without information (D-073).
     public func passTurn() {
+        guard tutorialAllows(.pass) else { return }
         if let reason = passBlockedReason { explain(reason, blocked: "pass"); return }
         playUI(SoundCatalog.uiConfirm)
-        submit(.meld)
+        if submit(.meld) { tutorial?.accepted(.pass) }
     }
 
     /// End the turn by drawing (legal only when nothing was placed on net). Blocked, it
     /// says why — like Pass, and for the same reason (D-073/D-119).
     public func drawTurn() {
+        guard tutorialAllows(.draw) else { return }
         if let reason = drawBlockedReason { explain(reason, blocked: "draw"); return }
         playUI(SoundCatalog.uiButtonTap)
-        submit(.draw)
+        if submit(.draw) { tutorial?.accepted(.draw) }
     }
 
     // MARK: - The composition box (Piazza)
@@ -572,20 +694,34 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// Opens the composition box, built from the current workspace. Hypothetical: the
     /// table is untouched until a combination is confirmed (D-072).
     public func openBox() {
+        guard tutorialAllows(.piazza) else { return }
         if let reason = notYourTurnReason { explain(reason, blocked: "piazza"); return }
         guard let ws = workspace else { return }
+        tutorial?.accepted(.piazza)
         let handCards = ws.handCards.map { MachiavelliChainCard(index: $0.index, card: $0.card, isHand: true) }
         let tableGroups = ws.tableEntries.map { group in
             group.map { MachiavelliChainCard(index: $0.index, card: $0.card, isHand: false) }
         }
         box = MachiavelliBoxState(handCards: handCards, tableGroups: tableGroups, selected: [])
         playUI(SoundCatalog.uiBoxOpen)
+        if let tutorial {
+            // The box lands VoiceOver on its state line: declared now, so the phrase that
+            // explains the box waits for that reading even if it is asked for before the box
+            // renders (D-122).
+            AnnouncementQueue.landingAsked()
+            tutorial.valueChanged(.cards([]))
+            tutorial.presented(.boxOpened)
+        }
     }
 
     /// Toggles a card in/out of the pool. Announces the new SELECTION STATE — describing,
     /// never advising (D-072).
     public func toggleBoxCard(_ index: Int) {
         guard var b = box else { return }
+        // In a tutorial a card the step does not ask for is not selected: it says why (D-160).
+        if tutorial != nil, let entry = b.allCards.first(where: { $0.index == index }) {
+            guard tutorialAllows(tutorialControl(for: entry.card)) else { return }
+        }
         if let pos = b.selected.firstIndex(of: index) {
             b.selected.remove(at: pos)
             playUI(SoundCatalog.uiRaiseMinus)
@@ -595,6 +731,7 @@ public final class MachiavelliTableViewModel: ObservableObject {
         }
         box = b
         announcements.announceLiveValue(MachiavelliSpeechMap.describeSelection(b.selectedCards))
+        tutorial?.valueChanged(.cards(Set(b.selectedCards)))
     }
 
     /// Whether the box's Confirm should be enabled — asked of the ENGINE predicate.
@@ -605,7 +742,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
 
     /// Confirms the composed combination: applies it to the workspace. The turn continues.
     public func confirmBox() {
+        guard tutorialAllows(.boxConfirm) else { return }
         guard let b = box, var ws = workspace, ws.selectionIsLegalCombination(b.selected) else { return }
+        tutorial?.accepted(.boxConfirm)
         ws.placeCombination(b.selected)
         workspace = ws
         box = nil
@@ -616,8 +755,69 @@ public final class MachiavelliTableViewModel: ObservableObject {
 
     /// Closes the box without applying (the pool is discarded, the table intact).
     public func closeBox() {
+        guard tutorialAllows(.boxClose) else { return }
         box = nil
         playUI(SoundCatalog.uiBoxClose)
+    }
+
+    // MARK: - The tutorial at this table (D-160)
+
+    /// Whether the game may act on a press. A dimmed control does not act: it says why. A
+    /// choice is the tutorial's own press, and the game never sees it.
+    private func tutorialAllows(_ control: TutorialControl) -> Bool {
+        guard let tutorial else { return true }
+        switch tutorial.verdict(for: control) {
+        case .refused:
+            tutorial.refuse(control)
+            return false
+        case .expected(consumed: true):
+            playUI(SoundCatalog.uiButtonTap)
+            tutorial.accepted(control)
+            return false
+        case .expected(consumed: false), .free:
+            return true
+        }
+    }
+
+    /// How a button looks and reads while a tutorial is on; nil at a table played for the buy-in.
+    public func tutorialFace(_ control: TutorialControl, name: String) -> TutorialButtonFace? {
+        tutorial?.face(for: control, name: name)
+    }
+
+    /// Which of the box's two kinds a card is in a tutorial: one the step asks for, or any other.
+    func tutorialControl(for card: Card) -> TutorialControl {
+        tutorial?.cardsAsked?.contains(card) == true ? .boxCard : .boxOtherCard
+    }
+
+    /// What the element with this identifier reads right now — how the tutorial recognises
+    /// where VoiceOver's cursor is when the system does not say which element it landed on.
+    /// The words are the views' own. A button is recognised by its name: in a tutorial it
+    /// reads its name first, and then why it does not act.
+    private func tutorialLabel(of identifier: String) -> String? {
+        switch identifier {
+        case "machiavelli.hand.header":
+            guard workspace != nil || state.heroHand != nil else {
+                return uiLocalized("machiavelli.hand.header.a11y.undealt")
+            }
+            return uiLocalized("machiavelli.hand.header.a11y", workspace?.handCards.count ?? state.heroHand?.count ?? 0)
+        case "machiavelli.table.empty": return uiLocalized("machiavelli.table.empty")
+        case "machiavelli.knob.0":
+            return (workspace?.tableEntries.first.map { $0.map(\.card) } ?? state.melds.first)
+                .map(MachiavelliSpeechMap.knobTitle)
+        case "machiavelli.box.restart": return uiLocalized("machiavelli.box.restart")
+        default: return nil
+        }
+    }
+
+    /// For whoever plays the tutorial by reading its probe (the bench): the ribbon cards the
+    /// step asks for that are not selected yet, in the ribbon's order, and one card it does
+    /// not ask for. The bench knows no script and no card: it presses what is named here.
+    private var tutorialPicks: (asked: [String], other: String?) {
+        guard let box, let asked = tutorial?.cardsAsked else { return ([], nil) }
+        let ribbon = box.allCards
+        let picks = ribbon.filter { asked.contains($0.card) && !box.isSelected($0.index) }
+        let other = ribbon.first { !asked.contains($0.card) }
+        return (picks.map { "machiavelli.chain.card.\($0.index)" }, other.map { "machiavelli.chain.card.\($0.index)" })
     }
 
     // MARK: - Drag (sighted) — same predicate, no box
@@ -626,7 +826,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
     /// `groupIndex` is nil, onto empty table space (a new combination). Mutates the same
     /// workspace the box does; the turn's terminal is gated on the SAME predicate.
     public func drop(cardIndex: Int, onGroup groupIndex: Int?) {
-        guard var ws = workspace else { return }
+        // In a tutorial the moves are made in the box, one at a time, where the keeper can
+        // follow them: a card dragged onto the table goes back to the hand.
+        guard tutorial == nil, var ws = workspace else { return }
         ws.moveToGroup(cardIndex, groupIndex: groupIndex)
         workspace = ws
         playUI(SoundCatalog.uiButtonTapSoft)
@@ -638,6 +840,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
         // Whoever GOES OUT wins the (single) game (D-075); the winner is set from the
         // game-over event. The cash-out then applies the refund economy.
         let didWin = gameWinnerID == heroSeatID
+        // A lesson is not an encounter, and has no end-of-game sheet: the player leaves it
+        // from the keeper's last step (D-160).
+        guard tutorial == nil else { return }
         progress.saveGamesPlayed(progress.loadGamesPlayed() + 1)   // one more encounter behind us (D-070)
         if leaveAfterHand { onLeave(cashOut); return }
         outcome = didWin ? .won : .lost

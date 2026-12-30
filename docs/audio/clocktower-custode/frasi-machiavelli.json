@@ -1,0 +1,598 @@
+{
+ "_": "Le frasi del tutorial di machiavelli del custode del ClockTower: una richiesta per ogni frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non modificare a mano. Voce e impostazioni: docs/audio/ClockTower_custode_ricetta_voce.md.",
+ "ricetta": "clocktower-custode-v1",
+ "samples": [
+  {
+   "file": "tut_ct_machiavelli_m00_m",
+   "key": "tutorial.machiavelli.m00.main",
+   "step": "M00",
+   "kind": "main",
+   "seed": 65000,
+   "text": "Prima volta al Machiavelli, mi pare. Qui non si punta: si compone. Se desideri che te lo insegni, premi Piazza. Se lo conosci già, premi Pesca e distribuisco."
+  },
+  {
+   "file": "tut_ct_machiavelli_m00_r1",
+   "key": "tutorial.machiavelli.m00.rep1",
+   "step": "M00",
+   "kind": "rep1",
+   "seed": 65001,
+   "text": "Desideri la lezione? Piazza per sì, Pesca per giocare subito."
+  },
+  {
+   "file": "tut_ct_machiavelli_m00_r2",
+   "key": "tutorial.machiavelli.m00.rep2",
+   "step": "M00",
+   "kind": "rep2",
+   "seed": 65002,
+   "text": "I pulsanti sono tre, tra il tavolo e la tua mano: Piazza è il primo, a sinistra, Pesca l'ultimo, a destra. Scorrendo vengono subito prima della tua mano."
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_m",
+   "key": "tutorial.machiavelli.m02.main",
+   "step": "M02",
+   "kind": "main",
+   "seed": 65020,
+   "text": "Prima una cosa. Se desideri leggere ciò che dico, premi Piazza. Se ti basta la mia voce, premi Pesca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_r1",
+   "key": "tutorial.machiavelli.m02.rep1",
+   "step": "M02",
+   "kind": "rep1",
+   "seed": 65021,
+   "text": "Sottotitoli sì o no? Piazza per averli, Pesca per farne a meno."
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_r2",
+   "key": "tutorial.machiavelli.m02.rep2",
+   "step": "M02",
+   "kind": "rep2",
+   "seed": 65022,
+   "text": "Piazza è il primo dei tre pulsanti, a sinistra; Pesca è l'ultimo, a destra. Piazza per i sottotitoli, Pesca senza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m04_m",
+   "key": "tutorial.machiavelli.m04.main",
+   "step": "M04",
+   "kind": "main",
+   "seed": 65040,
+   "text": "In alto siede il tuo avversario, lo Studente, con il numero delle sue carte."
+  },
+  {
+   "file": "tut_ct_machiavelli_m05_m",
+   "key": "tutorial.machiavelli.m05.main",
+   "step": "M05",
+   "kind": "main",
+   "seed": 65050,
+   "text": "Al centro c'è il tavolo, dove si calano le combinazioni. Adesso è vuoto."
+  },
+  {
+   "file": "tut_ct_machiavelli_m06_m",
+   "key": "tutorial.machiavelli.m06.main",
+   "step": "M06",
+   "kind": "main",
+   "seed": 65060,
+   "text": "Tra il tavolo e la tua mano ci sono tre pulsanti: Piazza, Passa e Pesca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m07_m",
+   "key": "tutorial.machiavelli.m07.main",
+   "step": "M07",
+   "kind": "main",
+   "seed": 65070,
+   "text": "In basso c'è la tua mano: un'intestazione, che dice quante carte hai, e poi le carte, una per una."
+  },
+  {
+   "file": "tut_ct_machiavelli_m08_m",
+   "key": "tutorial.machiavelli.m08.main",
+   "step": "M08",
+   "kind": "main",
+   "seed": 65080,
+   "text": "Scorrendo li incontri così: lo Studente, il tavolo, i tre pulsanti, la tua mano."
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_m",
+   "key": "tutorial.machiavelli.m09.main",
+   "step": "M09",
+   "kind": "main",
+   "seed": 65090,
+   "text": "Ora esplora tu. Trova l'intestazione della tua mano: viene subito dopo Pesca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_r1",
+   "key": "tutorial.machiavelli.m09.rep1",
+   "step": "M09",
+   "kind": "rep1",
+   "seed": 65091,
+   "text": "Cerca l'intestazione della tua mano, in basso."
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_r2",
+   "key": "tutorial.machiavelli.m09.rep2",
+   "step": "M09",
+   "kind": "rep2",
+   "seed": 65092,
+   "text": "L'intestazione della mano è in basso, sotto i tre pulsanti. Scorrendo verso destra viene subito dopo Pesca. VoiceOver dice: la tua mano."
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_m",
+   "key": "tutorial.machiavelli.m10.main",
+   "step": "M10",
+   "kind": "main",
+   "seed": 65100,
+   "text": "Ora trova il tavolo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_r1",
+   "key": "tutorial.machiavelli.m10.rep1",
+   "step": "M10",
+   "kind": "rep1",
+   "seed": 65101,
+   "text": "Cerca il tavolo, al centro."
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_r2",
+   "key": "tutorial.machiavelli.m10.rep2",
+   "step": "M10",
+   "kind": "rep2",
+   "seed": 65102,
+   "text": "Il tavolo è al centro, sopra i tre pulsanti. Scorrendo verso sinistra viene subito prima di Piazza. VoiceOver dice: tavolo vuoto."
+  },
+  {
+   "file": "tut_ct_machiavelli_m11_m",
+   "key": "tutorial.machiavelli.m11.main",
+   "step": "M11",
+   "kind": "main",
+   "seed": 65110,
+   "text": "Eccolo. Quando ci saranno delle combinazioni, qui troverai un pomello per ognuna, con il suo nome. Distribuisco."
+  },
+  {
+   "file": "tut_ct_machiavelli_m12_m",
+   "key": "tutorial.machiavelli.m12.main",
+   "step": "M12",
+   "kind": "main",
+   "seed": 65120,
+   "text": "Tredici carte a testa. Vince chi resta senza, calandole sul tavolo in combinazioni di almeno tre: scale dello stesso seme, oppure tris e poker dello stesso valore."
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_m",
+   "key": "tutorial.machiavelli.m13.main",
+   "step": "M13",
+   "kind": "main",
+   "seed": 65130,
+   "text": "Nella tua mano, per ora, non c'è nessuna combinazione. Chi non può calare pesca una carta, e il turno finisce. Premi Pesca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_r1",
+   "key": "tutorial.machiavelli.m13.rep1",
+   "step": "M13",
+   "kind": "rep1",
+   "seed": 65131,
+   "text": "Non hai niente da calare: premi Pesca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_r2",
+   "key": "tutorial.machiavelli.m13.rep2",
+   "step": "M13",
+   "kind": "rep2",
+   "seed": 65132,
+   "text": "Pesca è l'ultimo dei tre pulsanti, a destra, subito sopra la tua mano. Dall'intestazione della mano, scorri una volta verso sinistra."
+  },
+  {
+   "file": "tut_ct_machiavelli_m14_m",
+   "key": "tutorial.machiavelli.m14.main",
+   "step": "M14",
+   "kind": "main",
+   "seed": 65140,
+   "text": "Il sei di cuori: con il cinque e il sette che avevi fa una scala. La calerai al prossimo turno. Ora gioca lo Studente."
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_m",
+   "key": "tutorial.machiavelli.m15.main",
+   "step": "M15",
+   "kind": "main",
+   "seed": 65150,
+   "text": "Lo Studente ha calato una scala di picche. Tocca a te, e stavolta hai da calare: cinque, sei e sette di cuori. Si fa dal riquadro: premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_r1",
+   "key": "tutorial.machiavelli.m15.rep1",
+   "step": "M15",
+   "kind": "rep1",
+   "seed": 65151,
+   "text": "Per calare, premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_r2",
+   "key": "tutorial.machiavelli.m15.rep2",
+   "step": "M15",
+   "kind": "rep2",
+   "seed": 65152,
+   "text": "Piazza è il primo dei tre pulsanti, a sinistra, tra il tavolo e la tua mano. Dall'intestazione della mano, scorri tre volte verso sinistra."
+  },
+  {
+   "file": "tut_ct_machiavelli_m16_m",
+   "key": "tutorial.machiavelli.m16.main",
+   "step": "M16",
+   "kind": "main",
+   "seed": 65160,
+   "text": "Si è aperto il riquadro. In alto c'è la selezione, per ora vuota. Sotto, le carte disponibili: prima la tua mano, poi quelle del tavolo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_m",
+   "key": "tutorial.machiavelli.m17.main",
+   "step": "M17",
+   "kind": "main",
+   "seed": 65170,
+   "text": "Scorri le carte disponibili e tocca due volte il cinque, il sei e il sette di cuori: sono la seconda, la terza e la quarta."
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_r1",
+   "key": "tutorial.machiavelli.m17.rep1",
+   "step": "M17",
+   "kind": "rep1",
+   "seed": 65171,
+   "text": "Seleziona il cinque, il sei e il sette di cuori."
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_r2",
+   "key": "tutorial.machiavelli.m17.rep2",
+   "step": "M17",
+   "kind": "rep2",
+   "seed": 65172,
+   "text": "Le carte disponibili sono nella parte bassa del riquadro: scorrendo vengono dopo la selezione. Il cinque di cuori è la seconda. Per togliere una carta, toccala di nuovo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m18_m",
+   "key": "tutorial.machiavelli.m18.main",
+   "step": "M18",
+   "kind": "main",
+   "seed": 65180,
+   "text": "Hai sentito: valida. Il riquadro ti dice sempre che cosa hai composto. Al tavolo vero non ti dirà mai che cosa manca."
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_m",
+   "key": "tutorial.machiavelli.m19.main",
+   "step": "M19",
+   "kind": "main",
+   "seed": 65190,
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro."
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_r1",
+   "key": "tutorial.machiavelli.m19.rep1",
+   "step": "M19",
+   "kind": "rep1",
+   "seed": 65191,
+   "text": "La combinazione è valida. Premi Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_r2",
+   "key": "tutorial.machiavelli.m19.rep2",
+   "step": "M19",
+   "kind": "rep2",
+   "seed": 65192,
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Chiudi e Ricomincia. VoiceOver dice: conferma la combinazione."
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_m",
+   "key": "tutorial.machiavelli.m20.main",
+   "step": "M20",
+   "kind": "main",
+   "seed": 65200,
+   "text": "La scala è sul tavolo, e sei di nuovo sulla tua mano. Ma il turno non è finito: lo chiudi tu. Premi Passa."
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_r1",
+   "key": "tutorial.machiavelli.m20.rep1",
+   "step": "M20",
+   "kind": "rep1",
+   "seed": 65201,
+   "text": "Per chiudere il turno, premi Passa."
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_r2",
+   "key": "tutorial.machiavelli.m20.rep2",
+   "step": "M20",
+   "kind": "rep2",
+   "seed": 65202,
+   "text": "Passa è il secondo dei tre pulsanti, in mezzo, tra Piazza e Pesca. Dall'intestazione della mano, scorri due volte verso sinistra."
+  },
+  {
+   "file": "tut_ct_machiavelli_m21_m",
+   "key": "tutorial.machiavelli.m21.main",
+   "step": "M21",
+   "kind": "main",
+   "seed": 65210,
+   "text": "Lo Studente ha calato un poker di nove. Sul tavolo adesso ci sono tre combinazioni, e ognuna ha il suo pomello."
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_m",
+   "key": "tutorial.machiavelli.m22.main",
+   "step": "M22",
+   "kind": "main",
+   "seed": 65220,
+   "text": "Trova il pomello della scala di picche: è il primo, sul bordo basso del tavolo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_r1",
+   "key": "tutorial.machiavelli.m22.rep1",
+   "step": "M22",
+   "kind": "rep1",
+   "seed": 65221,
+   "text": "Cerca la scala di picche, sul tavolo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_r2",
+   "key": "tutorial.machiavelli.m22.rep2",
+   "step": "M22",
+   "kind": "rep2",
+   "seed": 65222,
+   "text": "I pomelli sono sul bordo basso del tavolo, subito sopra i pulsanti. Da Piazza, scorrendo verso sinistra, incontri il poker di nove, la scala di cuori e poi la scala di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m23_m",
+   "key": "tutorial.machiavelli.m23.main",
+   "step": "M23",
+   "kind": "main",
+   "seed": 65230,
+   "text": "Su un pomello, scorrendo in su o in giù con un dito, senti le sue carte una per una. Questa scala finisce con la donna. E tu hai il re di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m24_m",
+   "key": "tutorial.machiavelli.m24.main",
+   "step": "M24",
+   "kind": "main",
+   "seed": 65240,
+   "text": "Attaccare vuol dire rifare la combinazione con la tua carta in più. Premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_m",
+   "key": "tutorial.machiavelli.m25.main",
+   "step": "M25",
+   "kind": "main",
+   "seed": 65250,
+   "text": "Tocca due volte il re di picche: è la prima carta. Poi scorri oltre la tua mano, fino al tavolo: sotto il titolo della scala di picche, tocca il dieci, il fante e la donna."
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_r1",
+   "key": "tutorial.machiavelli.m25.rep1",
+   "step": "M25",
+   "kind": "rep1",
+   "seed": 65251,
+   "text": "Seleziona il re di picche e le tre carte della scala di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_r2",
+   "key": "tutorial.machiavelli.m25.rep2",
+   "step": "M25",
+   "kind": "rep2",
+   "seed": 65252,
+   "text": "Dopo le carte della tua mano c'è il divisore Tavolo. Da lì, scorrendo in su o in giù con un dito, salti da una combinazione all'altra. Per togliere una carta, toccala di nuovo."
+  },
+  {
+   "file": "tut_ct_machiavelli_m26_m",
+   "key": "tutorial.machiavelli.m26.main",
+   "step": "M26",
+   "kind": "main",
+   "seed": 65260,
+   "text": "Scala di picche dal dieci al re. Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m27_m",
+   "key": "tutorial.machiavelli.m27.main",
+   "step": "M27",
+   "kind": "main",
+   "seed": 65270,
+   "text": "Ora la mossa che dà il nome al gioco: ricomporre. Le carte già sul tavolo si possono spostare, di chiunque siano, purché ogni combinazione resti valida."
+  },
+  {
+   "file": "tut_ct_machiavelli_m28_m",
+   "key": "tutorial.machiavelli.m28.main",
+   "step": "M28",
+   "kind": "main",
+   "seed": 65280,
+   "text": "Hai il sette e l'otto di quadri. Nel poker dello Studente c'è il nove di quadri: tolto quello, i tre nove restano un tris. Premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m29_m",
+   "key": "tutorial.machiavelli.m29.main",
+   "step": "M29",
+   "kind": "main",
+   "seed": 65290,
+   "text": "Tocca il sette e l'otto di quadri, nella tua mano. Poi va' al poker di nove, la seconda combinazione del tavolo, e tocca il nove di quadri."
+  },
+  {
+   "file": "tut_ct_machiavelli_m29_r1",
+   "key": "tutorial.machiavelli.m29.rep1",
+   "step": "M29",
+   "kind": "rep1",
+   "seed": 65291,
+   "text": "Seleziona il sette e l'otto di quadri, e il nove di quadri del poker."
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_m",
+   "key": "tutorial.machiavelli.m30.main",
+   "step": "M30",
+   "kind": "main",
+   "seed": 65300,
+   "text": "Valida. Prima di confermare trova Ricomincia, senza premerlo: è in fondo al riquadro, fra Chiudi e Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_r1",
+   "key": "tutorial.machiavelli.m30.rep1",
+   "step": "M30",
+   "kind": "rep1",
+   "seed": 65301,
+   "text": "Cerca Ricomincia, in fondo al riquadro."
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_r2",
+   "key": "tutorial.machiavelli.m30.rep2",
+   "step": "M30",
+   "kind": "rep2",
+   "seed": 65302,
+   "text": "Ricomincia è in fondo al riquadro, dopo l'ultima carta: viene dopo Chiudi e prima di Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m31_m",
+   "key": "tutorial.machiavelli.m31.main",
+   "step": "M31",
+   "kind": "main",
+   "seed": 65310,
+   "text": "Quello annulla tutte le mosse del turno: se un giorno ti perdi fra le carte, torni all'inizio. Stasera lascialo dov'è."
+  },
+  {
+   "file": "tut_ct_machiavelli_m32_m",
+   "key": "tutorial.machiavelli.m32.main",
+   "step": "M32",
+   "kind": "main",
+   "seed": 65320,
+   "text": "Ora conferma la scala di quadri."
+  },
+  {
+   "file": "tut_ct_machiavelli_m33_m",
+   "key": "tutorial.machiavelli.m33.main",
+   "step": "M33",
+   "kind": "main",
+   "seed": 65330,
+   "text": "Il poker di nove è diventato un tris, ed è ancora valido. Chiudi il turno: premi Passa."
+  },
+  {
+   "file": "tut_ct_machiavelli_m34_m",
+   "key": "tutorial.machiavelli.m34.main",
+   "step": "M34",
+   "kind": "main",
+   "seed": 65340,
+   "text": "Lo Studente ha calato un poker di quattro. C'è il quattro di fiori: la carta che manca ai tuoi fiori. Premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m35_m",
+   "key": "tutorial.machiavelli.m35.main",
+   "step": "M35",
+   "kind": "main",
+   "seed": 65350,
+   "text": "Tocca il due, il tre, il cinque e il sei di fiori. Poi va' al poker di quattro, l'ultima combinazione, e tocca il quattro di fiori: è l'ultima carta di tutte."
+  },
+  {
+   "file": "tut_ct_machiavelli_m35_r1",
+   "key": "tutorial.machiavelli.m35.rep1",
+   "step": "M35",
+   "kind": "rep1",
+   "seed": 65351,
+   "text": "Seleziona i tuoi quattro fiori, e il quattro di fiori del poker."
+  },
+  {
+   "file": "tut_ct_machiavelli_m36_m",
+   "key": "tutorial.machiavelli.m36.main",
+   "step": "M36",
+   "kind": "main",
+   "seed": 65360,
+   "text": "Scala di fiori dal due al sei. Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m37_m",
+   "key": "tutorial.machiavelli.m37.main",
+   "step": "M37",
+   "kind": "main",
+   "seed": 65370,
+   "text": "Ancora una. Hai due dieci, e il terzo è in testa alla scala di picche, che anche senza di lui resta valida. Premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m38_m",
+   "key": "tutorial.machiavelli.m38.main",
+   "step": "M38",
+   "kind": "main",
+   "seed": 65380,
+   "text": "Tocca il dieci di cuori e il dieci di fiori. Poi, in testa alla scala di picche, il dieci di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m38_r1",
+   "key": "tutorial.machiavelli.m38.rep1",
+   "step": "M38",
+   "kind": "rep1",
+   "seed": 65381,
+   "text": "Seleziona i tre dieci: i tuoi due, e quello della scala di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m39_m",
+   "key": "tutorial.machiavelli.m39.main",
+   "step": "M39",
+   "kind": "main",
+   "seed": 65390,
+   "text": "Tris di dieci. Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m40_m",
+   "key": "tutorial.machiavelli.m40.main",
+   "step": "M40",
+   "kind": "main",
+   "seed": 65400,
+   "text": "Ti restano due assi, e per ora non hanno compagnia. Chiudi il turno: premi Passa."
+  },
+  {
+   "file": "tut_ct_machiavelli_m41_m",
+   "key": "tutorial.machiavelli.m41.main",
+   "step": "M41",
+   "kind": "main",
+   "seed": 65410,
+   "text": "Lo Studente ha attaccato il suo asso alla scala di picche. Con i tuoi due fa un tris: è l'ultima mossa. Premi Piazza."
+  },
+  {
+   "file": "tut_ct_machiavelli_m42_m",
+   "key": "tutorial.machiavelli.m42.main",
+   "step": "M42",
+   "kind": "main",
+   "seed": 65420,
+   "text": "Tocca i tuoi due assi: sono le prime due carte. Poi, in fondo alla scala di picche, l'asso di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m42_r1",
+   "key": "tutorial.machiavelli.m42.rep1",
+   "step": "M42",
+   "kind": "rep1",
+   "seed": 65421,
+   "text": "Seleziona i tre assi: i tuoi due, e quello della scala di picche."
+  },
+  {
+   "file": "tut_ct_machiavelli_m43_m",
+   "key": "tutorial.machiavelli.m43.main",
+   "step": "M43",
+   "kind": "main",
+   "seed": 65430,
+   "text": "Tris di assi. Conferma."
+  },
+  {
+   "file": "tut_ct_machiavelli_m44_m",
+   "key": "tutorial.machiavelli.m44.main",
+   "step": "M44",
+   "kind": "main",
+   "seed": 65440,
+   "text": "La tua mano è vuota. Chi resta senza carte chiude, e vince: premi Passa."
+  },
+  {
+   "file": "tut_ct_machiavelli_m45_m",
+   "key": "tutorial.machiavelli.m45.main",
+   "step": "M45",
+   "kind": "main",
+   "seed": 65450,
+   "text": "Hai chiuso. I punti si contano così: venti a chi chiude, dieci per ogni asso calato, cinque per ogni figura, uno per le altre carte. Ciò che resta in mano si toglie."
+  },
+  {
+   "file": "tut_ct_machiavelli_m46_m",
+   "key": "tutorial.machiavelli.m46.main",
+   "step": "M46",
+   "kind": "main",
+   "seed": 65460,
+   "text": "Hai visto ciò che serve: pescare, calare, attaccare, ricomporre e chiudere."
+  },
+  {
+   "file": "tut_ct_machiavelli_m47_m",
+   "key": "tutorial.machiavelli.m47.main",
+   "step": "M47",
+   "kind": "main",
+   "seed": 65470,
+   "text": "Al tavolo vero nessuno ti dirà quali carte toccare: il riquadro descrive ciò che hai composto, e la mossa la scegli tu."
+  }
+ ]
+}

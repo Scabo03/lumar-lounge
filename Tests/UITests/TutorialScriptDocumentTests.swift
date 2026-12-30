@@ -85,6 +85,8 @@ final class TutorialScriptDocumentTests: XCTestCase {
         XCTAssertEqual(TutorialScript.riverwoodDraw.steps.count, 45)
         XCTAssertEqual(TutorialScript.riverwoodBlackjack.steps.count, 44)
         XCTAssertEqual(TutorialScript.skypoolOmaha.steps.count, 47)
+        XCTAssertEqual(TutorialScript.clockTowerStud.steps.count, 45)
+        XCTAssertEqual(TutorialScript.clockTowerMachiavelli.steps.count, 50)
     }
 
     // MARK: - The words are the document's
@@ -138,7 +140,8 @@ final class TutorialScriptDocumentTests: XCTestCase {
         XCTAssertEqual(Self.italian["tutorial.texas.t18.main.clip"], "tut_rw_texas_t18_m")
         // …for ONE voice. Each casino's croupier is a voice of its own: the same words said by
         // the Riverwood's croupier and by the Skypool's are two clips (D-154).
-        let voiceOf: [String: String] = ["texas": "rw", "draw": "rw", "blackjack": "rw", "omaha": "sky"]
+        let voiceOf: [String: String] = ["texas": "rw", "draw": "rw", "blackjack": "rw", "omaha": "sky",
+                                         "stud": "ct", "machiavelli": "ct"]
         var clipOfText: [String: String] = [:]
         for (key, clip) in Self.italian where key.hasPrefix("tutorial.") && key.hasSuffix(".clip") {
             let phrase = String(key.dropLast(".clip".count))
@@ -150,8 +153,14 @@ final class TutorialScriptDocumentTests: XCTestCase {
             clipOfText[said] = clip
         }
         let perVoice = Dictionary(grouping: Set(clipOfText.values)) { $0.split(separator: "_")[1] }.mapValues(\.count)
-        XCTAssertEqual(perVoice, ["rw": 209, "sky": 76], "the distinct phrases the documents count, voice by voice")
+        XCTAssertEqual(perVoice, ["rw": 209, "sky": 76, "ct": 148], "the distinct phrases the documents count, voice by voice")
         XCTAssertEqual(Self.italian["tutorial.omaha.o28.rep2.clip"], "tut_sky_omaha_o09_r2", "within a voice the words are shared")
+        // The keeper tells two games: his welcome, his farewell and the start of the tour are
+        // said once, and the Machiavelli's six rounds in the box share their repetitions.
+        XCTAssertEqual(Self.italian["tutorial.machiavelli.m01.main.clip"], "tut_ct_stud_s01_m")
+        XCTAssertEqual(Self.italian["tutorial.machiavelli.m49.main.clip"], "tut_ct_stud_s44_m")
+        XCTAssertEqual(Self.italian["tutorial.machiavelli.m43.rep2.clip"], "tut_ct_machiavelli_m19_r2")
+        XCTAssertEqual(Self.italian["tutorial.machiavelli.m44.rep1.clip"], "tut_ct_machiavelli_m20_r1")
     }
 
     func testInEnglishAPhraseHasNoClip() {
@@ -315,12 +324,58 @@ final class TutorialScriptDocumentTests: XCTestCase {
         let clips = Set(["texas.t49", "draw.d44", "blackjack.b43"].map { Self.italian["tutorial.\($0).main.clip"] })
         XCTAssertEqual(clips, ["tut_rw_texas_t49_m"])
         XCTAssertEqual(Self.italian["tutorial.omaha.o45.main.clip"], "tut_sky_omaha_o45_m")
+        XCTAssertEqual(Self.italian["tutorial.stud.s43.main.clip"], "tut_ct_stud_s43_m")
+        XCTAssertEqual(Self.italian["tutorial.machiavelli.m48.main.clip"], "tut_ct_stud_s43_m", "the keeper says it once")
+    }
+
+    func testTheCombinationsTheMachiavelliAsksForAreTheOnesOfItsPreparedGame() {
+        // Six rounds in the box of Piazza: each asks for a selection, and then for Confirm on
+        // that same selection. They are the prepared game's own, in its order — and each is a
+        // combination the engine accepts. `PreparedMachiavelliGameTests` plays them from the driver.
+        let composed = ClockTowerTutorialHands.machiavelli.hero.flatMap { turn -> [[Card]] in
+            if case let .lay(combinations) = turn { return combinations }
+            return []
+        }
+        XCTAssertEqual(composed.count, 6)
+        for cards in composed { XCTAssertNotNil(MachiavelliRules.classify(cards), "\(cards) is not a combination") }
+        let steps = TutorialScript.clockTowerMachiavelli.steps
+        let selected = steps.compactMap { step -> TutorialValue? in
+            if case let .value(value) = step.goal { return value }
+            return nil
+        }
+        let confirmed = steps.filter { $0.goal == .press(.boxConfirm) }.compactMap(\.requires)
+        XCTAssertEqual(selected, composed.map { .cards(Set($0)) })
+        XCTAssertEqual(confirmed, selected, "Confirm is asked for on the selection the step before it asked for")
+        // The first of them is the run the card drawn at the first turn completes.
+        let hearts = [Rank.five, .six, .seven].map { Card($0, .hearts) }
+        XCTAssertEqual(selected.first, .cards(Set(hearts)))
+        XCTAssertEqual(ClockTowerTutorialHands.machiavelli.hero.first, .draw)
+        XCTAssertEqual(steps.filter { $0.goal == .press(.draw) }.count, 1, "the player draws once: at the first turn")
+        XCTAssertEqual(steps.filter { $0.goal == .press(.pass) }.count, 4, "and passes four times: the last one goes out")
+    }
+
+    func testTheRaiseTheStudAsksForIsTheOneOfItsPreparedHand() {
+        // Fifth street of the first hand: the player raises to 120, two presses of "più" above
+        // the minimum. `PreparedStudHandsTests` holds the engine to the same number.
+        XCTAssertEqual(TutorialScript.clockTowerStudRaise, .amount(120))
+        XCTAssertTrue(ClockTowerTutorialHands.stud.hands[0].hero.contains(.raise(120)))
+        let asked = TutorialScript.clockTowerStud.steps.compactMap { step -> TutorialValue? in
+            if case let .value(value) = step.goal { return value }
+            return step.requires
+        }
+        XCTAssertEqual(asked, [.amount(120), .amount(120)])
+        var box = RaiseBoxState(minTo: 100, maxTo: 300, isBet: false)
+        box.increase(); box.increase()
+        XCTAssertEqual(box.value, 120, "two presses of plus from the minimum")
     }
 
     func testEveryFindStepLooksForAnElementTheTableHas() {
         let known: Set<String> = ["hero.stack", "hero.cards", "table.pot", "table.board", "opponent.1", "raise.allin",
                                   "drawtable.pot", "drawtable.phase", "blackjack.dealer", "blackjack.stakes",
-                                  "omahatable.pot", "omahatable.board", "raise.cap"]
+                                  "omahatable.pot", "omahatable.board", "raise.cap",
+                                  "hero.board", "opponent.1.board", "opponent.2.board",
+                                  "machiavelli.hand.header", "machiavelli.table.empty", "machiavelli.knob.0",
+                                  "machiavelli.box.restart"]
         for game in TutorialGame.allCases {
             for step in TutorialScript.of(game).steps {
                 if case let .cursor(target) = step.goal {

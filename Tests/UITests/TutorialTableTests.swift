@@ -184,8 +184,37 @@ final class TutorialAccountTests: XCTestCase {
         XCTAssertEqual(state.chips, 20_000, "the offer comes before the buy-in")
     }
 
-    func testTheClockTowerHasNoneYet() {
-        XCTAssertTrue(Casinos.clockTower.tutorials.isEmpty)
+    func testTheClockTowerHasTheTutorialsOfItsTwoGames() {
+        XCTAssertEqual(Casinos.clockTower.tutorials.map(\.id),
+                       ["clocktower.tutorial.stud", "clocktower.tutorial.machiavelli"])
+        let state = AppState(account: PlayerAccount(store: store, freePlay: false), tutorials: progress)
+        state.openCasino(Casinos.clockTower)
+        let stud = Casinos.clockTower.tables.first { $0.id == "clocktower.table.stud" }!
+        XCTAssertEqual(state.tutorialToOffer(at: stud)?.id, "clocktower.tutorial.stud")
+        state.enter(stud)
+        XCTAssertEqual(state.tableEntry, .tutorial(offer: true))
+        state.leaveTable(cashingOut: 3170)
+        XCTAssertEqual(state.chips, 3000, "a tutorial's fiches never reach the account")
+    }
+
+    func testTheMachiavelliIsOfferedBeforeItsBuyInAndCostsNothing() {
+        store.value = 3000
+        let state = AppState(account: PlayerAccount(store: store, freePlay: false), tutorials: progress)
+        state.openCasino(Casinos.clockTower)
+        let machiavelli = Casinos.clockTower.tables.first { $0.id == "clocktower.table.machiavelli" }!
+        XCTAssertEqual(state.tutorialToOffer(at: machiavelli)?.id, "clocktower.tutorial.machiavelli")
+        // The offer of one game says nothing about the other's: the Stud's is still to make.
+        progress.markOffered(.machiavelli, at: "clocktower")
+        XCTAssertNil(state.tutorialToOffer(at: machiavelli))
+        XCTAssertNotNil(state.tutorialToOffer(at: Casinos.clockTower.tables.first { $0.id == "clocktower.table.stud" }!))
+        // From the list it is always there, and the account is not touched: at the real table
+        // the buy-in is staked; in the lesson there is no stake at all.
+        state.openTutorial(Casinos.clockTower.tutorials[1])
+        XCTAssertEqual(state.tableEntry, .tutorial(offer: false))
+        XCTAssertEqual(state.screen, .table(machiavelli))
+        state.leaveTable(cashingOut: 0)
+        XCTAssertEqual(state.chips, 3000)
+        XCTAssertEqual(store.value, 3000)
     }
 
     func testEveryTutorialIsPlayedAtATableOfItsCasinoAndOfItsGame() {

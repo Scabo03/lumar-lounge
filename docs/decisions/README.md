@@ -256,4 +256,6 @@ file. Una decisione può comparire sotto più temi.
 - [D-156](D-156.md) — I copioni nuovi si scrivono a misura dei crediti, e quello dell'Omaha
 - [D-157](D-157.md) — L'azione che chiude una mano dice quanto il posto ha messo, non quanto gli è rimasto
 - [D-158](D-158.md) — Il tutorial dell'Omaha, costruito: il meccanismo esce dal Riverwood
+- [D-159](D-159.md) — Il tutorial del Seven-Card Stud: il copione e la costruzione
+- [D-160](D-160.md) — Il tutorial del Machiavelli: il copione e la costruzione
 <!-- END GENERATED INDEX -->

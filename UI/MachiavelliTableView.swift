@@ -21,27 +21,45 @@ import Audio
 struct MachiavelliTableScreen: View {
     @StateObject private var model: MachiavelliTableViewModel
 
+    /// - Parameter tutorial: the tutorial to play at this table (D-160), or nil for a table
+    ///   played for the buy-in.
     init(rules: MachiavelliTableRules, audio: AudioEngine, mode: AppVoiceOverMode,
          casinoAudio: CasinoAudio = .clockTower,
          returnLabel: String = uiLocalized("endgame.return"),
          progress: MachiavelliProgressStore = UserDefaultsMachiavelliProgress(),
+         tutorial: TutorialLaunch? = nil,
          onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         _model = StateObject(wrappedValue: MachiavelliTableViewModel(
             seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode, rules: rules, casinoAudio: casinoAudio,
-            progress: progress, returnLabel: returnLabel, onLeave: onLeave))
+            progress: progress, returnLabel: returnLabel,
+            tutorial: tutorial?.director(for: .machiavelli),
+            onDeclineTutorial: tutorial?.onDeclined ?? {},
+            onLeave: onLeave))
     }
 
     var body: some View {
         GeometryReader { geo in
             ZStack {
                 ZoneColumn {
-                    LeaveTableBar(pending: model.pendingLeave) { model.requestLeave() }
+                    LeaveTableBar(pending: model.pendingLeave, inATutorial: model.tutorial != nil) { model.requestLeave() }
                     MachiavelliOpponentBand(state: model.state, names: model.names)
                         .tableZone(.band(height: geo.size.height * 0.10))
-                    MachiavelliTableCentre(model: model)
-                        .frame(minHeight: 150, idealHeight: 150, maxHeight: .infinity)
+                    // A tutorial's table has the subtitle band above the table of combinations,
+                    // in its own zone: it takes its height from it, and nothing above or below
+                    // moves (D-141). The model's tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 6) {
+                            TutorialBand(director: director)
+                            MachiavelliTableCentre(model: model)
+                                .frame(minHeight: 150, idealHeight: 150, maxHeight: .infinity)
+                        }
                         .tableZone(.filling)
+                    } else {
+                        MachiavelliTableCentre(model: model)
+                            .frame(minHeight: 150, idealHeight: 150, maxHeight: .infinity)
+                            .tableZone(.filling)
+                    }
                     MachiavelliActionBar(model: model)
                     MachiavelliHandZone(model: model, wished: geo.size.height * 0.28)
                         .tableZone(.hugging, shrinks: true)
@@ -58,6 +76,8 @@ struct MachiavelliTableScreen: View {
                 if let outcome = model.outcome {
                     EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() }, returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }
@@ -400,16 +420,20 @@ struct MachiavelliActionBar: View {
     /// only thing a blocked button changes: no view comes or goes.
     var body: some View {
         WrappingRow(minItemWidth: narrowest, spacing: 10) {
-            button("machiavelli.action.piazza", primary: true, blocked: model.notYourTurnReason) { model.openBox() }
-            button("machiavelli.action.pass", blocked: model.passBlockedReason) { model.passTurn() }
-            button("machiavelli.action.draw", blocked: model.drawBlockedReason) { model.drawTurn() }
+            button("machiavelli.action.piazza", .piazza, primary: true, blocked: model.notYourTurnReason) { model.openBox() }
+            button("machiavelli.action.pass", .pass, blocked: model.passBlockedReason) { model.passTurn() }
+            button("machiavelli.action.draw", .draw, blocked: model.drawBlockedReason) { model.drawTurn() }
         }
         .padding(.vertical, 3)
     }
 
-    private func button(_ key: String, primary: Bool = false, blocked reason: String?,
+    private func button(_ key: String, _ control: TutorialControl, primary: Bool = false, blocked reason: String?,
                         action: @escaping () -> Void) -> some View {
-        let enabled = reason == nil
+        // In a tutorial the button is the one the keeper asks for, or it is dimmed and its
+        // label says why (D-139); at a table played for the buy-in `face` is nil, and the
+        // button is what it always was.
+        let face = model.tutorialFace(control, name: uiLocalized(key))
+        let enabled = face.map { !$0.isDimmed } ?? (reason == nil)
         return Button(action: action) {
             Text(verbatim: uiLocalized(key))
                 .font(.headline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.6)
@@ -417,9 +441,11 @@ struct MachiavelliActionBar: View {
                 .foregroundStyle(enabled ? (primary ? Color.black : TablePalette.primaryText) : TablePalette.foldedDim)
                 .background(RoundedRectangle(cornerRadius: 10)
                     .fill(primary && enabled ? TablePalette.accent : Color.white.opacity(enabled ? 0.14 : 0.05)))
+                .overlay(TutorialHighlight(on: face?.isHighlighted ?? false))
         }
         .accessibilityIdentifier(key)
-        .accessibilityHint(Text(reason ?? uiLocalized(key + ".hint")))
+        .accessibilityLabel(Text(verbatim: face?.label ?? uiLocalized(key)))
+        .accessibilityHint(Text(verbatim: face.map(\.hint) ?? reason ?? uiLocalized(key + ".hint")))
     }
 }
 

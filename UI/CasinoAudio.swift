@@ -285,7 +285,11 @@ public struct CasinoAudio: Sendable {
         id: "clocktower", croupierRemap: [:], fallbackKeys: [:],
         ambient: .clocktower,                                   // strings (future poker tables)
         ambientByGame: ["machiavelli": .clocktowerMachiavelli], // clockwork (Machiavelli, D-073)
-        botVoices: .riverwood)
+        botVoices: .riverwood,
+        // The phrases of its tutorials are the keeper's with the new recipe (D-154). The clips
+        // of its tables still have the one they were first made with: until they are made
+        // again they keep quiet in a tutorial, so that one hand has one voice (D-140).
+        tutorialVoice: "clocktower-custode-v1")
 
     /// Every casino's palette, keyed by casino id. Adding a casino = adding an entry
     /// HERE (declaring its palette). The speech maps / conductor / directors are never

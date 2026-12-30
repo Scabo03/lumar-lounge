@@ -190,6 +190,14 @@ public final class TutorialDirector: ObservableObject {
         return nil
     }
 
+    /// The cards the step asks the player to select, in the Machiavelli's box.
+    var cardsAsked: Set<Card>? { cardsToChange }
+
+    /// Where the cards a step asks for are many among many (the Machiavelli's ribbon), the
+    /// table names the elements for whoever plays by reading the probe: the ones still to
+    /// select, and one the step does not ask for.
+    var elementsToPick: (() -> (asked: [String], other: String?))?
+
     public var subtitlesOn: Bool { machine.subtitles }
     public var isOver: Bool { machine.isOver }
 
@@ -442,6 +450,10 @@ public final class TutorialDirector: ObservableObject {
             parts.append("cards=\(cards.map { "\($0.rank.rawValue)-\($0.suit.rawValue)" }.sorted().joined(separator: ","))")
         }
         if case let .amount(value)? = machine.value { parts.append("value=\(value)") }
+        if let picks = elementsToPick?(), !picks.asked.isEmpty || picks.other != nil {
+            parts.append("pick=\(picks.asked.joined(separator: ","))")
+            if let other = picks.other { parts.append("other=\(other)") }
+        }
         let dimmed = step.dimmed.keys.filter { if case .dimmed = machine.face(for: $0) { return true } else { return false } }
         let action = script.actionControls.filter { if case .dimmed = machine.face(for: $0) { return true } else { return false } }
         parts.append("dim=\(Set(dimmed + action).map(\.id).sorted().joined(separator: ","))")

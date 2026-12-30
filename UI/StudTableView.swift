@@ -27,25 +27,43 @@ import Audio
 struct StudTableScreen: View {
     @StateObject private var model: StudTableViewModel
 
+    /// - Parameter tutorial: the tutorial to play at this table (D-159), or nil for a table
+    ///   played for chips.
     init(rules: StudTableRules, audio: AudioEngine, mode: AppVoiceOverMode,
          returnLabel: String = uiLocalized("endgame.return.clocktower"),
-         casinoAudio: CasinoAudio = .clockTower, onLeave: @escaping (Int) -> Void) {
+         casinoAudio: CasinoAudio = .clockTower, tutorial: TutorialLaunch? = nil,
+         onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         _model = StateObject(wrappedValue: StudTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                               rules: rules, returnLabel: returnLabel,
-                                                              casinoAudio: casinoAudio, onLeave: onLeave))
+                                                              casinoAudio: casinoAudio,
+                                                              tutorial: tutorial?.director(for: .stud),
+                                                              onDeclineTutorial: tutorial?.onDeclined ?? {},
+                                                              onLeave: onLeave))
     }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 ZoneColumn {
-                    LeaveTableBar(pending: model.pendingLeave, accent: ClockPalette.accent) { model.requestLeave() }
+                    LeaveTableBar(pending: model.pendingLeave, accent: ClockPalette.accent,
+                                  inATutorial: model.tutorial != nil) { model.requestLeave() }
                         .padding(.horizontal, 2)
                     StudOpponentBadgesView(state: model.state, names: model.names)
                         .tableZone(.band(height: geometry.size.height * 0.30))
-                    StudTableCenterView(state: model.state)
+                    // A tutorial's table has the subtitle band above the felt, in the felt's own
+                    // zone: it takes its height from the felt, and nothing above or below moves
+                    // (D-141). The model's tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 6) {
+                            TutorialBand(director: director)
+                            StudTableCenterView(state: model.state)
+                        }
                         .tableZone(.filling)
+                    } else {
+                        StudTableCenterView(state: model.state)
+                            .tableZone(.filling)
+                    }
                     StudActionBarView(model: model)
                     StudHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
                         .tableZone(.band(height: geometry.size.height * 0.24), shrinks: true)
@@ -67,6 +85,8 @@ struct StudTableScreen: View {
                     EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() },
                                returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }

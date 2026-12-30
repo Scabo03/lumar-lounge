@@ -76,6 +76,8 @@ public final class StudTableViewModel: ObservableObject {
             guard oldValue != nil, raiseBox == nil else { return }
             focusReturnToken += 1
             AnnouncementQueue.landingAsked()
+            tutorial?.valueChanged(nil)
+            tutorial?.presented(.boxClosed)
         }
     }
     /// Bumped when a modal box closes, so the hero zone can claim VoiceOver
@@ -111,6 +113,13 @@ public final class StudTableViewModel: ObservableObject {
     /// The House Prize amount, paid ONLY at cash-out on a full-table win (D-079). The
     /// driver/table never sees it.
     private let housePrize: Int
+    /// The tutorial played at this table, or nil at a table played for chips (D-159). With one,
+    /// the hands are the prepared ones, the opponents follow the script, and the consumer
+    /// asks the tutorial before presenting anything — nothing else about the table changes.
+    public let tutorial: TutorialDirector?
+    private let preparedHands: PreparedStudTable?
+    /// Bumped whenever what the tutorial shows on the buttons may have changed.
+    @Published public private(set) var tutorialRevision = 0
 
     private var leaveAfterHand = false
     /// Set once the player has stood up: stop narrating, never offer another turn (D-086).
@@ -140,6 +149,8 @@ public final class StudTableViewModel: ObservableObject {
                 rules: StudTableRules = .clockTower,
                 returnLabel: String,
                 casinoAudio: CasinoAudio = .clockTower,
+                tutorial: TutorialDirector? = nil,
+                onDeclineTutorial: @escaping () -> Void = {},
                 onLeave: @escaping (Int) -> Void = { _ in }) {
         self.fastMode = fastMode
         self.readiness = InputReadiness(settle: fastMode ? 0 : InputReadiness.defaultSettle)
@@ -149,9 +160,13 @@ public final class StudTableViewModel: ObservableObject {
         self.casinoAudio = casinoAudio
         self.onLeave = onLeave
         self.housePrize = rules.housePrize
+        self.tutorial = tutorial
+        let prepared = tutorial == nil ? nil : ClockTowerTutorialHands.stud
+        self.preparedHands = prepared
 
         let rootSeed = seed ?? UInt64.random(in: .min ... .max)
-        let startingChips = rules.buyIn
+        // In a tutorial the fiches are the table's own, and not the player's (D-142).
+        let startingChips = prepared?.chips ?? rules.buyIn
         let nameKeys = ["seat.name.clock.student", "seat.name.clock.professor"]
         let bots = zip(1...rules.personalities.count, rules.personalities).map { (id: $0.0, personality: $0.1) }
         var assignments = [StudSeatAssignment(position: 0, playerID: 0, chips: startingChips, provider: human)]
@@ -163,9 +178,14 @@ public final class StudTableViewModel: ObservableObject {
                                                   provider: StudBotActionProvider(HeuristicStudBot(personality: bot.personality,
                                                                                                    seed: UInt64(bot.id) * 101 &+ rootSeed))))
         }
-        self.session = OwnedSlot(StudSessionDriver(capacity: bots.count + 1, seats: assignments,
-                                                   ante: rules.ante, bringIn: rules.bringIn, bet: rules.bet,
-                                                   seed: seed, escalation: rules.escalation))
+        if let prepared {
+            // The prepared table: scripted opponents, the script's stakes, no escalation (D-142).
+            self.session = OwnedSlot(prepared.makeDriver(hero: human))
+        } else {
+            self.session = OwnedSlot(StudSessionDriver(capacity: bots.count + 1, seats: assignments,
+                                                       ante: rules.ante, bringIn: rules.bringIn, bet: rules.bet,
+                                                       seed: seed, escalation: rules.escalation))
+        }
 
         var names = [0: uiLocalized("seat.name.you")]
         for (bot, key) in zip(bots, nameKeys) { names[bot.id] = uiLocalized(key) }
@@ -178,7 +198,18 @@ public final class StudTableViewModel: ObservableObject {
 
         self.state = StudTableState(
             seats: ([0] + bots.map { $0.id }).map { StudSeatPresentation(id: $0, position: $0, chips: startingChips) },
-            ante: rules.ante, bringIn: rules.bringIn, bet: rules.bet, heroSeatID: 0)
+            ante: prepared?.ante ?? rules.ante, bringIn: prepared?.bringIn ?? rules.bringIn,
+            bet: prepared?.bet ?? rules.bet, heroSeatID: 0)
+
+        if let tutorial {
+            // In a tutorial a line takes its time even with nobody listening: the keeper's
+            // words may be all there is, written in the subtitles (D-141).
+            announcements.pacedWhenSilent = true
+            tutorial.attach(conductor: conductor, announcements: announcements, audio: audio,
+                            labelOf: { [weak self] identifier in self?.tutorialLabel(of: identifier) },
+                            onDeclined: onDeclineTutorial)
+            tutorial.onChange = { [weak self] in self?.tutorialRevision &+= 1 }
+        }
     }
 
     // MARK: - Leaving
@@ -193,6 +224,15 @@ public final class StudTableViewModel: ObservableObject {
         hasLeft = true
         leaveAfterHand = true
         pendingLeave = false
+        if let tutorial {
+            // Leaving is always allowed, at any step. The fiches were the table's: nothing is
+            // cashed out, and the player's own chips are what they were (D-142).
+            tutorial.accepted(.leave)
+            tutorial.stop()
+            Task { await human.abandon() }
+            onLeave(0)
+            return
+        }
         // THE HOUSE PRIZE NEEDS NO SPECIAL CASE (D-086): it is paid only to a player who
         // BEAT THE TABLE (D-079), and abandoning leaves at least one opponent alive, so
         // `beatTheTable` is false and no prize is earned. What CAN come home is a
@@ -221,7 +261,8 @@ public final class StudTableViewModel: ObservableObject {
         async let producing: Void = produce(driver)
         async let consuming: Void = consume()
         async let narrating: Void = audioDirector.run(audioStream)
-        _ = await (relaying, producing, consuming, narrating)
+        async let teaching: Void = tutorial?.run() ?? ()
+        _ = await (relaying, producing, consuming, narrating, teaching)
     }
 
     private func relay(_ stream: AsyncStream<StudSessionEvent>) async {
@@ -230,6 +271,22 @@ public final class StudTableViewModel: ObservableObject {
     }
 
     private func produce(_ driver: sending StudSessionDriver) async {
+        if let preparedHands {
+            // The tutorial's hands, in order, each from its prepared deck (D-142). After the
+            // last one the table stays as it is until the player stands up: nothing more is
+            // dealt, and the session ends when they leave.
+            for index in preparedHands.hands.indices {
+                await gate.acquire()
+                if Task.isCancelled || leaveAfterHand { break }
+                _ = try? await driver.playHand(deck: preparedHands.deck(forHand: index))
+                if leaveAfterHand { break }
+            }
+            while !Task.isCancelled, !leaveAfterHand {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            await driver.endSession()
+            return
+        }
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }
@@ -259,7 +316,40 @@ public final class StudTableViewModel: ObservableObject {
 
     // MARK: - Presenting events (human paced)
 
+    /// The moment of the game an event is, for a tutorial that may be waiting for it.
+    ///
+    /// The Stud has no single event for "the street has been dealt", as the Texas has for its
+    /// flop: a street opens silently and then gives one up card to every seat still in, each
+    /// with a line of its own. A street HAS BEEN DEALT when the last of those cards has been
+    /// said — the card of the last seat still in the hand — and, on the seventh street, when
+    /// the player's own last card has: the only one the table says. The player's first three
+    /// cards, said in one line with the up card, are "dealt".
+    func tutorialMoment(_ payload: StudEventPayload) -> TutorialMoment {
+        switch payload {
+        case .handBegan: return .handStarted
+        case let .streetBegan(street): return street == .third ? .other : .streetOpening
+        case let .upCardDealt(seatID, _, street):
+            if street == .third { return seatID == heroSeatID ? .dealt : .other }
+            let lastStillIn = state.seats.filter { !$0.isFolded && !$0.isBusted }.map(\.id).max()
+            return seatID == lastStillIn ? .street : .other
+        case let .privateDownCards(seatID, cards):
+            return seatID == heroSeatID && cards.count == 1 ? .street : .other
+        case .playerActed: return .acted
+        case .handShown, .potAwarded: return .showdown
+        case .handEnded: return .handEnded
+        default: return .other
+        }
+    }
+
     private func present(_ payload: StudEventPayload) async {
+        // In a tutorial nothing is presented in the middle of a step: the consumer asks first,
+        // and waits (D-140). The producer has long since run on; rhythm lives here.
+        let moment = tutorialMoment(payload)
+        if let tutorial {
+            await tutorial.hold(until: moment, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
+        defer { tutorial?.presented(moment) }
         diag("ui.present", ["event": String(describing: payload).prefix(200).description])
         switch payload {
         case .handBegan:
@@ -334,8 +424,16 @@ public final class StudTableViewModel: ObservableObject {
 
         case .handEnded:
             state = StudTableReducer.reduce(state, payload)
-            await gate.release()
-            await pace(payload)
+            if let tutorial {
+                // The next hand is dealt when the keeper has finished with this one.
+                await pace(payload)
+                tutorial.presented(.handEnded)
+                await tutorial.hold(until: .nextDeal, unless: { self.hasLeft })
+                await gate.release()
+            } else {
+                await gate.release()
+                await pace(payload)
+            }
 
         case .sessionEnded:
             state = StudTableReducer.reduce(state, payload)
@@ -353,8 +451,10 @@ public final class StudTableViewModel: ObservableObject {
     private func pace(_ payload: StudEventPayload, override: Double? = nil) async {
         // Fast-forwarding after the human folded: no pause until the payoff (D-087).
         if fastForward, !Self.isPayoff(payload) { return }
-        announcements.pacedWhenSilent = mode.isEnabled
-        if isListening { await awaitSpokenChannelQuiet() }
+        announcements.pacedWhenSilent = mode.isEnabled || tutorial != nil
+        // In a tutorial the table waits for the spoken channel always, VoiceOver or not: the
+        // keeper speaks anyway, and a phrase never starts in the middle of the narration.
+        if isListening || tutorial != nil { await awaitSpokenChannelQuiet() }
         else { await pause(override ?? StudPacing.seconds(for: payload)) }
     }
 
@@ -387,7 +487,7 @@ public final class StudTableViewModel: ObservableObject {
     /// Sends a plan to the conductor, resolving the croupier LEAD + register fallback
     /// through the HOSTING CASINO's palette (D-067) — the ClockTower custode here.
     private func say(_ plan: StudSpeechPlan, reason: String) {
-        let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
+        let (lead, fbKey) = tableCroupier(plan.croupier)
         let fallback = fbKey.map(uiLocalized) ?? plan.croupierFallback.map(StudSpeechMap.text)
         conductor.say(lead: lead, synthesis: plan.synthesis.map(StudSpeechMap.text),
                       fallback: fallback, priority: priority(of: plan), reason: reason)
@@ -403,10 +503,11 @@ public final class StudTableViewModel: ObservableObject {
         // the one place it is delivered. The one action that answers the player is
         // promised (D-120).
         let answers = seatID != heroSeatID && reply.opponentActed()
-        let level = plan.synthesis.map { StudSpeechMap.priority(for: $0, answeringThePlayer: answers) }
-            ?? priority(of: plan)
+        let level = plan.synthesis.map {
+            StudSpeechMap.priority(for: $0, answeringThePlayer: answers, inATutorial: tutorial != nil)
+        } ?? priority(of: plan)
         if plan.croupier != nil {
-            let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
+            let (lead, fbKey) = tableCroupier(plan.croupier)
             conductor.say(lead: lead, synthesis: synth,
                           fallback: fbKey.map(uiLocalized) ?? plan.croupierFallback.map(StudSpeechMap.text),
                           priority: level, reason: "action-allin")
@@ -416,9 +517,24 @@ public final class StudTableViewModel: ObservableObject {
     }
 
     private func priority(of plan: StudSpeechPlan) -> AnnouncementPriority {
-        if let s = plan.synthesis { return StudSpeechMap.priority(for: s) }
-        if let f = plan.croupierFallback { return StudSpeechMap.priority(for: f) }
+        let taught = tutorial != nil
+        if let s = plan.synthesis { return StudSpeechMap.priority(for: s, answeringThePlayer: false, inATutorial: taught) }
+        if let f = plan.croupierFallback { return StudSpeechMap.priority(for: f, answeringThePlayer: false, inATutorial: taught) }
         return .medium
+    }
+
+    /// The keeper's table clip for a cue. In a tutorial it sounds only if the table's
+    /// announcements have the voice of the tutorial's phrases: two voices in one hand would
+    /// be worse than a silent one, and the script names every moment by itself (D-140).
+    ///
+    /// Only a CLIP is another voice. A cue whose file is not in the bundle is said by
+    /// VoiceOver, like every other line of the table, and stays.
+    private func tableCroupier(_ id: SoundID?) -> (sound: SoundID?, fallbackKey: String?) {
+        let resolved = casinoAudio.croupier(id)
+        if tutorial != nil, !casinoAudio.tableSpeaksInTutorials, let clip = resolved.sound, audio.isAvailable(clip) {
+            return (nil, nil)
+        }
+        return resolved
     }
 
     private func speakPot(_ payload: StudEventPayload) {
@@ -426,8 +542,8 @@ public final class StudTableViewModel: ObservableObject {
         potAnnounced = true
         let plan = StudSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
         let line = StudSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
-        let prio = line.map(StudSpeechMap.priority) ?? .high
-        let (lead, _) = casinoAudio.croupier(plan.croupier)
+        let prio = line.map { StudSpeechMap.priority(for: $0, answeringThePlayer: false, inATutorial: tutorial != nil) } ?? .high
+        let (lead, _) = tableCroupier(plan.croupier)
         conductor.say(lead: lead, synthesis: line.map(StudSpeechMap.text), priority: prio, reason: "pot")
     }
 
@@ -436,6 +552,10 @@ public final class StudTableViewModel: ObservableObject {
     private func runHumanTurn(_ context: StudBotContext) async {
         // The player has left: never offer a turn again (D-086).
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .turn, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         let info = StudTurnInfo(from: context)
         humanTurn = info
         state.activeSeatID = heroSeatID
@@ -443,10 +563,14 @@ public final class StudTableViewModel: ObservableObject {
         conductor.flushPending()
         // No tower "your turn" mp3 was delivered → the synthesis "A te la parola" speaks it
         // (kept as an ESSENTIAL turn signal for the blind player, D-080).
-        let (lead, fbKey) = casinoAudio.croupier(SoundCatalog.voTowerYourTurn)
-        conductor.say(lead: lead, synthesis: nil,
-                      fallback: fbKey.map(uiLocalized) ?? uiLocalized("stud.announce.yourturn"),
+        let (lead, fbKey) = tableCroupier(SoundCatalog.voTowerYourTurn)
+        // A clip that keeps quiet in a tutorial (D-140) leaves no lead: the turn is then said
+        // by VoiceOver, with the words the table has for it — never left unsaid.
+        let turnLine = uiLocalized("stud.announce.yourturn")
+        conductor.say(lead: lead, synthesis: tutorial != nil && lead == nil ? turnLine : nil,
+                      fallback: fbKey.map(uiLocalized) ?? turnLine,
                       priority: .high, reason: "your-turn")
+        tutorial?.presented(.turn)
         await withCheckedContinuation { turnContinuation = $0 }
         humanTurn = nil
         raiseBox = nil
@@ -490,24 +614,35 @@ public final class StudTableViewModel: ObservableObject {
     // MARK: - Action-bar + raise-box intents (called by the view)
 
     public func fold() {
-        guard acceptsInput() else { return }
+        guard tutorialAllows(.fold), acceptsInput() else { return }
+        tutorial?.accepted(.fold)
         playUI(SoundCatalog.uiButtonTap)
         fastForward = true      // run straight to the showdown (D-087)
         act(.fold)
     }
 
     public func checkOrCall() {
-        guard let turn = humanTurn, acceptsInput() else { return }
+        guard tutorialAllows(.checkCall), let turn = humanTurn, acceptsInput() else { return }
+        tutorial?.accepted(.checkCall)
         playUI(SoundCatalog.uiButtonTap)
         act(turn.canCheck ? .check : .call)
     }
 
     public func openRaiseBox() {
-        guard let turn = humanTurn, turn.canBetOrRaise else { return }
+        guard tutorialAllows(.raise), let turn = humanTurn, turn.canBetOrRaise else { return }
+        tutorial?.accepted(.raise)
         playUI(SoundCatalog.uiBoxOpen)
         raiseTurn = turn
         diag("ui.suspend", ["kind": "raiseBox"])
-        raiseBox = RaiseBoxState(minTo: turn.minTo, maxTo: turn.maxTo, isBet: turn.isBet)
+        let box = RaiseBoxState(minTo: turn.minTo, maxTo: turn.maxTo, isBet: turn.isBet)
+        raiseBox = box
+        if let tutorial {
+            // The box lands VoiceOver on its amount: declared now, so the phrase that explains
+            // the box waits for that reading even if it is asked for before the box renders.
+            AnnouncementQueue.landingAsked()
+            tutorial.valueChanged(.amount(box.value))
+            tutorial.presented(.boxOpened)
+        }
     }
 
     public var raiseCanShove: Bool { raiseTurn?.canShove ?? false }
@@ -518,6 +653,7 @@ public final class StudTableViewModel: ObservableObject {
         playUI(SoundCatalog.uiRaisePlus)
         box.increase(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func raiseMinus() {
@@ -525,13 +661,15 @@ public final class StudTableViewModel: ObservableObject {
         playUI(SoundCatalog.uiRaiseMinus)
         box.decrease(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func raiseMax() {
-        guard var box = raiseBox else { return }
+        guard tutorialAllows(.raiseAllIn), var box = raiseBox else { return }
         playUI(SoundCatalog.uiAllInTrigger)
         box.toMax(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     private func announceRaiseValue(_ box: RaiseBoxState) {
@@ -543,12 +681,66 @@ public final class StudTableViewModel: ObservableObject {
     }
 
     public func confirmRaise() {
-        guard let box = raiseBox, acceptsInput() else { return }
+        guard tutorialAllows(.raiseConfirm), let box = raiseBox, acceptsInput() else { return }
+        tutorial?.accepted(.raiseConfirm)
         playUI(SoundCatalog.uiConfirm)
         act(box.isBet ? .bet(box.value) : .raise(box.value))
     }
 
-    public func cancelRaise() { playUI(SoundCatalog.uiBoxClose); raiseBox = nil }
+    public func cancelRaise() {
+        guard tutorialAllows(.raiseCancel) else { return }
+        playUI(SoundCatalog.uiBoxClose); raiseBox = nil
+    }
+
+    // MARK: - The tutorial at this table (D-159)
+
+    /// Whether the game may act on a press. A dimmed control does not act: it says why. A
+    /// choice is the tutorial's own press, and the game never sees it.
+    private func tutorialAllows(_ control: TutorialControl) -> Bool {
+        guard let tutorial else { return true }
+        switch tutorial.verdict(for: control) {
+        case .refused:
+            tutorial.refuse(control)
+            return false
+        case .expected(consumed: true):
+            playUI(SoundCatalog.uiButtonTap)
+            tutorial.accepted(control)
+            return false
+        case .expected(consumed: false), .free:
+            return true
+        }
+    }
+
+    /// How a button looks and reads while a tutorial is on; nil at a table played for chips.
+    public func tutorialFace(_ control: TutorialControl, name: String) -> TutorialButtonFace? {
+        tutorial?.face(for: control, name: name)
+    }
+
+    /// What the element with this identifier reads right now — how the tutorial recognises
+    /// where VoiceOver's cursor is when the system does not say which element it landed on.
+    /// The words are the views' own (`StudTableView`), through the same read-outs.
+    private func tutorialLabel(of identifier: String) -> String? {
+        func board(_ id: Int) -> String? {
+            guard let seat = state.seat(id) else { return nil }
+            return StudBoardReadout.board(name: names[id] ?? "", upCards: seat.upCards,
+                                          isFolded: seat.isFolded, isBusted: seat.isBusted)
+        }
+        let down = state.heroDown ?? []
+        let up = down.isEmpty ? [] : (state.seat(heroSeatID)?.upCards ?? [])
+        switch identifier {
+        case "hero.stack": return uiLocalized("hero.stack.a11y", state.seat(heroSeatID)?.chips ?? 0)
+        case "hero.cards":
+            return down.isEmpty ? uiLocalized("stud.hero.nocards.a11y")
+                                : uiLocalized("stud.hero.cards.a11y", CardText.spoken(down + up))
+        case "hero.board":
+            return up.isEmpty ? uiLocalized("stud.hero.board.none.a11y")
+                              : uiLocalized("stud.hero.board.a11y", CardText.spoken(up))
+        case "opponent.1.board": return board(1)
+        case "opponent.2.board": return board(2)
+        case "studtable.pot": return uiLocalized("pot.a11y", state.pot)
+        default: return nil
+        }
+    }
 
     // MARK: - Outcome & the House Prize (D-079)
 

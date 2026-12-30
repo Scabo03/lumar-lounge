@@ -115,10 +115,10 @@ struct CasinoLobbyView: View {
         } label: {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: uiLocalized("tutorial.row.title", title))
+                    Text(verbatim: uiLocalized(narrated("tutorial.row.title"), title))
                         .font(.system(.title3, design: theme.titleDesign).weight(.semibold))
                         .foregroundStyle(theme.primaryText)
-                    Text(verbatim: uiLocalized(done ? "tutorial.row.info.done" : "tutorial.row.info"))
+                    Text(verbatim: uiLocalized(own(done ? "tutorial.row.info.done" : "tutorial.row.info", tutorial)))
                         .font(.subheadline)
                         .foregroundStyle(theme.secondaryText)
                 }
@@ -136,6 +136,17 @@ struct CasinoLobbyView: View {
         }
         .accessibilityIdentifier(tutorial.id)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: uiLocalized(done ? "tutorial.row.a11y.done" : "tutorial.row.a11y", title)))
+        .accessibilityLabel(Text(verbatim: uiLocalized(own(done ? "tutorial.row.a11y.done" : "tutorial.row.a11y", tutorial), title)))
     }
+
+    /// The key a tutorial's row is written with: the game's own where it has one — the
+    /// Machiavelli has no fiches to speak of — and the casino's otherwise.
+    private func own(_ key: String, _ tutorial: CasinoTutorial) -> String {
+        let game = "\(key).\(tutorial.game)"
+        return uiLocalized(game) == game ? narrated(key) : game
+    }
+
+    /// The key that names who tells this casino's tutorials — a croupier at the Skypool, the
+    /// keeper at the ClockTower — where the casino has one of its own; the common key otherwise.
+    private func narrated(_ key: String) -> String { TutorialNarrator.key(key, casinoID: casino.id) }
 }

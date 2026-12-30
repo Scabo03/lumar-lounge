@@ -133,7 +133,7 @@ struct TutorialPlayer {
                 bench.press(control, "\(step): \(wanted)")
             case "regola":
                 if wrongPresses { pressTheDimmed(at: step, &pressed) }
-                adjust(step)
+                adjust(step, wrongPresses: wrongPresses)
             default:
                 XCTFail("\(step): a step of a kind the bench does not know (\(kind))", file: file, line: line); return
             }
@@ -144,9 +144,55 @@ struct TutorialPlayer {
         bench.note("tutorial steps: \(seen.joined(separator: " "))")
     }
 
+    /// Brings an element of a row that scrolls under the finger. With VoiceOver the row
+    /// follows the cursor: the cursor is walked towards the element, as a player who swipes
+    /// does. Without VoiceOver the tap scrolls by itself.
+    func bringIntoReach(_ element: XCUIElement) {
+        guard bench.voiceOverOn, #available(iOS 27.0, *), element.exists, !element.isHittable else { return }
+        let service = XCUIDevice.shared.voiceOverService
+        for move in [{ try service.moveForward() }, { try service.moveBackward() }] {
+            for _ in 0..<70 {
+                if element.isHittable { return }
+                _ = try? move()
+                usleep(200_000)
+                bench.listen()
+            }
+        }
+    }
+
+    /// The Machiavelli's box: its ribbon holds the hand and the whole table, so the probe names
+    /// the cards the step asks for (`pick`) and one it does not (`other`). The other is pressed
+    /// first, and must not be selected; then each of the asked ones, in the ribbon's order.
+    private func compose(_ step: String, wrongPresses: Bool) {
+        func pool() -> Int { bench.identifiers(startingWith: "machiavelli.pool.card.").count }
+        if wrongPresses, let other = probe()["other"], !other.isEmpty {
+            let card = bench.element(other)
+            bringIntoReach(card)
+            if card.exists, card.isHittable {
+                let before = pool()
+                bench.press(card, "\(step): a card the keeper does not ask for")
+                bench.listenFor(1.5)
+                XCTAssertEqual(pool(), before, "\(step): a card the step does not ask for was selected")
+                XCTAssertEqual(probe()["step"], step, "\(step): a card the step does not ask for moved the tutorial on")
+            }
+        }
+        for _ in 0..<8 where probe()["step"] == step {
+            guard let next = ids(probe()["pick"]).first else { break }
+            let card = bench.element(next)
+            bringIntoReach(card)
+            bench.press(card, "\(step): \(next)")
+            XCTAssertTrue(bench.wait(8) { !ids(probe()["pick"]).contains(next) || probe()["step"] != step },
+                          "\(step): \(next) is a card the keeper asks for, and pressing it did not select it")
+        }
+    }
+
     /// Brings the open box to the value the step asks for.
-    private func adjust(_ step: String) {
+    private func adjust(_ step: String, wrongPresses: Bool) {
         let now = probe()
+        if now["pick"] != nil || now["other"] != nil {
+            compose(step, wrongPresses: wrongPresses)
+            return
+        }
         if now["cards"] != nil {
             // The exchange box: every card once. A card the script keeps refuses; the ones it
             // changes are selected — and then the box holds what the step asks for.
@@ -339,6 +385,29 @@ final class OmahaTutorialBenchTests: TutorialBenchTestCase {
     override class var casino: String { "skypool" }
     override class var table: String { "skypool.table.marble" }
     override class var tutorial: String { "skypool.tutorial.omaha" }
+
+    func testTheLessonFromTheOfferToTheExit() { playTheLessonFromTheOffer() }
+}
+
+/// The ClockTower's Seven-Card Stud (D-159).
+@MainActor
+final class StudTutorialBenchTests: TutorialBenchTestCase {
+    override class var game: String { "tutorialstud" }
+    override class var casino: String { "clocktower" }
+    override class var table: String { "clocktower.table.stud" }
+    override class var tutorial: String { "clocktower.tutorial.stud" }
+
+    func testTheLessonFromTheOfferToTheExit() { playTheLessonFromTheOffer() }
+}
+
+/// The Machiavelli of the ClockTower, told by its keeper (D-160): one prepared game against
+/// the Studente — a draw, six combinations composed in the box of Piazza, and going out.
+@MainActor
+final class MachiavelliTutorialBenchTests: TutorialBenchTestCase {
+    override class var game: String { "tutorialmachiavelli" }
+    override class var casino: String { "clocktower" }
+    override class var table: String { "clocktower.table.machiavelli" }
+    override class var tutorial: String { "clocktower.tutorial.machiavelli" }
 
     func testTheLessonFromTheOfferToTheExit() { playTheLessonFromTheOffer() }
 }

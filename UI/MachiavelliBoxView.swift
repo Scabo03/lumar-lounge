@@ -195,25 +195,35 @@ struct MachiavelliBoxView: View {
     // MARK: - Buttons
 
     private var buttons: some View {
-        WrappingRow(minItemWidth: narrowest, spacing: 10) {
+        // In a tutorial each of the three is the one the keeper asks for, or says why it does
+        // not act (D-139): its label carries the reason, and it is never disabled. At a table
+        // played for the buy-in the faces are nil, and the buttons are what they always were.
+        let closeFace = model.tutorialFace(.boxClose, name: uiLocalized("machiavelli.box.close"))
+        let restartFace = model.tutorialFace(.boxRestart, name: uiLocalized("machiavelli.box.restart"))
+        let confirmFace = model.tutorialFace(.boxConfirm, name: uiLocalized("machiavelli.box.confirm.a11y"))
+        let confirmLit = confirmFace.map { !$0.isDimmed } ?? model.boxCanConfirm
+        return WrappingRow(minItemWidth: narrowest, spacing: 10) {
             Button { model.closeBox() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.close"))
                     .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .foregroundStyle(TablePalette.primaryText)
+                    .foregroundStyle(closeFace?.isDimmed == true ? TablePalette.foldedDim : TablePalette.primaryText)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.12)))
             }
             .accessibilityIdentifier("machiavelli.box.close")
+            .accessibilityLabel(Text(verbatim: closeFace?.label ?? uiLocalized("machiavelli.box.close")))
 
             Button { model.restartTurn() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.restart"))
                     .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .foregroundStyle(TablePalette.primaryText)
+                    .foregroundStyle(restartFace?.isDimmed == true ? TablePalette.foldedDim : TablePalette.primaryText)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.12)))
             }
             .accessibilityIdentifier("machiavelli.box.restart")
-            .accessibilityHint(Text(uiLocalized("machiavelli.box.restart.hint")))
+            .accessibilityLabel(Text(verbatim: restartFace?.label ?? uiLocalized("machiavelli.box.restart")))
+            // In a tutorial the label already says what the button is for.
+            .accessibilityHint(Text(verbatim: restartFace == nil ? uiLocalized("machiavelli.box.restart.hint") : ""))
 
             Button { model.confirmBox() } label: {
                 Text(verbatim: uiLocalized("machiavelli.box.confirm"))
@@ -221,11 +231,15 @@ struct MachiavelliBoxView: View {
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .foregroundStyle(.black)
                     .background(RoundedRectangle(cornerRadius: 10)
-                        .fill(model.boxCanConfirm ? TablePalette.accent : TablePalette.foldedDim))
+                        .fill(confirmLit ? TablePalette.accent : TablePalette.foldedDim))
+                    .overlay(TutorialHighlight(on: confirmFace?.isHighlighted ?? false))
             }
-            .disabled(!model.boxCanConfirm)
+            // The same modifier with another value, never a modifier that comes and goes
+            // (D-119): in a tutorial the button is always enabled, and the model stops the press.
+            .disabled(confirmFace == nil && !model.boxCanConfirm)
             .accessibilityIdentifier("machiavelli.box.confirm")
-            .accessibilityLabel(Text(uiLocalized("machiavelli.box.confirm.a11y")))
+            .accessibilityLabel(Text(verbatim: confirmFace?.label ?? uiLocalized("machiavelli.box.confirm.a11y")))
+            .accessibilityHint(Text(verbatim: confirmFace?.hint ?? ""))
         }
     }
 }

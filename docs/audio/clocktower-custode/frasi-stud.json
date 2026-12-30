@@ -1,0 +1,598 @@
+{
+ "_": "Le frasi del tutorial di stud del custode del ClockTower: una richiesta per ogni frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non modificare a mano. Voce e impostazioni: docs/audio/ClockTower_custode_ricetta_voce.md.",
+ "ricetta": "clocktower-custode-v1",
+ "samples": [
+  {
+   "file": "tut_ct_stud_s00_m",
+   "key": "tutorial.stud.s00.main",
+   "step": "S00",
+   "kind": "main",
+   "seed": 55000,
+   "text": "Prima volta allo Stud, se non sbaglio: il poker più antico di questa sala. Se desideri che te lo insegni, premi Raise. Se lo conosci già, premi Check o Call e distribuisco."
+  },
+  {
+   "file": "tut_ct_stud_s00_r1",
+   "key": "tutorial.stud.s00.rep1",
+   "step": "S00",
+   "kind": "rep1",
+   "seed": 55001,
+   "text": "Desideri la lezione? Raise per sì, Check o Call per giocare subito."
+  },
+  {
+   "file": "tut_ct_stud_s00_r2",
+   "key": "tutorial.stud.s00.rep2",
+   "step": "S00",
+   "kind": "rep2",
+   "seed": 55002,
+   "text": "I pulsanti sono tre, tra il tavolo e le tue fiches. Dalle tue fiches, scorri verso sinistra: prima Tu, poi Raise, Fold, e Check o Call."
+  },
+  {
+   "file": "tut_ct_stud_s01_m",
+   "key": "tutorial.stud.s01.main",
+   "step": "S01",
+   "kind": "main",
+   "seed": 55010,
+   "text": "Benvenuto al ClockTower. Io sono il custode di questa sala. Qui si gioca con calma, e stasera si gioca per imparare: non rischi niente di tuo."
+  },
+  {
+   "file": "tut_ct_stud_s02_m",
+   "key": "tutorial.stud.s02.main",
+   "step": "S02",
+   "kind": "main",
+   "seed": 55020,
+   "text": "Prima una cosa. Se desideri leggere ciò che dico, premi Raise. Se ti basta la mia voce, premi Check o Call."
+  },
+  {
+   "file": "tut_ct_stud_s02_r1",
+   "key": "tutorial.stud.s02.rep1",
+   "step": "S02",
+   "kind": "rep1",
+   "seed": 55021,
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno."
+  },
+  {
+   "file": "tut_ct_stud_s02_r2",
+   "key": "tutorial.stud.s02.rep2",
+   "step": "S02",
+   "kind": "rep2",
+   "seed": 55022,
+   "text": "Check o Call è il primo dei tre pulsanti, a sinistra; Raise è l'ultimo, subito sopra le tue fiches. Raise per i sottotitoli, Check o Call senza."
+  },
+  {
+   "file": "tut_ct_stud_s03_m",
+   "key": "tutorial.stud.s03.main",
+   "step": "S03",
+   "kind": "main",
+   "seed": 55030,
+   "text": "Cominciamo dal giro del tavolo. Ascolta soltanto."
+  },
+  {
+   "file": "tut_ct_stud_s04_m",
+   "key": "tutorial.stud.s04.main",
+   "step": "S04",
+   "kind": "main",
+   "seed": 55040,
+   "text": "In alto siedono i tuoi due avversari: lo Studente a sinistra, il Professore a destra. Sotto ogni nome, le sue carte scoperte."
+  },
+  {
+   "file": "tut_ct_stud_s05_m",
+   "key": "tutorial.stud.s05.main",
+   "step": "S05",
+   "kind": "main",
+   "seed": 55050,
+   "text": "Al centro c'è il tavolo. Vi leggi, dall'alto, la strada che si sta giocando, il piatto e le poste."
+  },
+  {
+   "file": "tut_ct_stud_s06_m",
+   "key": "tutorial.stud.s06.main",
+   "step": "S06",
+   "kind": "main",
+   "seed": 55060,
+   "text": "Tra il tavolo e le tue fiches ci sono i tre pulsanti: Check o Call, Fold e Raise."
+  },
+  {
+   "file": "tut_ct_stud_s07_m",
+   "key": "tutorial.stud.s07.main",
+   "step": "S07",
+   "kind": "main",
+   "seed": 55070,
+   "text": "In basso ci sei tu: le tue fiches, a destra, e sotto di loro le tue carte."
+  },
+  {
+   "file": "tut_ct_stud_s08_m",
+   "key": "tutorial.stud.s08.main",
+   "step": "S08",
+   "kind": "main",
+   "seed": 55080,
+   "text": "Scorrendo, VoiceOver comincia dalle tue carte. Poi vengono gli avversari, il tavolo, i pulsanti e, per ultime, le tue fiches."
+  },
+  {
+   "file": "tut_ct_stud_s09_m",
+   "key": "tutorial.stud.s09.main",
+   "step": "S09",
+   "kind": "main",
+   "seed": 55090,
+   "text": "Ora esplora tu. Va' in fondo: scorri verso destra finché senti le tue fiches."
+  },
+  {
+   "file": "tut_ct_stud_s09_r1",
+   "key": "tutorial.stud.s09.rep1",
+   "step": "S09",
+   "kind": "rep1",
+   "seed": 55091,
+   "text": "Cerca le tue fiches: sono l'ultimo elemento."
+  },
+  {
+   "file": "tut_ct_stud_s09_r2",
+   "key": "tutorial.stud.s09.rep2",
+   "step": "S09",
+   "kind": "rep2",
+   "seed": 55092,
+   "text": "Le tue fiches sono in basso, sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento. VoiceOver dice: il tuo stack."
+  },
+  {
+   "file": "tut_ct_stud_s10_m",
+   "key": "tutorial.stud.s10.main",
+   "step": "S10",
+   "kind": "main",
+   "seed": 55100,
+   "text": "Sei sulle tue fiches, in fondo. Le tue carte, che sullo schermo stanno qui sotto, per VoiceOver sono il primo elemento: all'altro capo."
+  },
+  {
+   "file": "tut_ct_stud_s11_m",
+   "key": "tutorial.stud.s11.main",
+   "step": "S11",
+   "kind": "main",
+   "seed": 55110,
+   "text": "Trovale: scorri verso sinistra fino all'inizio."
+  },
+  {
+   "file": "tut_ct_stud_s11_r1",
+   "key": "tutorial.stud.s11.rep1",
+   "step": "S11",
+   "kind": "rep1",
+   "seed": 55111,
+   "text": "Cerca le tue carte: sono il primo elemento."
+  },
+  {
+   "file": "tut_ct_stud_s11_r2",
+   "key": "tutorial.stud.s11.rep2",
+   "step": "S11",
+   "kind": "rep2",
+   "seed": 55112,
+   "text": "Le tue carte sono in basso, sotto le tue fiches. Scorrendo verso sinistra sono il primo elemento: oltre non c'è niente."
+  },
+  {
+   "file": "tut_ct_stud_s12_m",
+   "key": "tutorial.stud.s12.main",
+   "step": "S12",
+   "kind": "main",
+   "seed": 55120,
+   "text": "Qui arrivano le tue carte. Subito dopo, scorrendo, trovi le sole scoperte: quelle che vedono tutti. Distribuisco."
+  },
+  {
+   "file": "tut_ct_stud_s13_m",
+   "key": "tutorial.stud.s13.main",
+   "step": "S13",
+   "kind": "main",
+   "seed": 55130,
+   "text": "Tre carte: le prime due coperte, che vedi solo tu, e la terza scoperta, che vedono tutti. Hai due re coperti: una coppia che nessuno sospetta."
+  },
+  {
+   "file": "tut_ct_stud_s14_m",
+   "key": "tutorial.stud.s14.main",
+   "step": "S14",
+   "kind": "main",
+   "seed": 55140,
+   "text": "Prima delle carte ognuno ha messo l'ante: venticinque fiches a testa, già nel piatto."
+  },
+  {
+   "file": "tut_ct_stud_s15_m",
+   "key": "tutorial.stud.s15.main",
+   "step": "S15",
+   "kind": "main",
+   "seed": 55150,
+   "text": "Chi ha la carta scoperta più bassa paga la puntata obbligata: è toccato allo Studente, con il suo cinque. Il Professore ha chiamato."
+  },
+  {
+   "file": "tut_ct_stud_s16_m",
+   "key": "tutorial.stud.s16.main",
+   "step": "S16",
+   "kind": "main",
+   "seed": 55160,
+   "text": "Ora la parola è tua. Restare costa quanto l'obbligata: venticinque fiches. Il primo pulsante adesso si chiama Call, e dice la cifra. Premi Call."
+  },
+  {
+   "file": "tut_ct_stud_s16_r1",
+   "key": "tutorial.stud.s16.rep1",
+   "step": "S16",
+   "kind": "rep1",
+   "seed": 55161,
+   "text": "Restare costa venticinque fiches, e due re le valgono. Premi Call."
+  },
+  {
+   "file": "tut_ct_stud_s16_r2",
+   "key": "tutorial.stud.s16.rep2",
+   "step": "S16",
+   "kind": "rep2",
+   "seed": 55162,
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue fiches. Dalle tue fiches, scorri quattro volte verso sinistra."
+  },
+  {
+   "file": "tut_ct_stud_s17_m",
+   "key": "tutorial.stud.s17.main",
+   "step": "S17",
+   "kind": "main",
+   "seed": 55170,
+   "text": "Hai sentito: lo Studente bussa. Qui bussare vuol dire restare senza puntare. Quando sentirai che uno passa, vorrà dire che lascia la mano."
+  },
+  {
+   "file": "tut_ct_stud_s18_m",
+   "key": "tutorial.stud.s18.main",
+   "step": "S18",
+   "kind": "main",
+   "seed": 55180,
+   "text": "Quarta strada: una carta scoperta a testa. Da qui parla per primo chi mostra le carte più alte: adesso il Professore, con il suo asso."
+  },
+  {
+   "file": "tut_ct_stud_s19_m",
+   "key": "tutorial.stud.s19.main",
+   "step": "S19",
+   "kind": "main",
+   "seed": 55190,
+   "text": "Le carte scoperte degli altri le puoi rileggere quando vuoi. Trova quelle dello Studente: sono in alto a sinistra, sotto il suo nome."
+  },
+  {
+   "file": "tut_ct_stud_s19_r1",
+   "key": "tutorial.stud.s19.rep1",
+   "step": "S19",
+   "kind": "rep1",
+   "seed": 55191,
+   "text": "Cerca le carte scoperte dello Studente, in alto a sinistra."
+  },
+  {
+   "file": "tut_ct_stud_s19_r2",
+   "key": "tutorial.stud.s19.rep2",
+   "step": "S19",
+   "kind": "rep2",
+   "seed": 55192,
+   "text": "Le carte scoperte dello Studente sono in alto a sinistra, sotto il suo nome. Scorrendo vengono subito dopo Lascia il tavolo."
+  },
+  {
+   "file": "tut_ct_stud_s20_m",
+   "key": "tutorial.stud.s20.main",
+   "step": "S20",
+   "kind": "main",
+   "seed": 55200,
+   "text": "Il Professore ha bussato. Nessuno ha puntato: resti senza spendere, e il primo pulsante ora si chiama Check. Premi Check."
+  },
+  {
+   "file": "tut_ct_stud_s20_r1",
+   "key": "tutorial.stud.s20.rep1",
+   "step": "S20",
+   "kind": "rep1",
+   "seed": 55201,
+   "text": "Nessuno ha puntato: restare è gratis. Premi Check."
+  },
+  {
+   "file": "tut_ct_stud_s20_r2",
+   "key": "tutorial.stud.s20.rep2",
+   "step": "S20",
+   "kind": "rep2",
+   "seed": 55202,
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue fiches. È lo stesso di Call: si chiama Check quando restare è gratis."
+  },
+  {
+   "file": "tut_ct_stud_s21_m",
+   "key": "tutorial.stud.s21.main",
+   "step": "S21",
+   "kind": "main",
+   "seed": 55210,
+   "text": "Quinta strada, e ti è arrivato il terzo re: un tris. Due sono coperti: gli altri, di re, ne vedono uno soltanto."
+  },
+  {
+   "file": "tut_ct_stud_s22_m",
+   "key": "tutorial.stud.s22.main",
+   "step": "S22",
+   "kind": "main",
+   "seed": 55220,
+   "text": "Trova le tue carte scoperte: è ciò che gli altri vedono di te. Vengono subito dopo le tue carte."
+  },
+  {
+   "file": "tut_ct_stud_s22_r1",
+   "key": "tutorial.stud.s22.rep1",
+   "step": "S22",
+   "kind": "rep1",
+   "seed": 55221,
+   "text": "Cerca le tue carte scoperte: sono il secondo elemento."
+  },
+  {
+   "file": "tut_ct_stud_s22_r2",
+   "key": "tutorial.stud.s22.rep2",
+   "step": "S22",
+   "kind": "rep2",
+   "seed": 55222,
+   "text": "Le tue carte scoperte sono una scritta sotto le tue carte, in basso. Scorrendo sono il secondo elemento, subito dopo le tue carte."
+  },
+  {
+   "file": "tut_ct_stud_s23_m",
+   "key": "tutorial.stud.s23.main",
+   "step": "S23",
+   "kind": "main",
+   "seed": 55230,
+   "text": "Lo Studente, che mostra una coppia di cinque, ha aperto a cinquanta. Il Professore ha lasciato. Con un tris è il momento del rilancio: premi Raise."
+  },
+  {
+   "file": "tut_ct_stud_s23_r1",
+   "key": "tutorial.stud.s23.rep1",
+   "step": "S23",
+   "kind": "rep1",
+   "seed": 55231,
+   "text": "Con tre re si rilancia. Premi Raise."
+  },
+  {
+   "file": "tut_ct_stud_s23_r2",
+   "key": "tutorial.stud.s23.rep2",
+   "step": "S23",
+   "kind": "rep2",
+   "seed": 55232,
+   "text": "Raise è l'ultimo dei tre pulsanti, subito sopra le tue fiches. Dalle tue fiches, scorri due volte verso sinistra."
+  },
+  {
+   "file": "tut_ct_stud_s24_m",
+   "key": "tutorial.stud.s24.main",
+   "step": "S24",
+   "kind": "main",
+   "seed": 55240,
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: cento fiches, il minimo. Prima c'è meno, dopo c'è più."
+  },
+  {
+   "file": "tut_ct_stud_s25_m",
+   "key": "tutorial.stud.s25.main",
+   "step": "S25",
+   "kind": "main",
+   "seed": 55250,
+   "text": "Porta la cifra a centoventi: premi più due volte."
+  },
+  {
+   "file": "tut_ct_stud_s25_r1",
+   "key": "tutorial.stud.s25.rep1",
+   "step": "S25",
+   "kind": "rep1",
+   "seed": 55251,
+   "text": "Alza la cifra fino a centoventi, con più."
+  },
+  {
+   "file": "tut_ct_stud_s25_r2",
+   "key": "tutorial.stud.s25.rep2",
+   "step": "S25",
+   "kind": "rep2",
+   "seed": 55252,
+   "text": "Più è subito a destra della cifra: scorri una volta verso destra e premilo due volte. Se vai oltre, torna indietro con meno."
+  },
+  {
+   "file": "tut_ct_stud_s26_m",
+   "key": "tutorial.stud.s26.main",
+   "step": "S26",
+   "kind": "main",
+   "seed": 55260,
+   "text": "Centoventi. Più a destra ci sono il pulsante Piatto e la riga del tetto: qui ogni puntata ha un massimo, che dipende dal piatto. Si chiama Pot Limit."
+  },
+  {
+   "file": "tut_ct_stud_s27_m",
+   "key": "tutorial.stud.s27.main",
+   "step": "S27",
+   "kind": "main",
+   "seed": 55270,
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra."
+  },
+  {
+   "file": "tut_ct_stud_s27_r1",
+   "key": "tutorial.stud.s27.rep1",
+   "step": "S27",
+   "kind": "rep1",
+   "seed": 55271,
+   "text": "La cifra è giusta. Premi conferma."
+  },
+  {
+   "file": "tut_ct_stud_s27_r2",
+   "key": "tutorial.stud.s27.rep2",
+   "step": "S27",
+   "kind": "rep2",
+   "seed": 55272,
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Annulla. VoiceOver dice: conferma Raise a centoventi fiches."
+  },
+  {
+   "file": "tut_ct_stud_s28_m",
+   "key": "tutorial.stud.s28.main",
+   "step": "S28",
+   "kind": "main",
+   "seed": 55280,
+   "text": "Il riquadro si è chiuso, e sei di nuovo sulle tue carte."
+  },
+  {
+   "file": "tut_ct_stud_s29_m",
+   "key": "tutorial.stud.s29.main",
+   "step": "S29",
+   "kind": "main",
+   "seed": 55290,
+   "text": "Sesta strada. Lo Studente ora mostra due coppie, otto e cinque: con un'altra carta uguale fra le coperte avrebbe un full, che batte il tuo tris."
+  },
+  {
+   "file": "tut_ct_stud_s30_m",
+   "key": "tutorial.stud.s30.main",
+   "step": "S30",
+   "kind": "main",
+   "seed": 55300,
+   "text": "Lo Studente ha bussato. Con quelle due coppie in vista, la prudenza non costa niente: premi Check."
+  },
+  {
+   "file": "tut_ct_stud_s31_m",
+   "key": "tutorial.stud.s31.main",
+   "step": "S31",
+   "kind": "main",
+   "seed": 55310,
+   "text": "Settima e ultima carta: questa è coperta, per tutti. A te non cambia niente: resta il tris di re."
+  },
+  {
+   "file": "tut_ct_stud_s32_m",
+   "key": "tutorial.stud.s32.main",
+   "step": "S32",
+   "kind": "main",
+   "seed": 55320,
+   "text": "Lo Studente ha bussato ancora. Bussa anche tu, e si mostrano le carte: premi Check."
+  },
+  {
+   "file": "tut_ct_stud_s33_m",
+   "key": "tutorial.stud.s33.main",
+   "step": "S33",
+   "kind": "main",
+   "seed": 55330,
+   "text": "Si mostrano le carte: ognuno sceglie le cinque migliori delle sue sette. Lo Studente aveva solo le due coppie che vedevi: il tuo tris le batte, e il piatto è tuo."
+  },
+  {
+   "file": "tut_ct_stud_s34_m",
+   "key": "tutorial.stud.s34.main",
+   "step": "S34",
+   "kind": "main",
+   "seed": 55340,
+   "text": "Trova le tue fiches."
+  },
+  {
+   "file": "tut_ct_stud_s35_m",
+   "key": "tutorial.stud.s35.main",
+   "step": "S35",
+   "kind": "main",
+   "seed": 55350,
+   "text": "Tremiladuecentoventi. Eri partito da tremila."
+  },
+  {
+   "file": "tut_ct_stud_s36_m",
+   "key": "tutorial.stud.s36.main",
+   "step": "S36",
+   "kind": "main",
+   "seed": 55360,
+   "text": "Seconda mano, l'ultima. Stavolta si impara a leggere le carte degli altri."
+  },
+  {
+   "file": "tut_ct_stud_s37_m",
+   "key": "tutorial.stud.s37.main",
+   "step": "S37",
+   "kind": "main",
+   "seed": 55370,
+   "text": "Hai due sei coperti. L'obbligata è toccata ancora allo Studente, e il Professore ha chiamato. Venticinque fiches per la prossima carta: premi Call."
+  },
+  {
+   "file": "tut_ct_stud_s37_r1",
+   "key": "tutorial.stud.s37.rep1",
+   "step": "S37",
+   "kind": "rep1",
+   "seed": 55371,
+   "text": "Restare costa venticinque fiches. Premi Call."
+  },
+  {
+   "file": "tut_ct_stud_s38_m",
+   "key": "tutorial.stud.s38.main",
+   "step": "S38",
+   "kind": "main",
+   "seed": 55380,
+   "text": "Quarta strada. Guarda il Professore: ha ricevuto un altro asso."
+  },
+  {
+   "file": "tut_ct_stud_s39_m",
+   "key": "tutorial.stud.s39.main",
+   "step": "S39",
+   "kind": "main",
+   "seed": 55390,
+   "text": "Trova le sue carte scoperte: sono in alto a destra, sotto il suo nome."
+  },
+  {
+   "file": "tut_ct_stud_s39_r1",
+   "key": "tutorial.stud.s39.rep1",
+   "step": "S39",
+   "kind": "rep1",
+   "seed": 55391,
+   "text": "Cerca le carte scoperte del Professore, in alto a destra."
+  },
+  {
+   "file": "tut_ct_stud_s39_r2",
+   "key": "tutorial.stud.s39.rep2",
+   "step": "S39",
+   "kind": "rep2",
+   "seed": 55392,
+   "text": "Le carte scoperte del Professore sono in alto a destra, sotto il suo nome. Scorrendo vengono subito dopo lo Studente."
+  },
+  {
+   "file": "tut_ct_stud_s40_m",
+   "key": "tutorial.stud.s40.main",
+   "step": "S40",
+   "kind": "main",
+   "seed": 55400,
+   "text": "Due assi in vista, e il Professore ha aperto a cento. I tuoi due sei non bastano: si lascia la mano, senza rimpianti. Premi Fold."
+  },
+  {
+   "file": "tut_ct_stud_s40_r1",
+   "key": "tutorial.stud.s40.rep1",
+   "step": "S40",
+   "kind": "rep1",
+   "seed": 55401,
+   "text": "Contro due assi scoperti, una coppia di sei si lascia. Premi Fold."
+  },
+  {
+   "file": "tut_ct_stud_s40_r2",
+   "key": "tutorial.stud.s40.rep2",
+   "step": "S40",
+   "kind": "rep2",
+   "seed": 55402,
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue fiches, scorri tre volte verso sinistra."
+  },
+  {
+   "file": "tut_ct_stud_s41_m",
+   "key": "tutorial.stud.s41.main",
+   "step": "S41",
+   "kind": "main",
+   "seed": 55410,
+   "text": "Ha vinto il Professore, con i due assi che vedevi. A te è costato poco: allo Stud le carte scoperte degli altri dicono quando lasciare."
+  },
+  {
+   "file": "tut_ct_stud_s42_m",
+   "key": "tutorial.stud.s42.main",
+   "step": "S42",
+   "kind": "main",
+   "seed": 55420,
+   "text": "Hai visto ciò che serve: l'ante, la puntata obbligata, le strade, il rilancio, e le carte scoperte degli altri."
+  },
+  {
+   "file": "tut_ct_stud_s43_m",
+   "key": "tutorial.stud.s43.main",
+   "step": "S43",
+   "kind": "main",
+   "seed": 55430,
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale."
+  },
+  {
+   "file": "tut_ct_stud_s44_m",
+   "key": "tutorial.stud.s44.main",
+   "step": "S44",
+   "kind": "main",
+   "seed": 55440,
+   "text": "Stasera non hai rischiato niente: i tuoi gettoni sono quelli di prima. Quando vuoi, trova Lascia il tavolo e premilo. Ti aspetto al tavolo vero."
+  },
+  {
+   "file": "tut_ct_stud_s44_r1",
+   "key": "tutorial.stud.s44.rep1",
+   "step": "S44",
+   "kind": "rep1",
+   "seed": 55441,
+   "text": "Per uscire, premi Lascia il tavolo."
+  },
+  {
+   "file": "tut_ct_stud_s44_r2",
+   "key": "tutorial.stud.s44.rep2",
+   "step": "S44",
+   "kind": "rep2",
+   "seed": 55442,
+   "text": "Lascia il tavolo è in alto a sinistra. Scorrendo viene subito dopo Impostazioni."
+  }
+ ]
+}
