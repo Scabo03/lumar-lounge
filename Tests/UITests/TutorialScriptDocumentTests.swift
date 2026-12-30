@@ -73,7 +73,7 @@ final class TutorialScriptDocumentTests: XCTestCase {
 
     func testEveryScriptHasTheStepsOfItsDocumentInOrder() throws {
         for game in TutorialGame.allCases {
-            let script = TutorialScript.riverwood(game)
+            let script = TutorialScript.of(game)
             let document = try written(game)
             XCTAssertEqual(script.steps.map(\.id), document.map(\.id), "\(game): the steps are not the document's")
             XCTAssertEqual(script.steps.map(\.kind.rawValue), document.map(\.kind), "\(game): a step is not of the kind its document says")
@@ -81,16 +81,17 @@ final class TutorialScriptDocumentTests: XCTestCase {
     }
 
     func testTheCountsAreTheOnesTheDocumentsDeclare() {
-        XCTAssertEqual(TutorialScript.riverwoodTexas.steps.count, 49)
-        XCTAssertEqual(TutorialScript.riverwoodDraw.steps.count, 44)
-        XCTAssertEqual(TutorialScript.riverwoodBlackjack.steps.count, 43)
+        XCTAssertEqual(TutorialScript.riverwoodTexas.steps.count, 50)
+        XCTAssertEqual(TutorialScript.riverwoodDraw.steps.count, 45)
+        XCTAssertEqual(TutorialScript.riverwoodBlackjack.steps.count, 44)
+        XCTAssertEqual(TutorialScript.skypoolOmaha.steps.count, 47)
     }
 
     // MARK: - The words are the document's
 
     func testEveryPhraseIsInTheStringsAsItsDocumentWritesIt() throws {
         for game in TutorialGame.allCases {
-            let script = TutorialScript.riverwood(game)
+            let script = TutorialScript.of(game)
             let document = try written(game)
             for (step, doc) in zip(script.steps, document) {
                 let lines: [TutorialLine] = step.kind == .says ? [.main] : [.main, .rep1, .rep2]
@@ -135,14 +136,22 @@ final class TutorialScriptDocumentTests: XCTestCase {
         XCTAssertEqual(Self.italian["tutorial.blackjack.b04.main.clip"], "tut_rw_texas_t03_m")
         XCTAssertEqual(Self.italian["tutorial.texas.t29.rep2.clip"], "tut_rw_texas_t09_r2")
         XCTAssertEqual(Self.italian["tutorial.texas.t18.main.clip"], "tut_rw_texas_t18_m")
+        // …for ONE voice. Each casino's croupier is a voice of its own: the same words said by
+        // the Riverwood's croupier and by the Skypool's are two clips (D-154).
+        let voiceOf: [String: String] = ["texas": "rw", "draw": "rw", "blackjack": "rw", "omaha": "sky"]
         var clipOfText: [String: String] = [:]
         for (key, clip) in Self.italian where key.hasPrefix("tutorial.") && key.hasSuffix(".clip") {
             let phrase = String(key.dropLast(".clip".count))
-            let said = Self.italian[phrase + ".say"] ?? Self.italian[phrase] ?? ""
+            let game = String(phrase.split(separator: ".")[1])
+            guard let voice = voiceOf[game] else { XCTFail("\(key): a game with no voice"); continue }
+            XCTAssertTrue(clip.hasPrefix("tut_\(voice)_"), "\(key) names a clip of another voice: \(clip)")
+            let said = voice + "|" + (Self.italian[phrase + ".say"] ?? Self.italian[phrase] ?? "")
             if let other = clipOfText[said] { XCTAssertEqual(clip, other, "two clips for «\(said)»") }
             clipOfText[said] = clip
         }
-        XCTAssertEqual(Set(clipOfText.values).count, 208, "the distinct phrases the documents count")
+        let perVoice = Dictionary(grouping: Set(clipOfText.values)) { $0.split(separator: "_")[1] }.mapValues(\.count)
+        XCTAssertEqual(perVoice, ["rw": 209, "sky": 76], "the distinct phrases the documents count, voice by voice")
+        XCTAssertEqual(Self.italian["tutorial.omaha.o28.rep2.clip"], "tut_sky_omaha_o09_r2", "within a voice the words are shared")
     }
 
     func testInEnglishAPhraseHasNoClip() {
@@ -177,7 +186,7 @@ final class TutorialScriptDocumentTests: XCTestCase {
 
     func testAtEveryStepEveryActionButtonIsEitherAskedForOrDimmedWithAReason() {
         for game in TutorialGame.allCases {
-            let script = TutorialScript.riverwood(game)
+            let script = TutorialScript.of(game)
             var checked = 0
             for (index, step) in script.steps.enumerated() where !isInABox(step, script) {
                 let wanted = asked(script, at: index)
@@ -196,7 +205,7 @@ final class TutorialScriptDocumentTests: XCTestCase {
 
     func testEveryReasonExistsInBothLanguages() {
         for game in TutorialGame.allCases {
-            let script = TutorialScript.riverwood(game)
+            let script = TutorialScript.of(game)
             for step in script.steps {
                 var keys = [step.waiting]
                 for dim in step.dimmed.values {
@@ -217,7 +226,7 @@ final class TutorialScriptDocumentTests: XCTestCase {
     func testNoReasonWrittenInADocumentIsLeftUnused() {
         var used: Set<String> = []
         for game in TutorialGame.allCases {
-            let script = TutorialScript.riverwood(game)
+            let script = TutorialScript.of(game)
             for step in script.steps {
                 used.insert(step.waiting)
                 for line in [TutorialLine.main, .rep1, .rep2] { used.insert(script.phraseKey(step, line)) }
@@ -279,11 +288,41 @@ final class TutorialScriptDocumentTests: XCTestCase {
         XCTAssertEqual(wager, .value(.amount(RiverwoodTutorialHands.blackjack.bet)))
     }
 
+    func testTheCeilingTheOmahaAsksForIsThePotOfItsPreparedHand() {
+        // Four seats see the flop for a big blind each: that is the pot, and at Pot Limit it is
+        // the most the player may bet. `PreparedOmahaHandsTests` holds the engine to the same number.
+        XCTAssertEqual(TutorialScript.skypoolOmahaCeiling, .amount(160))
+        let asked = TutorialScript.skypoolOmaha.steps.compactMap { step -> TutorialValue? in
+            if case let .value(value) = step.goal { return value }
+            return step.requires
+        }
+        XCTAssertEqual(asked, [.amount(160), .amount(160)])
+        XCTAssertEqual(SkypoolTutorialHands.omaha.hands[1].hero.last, .bet(160))
+    }
+
+    /// The one sentence every tutorial ends on, before the farewell (D-153).
+    func testEveryTutorialPointsToTheRulesJustBeforeItsFarewell() {
+        let sentence = "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale."
+        for game in TutorialGame.allCases {
+            let script = TutorialScript.of(game)
+            let steps = script.steps
+            XCTAssertEqual(steps.last?.goal, .press(.leave), "\(game): the last step is the way out")
+            let rules = steps[steps.count - 2]
+            XCTAssertEqual(rules.goal, .spoken)
+            XCTAssertEqual(Self.italian[script.phraseKey(rules, .main)], sentence, "\(game)")
+        }
+        // One voice, one clip: the three games of the Riverwood share theirs.
+        let clips = Set(["texas.t49", "draw.d44", "blackjack.b43"].map { Self.italian["tutorial.\($0).main.clip"] })
+        XCTAssertEqual(clips, ["tut_rw_texas_t49_m"])
+        XCTAssertEqual(Self.italian["tutorial.omaha.o45.main.clip"], "tut_sky_omaha_o45_m")
+    }
+
     func testEveryFindStepLooksForAnElementTheTableHas() {
         let known: Set<String> = ["hero.stack", "hero.cards", "table.pot", "table.board", "opponent.1", "raise.allin",
-                                  "drawtable.pot", "drawtable.phase", "blackjack.dealer", "blackjack.stakes"]
+                                  "drawtable.pot", "drawtable.phase", "blackjack.dealer", "blackjack.stakes",
+                                  "omahatable.pot", "omahatable.board", "raise.cap"]
         for game in TutorialGame.allCases {
-            for step in TutorialScript.riverwood(game).steps {
+            for step in TutorialScript.of(game).steps {
                 if case let .cursor(target) = step.goal {
                     XCTAssertTrue(known.contains(target), "\(step.id) looks for \(target)")
                 }

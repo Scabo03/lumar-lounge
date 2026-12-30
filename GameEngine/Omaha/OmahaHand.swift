@@ -70,6 +70,16 @@ public struct OmahaHand {
     ///   - smallBlind/bigBlind: positive, with `smallBlind <= bigBlind`.
     ///   - seed: seed for the deterministic shuffle.
     public init(seats seatConfigs: [OmahaSeat], buttonIndex: Int, smallBlind: Int, bigBlind: Int, seed: UInt64) {
+        var deck = Deck()
+        deck.shuffle(seed: seed)
+        self.init(seats: seatConfigs, buttonIndex: buttonIndex, smallBlind: smallBlind, bigBlind: bigBlind, deck: deck)
+    }
+
+    /// Sets up a hand dealt from `deck` as it stands, top card first: the form every hand
+    /// goes through (the seeded initializer shuffles a deck and calls this one), and the one
+    /// a prepared hand uses directly (D-142). The order of dealing is the engine's own: one
+    /// card each for four rounds starting from the small blind, then flop, turn and river.
+    public init(seats seatConfigs: [OmahaSeat], buttonIndex: Int, smallBlind: Int, bigBlind: Int, deck: Deck) {
         precondition((2...10).contains(seatConfigs.count), "Omaha requires 2–10 seats.")
         precondition(seatConfigs.indices.contains(buttonIndex), "Button index out of range.")
         precondition(smallBlind > 0 && bigBlind > 0 && smallBlind <= bigBlind, "Invalid blinds.")
@@ -90,8 +100,6 @@ public struct OmahaHand {
         self.result = nil
         self.lastRaiseSize = bigBlind
         self.actionReopened = true
-        var deck = Deck()
-        deck.shuffle(seed: seed)
         self.deck = deck
 
         dealHoleCards()

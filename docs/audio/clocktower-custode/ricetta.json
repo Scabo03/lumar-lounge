@@ -1,0 +1,18 @@
+{
+ "_": "La ricetta clocktower-custode-v1 (docs/audio/ClockTower_custode_ricetta_voce.md, D-154). produci-frasi.py la unisce a ogni file di frasi di questa cartella.",
+ "ricetta": "clocktower-custode-v1",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "stability": 0.75,
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "retries": 2,
+ "who": "custode-clocktower",
+ "voices": {
+  "custode-clocktower": {
+   "voice_id": "NOpBlnGInO9m6vDvFkFC",
+   "name": "Spuds Oxley - Wise and Approachable",
+   "gender": "male"
+  }
+ }
+}

@@ -1,7 +1,7 @@
 # Tutorial del Five-Card Draw — copione
 
 Riverwood, Sala Whiskey. Racconta lo stesso croupier del Texas: di frontiera, asciutto, piuttosto
-neutro. Tre mani preparate, quarantaquattro passi, una decina di minuti con VoiceOver.
+neutro. Tre mani preparate, quarantacinque passi, una decina di minuti con VoiceOver.
 
 **È il testo che l'app usa.** Le frasi, le ripetizioni e le etichette di questo documento sono le
 stringhe di `Resources/it.lproj`: le scrive lì [`stringhe.py`](strumenti/stringhe.py), e un test
@@ -642,6 +642,13 @@ finisce qui.
 
 > **Croupier:** «Un'ultima cosa. Al tavolo vero, se ti alzi a metà mano, le fiches già puntate restano nel piatto.»
 
+### D44 · dice · le Regole
+
+La stessa frase in tutti e sei i tutorial, prima del saluto ([D-153](../decisions/D-153.md)). Porta il
+primo numero libero, D44, anche se viene prima di D43: così nessuna clip già prodotta cambia nome o seme.
+
+> **Croupier:** «Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale.»
+
 ### D43 · premi · Lascia il tavolo
 
 Il tutorial conta come fatto da qui.
@@ -694,10 +701,10 @@ conto dei tre tutorial del Riverwood e dei crediti è in [conteggio](conteggio.m
 
 | | Frasi | Caratteri | Media |
 |---|---|---|---|
-| Frasi principali | 44 | 4.543 | 103 |
+| Frasi principali | 45 | 4.662 | 104 |
 | Prime ripetizioni | 18 | 813 | 45 |
 | Seconde ripetizioni | 18 | 2.451 | 136 |
-| **In tutto** | **80** | **7.807** | |
+| **In tutto** | **81** | **7.926** | |
 
-I passi sono 44: 26 dicono soltanto, 10 chiedono di premere, 4 di trovare, 2 di scegliere, 2 di regolare. La frase più lunga ha 216 caratteri (la seconda ripetizione di D00). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
+I passi sono 45: 27 dicono soltanto, 10 chiedono di premere, 4 di trovare, 2 di scegliere, 2 di regolare. La frase più lunga ha 216 caratteri (la seconda ripetizione di D00). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
 <!-- conteggio:fine -->

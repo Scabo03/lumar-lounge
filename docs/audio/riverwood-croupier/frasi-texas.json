@@ -643,6 +643,14 @@
    "text": "Un'ultima cosa. Al tavolo vero, se ti alzi a metà mano, le fiches già puntate restano nel piatto."
   },
   {
+   "file": "tut_rw_texas_t49_m",
+   "key": "tutorial.texas.t49.main",
+   "step": "T49",
+   "kind": "main",
+   "seed": 5490,
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale."
+  },
+  {
    "file": "tut_rw_texas_t48_m",
    "key": "tutorial.texas.t48.main",
    "step": "T48",

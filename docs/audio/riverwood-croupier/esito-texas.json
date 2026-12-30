@@ -1,8 +1,8 @@
 {
  "_": "Esito della produzione di frasi-texas.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
- "files": 83,
- "delivered": 83,
- "credits": 7691,
+ "files": 84,
+ "delivered": 84,
+ "credits": 7810,
  "retaken": [],
  "samples": [
   {
@@ -1579,6 +1579,25 @@
     "tp": -2.5,
     "f0": 158,
     "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_texas_t49_m",
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale.",
+   "seed": 5490,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.283,
+    "rate": 16.3,
+    "gap": 0.2,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 13.2
    },
    "warnings": []
   }

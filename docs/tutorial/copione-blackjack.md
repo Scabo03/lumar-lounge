@@ -1,7 +1,7 @@
 # Tutorial del Blackjack — copione
 
 Riverwood, Tavolo del Saloon. Racconta lo stesso croupier del Texas e del Draw: di frontiera,
-asciutto, piuttosto neutro. Qui è anche il banco. Cinque giri preparati, quarantatré passi, una
+asciutto, piuttosto neutro. Qui è anche il banco. Cinque giri preparati, quarantaquattro passi, una
 decina di minuti con VoiceOver.
 
 **È il testo che l'app usa.** Le frasi, le ripetizioni e le etichette di questo documento sono le
@@ -645,6 +645,13 @@ qui.
 
 > **Croupier:** «Un'ultima cosa. Se ti alzi a metà giro, la puntata resta sul tavolo.»
 
+### B43 · dice · le Regole
+
+La stessa frase in tutti e sei i tutorial, prima del saluto ([D-153](../decisions/D-153.md)). Porta il
+primo numero libero, B43, anche se viene prima di B42: così nessuna clip già prodotta cambia nome o seme.
+
+> **Croupier:** «Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale.»
+
 ### B42 · premi · Lascia il tavolo
 
 Il tutorial conta come fatto da qui.
@@ -693,10 +700,10 @@ il conto dei tre tutorial del Riverwood e dei crediti è in [conteggio](conteggi
 
 | | Frasi | Caratteri | Media |
 |---|---|---|---|
-| Frasi principali | 43 | 4.326 | 101 |
+| Frasi principali | 44 | 4.445 | 101 |
 | Prime ripetizioni | 19 | 766 | 40 |
 | Seconde ripetizioni | 19 | 2.280 | 120 |
-| **In tutto** | **81** | **7.372** | |
+| **In tutto** | **82** | **7.491** | |
 
-I passi sono 43: 24 dicono soltanto, 14 chiedono di premere, 2 di trovare, 2 di scegliere, 1 di regolare. La frase più lunga ha 170 caratteri (la frase di B37). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
+I passi sono 44: 25 dicono soltanto, 14 chiedono di premere, 2 di trovare, 2 di scegliere, 1 di regolare. La frase più lunga ha 170 caratteri (la frase principale di B37). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
 <!-- conteggio:fine -->

@@ -249,4 +249,11 @@ file. Una decisione può comparire sotto più temi.
 - [D-149](D-149.md) — La Roulette per ora non ha tutorial
 - [D-150](D-150.md) — I tre tutorial del Riverwood, costruiti
 - [D-151](D-151.md) — Le voci del croupier del Riverwood: le frasi dei tutorial e gli annunci del tavolo, con una voce sola
+- [D-152](D-152.md) — Una sezione Regole nella schermata iniziale
+- [D-153](D-153.md) — Ogni tutorial finisce rimandando alla sezione Regole, con la stessa frase
+- [D-154](D-154.md) — Le voci nuove della croupier dello Skypool e del custode del ClockTower, con le loro ricette
+- [D-155](D-155.md) — L'eccezione di D-145 vale anche per le voci nuove, una volta approvati i campioni
+- [D-156](D-156.md) — I copioni nuovi si scrivono a misura dei crediti, e quello dell'Omaha
+- [D-157](D-157.md) — L'azione che chiude una mano dice quanto il posto ha messo, non quanto gli è rimasto
+- [D-158](D-158.md) — Il tutorial dell'Omaha, costruito: il meccanismo esce dal Riverwood
 <!-- END GENERATED INDEX -->

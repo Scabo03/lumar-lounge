@@ -237,6 +237,13 @@ public enum OmahaSpeechMap {
         return priority(for: line)
     }
 
+    /// The same, at a tutorial's table: there EVERY line is promised (D-140). The croupier's
+    /// next phrase counts on the player having heard what the table said, and in a guided
+    /// game there is no chatter to shed.
+    public static func priority(for line: OmahaSynthLine, answeringThePlayer: Bool, inATutorial: Bool) -> AnnouncementPriority {
+        inATutorial ? .high : priority(for: line, answeringThePlayer: answeringThePlayer)
+    }
+
     /// The announcement priority of a synthesis line (D-032).
     public static func priority(for line: OmahaSynthLine) -> AnnouncementPriority {
         switch line {

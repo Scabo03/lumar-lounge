@@ -77,7 +77,7 @@ public struct CasinoTutorial: Identifiable, Equatable, Sendable {
     /// Stable id — e.g. "riverwood.tutorial.texas". Doubles as the row's accessibility
     /// identifier in the lobby.
     public let id: String
-    /// Which game it teaches: "texas", "draw", "blackjack".
+    /// Which game it teaches: "texas", "draw", "blackjack", "omaha".
     public let game: String
     /// The table it is played at: its felt, its rules, its croupier.
     public let tableID: String
@@ -136,7 +136,8 @@ public extension CasinoGame {
         case .texas: return "texas"
         case .draw: return "draw"
         case .blackjack: return "blackjack"
-        case .omaha, .machiavelli, .stud, .roulette: return nil
+        case .omaha: return "omaha"
+        case .machiavelli, .stud, .roulette: return nil
         }
     }
 }
@@ -207,6 +208,11 @@ public enum Casinos {
             CasinoTable(id: "skypool.table.roulette",
                         titleKey: "table.roulette.title", subtitleKey: "table.roulette.skypool",
                         game: .roulette(.skypool)),
+        ],
+        // One tutorial, told by the Skypool's croupier: its speciality (D-158). The games it
+        // shares with the Riverwood have their tutorial there, and only there (D-139).
+        tutorials: [
+            CasinoTutorial(id: "skypool.tutorial.omaha", game: "omaha", tableID: "skypool.table.marble"),
         ])
 
     /// The ClockTower: a small, exclusive, ACADEMIC casino in an ancient tower, tied to

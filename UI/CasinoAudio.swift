@@ -268,7 +268,11 @@ public struct CasinoAudio: Sendable {
             SoundCatalog.voSkySplitPot.rawValue:    "skypool.croupier.split",
             SoundCatalog.voSkyStakesUp.rawValue:    "skypool.croupier.stakesup",
         ],
-        ambient: .skypool, botVoices: .skypool)
+        ambient: .skypool, botVoices: .skypool,
+        // The phrases of its tutorial have the new voice (D-154). The table's announcements
+        // still have the one they were first made with: until they are made again with the
+        // same recipe they keep quiet in the tutorial, so that one hand has one croupier (D-140).
+        tutorialVoice: "skypool-croupier-v1")
 
     /// The ClockTower (D-072). Its ambient is the erudite classical MUSIC; its "speaker"
     /// voice (turns, combinations, scores) is NOT the poker croupier, so it needs no

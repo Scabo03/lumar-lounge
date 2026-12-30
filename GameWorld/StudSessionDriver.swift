@@ -203,18 +203,24 @@ public final class StudSessionDriver {
             let actingID = ctx.heroSeatID
             let index = hand.seats.firstIndex { $0.id == actingID }!
             let stackBefore = hand.seats[index].stack
+            let streetBetBefore = hand.seats[index].streetBet
+            let totalBetBefore = hand.seats[index].totalBet
             let currentBetBefore = hand.currentBet
 
             let requested = await providers[actingID]?.provideAction(for: ctx) ?? .fold
             let action = legalizeAction(requested, ctx.legal)
             try hand.apply(action)
 
-            let after = hand.seats.first { $0.id == actingID }!
-            let committed = stackBefore - after.stack
+            // What the seat PUT IN, read from what it has bet — not from its stack, nor from a
+            // street bet a new street has already cleared: the action that ends the hand is
+            // followed at once by the payout, and a winner's stack has then grown by the pot
+            // (D-157).
+            let committed = hand.seats.first { $0.id == actingID }!.totalBet - totalBetBefore
             await emit(.playerActed(seatID: actingID,
-                                    action: classify(action, toStreetBet: after.streetBet,
+                                    action: classify(action, toStreetBet: streetBetBefore + committed,
                                                      currentBetBefore: currentBetBefore,
-                                                     committed: committed, isAllIn: after.stack == 0)))
+                                                     committed: committed,
+                                                     isAllIn: committed == stackBefore && stackBefore > 0)))
             await announceNewStreets(&announcedStreet, hand: hand)
         }
         await announceNewStreets(&announcedStreet, hand: hand)   // any streets opened during runout

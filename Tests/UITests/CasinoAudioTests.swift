@@ -45,7 +45,9 @@ final class CasinoAudioTests: XCTestCase {
         XCTAssertEqual(CasinoAudio.riverwood.tableVoice, "riverwood-croupier-v1")
         XCTAssertEqual(CasinoAudio.riverwood.tutorialVoice, CasinoAudio.riverwood.tableVoice)
         XCTAssertTrue(CasinoAudio.riverwood.tableSpeaksInTutorials)
-        XCTAssertNil(CasinoAudio.skypool.tutorialVoice)
+        // The Skypool's tutorial has the new voice; its table's announcements not yet (D-154).
+        XCTAssertEqual(CasinoAudio.skypool.tutorialVoice, "skypool-croupier-v1")
+        XCTAssertFalse(CasinoAudio.skypool.tableSpeaksInTutorials, "two croupiers in one hand: the old clips keep quiet")
         XCTAssertNil(CasinoAudio.clockTower.tutorialVoice)
     }
 

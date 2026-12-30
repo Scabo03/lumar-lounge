@@ -119,7 +119,7 @@ ELEVENLABS_KEY_FILE=<file privato> LC_ALL=C python3 -I \
 | Casinò | Voce | Identificativo | Modello | Note |
 |---|---|---|---|---|
 | Riverwood | Chris Basetta - Warm, Deep and Engaging | `6ZseIH4NYfWg7mfPFOvh` | `eleven_v4` | questa ricetta |
-| Skypool | Violetta - Ringing, Bright and Joyful | `gfKKsLN1k0oYYN9n2dXX` | `eleven_v4` | scelta dall'utente il 29 dicembre 2026. La sua ricetta si scrive quando si arriva all'Omaha |
-| ClockTower | Spuds Oxley - Wise and Approachable | `NOpBlnGInO9m6vDvFkFC` | `eleven_v4` o `eleven_v3` | la voce che l'utente tiene per il custode. È inglese, e con Eleven v4 è verificata solo in inglese: due campioni di verifica in [`campioni.md`](../reports/2026-12-tutorial/campioni.md) |
+| Skypool | Violetta - Ringing, Bright and Joyful | `gfKKsLN1k0oYYN9n2dXX` | `eleven_v4` | la sua ricetta: [Skypool_croupier_ricetta_voce.md](Skypool_croupier_ricetta_voce.md) ([D-154](../decisions/D-154.md)) |
+| ClockTower | Spuds Oxley - Wise and Approachable | `NOpBlnGInO9m6vDvFkFC` | `eleven_v4` | la voce che l'utente tiene per il custode. È inglese; fra i due campioni di verifica l'utente ha scelto `eleven_v4` (30 dicembre). La sua ricetta: [ClockTower_custode_ricetta_voce.md](ClockTower_custode_ricetta_voce.md) |
 
 Le clip dei croupier dello Skypool e del ClockTower oggi nel bundle non sono state toccate.

@@ -78,12 +78,14 @@ struct TutorialScriptBuilder {
 
 public extension TutorialScript {
 
-    /// The script of a game's tutorial at the Riverwood.
-    static func riverwood(_ game: TutorialGame) -> TutorialScript {
+    /// The script of a game's tutorial. Each game has its tutorial in one casino only, so the
+    /// game names the script: the Riverwood's three, the Skypool's Omaha.
+    static func of(_ game: TutorialGame) -> TutorialScript {
         switch game {
         case .texas: return riverwoodTexas
         case .draw: return riverwoodDraw
         case .blackjack: return riverwoodBlackjack
+        case .omaha: return skypoolOmaha
         }
     }
 
@@ -145,6 +147,7 @@ public extension TutorialScript {
         // The close
         s.add("T46", .spoken, dims: .state("lezione-finita"), waiting: "mano-finita")
         s.add("T47", .spoken)
+        s.add("T49", .spoken)          // the Rules: the first free number, said before the farewell (D-153)
         s.add("T48", .press(.leave))
         return s.build()
     }()
@@ -207,6 +210,7 @@ public extension TutorialScript {
         // The close
         s.add("D41", .spoken, dims: .state("lezione-finita"), waiting: "mano-finita")
         s.add("D42", .spoken)
+        s.add("D44", .spoken)          // the Rules (D-153)
         s.add("D43", .press(.leave))
         return s.build()
     }()
@@ -265,6 +269,7 @@ public extension TutorialScript {
         s.add("B39", .spoken, dims: .state("lezione-finita"), waiting: "giro-finito")
         s.add("B40", .spoken)
         s.add("B41", .spoken)
+        s.add("B43", .spoken)          // the Rules (D-153)
         s.add("B42", .press(.leave))
         return s.build()
     }()

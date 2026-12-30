@@ -155,8 +155,12 @@ public final class OmahaSessionDriver {
     // MARK: - Playing one hand
 
     /// Plays exactly one hand to completion and returns its outcome.
+    ///
+    /// - Parameter deck: a prepared deck for THIS hand, dealt as it stands (D-142). Another
+    ///   per-hand override, like the escalated blinds: only a tutorial passes one, and a table
+    ///   played for chips never does — its cards come from the seed policy below (D-047).
     @discardableResult
-    public func playHand() async throws -> OmahaHandOutcome {
+    public func playHand(deck: Deck? = nil) async throws -> OmahaHandOutcome {
         guard !hasEnded else { throw OmahaSessionError.sessionEnded }
         guard !isHandInProgress else { throw OmahaSessionError.handInProgress }
         let participants = eligibleParticipants()
@@ -179,8 +183,10 @@ public final class OmahaSessionDriver {
         let sbIndex = n == 2 ? engineButtonIndex : (engineButtonIndex + 1) % n
         let bbIndex = (sbIndex + 1) % n
 
-        var hand = OmahaHand(seats: engineSeats, buttonIndex: engineButtonIndex,
-                             smallBlind: sb, bigBlind: bb, seed: handSeed(handNumber))
+        var hand = deck.map { OmahaHand(seats: engineSeats, buttonIndex: engineButtonIndex,
+                                        smallBlind: sb, bigBlind: bb, deck: $0) }
+            ?? OmahaHand(seats: engineSeats, buttonIndex: engineButtonIndex,
+                         smallBlind: sb, bigBlind: bb, seed: handSeed(handNumber))
 
         // Announce: hand began, (level-up cue,) blinds posted, cards dealt.
         await emit(.handBegan(
@@ -209,18 +215,24 @@ public final class OmahaSessionDriver {
             let actingID = ctx.heroSeatID
             let index = hand.seats.firstIndex { $0.id == actingID }!
             let stackBefore = hand.seats[index].stack
+            let streetBetBefore = hand.seats[index].streetBet
+            let totalBetBefore = hand.seats[index].totalBet
             let currentBetBefore = hand.currentBet
 
             let requested = await providers[actingID]?.provideAction(for: ctx) ?? .fold
             let action = legalizeAction(requested, ctx.legal)
             try hand.apply(action)
 
-            let after = hand.seats.first { $0.id == actingID }!
-            let committed = stackBefore - after.stack
+            // What the seat PUT IN, read from what it has bet — not from its stack, nor from a
+            // street bet a new street has already cleared: the action that ends the hand is
+            // followed at once by the payout, and a winner's stack has then grown by the pot
+            // (D-157).
+            let committed = hand.seats.first { $0.id == actingID }!.totalBet - totalBetBefore
             await emit(.playerActed(seatID: actingID,
-                                    action: classify(action, toStreetBet: after.streetBet,
+                                    action: classify(action, toStreetBet: streetBetBefore + committed,
                                                      currentBetBefore: currentBetBefore,
-                                                     committed: committed, isAllIn: after.stack == 0)))
+                                                     committed: committed,
+                                                     isAllIn: committed == stackBefore && stackBefore > 0)))
             await announceStreets(&announcedBoard, board: hand.board)
         }
         await announceStreets(&announcedBoard, board: hand.board)   // any streets opened during runout

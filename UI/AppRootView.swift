@@ -110,7 +110,7 @@ public struct AppRootView: View {
                             tutorial: tutorial, onLeave: onLeave)
         case let .omaha(rules):
             OmahaTableScreen(rules: rules, audio: audio, mode: voMode, returnLabel: returnLabel,
-                             casinoAudio: palette, onLeave: onLeave)
+                             casinoAudio: palette, tutorial: tutorial, onLeave: onLeave)
         case let .machiavelli(rules):
             MachiavelliTableScreen(rules: rules, audio: audio, mode: voMode, casinoAudio: palette,
                                    returnLabel: returnLabel, onLeave: onLeave)

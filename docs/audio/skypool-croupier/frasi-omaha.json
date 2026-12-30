@@ -1,0 +1,614 @@
+{
+ "_": "Le frasi del tutorial di omaha della croupier dello Skypool: una richiesta per ogni frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non modificare a mano. Voce e impostazioni: docs/audio/Skypool_croupier_ricetta_voce.md.",
+ "ricetta": "skypool-croupier-v1",
+ "samples": [
+  {
+   "file": "tut_sky_omaha_o00_m",
+   "key": "tutorial.omaha.o00.main",
+   "step": "O00",
+   "kind": "main",
+   "seed": 45000,
+   "text": "Prima volta a Omaha, vedo. Qui chi improvvisa paga. Se vuoi che ti insegni il gioco, premi Raise. Se lo conosci già, premi Check o Call e do le carte."
+  },
+  {
+   "file": "tut_sky_omaha_o00_r1",
+   "key": "tutorial.omaha.o00.rep1",
+   "step": "O00",
+   "kind": "rep1",
+   "seed": 45001,
+   "text": "La lezione la vuoi? Raise per sì, Check o Call per giocare subito."
+  },
+  {
+   "file": "tut_sky_omaha_o00_r2",
+   "key": "tutorial.omaha.o00.rep2",
+   "step": "O00",
+   "kind": "rep2",
+   "seed": 45002,
+   "text": "I pulsanti sono tre, tra il tavolo e le tue carte. Dalle tue fiches, scorri verso sinistra: le tue carte, poi Raise, Fold, e Check o Call."
+  },
+  {
+   "file": "tut_sky_omaha_o01_m",
+   "key": "tutorial.omaha.o01.main",
+   "step": "O01",
+   "kind": "main",
+   "seed": 45010,
+   "text": "Benvenuto allo Skypool. Io sono la croupier. Stasera si gioca per imparare, e le fiches le mette la casa: non capita spesso."
+  },
+  {
+   "file": "tut_sky_omaha_o02_m",
+   "key": "tutorial.omaha.o02.main",
+   "step": "O02",
+   "kind": "main",
+   "seed": 45020,
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Raise. Se ti basta la mia voce, premi Check o Call."
+  },
+  {
+   "file": "tut_sky_omaha_o02_r1",
+   "key": "tutorial.omaha.o02.rep1",
+   "step": "O02",
+   "kind": "rep1",
+   "seed": 45021,
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno."
+  },
+  {
+   "file": "tut_sky_omaha_o02_r2",
+   "key": "tutorial.omaha.o02.rep2",
+   "step": "O02",
+   "kind": "rep2",
+   "seed": 45022,
+   "text": "Check o Call è il primo dei tre pulsanti, a sinistra; Raise è l'ultimo, subito sopra le tue carte. Raise per i sottotitoli, Check o Call senza."
+  },
+  {
+   "file": "tut_sky_omaha_o03_m",
+   "key": "tutorial.omaha.o03.main",
+   "step": "O03",
+   "kind": "main",
+   "seed": 45030,
+   "text": "Prima il giro del tavolo. Tu ascolta soltanto."
+  },
+  {
+   "file": "tut_sky_omaha_o04_m",
+   "key": "tutorial.omaha.o04.main",
+   "step": "O04",
+   "kind": "main",
+   "seed": 45040,
+   "text": "In alto siedono i tuoi tre avversari: il Ragazzo, il Professionista e lo Squalo."
+  },
+  {
+   "file": "tut_sky_omaha_o05_m",
+   "key": "tutorial.omaha.o05.main",
+   "step": "O05",
+   "kind": "main",
+   "seed": 45050,
+   "text": "Al centro c'è il tavolo. Lì stanno le carte comuni e, sotto di loro, il piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o06_m",
+   "key": "tutorial.omaha.o06.main",
+   "step": "O06",
+   "kind": "main",
+   "seed": 45060,
+   "text": "Tra il tavolo e le tue carte ci sono i tre pulsanti: Check o Call, Fold e Raise."
+  },
+  {
+   "file": "tut_sky_omaha_o07_m",
+   "key": "tutorial.omaha.o07.main",
+   "step": "O07",
+   "kind": "main",
+   "seed": 45070,
+   "text": "In basso ci sono le tue carte: a Omaha sono quattro. Subito sopra, a destra, le tue fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o08_m",
+   "key": "tutorial.omaha.o08.main",
+   "step": "O08",
+   "kind": "main",
+   "seed": 45080,
+   "text": "Scorrendo verso destra li incontri così: avversari, tavolo, pulsanti, le tue carte, le tue fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o09_m",
+   "key": "tutorial.omaha.o09.main",
+   "step": "O09",
+   "kind": "main",
+   "seed": 45090,
+   "text": "Adesso esplora tu. Vai in fondo: scorri verso destra finché senti le tue fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o09_r1",
+   "key": "tutorial.omaha.o09.rep1",
+   "step": "O09",
+   "kind": "rep1",
+   "seed": 45091,
+   "text": "Cerca le tue fiches: sono l'ultimo elemento."
+  },
+  {
+   "file": "tut_sky_omaha_o09_r2",
+   "key": "tutorial.omaha.o09.rep2",
+   "step": "O09",
+   "kind": "rep2",
+   "seed": 45092,
+   "text": "Le tue fiches sono in basso, subito sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento. VoiceOver dice: il tuo stack."
+  },
+  {
+   "file": "tut_sky_omaha_o10_m",
+   "key": "tutorial.omaha.o10.main",
+   "step": "O10",
+   "kind": "main",
+   "seed": 45100,
+   "text": "Sei sulle tue fiches, in fondo: tutto il resto è a sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o11_m",
+   "key": "tutorial.omaha.o11.main",
+   "step": "O11",
+   "kind": "main",
+   "seed": 45110,
+   "text": "Ora trova il piatto. VoiceOver lo chiama pot: piatto e pot sono la stessa cosa."
+  },
+  {
+   "file": "tut_sky_omaha_o11_r1",
+   "key": "tutorial.omaha.o11.rep1",
+   "step": "O11",
+   "kind": "rep1",
+   "seed": 45111,
+   "text": "Cerca il piatto: è sul tavolo. VoiceOver dice pot."
+  },
+  {
+   "file": "tut_sky_omaha_o11_r2",
+   "key": "tutorial.omaha.o11.rep2",
+   "step": "O11",
+   "kind": "rep2",
+   "seed": 45112,
+   "text": "Il piatto è al centro del tavolo, sotto le carte comuni. Dai pulsanti, scorrendo verso sinistra, incontri il tavolo e poi il piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o12_m",
+   "key": "tutorial.omaha.o12.main",
+   "step": "O12",
+   "kind": "main",
+   "seed": 45120,
+   "text": "Eccolo: il piatto, o pot. Tienilo d'occhio: questo tavolo è Pot Limit, e quanto puoi puntare lo decide lui."
+  },
+  {
+   "file": "tut_sky_omaha_o13_m",
+   "key": "tutorial.omaha.o13.main",
+   "step": "O13",
+   "kind": "main",
+   "seed": 45130,
+   "text": "Ora trova le tue carte."
+  },
+  {
+   "file": "tut_sky_omaha_o13_r1",
+   "key": "tutorial.omaha.o13.rep1",
+   "step": "O13",
+   "kind": "rep1",
+   "seed": 45131,
+   "text": "Cerca le tue carte: sono in basso."
+  },
+  {
+   "file": "tut_sky_omaha_o13_r2",
+   "key": "tutorial.omaha.o13.rep2",
+   "step": "O13",
+   "kind": "rep2",
+   "seed": 45132,
+   "text": "Le tue carte sono in basso, sotto i tre pulsanti. Scorrendo verso destra vengono subito dopo Raise."
+  },
+  {
+   "file": "tut_sky_omaha_o14_m",
+   "key": "tutorial.omaha.o14.main",
+   "step": "O14",
+   "kind": "main",
+   "seed": 45140,
+   "text": "Qui arrivano le tue quattro carte: tieni a mente il posto. Do le carte."
+  },
+  {
+   "file": "tut_sky_omaha_o15_m",
+   "key": "tutorial.omaha.o15.main",
+   "step": "O15",
+   "kind": "main",
+   "seed": 45150,
+   "text": "Quattro carte: VoiceOver le legge seme per seme. Hai due donne: una coppia già fatta."
+  },
+  {
+   "file": "tut_sky_omaha_o16_m",
+   "key": "tutorial.omaha.o16.main",
+   "step": "O16",
+   "kind": "main",
+   "seed": 45160,
+   "text": "A Omaha la regola è una sola: la combinazione si fa con due carte della mano e tre del tavolo. Sempre due, sempre tre."
+  },
+  {
+   "file": "tut_sky_omaha_o17_m",
+   "key": "tutorial.omaha.o17.main",
+   "step": "O17",
+   "kind": "main",
+   "seed": 45170,
+   "text": "Prima delle carte due giocatori puntano per obbligo: venti il Professionista, quaranta lo Squalo. Sono i bui: small blind e big blind."
+  },
+  {
+   "file": "tut_sky_omaha_o18_m",
+   "key": "tutorial.omaha.o18.main",
+   "step": "O18",
+   "kind": "main",
+   "seed": 45180,
+   "text": "Parli tu per primo. Restare costa quanto il big blind: quaranta fiches. Il primo pulsante adesso si chiama Call, e dice la cifra. Premi Call."
+  },
+  {
+   "file": "tut_sky_omaha_o18_r1",
+   "key": "tutorial.omaha.o18.rep1",
+   "step": "O18",
+   "kind": "rep1",
+   "seed": 45181,
+   "text": "Restare costa quaranta fiches, e due donne le valgono. Premi Call."
+  },
+  {
+   "file": "tut_sky_omaha_o18_r2",
+   "key": "tutorial.omaha.o18.rep2",
+   "step": "O18",
+   "kind": "rep2",
+   "seed": 45182,
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue carte. Dalle tue carte, scorri tre volte verso sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o19_m",
+   "key": "tutorial.omaha.o19.main",
+   "step": "O19",
+   "kind": "main",
+   "seed": 45190,
+   "text": "Giocatore uno, due e tre sono il Ragazzo, il Professionista e lo Squalo: al tavolo li senti chiamare per numero."
+  },
+  {
+   "file": "tut_sky_omaha_o20_m",
+   "key": "tutorial.omaha.o20.main",
+   "step": "O20",
+   "kind": "main",
+   "seed": 45200,
+   "text": "Il flop: tre carte comuni, scoperte sul tavolo. C'è una donna: con le tue due fa un tris."
+  },
+  {
+   "file": "tut_sky_omaha_o21_m",
+   "key": "tutorial.omaha.o21.main",
+   "step": "O21",
+   "kind": "main",
+   "seed": 45210,
+   "text": "Trovale: le carte comuni sono sul tavolo, sopra il piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o21_r1",
+   "key": "tutorial.omaha.o21.rep1",
+   "step": "O21",
+   "kind": "rep1",
+   "seed": 45211,
+   "text": "Cerca le carte comuni, al centro."
+  },
+  {
+   "file": "tut_sky_omaha_o21_r2",
+   "key": "tutorial.omaha.o21.rep2",
+   "step": "O21",
+   "kind": "rep2",
+   "seed": 45212,
+   "text": "Le carte comuni sono sul tavolo, sopra il piatto. Dal piatto, scorri una volta verso sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o22_m",
+   "key": "tutorial.omaha.o22.main",
+   "step": "O22",
+   "kind": "main",
+   "seed": 45220,
+   "text": "Tre cuori sul tavolo: chi ne ha due in mano ha un colore, che batte il tuo tris. Nessuno ha puntato: restare è gratis, e il primo pulsante ora si chiama Check. Premi Check."
+  },
+  {
+   "file": "tut_sky_omaha_o22_r1",
+   "key": "tutorial.omaha.o22.rep1",
+   "step": "O22",
+   "kind": "rep1",
+   "seed": 45221,
+   "text": "Restare è gratis. Premi Check."
+  },
+  {
+   "file": "tut_sky_omaha_o22_r2",
+   "key": "tutorial.omaha.o22.rep2",
+   "step": "O22",
+   "kind": "rep2",
+   "seed": 45222,
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue carte. È lo stesso di Call: si chiama Check quando restare è gratis."
+  },
+  {
+   "file": "tut_sky_omaha_o23_m",
+   "key": "tutorial.omaha.o23.main",
+   "step": "O23",
+   "kind": "main",
+   "seed": 45230,
+   "text": "Il turn: un altro cuore. Sul tavolo sono quattro, e tu in mano hai l'asso di cuori. A Texas sarebbe colore. Qui no: dalla mano ne servono due."
+  },
+  {
+   "file": "tut_sky_omaha_o24_m",
+   "key": "tutorial.omaha.o24.main",
+   "step": "O24",
+   "kind": "main",
+   "seed": 45240,
+   "text": "Il tuo asso da solo non conta: ti resta il tris di donne. Hanno passato tutti e due. Passa anche tu: premi Check."
+  },
+  {
+   "file": "tut_sky_omaha_o25_m",
+   "key": "tutorial.omaha.o25.main",
+   "step": "O25",
+   "kind": "main",
+   "seed": 45250,
+   "text": "Il river, l'ultima carta: un re. A te non cambia niente."
+  },
+  {
+   "file": "tut_sky_omaha_o26_m",
+   "key": "tutorial.omaha.o26.main",
+   "step": "O26",
+   "kind": "main",
+   "seed": 45260,
+   "text": "Il Professionista ha puntato sessanta, lo Squalo ha lasciato. Hai un tris di donne: sessanta fiches le vale. Premi Call."
+  },
+  {
+   "file": "tut_sky_omaha_o26_r1",
+   "key": "tutorial.omaha.o26.rep1",
+   "step": "O26",
+   "kind": "rep1",
+   "seed": 45261,
+   "text": "Sessanta fiches per vedere le carte, e il tuo tris le vale. Premi Call."
+  },
+  {
+   "file": "tut_sky_omaha_o27_m",
+   "key": "tutorial.omaha.o27.main",
+   "step": "O27",
+   "kind": "main",
+   "seed": 45270,
+   "text": "Lo showdown: si scoprono le carte. Il Professionista aveva due coppie, re e nove. Il tuo tris le batte: due donne dalla mano, una dal tavolo."
+  },
+  {
+   "file": "tut_sky_omaha_o28_m",
+   "key": "tutorial.omaha.o28.main",
+   "step": "O28",
+   "kind": "main",
+   "seed": 45280,
+   "text": "Il piatto è tuo. Trova le tue fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o29_m",
+   "key": "tutorial.omaha.o29.main",
+   "step": "O29",
+   "kind": "main",
+   "seed": 45290,
+   "text": "Duemilacentoquaranta. Eri partito da duemila."
+  },
+  {
+   "file": "tut_sky_omaha_o30_m",
+   "key": "tutorial.omaha.o30.main",
+   "step": "O30",
+   "kind": "main",
+   "seed": 45300,
+   "text": "Seconda mano. I bui girano: stavolta il big blind tocca a te, quaranta fiches prima di vedere le carte."
+  },
+  {
+   "file": "tut_sky_omaha_o31_m",
+   "key": "tutorial.omaha.o31.main",
+   "step": "O31",
+   "kind": "main",
+   "seed": 45310,
+   "text": "Asso e re di picche: con tre picche sul tavolo, il colore più alto sarebbe tuo. Il tuo buio è già nel piatto e nessuno ha rilanciato: restare è gratis. Premi Check."
+  },
+  {
+   "file": "tut_sky_omaha_o32_m",
+   "key": "tutorial.omaha.o32.main",
+   "step": "O32",
+   "kind": "main",
+   "seed": 45320,
+   "text": "Tre picche sul tavolo, e tu ne hai due con l'asso: colore all'asso. Due dalla mano, tre dal tavolo. Per ora nessuno può batterti."
+  },
+  {
+   "file": "tut_sky_omaha_o33_m",
+   "key": "tutorial.omaha.o33.main",
+   "step": "O33",
+   "kind": "main",
+   "seed": 45330,
+   "text": "Lo Squalo ha passato. Con la mano più forte non si aspetta: si punta, e chi vuole restare paga. Premi Raise."
+  },
+  {
+   "file": "tut_sky_omaha_o33_r1",
+   "key": "tutorial.omaha.o33.rep1",
+   "step": "O33",
+   "kind": "rep1",
+   "seed": 45331,
+   "text": "Con il colore all'asso si punta. Premi Raise."
+  },
+  {
+   "file": "tut_sky_omaha_o33_r2",
+   "key": "tutorial.omaha.o33.rep2",
+   "step": "O33",
+   "kind": "rep2",
+   "seed": 45332,
+   "text": "Raise è l'ultimo dei tre pulsanti, subito sopra le tue carte. Dalle tue carte, scorri una volta verso sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o34_m",
+   "key": "tutorial.omaha.o34.main",
+   "step": "O34",
+   "kind": "main",
+   "seed": 45340,
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: quaranta fiches, il minimo. Prima c'è meno, dopo c'è più."
+  },
+  {
+   "file": "tut_sky_omaha_o35_m",
+   "key": "tutorial.omaha.o35.main",
+   "step": "O35",
+   "kind": "main",
+   "seed": 45350,
+   "text": "Qui c'è la regola del tavolo. Scorri verso destra: dopo più c'è il pulsante Piatto, e dopo ancora la riga del tetto. Trovala."
+  },
+  {
+   "file": "tut_sky_omaha_o35_r1",
+   "key": "tutorial.omaha.o35.rep1",
+   "step": "O35",
+   "kind": "rep1",
+   "seed": 45351,
+   "text": "Cerca la riga del tetto: è nel riquadro, dopo il pulsante Piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o35_r2",
+   "key": "tutorial.omaha.o35.rep2",
+   "step": "O35",
+   "kind": "rep2",
+   "seed": 45352,
+   "text": "La riga del tetto è sotto la cifra, al centro del riquadro. Dalla cifra, scorri tre volte verso destra: più, Piatto, il tetto."
+  },
+  {
+   "file": "tut_sky_omaha_o36_m",
+   "key": "tutorial.omaha.o36.main",
+   "step": "O36",
+   "kind": "main",
+   "seed": 45360,
+   "text": "Centosessanta: quanto c'è nel piatto adesso. Più di così non puoi puntare, nemmeno con duemila fiches davanti. È il Pot Limit."
+  },
+  {
+   "file": "tut_sky_omaha_o37_m",
+   "key": "tutorial.omaha.o37.main",
+   "step": "O37",
+   "kind": "main",
+   "seed": 45370,
+   "text": "Torna indietro di uno: il pulsante Piatto porta la cifra al tetto in un colpo solo. Premilo."
+  },
+  {
+   "file": "tut_sky_omaha_o37_r1",
+   "key": "tutorial.omaha.o37.rep1",
+   "step": "O37",
+   "kind": "rep1",
+   "seed": 45371,
+   "text": "Porta la cifra al tetto: premi il pulsante Piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o37_r2",
+   "key": "tutorial.omaha.o37.rep2",
+   "step": "O37",
+   "kind": "rep2",
+   "seed": 45372,
+   "text": "Il pulsante Piatto è a destra di più, l'ultimo sulla riga della cifra. Dalla riga del tetto, scorri una volta verso sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o38_m",
+   "key": "tutorial.omaha.o38.main",
+   "step": "O38",
+   "kind": "main",
+   "seed": 45380,
+   "text": "Centosessanta. Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra."
+  },
+  {
+   "file": "tut_sky_omaha_o38_r1",
+   "key": "tutorial.omaha.o38.rep1",
+   "step": "O38",
+   "kind": "rep1",
+   "seed": 45381,
+   "text": "La cifra è giusta. Premi conferma."
+  },
+  {
+   "file": "tut_sky_omaha_o38_r2",
+   "key": "tutorial.omaha.o38.rep2",
+   "step": "O38",
+   "kind": "rep2",
+   "seed": 45382,
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Annulla. Al tetto VoiceOver la legge così: tetto pot limit, centosessanta fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o39_m",
+   "key": "tutorial.omaha.o39.main",
+   "step": "O39",
+   "kind": "main",
+   "seed": 45390,
+   "text": "Il riquadro si è chiuso e sei di nuovo sulle tue carte. Succede ogni volta."
+  },
+  {
+   "file": "tut_sky_omaha_o40_m",
+   "key": "tutorial.omaha.o40.main",
+   "step": "O40",
+   "kind": "main",
+   "seed": 45400,
+   "text": "Hanno lasciato tutti e tre. Il piatto è tuo senza scoprire le carte: anche così si vince."
+  },
+  {
+   "file": "tut_sky_omaha_o41_m",
+   "key": "tutorial.omaha.o41.main",
+   "step": "O41",
+   "kind": "main",
+   "seed": 45410,
+   "text": "Terza mano, l'ultima. Stavolta hai lo small blind: venti fiches."
+  },
+  {
+   "file": "tut_sky_omaha_o42_m",
+   "key": "tutorial.omaha.o42.main",
+   "step": "O42",
+   "kind": "main",
+   "seed": 45420,
+   "text": "Re, otto, cinque e due, di quattro semi: carte che non stanno insieme. E lo Squalo ha rilanciato quanto il piatto: restare costa altre centoventi fiches. Premi Fold."
+  },
+  {
+   "file": "tut_sky_omaha_o42_r1",
+   "key": "tutorial.omaha.o42.rep1",
+   "step": "O42",
+   "kind": "rep1",
+   "seed": 45421,
+   "text": "Con quattro carte così non si paga per vedere. Lascia la mano: premi Fold."
+  },
+  {
+   "file": "tut_sky_omaha_o42_r2",
+   "key": "tutorial.omaha.o42.rep2",
+   "step": "O42",
+   "kind": "rep2",
+   "seed": 45422,
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra."
+  },
+  {
+   "file": "tut_sky_omaha_o43_m",
+   "key": "tutorial.omaha.o43.main",
+   "step": "O43",
+   "kind": "main",
+   "seed": 45430,
+   "text": "Ha vinto lo Squalo, e a te è costato solo il buio. A Omaha le mani da lasciare sono più di quelle da giocare."
+  },
+  {
+   "file": "tut_sky_omaha_o44_m",
+   "key": "tutorial.omaha.o44.main",
+   "step": "O44",
+   "kind": "main",
+   "seed": 45440,
+   "text": "Hai visto quello che serve: due carte dalla mano, tre dal tavolo, e mai più del piatto."
+  },
+  {
+   "file": "tut_sky_omaha_o45_m",
+   "key": "tutorial.omaha.o45.main",
+   "step": "O45",
+   "kind": "main",
+   "seed": 45450,
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale."
+  },
+  {
+   "file": "tut_sky_omaha_o46_m",
+   "key": "tutorial.omaha.o46.main",
+   "step": "O46",
+   "kind": "main",
+   "seed": 45460,
+   "text": "Qui le fiches erano della casa: i tuoi gettoni sono quelli di prima. Quando sei pronto, trova Lascia il tavolo e premilo. Al tavolo vero non faccio sconti."
+  },
+  {
+   "file": "tut_sky_omaha_o46_r1",
+   "key": "tutorial.omaha.o46.rep1",
+   "step": "O46",
+   "kind": "rep1",
+   "seed": 45461,
+   "text": "Per uscire, premi Lascia il tavolo."
+  },
+  {
+   "file": "tut_sky_omaha_o46_r2",
+   "key": "tutorial.omaha.o46.rep2",
+   "step": "O46",
+   "kind": "rep2",
+   "seed": 45462,
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra. Scorrendo verso destra viene subito prima del Ragazzo."
+  }
+ ]
+}

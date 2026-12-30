@@ -7,9 +7,10 @@ costruiti e in gioco**, quelli del Riverwood: Texas Hold'em, Five-Card Draw e Bl
 | Documento | Che cosa contiene |
 |---|---|
 | [meccanismo](meccanismo.md) | Il progetto comune: regole di scrittura, mani preparate, macchina dei passi, precedenza del croupier, pulsanti oscurati, sottotitoli, ripiego senza audio, prove al banco. Dice anche com'è costruito |
-| [copione-texas](copione-texas.md) | Il Texas Hold'em, passo per passo: 49 passi, tre mani |
-| [copione-draw](copione-draw.md) | Il Five-Card Draw: 44 passi, tre mani |
-| [copione-blackjack](copione-blackjack.md) | Il Blackjack: 43 passi, cinque giri |
+| [copione-texas](copione-texas.md) | Il Texas Hold'em, passo per passo: 50 passi, tre mani |
+| [copione-draw](copione-draw.md) | Il Five-Card Draw: 45 passi, tre mani |
+| [copione-blackjack](copione-blackjack.md) | Il Blackjack: 44 passi, cinque giri |
+| [copione-omaha](copione-omaha.md) | L'Omaha Pot Limit: 47 passi, tre mani |
 | [scalette](scalette.md) | Le scalette di Roulette, Omaha, Stud e Machiavelli (e quelle, superate, di Draw e Blackjack) |
 | [conteggio](conteggio.md) | Caratteri e crediti: i tre contati, gli altri stimati |
 | [traduzioni-en.json](traduzioni-en.json) | Le frasi e le etichette in inglese, una per ogni testo italiano |
@@ -53,7 +54,7 @@ La voce: [ricetta del croupier del Riverwood](../audio/Riverwood_croupier_ricett
 | Riverwood | Five-Card Draw | il croupier del Riverwood | **in gioco** |
 | Riverwood | Blackjack | il croupier del Riverwood | **in gioco** |
 | Riverwood | Roulette | il croupier del Riverwood, come voce della casa (D-104) | rimandato: solo la scaletta |
-| Skypool | Omaha Pot Limit | la croupier dello Skypool | scaletta |
+| Skypool | Omaha Pot Limit | la croupier dello Skypool | **in gioco**, con il ripiego di sintesi finché la voce non è prodotta ([D-158](../decisions/D-158.md)) |
 | ClockTower | Machiavelli | il custode anziano | scaletta |
 | ClockTower | Seven-Card Stud | il custode anziano | scaletta |
 

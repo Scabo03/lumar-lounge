@@ -1,0 +1,134 @@
+{
+ "_": "Campioni delle due voci nuove dei croupier: la croupier dello Skypool (Violetta) e il custode del ClockTower (Spuds Oxley), tutte e due con Eleven v4 e stabilita 0,75. Sei frasi per voce nel carattere del personaggio, sul modello dei campioni del Riverwood (D-144): un benvenuto, un'istruzione, una spiegazione, una ripetizione che dice dove sta un pulsante, una frase breve, e una sesta con le parole che restano da sentire. Per ogni voce una frase ha anche la gemella con un tag di tono in testa, stesso seme: cosi cio che cambia e solo il tag.",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "similarity_boost": 0.75,
+ "use_speaker_boost": true,
+ "retries": 0,
+ "voices": {
+  "croupier-skypool": {
+   "voice_id": "gfKKsLN1k0oYYN9n2dXX",
+   "name": "Violetta - Ringing, Bright and Joyful",
+   "gender": "female"
+  },
+  "custode-clocktower": {
+   "voice_id": "NOpBlnGInO9m6vDvFkFC",
+   "name": "Spuds Oxley - Wise and Approachable",
+   "gender": "male"
+  }
+ },
+ "samples": [
+  {
+   "file": "S1_skypool_benvenuto_seme-5301",
+   "who": "croupier-skypool",
+   "kind": "benvenuto",
+   "text": "Benvenuto allo Skypool. Io sono la croupier. Il tavolo è il Marble, il gioco è Omaha, e stasera le fiches le mette la casa. Non capita spesso.",
+   "stability": 0.75,
+   "seed": 5301
+  },
+  {
+   "file": "S2_skypool_istruzione_seme-5302",
+   "who": "croupier-skypool",
+   "kind": "istruzione",
+   "text": "Nessuno ha puntato, e vedere la prossima carta non ti costa niente. Le cose gratis, qui, sono poche: prendila. Premi Check.",
+   "stability": 0.75,
+   "seed": 5302
+  },
+  {
+   "file": "S3_skypool_spiegazione_seme-5303",
+   "who": "croupier-skypool",
+   "kind": "spiegazione",
+   "text": "A Omaha la regola è una sola: due carte dalla mano e tre dal tavolo, sempre. Sul tavolo ci sono quattro cuori e tu ne hai uno: non è colore.",
+   "stability": 0.75,
+   "seed": 5303
+  },
+  {
+   "file": "S4_skypool_ripetizione-precisa_seme-5304",
+   "who": "croupier-skypool",
+   "kind": "ripetizione-precisa",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Check o Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "stability": 0.75,
+   "seed": 5304
+  },
+  {
+   "file": "S4P_skypool_ripetizione-precisa_tag-patient_seme-5304",
+   "who": "croupier-skypool",
+   "kind": "ripetizione-precisa",
+   "text": "[patient] Fold è il secondo dei tre pulsanti, subito a destra di Check o Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "stability": 0.75,
+   "seed": 5304
+  },
+  {
+   "file": "S5_skypool_breve_seme-5305",
+   "who": "croupier-skypool",
+   "kind": "breve",
+   "text": "Colore all'asso. Si rilancia. Premi Raise.",
+   "stability": 0.75,
+   "seed": 5305
+  },
+  {
+   "file": "S6_skypool_pot-limit_seme-5306",
+   "who": "croupier-skypool",
+   "kind": "spiegazione",
+   "text": "Questo tavolo è Pot Limit: non puoi puntare più di quanto c'è nel piatto. Nel riquadro del rilancio, al posto di all-in, trovi il pulsante Piatto.",
+   "stability": 0.75,
+   "seed": 5306
+  },
+  {
+   "file": "C1_clocktower_benvenuto_seme-5401",
+   "who": "custode-clocktower",
+   "kind": "benvenuto",
+   "text": "Benvenuto al ClockTower. Io sono il custode di questa sala. Qui si gioca con calma, e si ragiona prima di calare. Stasera, poi, si gioca per imparare.",
+   "stability": 0.75,
+   "seed": 5401
+  },
+  {
+   "file": "C1W_clocktower_benvenuto_tag-warm_seme-5401",
+   "who": "custode-clocktower",
+   "kind": "benvenuto",
+   "text": "[warm] Benvenuto al ClockTower. Io sono il custode di questa sala. Qui si gioca con calma, e si ragiona prima di calare. Stasera, poi, si gioca per imparare.",
+   "stability": 0.75,
+   "seed": 5401
+  },
+  {
+   "file": "C2_clocktower_istruzione_seme-5402",
+   "who": "custode-clocktower",
+   "kind": "istruzione",
+   "text": "Lo Studente ha la carta scoperta più bassa, e paga la puntata obbligata. Ora la parola è tua: per restare in gioco, premi Call.",
+   "stability": 0.75,
+   "seed": 5402
+  },
+  {
+   "file": "C3_clocktower_spiegazione_seme-5403",
+   "who": "custode-clocktower",
+   "kind": "spiegazione",
+   "text": "Una combinazione è fatta di almeno tre carte: una scala dello stesso seme, oppure tre o quattro carte dello stesso valore, ciascuna di un seme diverso.",
+   "stability": 0.75,
+   "seed": 5403
+  },
+  {
+   "file": "C4_clocktower_ripetizione-precisa_seme-5404",
+   "who": "custode-clocktower",
+   "kind": "ripetizione-precisa",
+   "text": "Pesca è l'ultimo dei tre pulsanti, dopo Piazza e Passa, subito sopra la tua mano. Dall'intestazione della mano, scorri una volta verso sinistra.",
+   "stability": 0.75,
+   "seed": 5404
+  },
+  {
+   "file": "C5_clocktower_breve_seme-5405",
+   "who": "custode-clocktower",
+   "kind": "breve",
+   "text": "Tris di re. È il momento del rilancio: premi Raise.",
+   "stability": 0.75,
+   "seed": 5405
+  },
+  {
+   "file": "C6_clocktower_lasciare_seme-5406",
+   "who": "custode-clocktower",
+   "kind": "istruzione",
+   "text": "Il Professore mostra due assi, e ha puntato. Una coppia di sei non basta: si lascia la mano, senza rimpianti. Premi Fold.",
+   "stability": 0.75,
+   "seed": 5406
+  }
+ ]
+}

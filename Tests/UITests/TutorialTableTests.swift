@@ -146,12 +146,46 @@ final class TutorialAccountTests: XCTestCase {
         XCTAssertNil(Casinos.riverwood.tutorial(for: table("riverwood.table.roulette")))
     }
 
-    func testTheOtherCasinosHaveNoneYet() {
-        XCTAssertTrue(Casinos.skypool.tutorials.isEmpty)
+    func testTheSkypoolHasTheTutorialOfItsSpecialityAndOfNothingElse() {
+        XCTAssertEqual(Casinos.skypool.tutorials.map(\.id), ["skypool.tutorial.omaha"])
+        XCTAssertEqual(Casinos.skypool.tutorials.first?.tableID, "skypool.table.marble")
+        // The Skypool hosts Texas, Blackjack and Roulette too: those have their tutorial at the
+        // Riverwood and only there (D-139), so here the croupier offers nothing at their tables.
+        let state = AppState(account: PlayerAccount(store: store, freePlay: true), tutorials: progress)
+        state.openCasino(Casinos.skypool)
+        for table in Casinos.skypool.tables {
+            XCTAssertEqual(state.tutorialToOffer(at: table)?.id, table.id == "skypool.table.marble" ? "skypool.tutorial.omaha" : nil,
+                           "\(table.id)")
+        }
+    }
+
+    func testTheOmahaTutorialNeverTouchesTheChips() {
+        store.value = 500        // not even the Marble's buy-in: a tutorial costs nothing
+        let state = AppState(account: PlayerAccount(store: store, freePlay: false), tutorials: progress)
+        state.openCasino(Casinos.skypool)
+        let tutorial = Casinos.skypool.tutorials[0]
+        state.openTutorial(tutorial)
+        XCTAssertEqual(state.tableEntry, .tutorial(offer: false))
+        XCTAssertEqual(state.screen, .table(Casinos.skypool.tables.first { $0.id == "skypool.table.marble" }!))
+        state.leaveTable(cashingOut: 2240)
+        XCTAssertEqual(state.chips, 500)
+        XCTAssertEqual(store.value, 500)
+        XCTAssertEqual(state.screen, .casino(Casinos.skypool))
+    }
+
+    func testTheOfferAtTheMarbleIsItsOwnAndNotTheRiverwoods() {
+        progress.markOffered(.texas, at: "riverwood")
+        store.value = 20_000
+        let state = AppState(account: PlayerAccount(store: store, freePlay: false), tutorials: progress)
+        state.openCasino(Casinos.skypool)
+        let marble = Casinos.skypool.tables.first { $0.id == "skypool.table.marble" }!
+        state.enter(marble)
+        XCTAssertEqual(state.tableEntry, .tutorial(offer: true), "the first time at the Omaha of the Skypool")
+        XCTAssertEqual(state.chips, 20_000, "the offer comes before the buy-in")
+    }
+
+    func testTheClockTowerHasNoneYet() {
         XCTAssertTrue(Casinos.clockTower.tutorials.isEmpty)
-        // The Skypool hosts Texas and Blackjack too: there the croupier offers nothing.
-        let state = app()
-        for table in Casinos.skypool.tables { XCTAssertNil(state.tutorialToOffer(at: table)) }
     }
 
     func testEveryTutorialIsPlayedAtATableOfItsCasinoAndOfItsGame() {
@@ -201,7 +235,7 @@ final class TutorialDirectorTests: XCTestCase {
 
     private func director(_ game: TutorialGame, offer: Bool, declined: @escaping () -> Void = {}) -> TutorialDirector {
         let store = UserDefaults(suiteName: "lumar.tests.director.\(UUID().uuidString)")!
-        let director = TutorialDirector(script: .riverwood(game), casinoID: "riverwood", offer: offer,
+        let director = TutorialDirector(script: .of(game), casinoID: "riverwood", offer: offer,
                                         progress: TutorialProgress(store: store))
         director.attach(conductor: conductor, announcements: queue, audio: audio, labelOf: { _ in nil }, onDeclined: declined)
         running = Task { await director.run() }

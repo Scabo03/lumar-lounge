@@ -79,6 +79,8 @@ public final class OmahaTableViewModel: ObservableObject {
             guard oldValue != nil, raiseBox == nil else { return }
             focusReturnToken += 1
             AnnouncementQueue.landingAsked()
+            tutorial?.valueChanged(nil)
+            tutorial?.presented(.boxClosed)
         }
     }
     /// Bumped when a modal box closes, so the hero zone can claim VoiceOver
@@ -115,6 +117,13 @@ public final class OmahaTableViewModel: ObservableObject {
     /// bot voices. Default `.skypool` (the Marble table's home).
     private let casinoAudio: CasinoAudio
     private let onLeave: (Int) -> Void
+    /// The tutorial played at this table, or nil at a table played for chips (D-158). With one,
+    /// the hands are the prepared ones, the opponents follow the script, and the consumer
+    /// asks the tutorial before presenting anything — nothing else about the table changes.
+    public let tutorial: TutorialDirector?
+    private let preparedHands: PreparedOmahaTable?
+    /// Bumped whenever what the tutorial shows on the buttons may have changed.
+    @Published public private(set) var tutorialRevision = 0
 
     private var leaveAfterHand = false
     /// Set once the player has stood up: stop narrating, never offer another turn (D-086).
@@ -142,6 +151,8 @@ public final class OmahaTableViewModel: ObservableObject {
                 rules: OmahaTableRules = .skypoolMarble,
                 returnLabel: String,
                 casinoAudio: CasinoAudio = .skypool,
+                tutorial: TutorialDirector? = nil,
+                onDeclineTutorial: @escaping () -> Void = {},
                 onLeave: @escaping (Int) -> Void = { _ in }) {
         self.fastMode = fastMode
         self.readiness = InputReadiness(settle: fastMode ? 0 : InputReadiness.defaultSettle)
@@ -151,9 +162,13 @@ public final class OmahaTableViewModel: ObservableObject {
         self.returnLabel = returnLabel
         self.casinoAudio = casinoAudio
         self.onLeave = onLeave
+        self.tutorial = tutorial
+        let prepared = tutorial == nil ? nil : SkypoolTutorialHands.omaha
+        self.preparedHands = prepared
 
         let rootSeed = seed ?? UInt64.random(in: .min ... .max)
-        let startingChips = rules.buyIn
+        // In a tutorial the fiches are the table's own, and not the player's (D-142).
+        let startingChips = prepared?.chips ?? rules.buyIn
         let nameKeys = ["seat.name.sky.novice", "seat.name.sky.rock", "seat.name.sky.aggressor"]
         let bots = zip(1...3, rules.personalities).map { (id: $0.0, personality: $0.1) }
         var assignments = [OmahaSeatAssignment(position: 0, playerID: 0, chips: startingChips, provider: human)]
@@ -165,9 +180,14 @@ public final class OmahaTableViewModel: ObservableObject {
                                                    provider: OmahaBotActionProvider(HeuristicOmahaBot(personality: bot.personality,
                                                                                                       seed: UInt64(bot.id) * 101 &+ rootSeed))))
         }
-        self.session = OwnedSlot(OmahaSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
-                                                    smallBlind: rules.smallBlind, bigBlind: rules.bigBlind,
-                                                    seed: seed, escalation: rules.escalation))
+        if let prepared {
+            // The prepared table: scripted opponents, the script's blinds and button (D-142).
+            self.session = OwnedSlot(prepared.makeDriver(hero: human))
+        } else {
+            self.session = OwnedSlot(OmahaSessionDriver(capacity: 4, seats: assignments, buttonPosition: 0,
+                                                        smallBlind: rules.smallBlind, bigBlind: rules.bigBlind,
+                                                        seed: seed, escalation: rules.escalation))
+        }
 
         var names = [0: uiLocalized("seat.name.you")]
         for (bot, key) in zip(bots, nameKeys) { names[bot.id] = uiLocalized(key) }
@@ -179,12 +199,25 @@ public final class OmahaTableViewModel: ObservableObject {
                                                 ambient: casinoAudio.ambient,
                                                 chipSet: TableChipSet.forNewSession(seed: rootSeed))
         self.conductor = SpeechConductor(audio: audio, queue: announcements)
+        // In a tutorial the opponents' colour is off: it is atmosphere, and there it would
+        // take room from the voice that teaches. An empty palette is silence by construction.
         self.botColour = BotColour(heroSeatID: 0, characters: characters, seed: rootSeed &+ 555,
-                                   voices: casinoAudio.botVoices)
+                                   voices: tutorial == nil ? casinoAudio.botVoices : BotVoices())
 
         self.state = OmahaTableState(
             seats: ([0] + bots.map { $0.id }).map { OmahaSeatPresentation(id: $0, position: $0, chips: startingChips) },
-            heroSeatID: 0, smallBlind: rules.smallBlind, bigBlind: rules.bigBlind)
+            heroSeatID: 0, smallBlind: prepared?.smallBlind ?? rules.smallBlind,
+            bigBlind: prepared?.bigBlind ?? rules.bigBlind)
+
+        if let tutorial {
+            // In a tutorial a line takes its time even with nobody listening: the croupier's
+            // words may be all there is, written in the subtitles (D-141).
+            announcements.pacedWhenSilent = true
+            tutorial.attach(conductor: conductor, announcements: announcements, audio: audio,
+                            labelOf: { [weak self] identifier in self?.tutorialLabel(of: identifier) },
+                            onDeclined: onDeclineTutorial)
+            tutorial.onChange = { [weak self] in self?.tutorialRevision &+= 1 }
+        }
     }
 
     // MARK: - Leaving
@@ -199,6 +232,15 @@ public final class OmahaTableViewModel: ObservableObject {
         hasLeft = true
         leaveAfterHand = true
         pendingLeave = false
+        if let tutorial {
+            // Leaving is always allowed, at any step. The fiches were the table's: nothing is
+            // cashed out, and the player's own chips are what they were (D-142).
+            tutorial.accepted(.leave)
+            tutorial.stop()
+            Task { await human.abandon() }
+            onLeave(0)
+            return
+        }
         // Leaving EARLY forfeits part of the stack, scaled by how well the player was
         // doing (D-099); the natural end keeps everything.
         let opponents = state.seats.filter { $0.id != heroSeatID }
@@ -224,7 +266,8 @@ public final class OmahaTableViewModel: ObservableObject {
         async let producing: Void = produce(driver)
         async let consuming: Void = consume()
         async let narrating: Void = audioDirector.run(audioStream)
-        _ = await (relaying, producing, consuming, narrating)
+        async let teaching: Void = tutorial?.run() ?? ()
+        _ = await (relaying, producing, consuming, narrating, teaching)
     }
 
     private func relay(_ stream: AsyncStream<OmahaSessionEvent>) async {
@@ -233,6 +276,22 @@ public final class OmahaTableViewModel: ObservableObject {
     }
 
     private func produce(_ driver: sending OmahaSessionDriver) async {
+        if let preparedHands {
+            // The tutorial's hands, in order, each from its prepared deck (D-142). After the
+            // last one the table stays as it is until the player stands up: nothing more is
+            // dealt, and the session ends when they leave.
+            for index in preparedHands.hands.indices {
+                await gate.acquire()
+                if Task.isCancelled || leaveAfterHand { break }
+                _ = try? await driver.playHand(deck: preparedHands.deck(forHand: index))
+                if leaveAfterHand { break }
+            }
+            while !Task.isCancelled, !leaveAfterHand {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            await driver.endSession()
+            return
+        }
         while !Task.isCancelled && driver.canDealNextHand {
             await gate.acquire()
             if Task.isCancelled || leaveAfterHand { break }
@@ -262,7 +321,28 @@ public final class OmahaTableViewModel: ObservableObject {
 
     // MARK: - Presenting events (human paced)
 
+    /// The moment of the game an event is, for a tutorial that may be waiting for it.
+    static func tutorialMoment(_ payload: OmahaEventPayload) -> TutorialMoment {
+        switch payload {
+        case .handBegan: return .handStarted
+        case .privateHoleCards: return .dealt
+        case .playerActed: return .acted
+        case .streetOpened: return .street
+        case .handShown, .potAwarded: return .showdown
+        case .handEnded: return .handEnded
+        default: return .other
+        }
+    }
+
     private func present(_ payload: OmahaEventPayload) async {
+        // In a tutorial nothing is presented in the middle of a step: the consumer asks first,
+        // and waits (D-140). The producer has long since run on; rhythm lives here.
+        let moment = Self.tutorialMoment(payload)
+        if let tutorial {
+            await tutorial.hold(until: moment, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
+        defer { tutorial?.presented(moment) }
         diag("ui.present", ["event": String(describing: payload).prefix(200).description])
         switch payload {
         case let .handBegan(_, _, _, _, _, _, _, seats):
@@ -327,8 +407,16 @@ public final class OmahaTableViewModel: ObservableObject {
             state = OmahaTableReducer.reduce(state, payload)
             // A bot's reaction, after the pot conclusion, on a free channel only (D-133).
             sayColour(botColour.handEnded(chips: chips), .toAnyLine)
-            await gate.release()
-            await pace(payload, human: 1.2)
+            if let tutorial {
+                // The next hand is dealt when the croupier has finished with this one.
+                await pace(payload, human: 1.2)
+                tutorial.presented(.handEnded)
+                await tutorial.hold(until: .nextDeal, unless: { self.hasLeft })
+                await gate.release()
+            } else {
+                await gate.release()
+                await pace(payload, human: 1.2)
+            }
 
         case .sessionEnded:
             state = OmahaTableReducer.reduce(state, payload)
@@ -347,8 +435,10 @@ public final class OmahaTableViewModel: ObservableObject {
     private func pace(_ payload: OmahaEventPayload, human: Double) async {
         // Fast-forwarding after the human folded: no pause until the payoff (D-087).
         if fastForward, !Self.isPayoff(payload) { return }
-        announcements.pacedWhenSilent = mode.isEnabled
-        if isListening { await awaitSpokenChannelQuiet() } else { await pause(human) }
+        announcements.pacedWhenSilent = mode.isEnabled || tutorial != nil
+        // In a tutorial the table waits for the spoken channel always, VoiceOver or not: the
+        // croupier speaks anyway, and a phrase never starts in the middle of the narration.
+        if isListening || tutorial != nil { await awaitSpokenChannelQuiet() } else { await pause(human) }
     }
 
     private func awaitSpokenChannelQuiet() async {
@@ -384,7 +474,7 @@ public final class OmahaTableViewModel: ObservableObject {
     /// Sends a plan to the conductor, resolving the croupier LEAD + register fallback
     /// through the HOSTING CASINO's palette (D-067) — the Skypool's own croupier here.
     private func say(_ plan: OmahaSpeechPlan, reason: String) {
-        let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
+        let (lead, fbKey) = tableCroupier(plan.croupier)
         let fallback = fbKey.map(uiLocalized) ?? plan.croupierFallback.map(OmahaSpeechMap.text)
         conductor.say(lead: lead, synthesis: plan.synthesis.map(OmahaSpeechMap.text),
                       fallback: fallback, priority: priority(of: plan), reason: reason)
@@ -396,9 +486,11 @@ public final class OmahaTableViewModel: ObservableObject {
         let synth = plan.synthesis.map(OmahaSpeechMap.text)
         // The map decides the priority (D-094): chatter is LOW, the one action that
         // answers the player is promised (D-120).
-        let level = plan.synthesis.map { OmahaSpeechMap.priority(for: $0, answeringThePlayer: answers) } ?? .medium
+        let level = plan.synthesis.map {
+            OmahaSpeechMap.priority(for: $0, answeringThePlayer: answers, inATutorial: tutorial != nil)
+        } ?? .medium
         if plan.croupier != nil {
-            let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
+            let (lead, fbKey) = tableCroupier(plan.croupier)
             conductor.say(lead: lead, leadCategory: .croupier, synthesis: synth,
                           fallback: fbKey.map(uiLocalized), priority: level, reason: "action-allin")
         } else if seatID != heroSeatID {
@@ -417,9 +509,24 @@ public final class OmahaTableViewModel: ObservableObject {
     }
 
     private func priority(of plan: OmahaSpeechPlan) -> AnnouncementPriority {
-        if let s = plan.synthesis { return OmahaSpeechMap.priority(for: s) }
-        if let f = plan.croupierFallback { return OmahaSpeechMap.priority(for: f) }
+        let taught = tutorial != nil
+        if let s = plan.synthesis { return OmahaSpeechMap.priority(for: s, answeringThePlayer: false, inATutorial: taught) }
+        if let f = plan.croupierFallback { return OmahaSpeechMap.priority(for: f, answeringThePlayer: false, inATutorial: taught) }
         return .medium
+    }
+
+    /// The table croupier's clip for a cue. In a tutorial it sounds only if the table's
+    /// announcements have the voice of the tutorial's phrases: two croupiers in one hand
+    /// would be worse than a silent one, and the script names every moment by itself (D-140).
+    ///
+    /// Only a CLIP is another voice. A cue whose file is not in the bundle is said by
+    /// VoiceOver, like every other line of the table, and stays.
+    private func tableCroupier(_ id: SoundID?) -> (sound: SoundID?, fallbackKey: String?) {
+        let resolved = casinoAudio.croupier(id)
+        if tutorial != nil, !casinoAudio.tableSpeaksInTutorials, let clip = resolved.sound, audio.isAvailable(clip) {
+            return (nil, nil)
+        }
+        return resolved
     }
 
     private func speakPot(_ payload: OmahaEventPayload) {
@@ -427,8 +534,8 @@ public final class OmahaTableViewModel: ObservableObject {
         potAnnounced = true
         let plan = OmahaSpeechMap.plan(for: payload, heroSeatID: heroSeatID, names: names)
         let line = OmahaSpeechMap.potLine(winners: winners, shown: shown, heroSeatID: heroSeatID, names: names)
-        let prio = line.map(OmahaSpeechMap.priority) ?? .high
-        let (lead, fbKey) = casinoAudio.croupier(plan.croupier)
+        let prio = line.map { OmahaSpeechMap.priority(for: $0, answeringThePlayer: false, inATutorial: tutorial != nil) } ?? .high
+        let (lead, fbKey) = tableCroupier(plan.croupier)
         conductor.say(lead: lead, synthesis: line.map(OmahaSpeechMap.text), fallback: fbKey.map(uiLocalized),
                       priority: prio, reason: "pot")
     }
@@ -438,6 +545,10 @@ public final class OmahaTableViewModel: ObservableObject {
     private func runHumanTurn(_ context: OmahaBotContext) async {
         // The player has left: never offer a turn again (D-086).
         if hasLeft { return }
+        if let tutorial {
+            await tutorial.hold(until: .turn, unless: { self.hasLeft })
+            if hasLeft { return }
+        }
         let info = OmahaTurnInfo(from: context)
         humanTurn = info
         diag("ui.suspend", ["kind": "turn"])
@@ -445,10 +556,14 @@ public final class OmahaTableViewModel: ObservableObject {
         conductor.flushPending()
         // The croupier's "it's your turn" — the casino's own voice (silent until its mp3
         // exists → the register fallback so the blind player always hears the turn, D-067).
-        let (lead, fbKey) = casinoAudio.croupier(SoundCatalog.voSkyYourTurn)
-        conductor.say(lead: lead, synthesis: nil,
-                      fallback: fbKey.map(uiLocalized) ?? uiLocalized("omaha.announce.yourturn"),
+        let (lead, fbKey) = tableCroupier(SoundCatalog.voSkyYourTurn)
+        // A clip that keeps quiet in a tutorial (D-140) leaves no lead: the turn is then said
+        // by VoiceOver, with the words the table has for it — never left unsaid.
+        let turnLine = uiLocalized("omaha.announce.yourturn")
+        conductor.say(lead: lead, synthesis: tutorial != nil && lead == nil ? turnLine : nil,
+                      fallback: fbKey.map(uiLocalized) ?? turnLine,
                       priority: .high, reason: "your-turn")
+        tutorial?.presented(.turn)
         await withCheckedContinuation { turnContinuation = $0 }
         humanTurn = nil
         raiseBox = nil
@@ -492,24 +607,35 @@ public final class OmahaTableViewModel: ObservableObject {
     // MARK: - Action-bar + raise-box intents (called by the view)
 
     public func fold() {
-        guard acceptsInput() else { return }
+        guard tutorialAllows(.fold), acceptsInput() else { return }
+        tutorial?.accepted(.fold)
         playUI(SoundCatalog.uiButtonTap)
         fastForward = true      // run straight to the showdown (D-087)
         act(.fold)
     }
 
     public func checkOrCall() {
-        guard let turn = humanTurn, acceptsInput() else { return }
+        guard tutorialAllows(.checkCall), let turn = humanTurn, acceptsInput() else { return }
+        tutorial?.accepted(.checkCall)
         playUI(SoundCatalog.uiButtonTap)
         act(turn.canCheck ? .check : .call)
     }
 
     public func openRaiseBox() {
-        guard let turn = humanTurn, turn.canBetOrRaise else { return }
+        guard tutorialAllows(.raise), let turn = humanTurn, turn.canBetOrRaise else { return }
+        tutorial?.accepted(.raise)
         playUI(SoundCatalog.uiBoxOpen)
         raiseTurn = turn
         diag("ui.suspend", ["kind": "raiseBox"])
-        raiseBox = RaiseBoxState(minTo: turn.minTo, maxTo: turn.maxTo, isBet: turn.isBet)
+        let box = RaiseBoxState(minTo: turn.minTo, maxTo: turn.maxTo, isBet: turn.isBet)
+        raiseBox = box
+        if let tutorial {
+            // The box lands VoiceOver on its amount: declared now, so the phrase that explains
+            // the box waits for that reading even if it is asked for before the box renders.
+            AnnouncementQueue.landingAsked()
+            tutorial.valueChanged(.amount(box.value))
+            tutorial.presented(.boxOpened)
+        }
     }
 
     /// Whether the current raise box's max is a real all-in shove (else it's the pot).
@@ -522,6 +648,7 @@ public final class OmahaTableViewModel: ObservableObject {
         playUI(SoundCatalog.uiRaisePlus)
         box.increase(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     public func raiseMinus() {
@@ -529,14 +656,16 @@ public final class OmahaTableViewModel: ObservableObject {
         playUI(SoundCatalog.uiRaiseMinus)
         box.decrease(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     /// Jump to the maximum: an all-in if the stack allows it, otherwise the pot cap.
     public func raiseMax() {
-        guard var box = raiseBox else { return }
+        guard tutorialAllows(.raiseAllIn), var box = raiseBox else { return }
         playUI(SoundCatalog.uiAllInTrigger)
         box.toMax(); raiseBox = box
         announceRaiseValue(box)
+        tutorial?.valueChanged(.amount(box.value))
     }
 
     /// Announce the new amount; at the pot-capped maximum say so explicitly (D-066).
@@ -549,7 +678,8 @@ public final class OmahaTableViewModel: ObservableObject {
     }
 
     public func confirmRaise() {
-        guard let box = raiseBox, acceptsInput() else { return }
+        guard tutorialAllows(.raiseConfirm), let box = raiseBox, acceptsInput() else { return }
+        tutorial?.accepted(.raiseConfirm)
         playUI(SoundCatalog.uiConfirm)
         // Always a bet/raise "to" the chosen value: the engine makes it all-in
         // automatically when the value equals the whole stack; a pot-capped max is a
@@ -557,7 +687,50 @@ public final class OmahaTableViewModel: ObservableObject {
         act(box.isBet ? .bet(box.value) : .raise(box.value))
     }
 
-    public func cancelRaise() { playUI(SoundCatalog.uiBoxClose); raiseBox = nil }
+    public func cancelRaise() {
+        guard tutorialAllows(.raiseCancel) else { return }
+        playUI(SoundCatalog.uiBoxClose); raiseBox = nil
+    }
+
+    // MARK: - The tutorial at this table (D-158)
+
+    /// Whether the game may act on a press. A dimmed control does not act: it says why. A
+    /// choice is the tutorial's own press, and the game never sees it.
+    private func tutorialAllows(_ control: TutorialControl) -> Bool {
+        guard let tutorial else { return true }
+        switch tutorial.verdict(for: control) {
+        case .refused:
+            tutorial.refuse(control)
+            return false
+        case .expected(consumed: true):
+            playUI(SoundCatalog.uiButtonTap)
+            tutorial.accepted(control)
+            return false
+        case .expected(consumed: false), .free:
+            return true
+        }
+    }
+
+    /// How a button looks and reads while a tutorial is on; nil at a table played for chips.
+    public func tutorialFace(_ control: TutorialControl, name: String) -> TutorialButtonFace? {
+        tutorial?.face(for: control, name: name)
+    }
+
+    /// What the element with this identifier reads right now — how the tutorial recognises
+    /// where VoiceOver's cursor is when the system does not say which element it landed on.
+    private func tutorialLabel(of identifier: String) -> String? {
+        switch identifier {
+        case "hero.stack": return uiLocalized("hero.stack.a11y", state.seat(heroSeatID)?.chips ?? 0)
+        case "omahatable.pot": return uiLocalized("pot.a11y", state.pot)
+        case "hero.cards":
+            return state.heroCards.flatMap { $0.count == 4 ? uiLocalized("omaha.hero.cards.a11y", OmahaSpeechMap.omahaHoleSpoken($0)) : nil }
+                ?? uiLocalized("omaha.nocards.a11y")
+        case "omahatable.board":
+            return state.board.isEmpty ? uiLocalized("board.a11y.empty") : uiLocalized("board.a11y", CardText.spoken(state.board))
+        case "raise.cap": return uiLocalized("omaha.raise.cap.a11y", raiseCapTo)
+        default: return nil
+        }
+    }
 
     // MARK: - Outcome
 

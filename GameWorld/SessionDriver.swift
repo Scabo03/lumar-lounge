@@ -269,6 +269,7 @@ public final class SessionDriver {
             let index = hand.seats.firstIndex { $0.id == actingID }!
             let streetBetBefore = hand.seats[index].streetBet
             let stackBefore = hand.seats[index].stack
+            let totalBetBefore = hand.seats[index].totalBet
             let currentBetBefore = hand.currentBet
             let boardCountBefore = hand.board.count
 
@@ -277,13 +278,15 @@ public final class SessionDriver {
             let action = legalize(requested ?? .fold, context.legal)
             try hand.apply(action) // legalize guarantees legality → never throws here
 
-            let stackAfter = hand.seats.first { $0.id == actingID }!.stack
-            let committed = stackBefore - stackAfter
+            // What the seat PUT IN, read from what it has bet — not from its stack: the action
+            // that ends the hand is followed at once by the payout, and a winner's stack has
+            // then already grown by the pot (D-157).
+            let committed = hand.seats.first { $0.id == actingID }!.totalBet - totalBetBefore
             let acted = classify(action: action,
                                  currentBetBefore: currentBetBefore,
                                  toStreetBet: streetBetBefore + committed,
                                  committed: committed,
-                                 isAllIn: stackAfter == 0)
+                                 isAllIn: committed == stackBefore && stackBefore > 0)
             await emit(.playerActed(seatID: actingID, action: acted))
             await emitStreetOpenings(before: boardCountBefore, board: hand.board)
         }

@@ -8,8 +8,13 @@ educational label on a dimmed button. This tool reads the scripts and writes, fr
   * the same block of Resources/en.lproj/Localizable.strings, from the translations in
     docs/tutorial/traduzioni-en.json (keyed by the Italian text, so a phrase that changes loses its
     translation and the tool says so);
-  * the production recipes of the voice, docs/audio/riverwood-croupier/frasi-<game>.json: one
-    request per DISTINCT phrase, with its file name and its seed (D-146).
+  * the production recipes of each voice, docs/audio/<voice>/frasi-<game>.json: one request per
+    DISTINCT phrase of that voice, with its file name and its seed (D-146, D-154).
+
+Every game is told by the croupier of its casino, and each croupier is a VOICE of its own: the
+Riverwood's (Texas, Draw, Blackjack), the Skypool's (Omaha), the ClockTower's keeper (Stud,
+Machiavelli). The same words said by the same voice are one clip, whichever game says them; the
+same words said by two voices are two.
 
 EVERY TEXT HAS THREE WRITINGS (docs/tutorial/meccanismo.md, §11), and the script holds the one the
 voice says:
@@ -34,8 +39,22 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-GAMES = ["texas", "draw", "blackjack"]
-SEED_BASE = {"texas": 5000, "draw": 15000, "blackjack": 25000}
+# The voices, each with the folder of its recipes, the prefix of its clips and how its recipe
+# files describe it; and the games each one tells, in the order their clips are named.
+VOICES = {
+    "riverwood": {"folder": "riverwood-croupier", "recipe": "riverwood-croupier-v1", "prefix": "tut_rw",
+                  "who": "del croupier del Riverwood", "doc": "Riverwood_croupier_ricetta_voce.md"},
+    "skypool": {"folder": "skypool-croupier", "recipe": "skypool-croupier-v1", "prefix": "tut_sky",
+                "who": "della croupier dello Skypool", "doc": "Skypool_croupier_ricetta_voce.md"},
+    "clocktower": {"folder": "clocktower-custode", "recipe": "clocktower-custode-v1", "prefix": "tut_ct",
+                   "who": "del custode del ClockTower", "doc": "ClockTower_custode_ricetta_voce.md"},
+}
+GAME_VOICE = {"texas": "riverwood", "draw": "riverwood", "blackjack": "riverwood", "omaha": "skypool",
+              "stud": "clocktower", "machiavelli": "clocktower"}
+SEED_BASE = {"texas": 5000, "draw": 15000, "blackjack": 25000, "omaha": 45000, "stud": 55000,
+             "machiavelli": 65000}
+# Only the games whose script is written: a game enters when its copione-<game>.md does.
+GAMES = [g for g in GAME_VOICE if (ROOT / "docs" / "tutorial" / f"copione-{g}.md").exists()]
 KINDS = {"> **Croupier:**": ("main", "m", 0),
          "> **Prima ripetizione:**": ("rep1", "r1", 1),
          "> **Seconda ripetizione:**": ("rep2", "r2", 2)}
@@ -44,6 +63,8 @@ END = "/* tutorial:fine */"
 
 # The few phrases that carry a tone tag, in front of the whole phrase (D-146): the three welcomes.
 # This croupier stays rather neutral; a tag is spent only where it is really needed.
+# The two new voices carry none: the Skypool's croupier is cynical and the keeper measured, and
+# their tone is in the words (D-154).
 TAGS = {("texas", "T01", "main"): "warm", ("draw", "D01", "main"): "warm", ("blackjack", "B01", "main"): "warm"}
 
 # What the screen shows where the voice says something else (Blackjack, D-095).
@@ -55,7 +76,8 @@ SAID = [(r"\bCheck\b", "cek"), (r"\bCall\b", "col"), (r"\bFold\b", "fohld"), (r"
         (r"\bAll-in\b", "Ol-in"), (r"\ball-in\b", "ol-in"),
         (r"\bfoldare\b", "fouldare"), (r"\bfolderebbe\b", "foulderebbe"), (r"\bfoldano\b", "fouldano"),
         (r"\bShowdown\b", "Sciodaun"), (r"\bshowdown\b", "sciodaun"),
-        (r"\bsmall blind\b", "smòl blaind"), (r"\bbig blind\b", "big blaind"), (r"\bturn\b", "tern")]
+        (r"\bsmall blind\b", "smòl blaind"), (r"\bbig blind\b", "big blaind"), (r"\bturn\b", "tern"),
+        (r"\bSkypool\b", "Skai pul"), (r"\bClockTower\b", "Clock Tower")]
 
 # The names a script gives to the controls of a dimmed-label list, and the ids the app knows.
 CONTROLS = {
@@ -104,7 +126,7 @@ def read(game):
         if row:
             sets[row.group(1)] = row.group(2)
             continue
-        heading = re.match(r"^### ([TDB]\d+) · (\w+) · (.+)$", line)
+        heading = re.match(r"^### ([A-Z]\d+) · (\w+) · (.+)$", line)
         if heading:
             step = {"id": heading.group(1), "kind": heading.group(2), "name": heading.group(3),
                     "phrases": {}, "labels": [], "choice": None}
@@ -143,8 +165,9 @@ def read(game):
 def build():
     """Everything the scripts say: strings (Italian), the texts to translate, the recipes."""
     italian, voice_texts, recipes = [], [], {}
-    clips = {}                      # voice text → the clip that says it, shared by the three games
+    clips = {}                      # (voice, text) → the clip that says it, shared by that voice's games
     for game in GAMES:
+        voice = GAME_VOICE[game]
         sets, steps = read(game)
         shown = lambda t, g=game: apply(SHOWN.get(g, []), t)
 
@@ -168,13 +191,13 @@ def build():
                     continue
                 key = f"tutorial.{game}.{sid}.{kind}"
                 entry(key, text)
-                if text not in clips:
-                    clips[text] = f"tut_rw_{game}_{sid}_{short}"
+                if (voice, text) not in clips:
+                    clips[(voice, text)] = f"{VOICES[voice]['prefix']}_{game}_{sid}_{short}"
                     tag = TAGS.get((game, step["id"], kind))
-                    samples.append({"file": clips[text], "key": key, "step": step["id"], "kind": kind,
+                    samples.append({"file": clips[(voice, text)], "key": key, "step": step["id"], "kind": kind,
                                     "seed": SEED_BASE[game] + 10 * number + offset,
                                     "text": f"[{tag}] {text}" if tag else text})
-                italian.append((key + ".clip", clips[text]))
+                italian.append((key + ".clip", clips[(voice, text)]))
             if step["choice"]:
                 italian.append((f"tutorial.{game}.{sid}.choice", step["choice"]))
                 voice_texts.append((f"tutorial.{game}.{sid}.choice", step["choice"]))
@@ -234,13 +257,14 @@ def main():
     it_path, en_path = list(outputs)
     outputs[it_path] = spliced(it_path, block(italian))
     outputs[en_path] = spliced(en_path, block(english))
-    spec_dir = ROOT / "docs" / "audio" / "riverwood-croupier"
     for game, samples in recipes.items():
-        spec = {"_": f"Le frasi del tutorial di {game} del croupier del Riverwood: una richiesta per ogni "
+        voice = VOICES[GAME_VOICE[game]]
+        spec = {"_": f"Le frasi del tutorial di {game} {voice['who']}: una richiesta per ogni "
                      "frase distinta. Scritto da docs/tutorial/strumenti/stringhe.py dal copione: non "
-                     "modificare a mano. Voce e impostazioni: docs/audio/Riverwood_croupier_ricetta_voce.md.",
-                "ricetta": "riverwood-croupier-v1", "samples": samples}
-        outputs[spec_dir / f"frasi-{game}.json"] = json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
+                     f"modificare a mano. Voce e impostazioni: docs/audio/{voice['doc']}.",
+                "ricetta": voice["recipe"], "samples": samples}
+        outputs[ROOT / "docs" / "audio" / voice["folder"] / f"frasi-{game}.json"] = \
+            json.dumps(spec, indent=1, ensure_ascii=False) + "\n"
 
     changed = [p for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     distinct = sum(len(s) for s in recipes.values())

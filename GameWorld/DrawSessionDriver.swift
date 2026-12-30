@@ -288,6 +288,7 @@ public final class DrawSessionDriver {
                 let actingID = ctx.heroSeatID
                 let index = hand.seats.firstIndex { $0.id == actingID }!
                 let stackBefore = hand.seats[index].stack
+                let totalBetBefore = hand.seats[index].totalBet
                 let currentBetBefore = hand.currentBet
                 let hadOpeners = ctx.legal.hasOpeners
                 let round: DrawRound = hand.phase == .secondBet ? .second : .first
@@ -297,11 +298,14 @@ public final class DrawSessionDriver {
                 let wasOpeningBet = (action == .bet && currentBetBefore == 0)
                 try hand.apply(action)
 
-                let stackAfter = hand.seats.first { $0.id == actingID }!.stack
-                let committed = stackBefore - stackAfter
+                // What the seat PUT IN, read from what it has bet — not from its stack: the
+                // action that ends the deal is followed at once by the payout, and a winner's
+                // stack has then already grown by the pot (D-157).
+                let committed = hand.seats.first { $0.id == actingID }!.totalBet - totalBetBefore
                 if wasOpeningBet { await emit(.potOpened(seatID: actingID, hasOpeners: hadOpeners)) }
                 await emit(.playerActed(seatID: actingID,
-                                        action: classify(action, committed: committed, isAllIn: stackAfter == 0),
+                                        action: classify(action, committed: committed,
+                                                         isAllIn: committed == stackBefore && stackBefore > 0),
                                         round: round))
             } else if let options = hand.drawOptions() {
                 if phaseSeen != .draw { await emit(.drawPhaseBegan); phaseSeen = .draw }

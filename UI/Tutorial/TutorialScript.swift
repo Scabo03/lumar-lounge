@@ -14,9 +14,10 @@
 import Foundation
 import GameEngine
 
-/// The games that have a tutorial built.
+/// The games that have a tutorial built: three at the Riverwood (D-150), the Omaha of the
+/// Skypool (D-158).
 public enum TutorialGame: String, CaseIterable, Sendable {
-    case texas, draw, blackjack
+    case texas, draw, blackjack, omaha
 }
 
 /// A control of a table the tutorial can ask for, dim, or leave alone: its accessibility
@@ -31,7 +32,8 @@ public struct TutorialControl: Hashable, Sendable {
     public static let bet = TutorialControl(id: "action.bet", key: "bet")
     public static let leave = TutorialControl(id: "table.leave", key: "leave")
 
-    // The raise box of the Texas table.
+    // The raise box of the Texas table — and of the Omaha's, where the button of the maximum
+    // (`raiseAllIn`) is called "Piatto" while the Pot Limit ceiling is below the stack.
     public static let raisePlus = TutorialControl(id: "raise.plus", key: "plus")
     public static let raiseMinus = TutorialControl(id: "raise.minus", key: "minus")
     public static let raiseAllIn = TutorialControl(id: "raise.allin", key: "allin")

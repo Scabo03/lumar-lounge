@@ -21,7 +21,6 @@ import XCTest
 @MainActor
 struct TutorialPlayer {
     let bench: Bench
-    let casino = "riverwood"
 
     /// Where the tutorial stands: "step=T18;kind=premi;phase=listening;expect=action.checkcall;…".
     ///
@@ -169,27 +168,33 @@ struct TutorialPlayer {
     }
 }
 
-/// What the three tutorials share on the bench.
+/// What the tutorials share on the bench.
 @MainActor
 class TutorialBenchTestCase: BenchTestCase {
-    /// The lobby row of the table the tutorial is offered at, and of the tutorial itself.
+    /// The casino, the lobby row of the table the tutorial is offered at, and of the tutorial itself.
+    class var casino: String { "riverwood" }
     class var table: String { "" }
     class var tutorial: String { "" }
+
+    /// From Home into the casino's lobby.
+    private func enterTheCasino() {
+        let entry = bench.app.buttons["home.casino.\(Self.casino)"]
+        XCTAssertTrue(bench.wait(30) { entry.exists && entry.isEnabled }, "Home never showed the casino \(Self.casino)")
+        bench.press(entry, "casino \(Self.casino)")
+    }
 
     /// The whole lesson: sat down for the first time, offered, taken, played to the end.
     func playTheLessonFromTheOffer() {
         start("lesson", extraArguments: ["-benchTutorial", "offer"])
         let player = TutorialPlayer(bench: bench)
-        let entry = bench.app.buttons["home.casino.riverwood"]
-        XCTAssertTrue(bench.wait(30) { entry.exists && entry.isEnabled }, "Home never showed the Riverwood")
-        bench.press(entry, "casino riverwood")
+        enterTheCasino()
         let row = bench.app.buttons[Self.table]
         XCTAssertTrue(bench.wait(20) { row.exists }, "the lobby never showed \(Self.table)")
 
         // The lobby lists the tutorials under the tables — and none for the Roulette (D-149).
         XCTAssertTrue(bench.element(Self.tutorial).exists, "the lobby has no row for \(Self.tutorial)")
-        XCTAssertTrue(bench.element("riverwood.tutorials.header").exists)
-        XCTAssertFalse(bench.element("riverwood.tutorial.roulette").exists, "the Roulette offers no tutorial")
+        XCTAssertTrue(bench.element("\(Self.casino).tutorials.header").exists)
+        XCTAssertFalse(bench.element("\(Self.casino).tutorial.roulette").exists, "the Roulette offers no tutorial")
         let chipsBefore = player.lobbyChips()
 
         bench.press(row, "table \(Self.table)")
@@ -200,7 +205,7 @@ class TutorialBenchTestCase: BenchTestCase {
         player.play()
 
         // The last step is "Lascia il tavolo": pressing it brings the lobby back.
-        XCTAssertTrue(bench.wait(30) { self.bench.element("riverwood.title").exists },
+        XCTAssertTrue(bench.wait(30) { self.bench.element("\(Self.casino).title").exists },
                       "the tutorial did not end on the lobby")
         XCTAssertEqual(player.lobbyChips(), chipsBefore, "the player's chips changed over a tutorial")
         bench.note("tutorial done; chips \(chipsBefore) before and after")
@@ -219,9 +224,7 @@ class TutorialBenchTestCase: BenchTestCase {
     func openFromTheList(_ scenario: String, extraArguments: [String] = [], voiceOver: Bool = true) -> TutorialPlayer {
         start(scenario, extraArguments: ["-benchTutorial", "none"] + extraArguments, voiceOver: voiceOver)
         let player = TutorialPlayer(bench: bench)
-        let entry = bench.app.buttons["home.casino.riverwood"]
-        XCTAssertTrue(bench.wait(30) { entry.exists && entry.isEnabled }, "Home never showed the Riverwood")
-        bench.press(entry, "casino riverwood")
+        enterTheCasino()
         let row = bench.app.buttons[Self.tutorial]
         XCTAssertTrue(bench.wait(20) { row.exists }, "the lobby never showed \(Self.tutorial)")
         bench.press(row, "tutorial \(Self.tutorial)")
@@ -325,6 +328,17 @@ final class BlackjackTutorialBenchTests: TutorialBenchTestCase {
     override class var game: String { "tutorialblackjack" }
     override class var table: String { "riverwood.table.blackjack" }
     override class var tutorial: String { "riverwood.tutorial.blackjack" }
+
+    func testTheLessonFromTheOfferToTheExit() { playTheLessonFromTheOffer() }
+}
+
+/// The Skypool's tutorial: Omaha Pot Limit at the Marble table (D-158).
+@MainActor
+final class OmahaTutorialBenchTests: TutorialBenchTestCase {
+    override class var game: String { "tutorialomaha" }
+    override class var casino: String { "skypool" }
+    override class var table: String { "skypool.table.marble" }
+    override class var tutorial: String { "skypool.tutorial.omaha" }
 
     func testTheLessonFromTheOfferToTheExit() { playTheLessonFromTheOffer() }
 }

@@ -3,8 +3,9 @@ import XCTest
 import Audio
 import GameWorld
 
-/// The cabling of the Riverwood croupier's new voice (D-151): the phrases of the three
-/// tutorials and the twenty table announcements. A file that was forgotten, or renamed
+/// The cabling of the croupiers' voices: the phrases of the tutorials, lot by lot — the
+/// Riverwood's three (D-151), the Skypool's Omaha (D-158) — and the Riverwood's twenty table
+/// announcements. A file that was forgotten, or renamed
 /// wrongly, must fail loudly here — in the app it would only fall back to synthesis, and
 /// nobody would know why the croupier's voice had changed in the middle of a lesson.
 ///
@@ -16,7 +17,8 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
     private static let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     private static let audio = root.appendingPathComponent("Resources/Audio")
-    private static let recipes = root.appendingPathComponent("docs/audio/riverwood-croupier")
+    private static let audioDocs = root.appendingPathComponent("docs/audio")
+    private static let recipes = audioDocs.appendingPathComponent("riverwood-croupier")
 
     private func exists(_ name: String) -> Bool {
         FileManager.default.fileExists(atPath: Self.audio.appendingPathComponent("\(name).mp3").path)
@@ -47,12 +49,43 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
 
     // MARK: - The tutorials' phrases
 
-    /// Every clip a phrase of the three tutorials names is in the bundle's folder.
-    func testEveryPhraseOfTheThreeTutorialsHasItsFile() {
-        let clips = Set(Self.italian.filter { $0.key.hasPrefix("tutorial.") && $0.key.hasSuffix(".clip") }.values)
-        XCTAssertGreaterThan(clips.count, 200, "the three scripts name more than two hundred distinct clips")
-        let missing = clips.filter { !exists($0) }.sorted()
-        XCTAssertTrue(missing.isEmpty, "\(missing.count) phrase(s) name a clip that is not in Resources/Audio: \(missing.prefix(8))")
+    /// The lots of tutorial phrases: each game's, in the folder of the voice that tells it.
+    private static let lots: [(folder: String, game: String)] = [
+        ("riverwood-croupier", "texas"), ("riverwood-croupier", "draw"), ("riverwood-croupier", "blackjack"),
+        ("skypool-croupier", "omaha"),
+    ]
+    /// The lots whose phrases are still said by VoiceOver: written, in the app, and not yet
+    /// voiced (meccanismo, §7.6). Listed here so that a lot cannot be half made without anyone
+    /// noticing: a lot on synthesis has NO file in the bundle, a voiced one has them ALL.
+    private static let onSynthesis: Set<String> = ["omaha"]
+
+    private func clips(of game: String) -> Set<String> {
+        Set(Self.italian.filter { $0.key.hasPrefix("tutorial.\(game).") && $0.key.hasSuffix(".clip") }.values)
+    }
+
+    /// Every clip a phrase of a voiced tutorial names is in the bundle's folder.
+    func testEveryPhraseOfAVoicedTutorialHasItsFile() {
+        var voiced = 0
+        for lot in Self.lots where !Self.onSynthesis.contains(lot.game) {
+            let named = clips(of: lot.game)
+            voiced += named.count
+            let missing = named.filter { !exists($0) }.sorted()
+            XCTAssertTrue(missing.isEmpty, "\(lot.game): \(missing.count) phrase(s) name a clip that is not in Resources/Audio: \(missing.prefix(8))")
+        }
+        XCTAssertGreaterThan(voiced, 200, "the scripts name more than two hundred clips")
+    }
+
+    /// A tutorial that has not been voiced yet has no clip at all: its croupier is VoiceOver
+    /// from the first phrase to the last, never one voice and then another.
+    func testATutorialStillOnSynthesisHasNoClipInTheBundle() {
+        for lot in Self.lots where Self.onSynthesis.contains(lot.game) {
+            let own = clips(of: lot.game).filter { $0.contains("_\(lot.game)_") }
+            XCTAssertFalse(own.isEmpty, "\(lot.game) names its clips even before they are made")
+            let made = own.filter(exists).sorted()
+            XCTAssertTrue(made.isEmpty, "\(lot.game) is declared on synthesis and has \(made.count) clip(s): \(made.prefix(5))")
+            let outcome = Self.audioDocs.appendingPathComponent("\(lot.folder)/esito-\(lot.game).json").path
+            XCTAssertFalse(FileManager.default.fileExists(atPath: outcome), "\(lot.game): an outcome without its files")
+        }
     }
 
     /// …and no tutorial clip lies there that no phrase names: a text that changed leaves its
@@ -68,11 +101,12 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
     /// Each file has its written recipe, and the recipe is the one that was asked for: same
     /// text as the request, delivered, with the seed that makes it again.
     func testEveryFileHasTheRecipeThatMakesItAgain() throws {
-        for lot in ["texas", "draw", "blackjack"] {
-            let asked = try decode(Requests.self, "frasi-\(lot).json")
-            let made = try decode(Outcome.self, "esito-\(lot).json")
+        for lot in Self.lots where !Self.onSynthesis.contains(lot.game) {
+            let folder = Self.audioDocs.appendingPathComponent(lot.folder)
+            let asked = try JSONDecoder().decode(Requests.self, from: Data(contentsOf: folder.appendingPathComponent("frasi-\(lot.game).json")))
+            let made = try JSONDecoder().decode(Outcome.self, from: Data(contentsOf: folder.appendingPathComponent("esito-\(lot.game).json")))
             let outcome = Dictionary(uniqueKeysWithValues: made.samples.map { ($0.file, $0) })
-            XCTAssertEqual(asked.samples.count, made.samples.count, "\(lot): requests and outcomes differ in number")
+            XCTAssertEqual(asked.samples.count, made.samples.count, "\(lot.game): requests and outcomes differ in number")
             for request in asked.samples {
                 guard let result = outcome[request.file] else { XCTFail("\(request.file) has no outcome"); continue }
                 XCTAssertEqual(result.text, request.text, "\(request.file) was made from another text: make it again")
@@ -80,6 +114,16 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
                 XCTAssertNotNil(result.seed, "\(request.file) has no seed written")
                 XCTAssertTrue(exists(request.file), "\(request.file) is not in Resources/Audio")
             }
+        }
+    }
+
+    /// Every lot of requests names the recipe of its own voice, and that recipe is written.
+    func testEveryLotNamesTheRecipeOfItsVoice() throws {
+        struct Named: Decodable { let ricetta: String }
+        for lot in Self.lots {
+            let folder = Self.audioDocs.appendingPathComponent(lot.folder)
+            let asked = try JSONDecoder().decode(Named.self, from: Data(contentsOf: folder.appendingPathComponent("frasi-\(lot.game).json")))
+            XCTAssertEqual(asked.ricetta, "\(lot.folder)-v1", "\(lot.game)")
         }
     }
 

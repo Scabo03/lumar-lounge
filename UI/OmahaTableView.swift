@@ -28,26 +28,44 @@ enum MarblePalette {
 struct OmahaTableScreen: View {
     @StateObject private var model: OmahaTableViewModel
 
+    /// - Parameter tutorial: the tutorial to play at this table (D-158), or nil for a table
+    ///   played for chips.
     init(rules: OmahaTableRules, audio: AudioEngine, mode: AppVoiceOverMode,
          returnLabel: String = uiLocalized("endgame.return.skypool"),
-         casinoAudio: CasinoAudio = .skypool, onLeave: @escaping (Int) -> Void) {
+         casinoAudio: CasinoAudio = .skypool, tutorial: TutorialLaunch? = nil,
+         onLeave: @escaping (Int) -> Void) {
         let fastMode = ProcessInfo.processInfo.arguments.contains("-uiTesting")
         // No seed → fresh random cards every hand in production (D-047).
         _model = StateObject(wrappedValue: OmahaTableViewModel(seed: BenchLaunch.seed, fastMode: fastMode, audio: audio, mode: mode,
                                                                rules: rules, returnLabel: returnLabel,
-                                                               casinoAudio: casinoAudio, onLeave: onLeave))
+                                                               casinoAudio: casinoAudio,
+                                                               tutorial: tutorial?.director(for: .omaha),
+                                                               onDeclineTutorial: tutorial?.onDeclined ?? {},
+                                                               onLeave: onLeave))
     }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 ZoneColumn {
-                    LeaveTableBar(pending: model.pendingLeave, accent: MarblePalette.accent) { model.requestLeave() }
+                    LeaveTableBar(pending: model.pendingLeave, accent: MarblePalette.accent,
+                                  inATutorial: model.tutorial != nil) { model.requestLeave() }
                         .padding(.horizontal, 2)
                     OmahaOpponentBadgesView(state: model.state, names: model.names)
                         .tableZone(.band(height: geometry.size.height * 0.20))
-                    OmahaTableCenterView(state: model.state, names: model.names)
-                        .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
+                    // A tutorial's table has the subtitle band above the felt, in the felt's own
+                    // zone: it takes its height from the felt, and nothing above or below moves
+                    // (D-141). The model's tutorial never changes, so neither does this branch.
+                    if let director = model.tutorial {
+                        VStack(spacing: 6) {
+                            TutorialBand(director: director)
+                            OmahaTableCenterView(state: model.state, names: model.names)
+                        }
+                        .tableZone(.filling, shrinks: true)
+                    } else {
+                        OmahaTableCenterView(state: model.state, names: model.names)
+                            .tableZone(.filling, shrinks: true)     // the board's cards, with the player's own
+                    }
                     OmahaActionBarView(model: model)
                     OmahaHeroZoneView(focusReturnToken: model.focusReturnToken, state: model.state)
                         .tableZone(.band(height: geometry.size.height * 0.30), shrinks: true)
@@ -69,6 +87,8 @@ struct OmahaTableScreen: View {
                     EndOverlay(outcome: outcome, onReturn: { model.returnToCasino() },
                                returnLabel: model.returnLabel)
                 }
+
+                if let director = model.tutorial { TutorialOverlay(director: director) }
             }
         }
         .task { await model.run() }

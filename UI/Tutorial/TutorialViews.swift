@@ -135,6 +135,6 @@ public struct TutorialLaunch {
     }
 
     @MainActor func director(for game: TutorialGame) -> TutorialDirector {
-        TutorialDirector(script: .riverwood(game), casinoID: casinoID, offer: offer)
+        TutorialDirector(script: .of(game), casinoID: casinoID, offer: offer)
     }
 }
