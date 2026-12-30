@@ -167,23 +167,42 @@ public final class MachiavelliSessionDriver {
 
     /// Deals the hand and plays it to its end (a player goes out, or a stalemate is
     /// resolved to the fewest-cards holder), scores it (D-071), then concludes the game.
+    ///
+    /// - Parameters:
+    ///   - shoe: a prepared shoe for THIS hand, dealt as it stands (D-142): each hand off
+    ///     the top in seat order, the rest is the stock, drawn from the top. A per-hand
+    ///     override like the decisive hand's blinds at poker (D-037), used only by a
+    ///     tutorial — see `MachiavelliRules.shoe(arranged:)`. A table played for chips
+    ///     never passes one, and deals from a seed as always (D-047).
+    ///   - firstToAct: the player who takes the first turn; the others follow in seat
+    ///     order from there. `nil` is the table's own rule: the lowest seat begins. The
+    ///     hands are dealt in seat order whoever begins.
     @discardableResult
-    public func playHand() async throws -> MachiavelliHandOutcome {
+    public func playHand(shoe prepared: [Card]? = nil,
+                         firstToAct: Int? = nil) async throws -> MachiavelliHandOutcome {
         guard !hasEnded else { throw MachiavelliSessionError.sessionEnded }
         guard !isHandInProgress else { throw MachiavelliSessionError.handInProgress }
         guard !handPlayed else { throw MachiavelliSessionError.matchAlreadyOver }
-        let order = players
-        guard order.count >= 2 else { throw MachiavelliSessionError.notEnoughPlayers }
+        let seated = players
+        guard seated.count >= 2 else { throw MachiavelliSessionError.notEnoughPlayers }
+        // Who plays after whom: seat order, starting from whoever begins.
+        var order = seated
+        if let firstToAct {
+            guard let start = seated.firstIndex(where: { $0.id == firstToAct }) else {
+                throw MachiavelliSessionError.unknownPlayer(firstToAct)
+            }
+            order = Array(seated[start...] + seated[..<start])
+        }
 
         isHandInProgress = true
         defer { isHandInProgress = false }
 
         await announceSessionIfNeeded()
-        deal(order)
+        deal(seated, from: prepared)
 
-        await emit(.handBegan(handNumber: 0, seats: snapshots(order),
+        await emit(.handBegan(handNumber: 0, seats: snapshots(seated),
                               firstToActSeatID: order[0].id, stockCount: stock.count))
-        for player in order {
+        for player in seated {
             await emit(.handDealt(seatID: player.id, count: hands[player.id]!.count))
             await emit(.privateHand(seatID: player.id, cards: hands[player.id]!), to: .player(player.id))
         }
@@ -202,7 +221,7 @@ public final class MachiavelliSessionDriver {
             if provider.isBot {
                 await emit(.botThinkingBegan(seatID: seatID, expectedDeliberation: provider.expectedDeliberation))
             }
-            let context = buildContext(seatID: seatID, order: order)
+            let context = buildContext(seatID: seatID, order: seated)
             let plan = await provider.provideTurn(for: context)
             if provider.isBot { await emit(.botThinkingEnded(seatID: seatID)) }
 
@@ -222,7 +241,7 @@ public final class MachiavelliSessionDriver {
             idx = (idx + 1) % order.count
         }
 
-        let outcome = await finishHand(order: order, wentOutID: wentOutID, turns: turns)
+        let outcome = await finishHand(order: seated, wentOutID: wentOutID, turns: turns)
         await concludeGameIfNeeded()      // going out (or the stalemate resolution) ends the game
         return outcome
     }
@@ -295,8 +314,14 @@ public final class MachiavelliSessionDriver {
 
     // MARK: - Setup helpers
 
-    private func deal(_ participants: [MachiavelliSessionPlayer]) {
-        var shoe = MachiavelliRules.shoe(seed: gameSeed())
+    /// Deals each hand off the top of the shoe, in seat order; what is left is the stock.
+    /// The shoe is the prepared one when there is one (D-142), else a shuffled one.
+    private func deal(_ participants: [MachiavelliSessionPlayer], from prepared: [Card]? = nil) {
+        if let prepared {
+            precondition(prepared.count >= handSize * participants.count,
+                         "A prepared shoe must hold at least every hand.")
+        }
+        var shoe = prepared ?? MachiavelliRules.shoe(seed: gameSeed())
         hands = [:]
         placedThisHand = [:]
         for player in participants {

@@ -109,6 +109,39 @@ public enum MachiavelliRules {
     /// a fixed one — D-047 lives in the driver, not here). Returns the shuffled cards;
     /// the caller deals hands off the top and keeps the rest as the stock.
     public static func shoe(seed: UInt64) -> [Card] {
+        var cards = freshShoe()
+        var generator = SeededGenerator(seed: seed)
+        cards.shuffle(using: &generator)
+        return cards
+    }
+
+    /// A shoe that is NOT shuffled: `top` first, in the order given, then every other card
+    /// of the two decks in the fixed order of a fresh shoe.
+    ///
+    /// It exists for the tutorial (D-142): a recorded phrase says "five, six and seven of
+    /// hearts", so the hands and the cards drawn must be those. The caller deals it exactly
+    /// as it deals a shuffled one — hands off the top, the rest is the stock — so `top` is
+    /// written in that order: each hand in turn, then the cards drawn. Nothing else about
+    /// the game changes, and no table played for chips ever gets one: production play
+    /// shuffles from a fresh random seed (D-047).
+    ///
+    /// - Parameter top: the cards to deal first. With two decks a card may appear twice,
+    ///   never three times; each one written here is taken out of what follows, once.
+    public static func shoe(arranged top: [Card]) -> [Card] {
+        var written = CardBag(top)
+        precondition(written.counts.values.allSatisfy { $0 <= MachiavelliConstants.deckCount },
+                     "An arranged shoe cannot hold a card more often than there are decks.")
+        var rest: [Card] = []
+        rest.reserveCapacity(MachiavelliConstants.totalCards - top.count)
+        for card in freshShoe() {
+            if written.count(card) > 0 { written.remove(card) } else { rest.append(card) }
+        }
+        return top + rest
+    }
+
+    /// The two decks, one after the other, each in the fixed order of `Deck()`: for every
+    /// suit, every rank. What a shoe is before it is shuffled or arranged.
+    private static func freshShoe() -> [Card] {
         var cards: [Card] = []
         cards.reserveCapacity(MachiavelliConstants.totalCards)
         for _ in 0..<MachiavelliConstants.deckCount {
@@ -118,8 +151,6 @@ public enum MachiavelliRules {
                 }
             }
         }
-        var generator = SeededGenerator(seed: seed)
-        cards.shuffle(using: &generator)
         return cards
     }
 }
