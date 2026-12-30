@@ -50,7 +50,7 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
   `ConsumerHandoff`, `SpokenChannelPacing`, i ritardi del Blackjack) **non si ritoccano senza
   una traccia diagnostica che lo giustifichi.** Sono tarati su misure fatte sul telefono.
 
-## Tutorial (D-139…D-142, D-147, D-150)
+## Tutorial (D-139…D-142, D-147, D-150, D-158…D-160)
 
 - **Il tavolo è quello vero.** Il tutorial è un regista (`TutorialDirector`) che il modello interroga
   nel **consumatore**: `tutorial.hold(until:)` prima di presentare un evento, di offrire un turno, di
@@ -64,10 +64,15 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - **La ragione arriva subito e una alla volta**: la frase del croupier le cede il posto e riparte
   dopo; una ragione nuova sostituisce quella in attesa; una il cui passo è finito non si dice.
 - **I testi vengono dai copioni** (`docs/tutorial/copione-*.md` → `stringhe.py`): il blocco
-  generato delle stringhe non si modifica a mano. Un passo nuovo si scrive nel copione **e** in
-  `RiverwoodTutorialScripts.swift`; un test li confronta.
+  generato delle stringhe non si modifica a mano. Un passo nuovo si scrive nel copione **e** nello
+  script del suo casinò (`Riverwood…`, `Skypool…`, `ClockTowerTutorialScripts.swift`); un test li confronta.
+- **Una clip del tavolo che ha un'altra voce tace in un tutorial**, e le sue parole le dice VoiceOver
+  (`tableSpeaksInTutorials`); il turno non resta mai non detto. Tutte le righe del tavolo sono `.high`.
+- **Al Machiavelli le carte del nastro non cambiano etichetta nemmeno nel tutorial** (D-072): una
+  carta non chiesta rifiuta e dice la ragione; Conferma non è mai disattivata. (D-160)
 - **Il conto del giocatore non si tocca**: un tutorial non passa dal buy-in.
-- Una modifica al meccanismo si passa dal banco: `--only tutorialtexas,tutorialdraw,tutorialblackjack`.
+- Una modifica al meccanismo si passa dal banco, su tutti e sei:
+  `--only tutorialtexas,tutorialdraw,tutorialblackjack,tutorialomaha,tutorialstud,tutorialmachiavelli`.
 
 ## Ritmo e input
 

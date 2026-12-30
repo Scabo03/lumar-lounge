@@ -1,17 +1,21 @@
 # Il meccanismo dei tutorial
 
-Progetto comune ai sette tutorial di Lumar Lounge. **È costruito, per i tre giochi del Riverwood**
-(Texas Hold'em, Five-Card Draw, Blackjack: [D-150](../decisions/D-150.md)). Le otto scelte del §14
-sono state decise dall'utente ([D-147](../decisions/D-147.md)). Dove la costruzione ha cambiato o
-precisato il progetto è scritto al **§16**: per il resto questo documento descrive ciò che c'è
-nell'app.
+Progetto comune ai sette tutorial di Lumar Lounge. **È costruito, per sei giochi**: i tre del
+Riverwood (Texas Hold'em, Five-Card Draw, Blackjack: [D-150](../decisions/D-150.md)), l'Omaha dello
+Skypool ([D-158](../decisions/D-158.md)), il Seven-Card Stud e il Machiavelli del ClockTower
+([D-159](../decisions/D-159.md), [D-160](../decisions/D-160.md)). Le otto scelte del §14 sono state
+decise dall'utente ([D-147](../decisions/D-147.md)). Dove la costruzione ha cambiato o precisato il
+progetto è scritto al **§16**, e ciò che i tre giochi nuovi hanno aggiunto al **§17**: per il resto
+questo documento descrive ciò che c'è nell'app.
 
 Tempi e soglie sono **proposte**: nessuno è stato misurato sul telefono. Si tarano lì con una
 traccia, come ogni altro tempo della pipeline vocale (principio 9 di `CLAUDE.md`).
 
 Decisioni: [D-139](../decisions/D-139.md), [D-140](../decisions/D-140.md),
 [D-141](../decisions/D-141.md), [D-142](../decisions/D-142.md) (il progetto);
-[D-145](../decisions/D-145.md)…[D-151](../decisions/D-151.md) (la costruzione del Riverwood).
+[D-145](../decisions/D-145.md)…[D-151](../decisions/D-151.md) (la costruzione del Riverwood);
+[D-152](../decisions/D-152.md)…[D-160](../decisions/D-160.md) (le Regole, le due voci nuove, Omaha,
+Stud e Machiavelli).
 
 ---
 
@@ -478,7 +482,7 @@ proporzione, D-143). Il tutorial è deterministico, quindi il banco può pretend
 Gira anche **senza i file audio**, col ripiego di sintesi.
 
 Com'è costruito (`LumarLoungeUITests/Bench/TutorialBenchTests.swift`,
-`scripts/bench.sh --only tutorialtexas,tutorialdraw,tutorialblackjack`):
+`scripts/bench.sh --only tutorialtexas,tutorialdraw,tutorialblackjack,tutorialomaha,tutorialstud,tutorialmachiavelli`):
 
 | Scenario | Che cosa fa | Che cosa pretende |
 |---|---|---|
@@ -490,8 +494,10 @@ Com'è costruito (`LumarLoungeUITests/Bench/TutorialBenchTests.swift`,
 **Il banco non conosce i copioni.** Il tutorial scrive dove si trova in un elemento che esiste solo
 nei giri del banco (`tutorial.probe`: passo, tipo, che cosa aspetta, che cosa è oscurato, valore del
 riquadro), e il banco lo legge e fa ciò che farebbe chi ascolta. Così un copione può cambiare senza
-toccare il banco, e lo stesso codice gioca tutti e tre i giochi. Gli scenari `tutorialWrong` e
-`tutorialFind` del progetto sono dentro `lesson`.
+toccare il banco, e lo stesso codice gioca tutti e sei i giochi. Gli scenari `tutorialWrong` e
+`tutorialFind` del progetto sono dentro `lesson`. Al Machiavelli la sonda dice anche quali carte del
+nastro il passo chiede e una che non chiede (`pick`, `other`): il nastro contiene la mano e tutto il
+tavolo, e il banco non conosce le carte (§17).
 
 Regole nuove del giudice della traccia, ognuna con un test che la fa scattare e uno che no:
 
@@ -647,3 +653,43 @@ l'ultimo passo) e `focus.landed` porta `id` (l'identificatore dell'elemento, qua
 evento nuovo, `t.reason`, quando la ragione di un pulsante oscurato è consegnata a VoiceOver. Un passo
 che aspetta il giocatore si dichiara con `ui.suspend` di tipo `tutorial`: per il giudice quel
 silenzio è del giocatore, non dell'app.
+
+## 17. Che cosa hanno aggiunto Omaha, Stud e Machiavelli
+
+Il meccanismo è lo stesso. Ciò che segue è tutto ciò che è cambiato perché i tre giochi nuovi ci
+stessero dentro ([D-158](../decisions/D-158.md), [D-159](../decisions/D-159.md),
+[D-160](../decisions/D-160.md)).
+
+| Pezzo | File | Che cosa fa |
+|---|---|---|
+| Gli script | `SkypoolTutorialScripts.swift`, `ClockTowerTutorialScripts.swift` | I passi di Omaha, Stud e Machiavelli. `TutorialScript.of(_:)` dà lo script di un gioco: ogni gioco ha il tutorial in un casinò solo |
+| Mani e avversari a copione | `GameWorld/PreparedOmahaHands.swift`, `PreparedStudHands.swift`, `PreparedMachiavelliGame.swift` | Le mani dei copioni e chi le gioca dall'altra parte, con i loro test |
+| Chi racconta | `TutorialNarrator` in `TutorialViews.swift` | «Il croupier» al Riverwood, «la croupier» allo Skypool, «il custode» al ClockTower: una chiave con il nome del casinò in coda vince su quella comune |
+| Le voci | `CasinoAudio.tutorialVoice`, `stringhe.py` (`VOICES`, `GAME_VOICE`) | Ogni casinò ha la sua voce e la sua cartella di ricette; una frase uguale è una clip sola **dentro una voce**, mai fra due |
+
+1. **Ogni gioco nomina il suo script, ogni casinò la sua voce.** I prefissi delle clip sono `tut_rw_`,
+   `tut_sky_`, `tut_ct_`; i semi partono da una base per gioco, così aggiungere un passo a un copione
+   non sposta i semi di un altro.
+2. **Le clip del tavolo tacciono finché hanno un'altra voce** (§8). Allo Skypool e al ClockTower gli
+   annunci del tavolo hanno ancora la voce di prima: in un tutorial non suonano
+   (`tableSpeaksInTutorials` è falso), e ciò che dicevano lo dice VoiceOver con le stesse parole.
+   Vale anche per «A te la parola» e «A te la mossa»: il turno non resta mai non detto.
+3. **Un momento nuovo allo Stud**: la strada **data** (l'ultima carta scoperta è stata detta) e la
+   strada che **sta per essere data** (`street`, `streetOpening`). Al Machiavelli i momenti sono
+   quelli che c'erano, letti sugli eventi di quel gioco: la carta pescata (`newCards`), la mossa
+   dell'avversario (`acted`), l'esito della partita (`handEnded`).
+4. **Un passo può prendere le ragioni da due passi** (`Dims.both`): nel riquadro del Machiavelli
+   Chiudi e Ricomincia dicono sempre la stessa cosa, scritta una volta, mentre Conferma e le carte
+   dicono quella del passo in corso.
+5. **Le carte di un riquadro sono due controlli**, come al Draw: quelle che il passo chiede e tutte
+   le altre. Al Machiavelli le carte non cambiano etichetta ([D-072](../decisions/D-072.md)): la
+   ragione si sente solo premendo.
+6. **Il pulsante del massimo si chiama «Piatto»** all'Omaha e allo Stud finché il tetto del Pot Limit
+   è sotto lo stack: stesso identificatore, altra etichetta, e nel copione ha la sua ragione.
+7. **Per il banco, al Machiavelli**, la sonda nomina le carte da premere (`pick`) e una da non premere
+   (`other`); il banco porta il cursore fino alla carta scorrendo, perché il nastro scorre con il
+   cursore e una carta fuori dallo schermo non si può toccare.
+8. **L'importo di una mossa che chiude un giro** veniva letto dallo stack, e sbagliava quando il
+   piatto era già stato pagato: si legge dalle puntate ([D-157](../decisions/D-157.md)). È un difetto
+   dei quattro tavoli di poker, trovato giocando le mani preparate.
+

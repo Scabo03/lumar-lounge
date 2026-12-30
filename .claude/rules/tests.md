@@ -68,7 +68,7 @@ completo di 77 minuti per un cambio di sole parole.
   di VoiceOver, e lo giudicano le regole della coda. Gli scenari sono `lesson` (uno per gioco),
   `idle`, `explore`; il banco legge `tutorial.probe` e non conosce i copioni.
 - **Un test che parte da un'installazione nuova trova l'offerta del tutorial** al Texas, al Draw e
-  al Blackjack del Riverwood. I test strutturali lanciano l'app con `UITestEnvironment.launch`
+  al Blackjack del Riverwood, all'Omaha dello Skypool, allo Stud e al Machiavelli del ClockTower. I test strutturali lanciano l'app con `UITestEnvironment.launch`
   (`-benchTutorial none`: ogni tutorial risulta già offerto, in un registro a perdere); il banco
   lo fa da sé, e chiede l'offerta con `-benchTutorial offer`. (D-150)
 - **Ciò che non si sente si guarda:** `TextSizeBenchTests` e `PokerTextSizeBenchTests` aprono ogni
