@@ -86,6 +86,18 @@ public struct StudHand {
     ///   - ante/bringIn/bet: positive, with `bringIn <= bet`.
     ///   - seed: seed for the deterministic shuffle.
     public init(seats seatConfigs: [StudSeat], ante: Int, bringIn: Int, bet: Int, seed: UInt64) {
+        var deck = Deck()
+        deck.shuffle(seed: seed)
+        self.init(seats: seatConfigs, ante: ante, bringIn: bringIn, bet: bet, deck: deck)
+    }
+
+    /// Sets up a hand dealt from `deck` as it stands, top card first: the form every hand
+    /// goes through (the seeded initializer shuffles a deck and calls this one), and the one
+    /// a prepared hand uses directly (D-142). The order of dealing is the engine's own, and
+    /// Stud has no button, so it always starts from the first seat: on third street one DOWN
+    /// card each for two rounds, then one UP card each; on fourth, fifth and sixth one UP
+    /// card to every seat still in, in seat order; on seventh one DOWN card each.
+    public init(seats seatConfigs: [StudSeat], ante: Int, bringIn: Int, bet: Int, deck: Deck) {
         precondition((2...8).contains(seatConfigs.count), "Stud requires 2–8 seats.")
         precondition(ante >= 0 && bringIn > 0 && bet > 0 && bringIn <= bet, "Invalid ante/bring-in/bet.")
         precondition(seatConfigs.allSatisfy { $0.stack > 0 }, "Every seat must have a positive stack.")
@@ -106,8 +118,6 @@ public struct StudHand {
         self.lastRaiseSize = bet
         self.actionReopened = true
         self.betComplete = false
-        var deck = Deck()
-        deck.shuffle(seed: seed)
         self.deck = deck
 
         postAntes()
