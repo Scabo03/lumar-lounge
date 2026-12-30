@@ -44,7 +44,7 @@ del tavolo dello Skypool e del ClockTower, che hanno ancora la voce di prima, in
 | Banco `tutorialomaha`, iOS 27.2, VoiceOver | **verde**: lezione giocata in 946 s, traccia PASS, righe perse 0 |
 | Banco `tutorialstud`, iOS 27.2, VoiceOver | **verde**: 836 s, traccia PASS; 115 righe promesse, perse 0; 5 ripubblicazioni |
 | Banco `tutorialmachiavelli`, iOS 27.2, VoiceOver | lezione giocata fino in fondo (819 s, test verde). Il giudice aveva segnalato una regola: era la finestra della regola, corretta (vedi §6); **la stessa traccia, rigiudicata, passa**: 106 righe promesse, perse 0 |
-| Banco `rules`, iOS 27.2, VoiceOver | due giri verdi dell'agente che ha scritto la sezione ([prove](regole-prove.md)) |
+| Banco `rules`, iOS 27.2, VoiceOver | **verde** dopo la fusione in `main`: 599 s, due tracce su due; prima, due giri verdi sul ramo ([prove](regole-prove.md)) |
 | `scripts/test-full.sh` | da fare, dopo la parte 5 |
 
 Al Machiavelli le ripubblicazioni sono 30 e la latenza media di una riga promessa è di tre secondi
