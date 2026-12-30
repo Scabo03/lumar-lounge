@@ -23,6 +23,11 @@ public final class AppState: ObservableObject {
         case home
         case casino(Casino)
         case table(CasinoTable)
+        /// The Rules section's tiles (D-152). `returningFrom` is the page the player has just
+        /// closed, so that the cursor comes back to its tile; nil on arriving from Home.
+        case rules(returningFrom: RulesPageID?)
+        /// One page of the Rules section.
+        case rulesPage(RulesPageID)
     }
 
     /// How the player came to the table on screen (D-150).
@@ -58,6 +63,20 @@ public final class AppState: ObservableObject {
     public func openCasino(_ casino: Casino) {
         casinoContext = casino
         screen = .casino(casino)
+    }
+
+    // MARK: - Rules (D-152)
+
+    /// Opens the Rules section from Home.
+    public func openRules() { screen = .rules(returningFrom: nil) }
+
+    /// Opens one page of the Rules section.
+    public func openRulesPage(_ page: RulesPageID) { screen = .rulesPage(page) }
+
+    /// Closes the page on screen and goes back to the tiles, remembering which one it was.
+    public func closeRulesPage() {
+        guard case let .rulesPage(page) = screen else { return }
+        screen = .rules(returningFrom: page)
     }
 
     /// Whether the player can sit at a table with the given buy-in.

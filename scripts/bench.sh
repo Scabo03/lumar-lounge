@@ -77,8 +77,9 @@ STARTED=$(date +%s)
 
 # game:TestClass:scenarios — heaviest first, so the shards come out even. The last three
 # play nothing: they walk the tables with VoiceOver, and look at them at every text size.
+# `rules` walks the Rules section the same way, and looks at it too (D-152).
 # The `tutorial…` rows play the tutorials from the offer to the exit: the Riverwood's three
-# (D-150) and the Skypool's Omaha (D-158).
+# (D-150), the Skypool's Omaha (D-158), the ClockTower's Stud and Machiavelli (D-159, D-160).
 ALL_GAMES="machiavelli:MachiavelliBenchTests:session,doublePress
 stud:StudBenchTests:session,doublePress
 draw:DrawBenchTests:session,doublePress,colour
@@ -94,6 +95,7 @@ tutorialstud:StudTutorialBenchTests:lesson
 tutorialmachiavelli:MachiavelliTutorialBenchTests:lesson
 screens:ScreensBenchTests:audit
 readingorder:ReadingOrderBenchTests:
+rules:RulesBenchTests:pages,walk
 textsizepoker:PokerTextSizeBenchTests:
 textsize:TextSizeBenchTests:"
 

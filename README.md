@@ -462,6 +462,8 @@ scripts/test-fast.sh        # a ogni sessione e prima di un commit: una ventina 
 scripts/test-full.sh        # tutto, banco compreso: solo a fine di una sessione grande e prima della build con la registrazione spenta (D-143)
 scripts/bench.sh --ios 27   # solo il banco: i sette giochi giocati con VoiceOver acceso
 scripts/bench.sh --only textsize,textsizepoker,readingorder   # i tavoli a ogni dimensione del testo, e l'ordine di VoiceOver
+scripts/bench.sh --only rules                                 # la sezione Regole: atterraggi, lettura voce per voce, testo più grande (D-152)
+scripts/ui-tests.sh --only RulesUITests                       # i test strutturali di una parte sola (D-143)
 swift run trace-check <cartella>   # giudica una traccia diagnostica, anche del telefono
 ```
 

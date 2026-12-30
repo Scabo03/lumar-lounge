@@ -20,6 +20,7 @@ final class FocusLandingTests: XCTestCase {
             "UI/ActionBarView.swift": "Raise box + end-of-game overlay",
             "UI/OmahaActionBarView.swift": "Omaha Pot-Limit raise box",
             "UI/DrawBoxView.swift": "Draw exchange box",
+            "UI/Rules/RulesViews.swift": "Rules tiles and Rules pages",
         ]
         for (rel, what) in hosts {
             let src = try String(contentsOf: root.appendingPathComponent(rel), encoding: .utf8)

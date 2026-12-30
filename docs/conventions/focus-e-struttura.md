@@ -180,3 +180,17 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
 - **Se la disposizione cambia per l'occhio, l'ordine per l'orecchio si dichiara (D-129).** Le fiches sono
   passate sopra le carte; VoiceOver legge ancora prima le carte. L'ordine di ogni tavolo è scritto in
   `ReadingOrderBenchTests` e percorso davvero, alla dimensione predefinita e alla più grande.
+- **Un testo lungo è fatto di titoli e di voci, e ogni voce è un elemento solo (D-152).** Titolo di pagina e titoli di
+  sezione portano il tratto di intestazione: il rotore li percorre. Sotto, ogni voce è una frase o due che si capiscono
+  da sole, con una sola etichetta. Le carte di un esempio sono disegnate per l'occhio e **dette dentro l'etichetta della
+  voce**: mai una riga di elementi, mai una tabella da attraversare cella per cella. Che sia così non lo dice l'albero
+  che vede XCUITest, che elenca anche ciò che è nascosto: lo dice VoiceOver percorrendo la pagina, e il banco conta le
+  fermate.
+- **Una schermata che si raggiunge da due parti dichiara due atterraggi (D-152).** Dalla schermata iniziale i riquadri
+  delle Regole atterrano sul titolo; tornando da una pagina, **sul riquadro di quella pagina**: chi legge le pagine una
+  dopo l'altra è a uno scorrimento dalla successiva, invece di riattraversare l'elenco. Tutti i candidati portano il
+  modificatore (`voiceOverFocusLanding(when:)`) e uno solo atterra: nessuno è una vista diversa per averlo.
+- **Un pulsante riceve la sua etichetta, non un involucro (D-152).** `accessibilityLabel` si applica al `Button`: resta
+  un elemento solo, col suo tratto, la sua azione e il suo identificativo. Avvolto in
+  `accessibilityElement(children: .ignore)`, l'etichetta va sull'involucro e l'identificativo resta sul pulsante: un test
+  legge un'etichetta che non è quella scritta. Lo ha mostrato l'app in esecuzione, non il sorgente.

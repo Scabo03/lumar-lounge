@@ -38,6 +38,17 @@ struct HomeView: View {
                 ForEach(Casinos.all) { casino in
                     casinoCard(casino)
                 }
+
+                // The Rules section, under the casinos (D-152): its heading, and the card
+                // that opens the eight pages.
+                Text(verbatim: uiLocalized("rules.home.header"))
+                    .font(.headline)
+                    .foregroundStyle(TablePalette.secondaryText)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("home.rules.header")
+                    .padding(.top, 8)
+
+                RulesHomeTile { app.openRules() }
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 24)

@@ -75,3 +75,12 @@ Capitolo delle convenzioni di Lumar Lounge — indice in [`CONVENTIONS.md`](../.
   obbligatorio: (1) la stringa dice la parola giusta? (2) solo allora, la voce la pronuncia bene?**
   Corollario: quando la grafia approvata all'orecchio risulta essere **la parola corretta**, è
   l'esito migliore — piana, device-safe, senza dipendere dal percorso IPA→VoiceOver mai verificato.
+
+- **Le due scritture di un testo lungo: `.a11y` solo dove serve, e uguale a ciò che si vede (D-152).** Una frase delle
+  Regole che nomina un termine con una grafia per la voce italiana ha una sorella `<chiave>.a11y`: lo stesso testo, con
+  quei soli termini nelle grafie **che il gioco usa già** (cek, col, fohld, ol-in, bàtton, blaind, tern, sciodaun; Hit è
+  «carta», Surrender è «resa»). Un test applica quel lessico al testo visibile e pretende che la sorella sia identica al
+  risultato: le due scritture di una regola non possono arrivare a dire due regole diverse, un termine non può sfuggire
+  (è il difetto di D-054), e una sorella che non riscrive niente non esiste. In inglese la sorella ripete il testo
+  visibile, perché le due tabelle hanno le stesse chiavi. **Un termine senza una resa ascoltata non riceve una grafia
+  nuova:** si dice con la parola italiana («obbligata»), e il nome inglese resta soltanto sullo schermo.

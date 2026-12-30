@@ -167,5 +167,21 @@ elencato, leggere la decisione citata (`docs/decisions/D-NNN.md`).
 - La palette sonora è del **casinò** (`CasinoAudio`), non del gioco. (D-067)
 - La validità di una mossa si chiede al motore, non si ricalcola qui. (D-070)
 
+## Regole dei giochi (D-152)
+
+- **Le pagine sono dati** (`UI/Rules/RulesCatalog.swift`): una regola è una voce con la sua chiave
+  `rules.…`, in italiano e in inglese. **I numeri non si scrivono nella stringa:** si chiedono a
+  `RulesFacts`, che li legge dai motori; uno che il gioco tiene privato vi entra col test che gioca
+  il driver vero (`RulesFactsTests`).
+- **Ogni voce è un elemento solo**, breve, che si capisce da sé. Le carte di un esempio sono per
+  l'occhio e stanno dentro l'etichetta della voce; le parole dell'esempio sono quelle dello
+  showdown, chieste alle sue stesse funzioni. Titolo e sezioni sono intestazioni.
+- **`.a11y` solo dove c'è un termine con una grafia per la voce italiana**, ed è il testo visibile
+  con quei soli termini riscritti: un test lo pretende. Nessuna grafia nuova senza ascolto.
+- **Le Regole descrivono e non consigliano**, in forma impersonale: un guardiano scandisce `rules.*`.
+- Dove l'app si scosta dalle regole comuni la pagina dice la regola dell'app.
+- Ai tavoli e nelle lobby la sezione non compare. Dopo una modifica alle schermate:
+  `scripts/bench.sh --only rules`.
+
 Riferimento completo: `docs/conventions/` — `accessibilita-principi`, `canale-parlato`,
 `annunci`, `stato-interrogabile`, `focus-e-struttura`, `ritmo`, `input`.

@@ -23,12 +23,17 @@
 import SwiftUI
 
 struct VoiceOverFocusLanding: ViewModifier {
+    /// Whether THIS element is the one the screen lands on. Always true but on a screen
+    /// whose landing depends on where the player comes from (D-152): there every candidate
+    /// carries the modifier, so that none of them is a different view for it, and one lands.
+    var lands = true
     @AccessibilityFocusState private var focused: Bool
 
     func body(content: Content) -> some View {
         content
             .accessibilityFocused($focused)
             .onAppear {
+                guard lands else { return }
                 // Ask VoiceOver to re-scan the new screen. Routed through the queue,
                 // the single point that posts to VoiceOver (D-032/D-057).
                 AnnouncementQueue.postScreenChanged()
@@ -43,6 +48,12 @@ extension View {
     /// re-scan the screen (D-057). Put it on the first meaningful element of every
     /// screen and modal so focus is never stranded after a transition.
     func voiceOverFocusLanding() -> some View { modifier(VoiceOverFocusLanding()) }
+
+    /// `voiceOverFocusLanding()` for a screen that can be entered from two sides (D-152): the
+    /// Rules tiles land on their title when the player arrives from Home, and on the tile of
+    /// the page just closed when they come back from one. Every candidate takes this, and
+    /// the one for which `lands` is true when the screen appears takes the cursor.
+    func voiceOverFocusLanding(when lands: Bool) -> some View { modifier(VoiceOverFocusLanding(lands: lands)) }
 
     /// Claims VoiceOver focus for this element whenever `claim` is true (D-092).
     ///

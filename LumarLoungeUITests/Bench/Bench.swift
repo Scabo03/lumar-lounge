@@ -439,7 +439,7 @@ final class Bench {
         // ("chevron.right"), and five rows legitimately carry five of those.
         let namespaces = ["home.", "riverwood.", "skypool.", "clocktower.", "table.", "hero.", "action.", "raise.",
                           "draw.", "drawtable.", "bet.", "blackjack.", "roulette.", "machiavelli.", "opponent.",
-                          "seat.", "stud", "omaha", "settings.", "chrome.", "debug.", "endgame.", "root."]
+                          "seat.", "stud", "omaha", "settings.", "chrome.", "debug.", "endgame.", "root.", "rules."]
         let ours = all.filter { id in namespaces.contains { id.hasPrefix($0) } || id.hasSuffix("box") }
         let repeated = Dictionary(grouping: ours, by: { $0 }).filter { $0.value.count > 1 && !allowed.contains($0.key) }
         XCTAssertTrue(repeated.isEmpty,

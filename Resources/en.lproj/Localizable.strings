@@ -232,6 +232,400 @@
 "announce.high.stakes" = "decisive hand, everyone bets big";
 
 /* ------------------------------------------------------------------ */
+/* Rules (D-152) — the "Rules" section of the home screen, the screen of tiles and the
+   eight pages. The texts describe the rules as the engines apply them, and never advise
+   a move. The numbers come from the engines (`RulesFacts`): here they are %d.
+   An `.a11y` key exists wherever the Italian table needs one for the spelling the Italian
+   voice is given; in English it repeats the visible text. A test compares them. */
+
+/* The section on the home screen, and the screen of tiles */
+"rules.home.header" = "Rules";
+"rules.home.tile.title" = "The rules of the games";
+"rules.home.tile.blurb" = "The poker hands, and a page for each of the seven games.";
+"rules.home.tile.a11y" = "%1$@. %2$@";
+"rules.home.tile.hint" = "Tap to open";
+"rules.index.title" = "Rules";
+"rules.index.tagline" = "The rules as the tables of Lumar Lounge apply them.";
+"rules.tile.a11y" = "%1$@. %2$@";
+"rules.tile.hint" = "Tap to read";
+"rules.page.hosts" = "Where it is played: %@.";
+"rules.page.back" = "Back to Rules";
+
+/* The titles and subtitles of the eight tiles */
+"rules.page.hands.title" = "Poker hands";
+"rules.page.hands.blurb" = "The ranking of hands, kickers, split pots. For all four poker games.";
+"rules.page.texas.title" = "Texas Hold'em";
+"rules.page.texas.blurb" = "Two cards in hand and five community cards. No Limit betting.";
+"rules.page.omaha.title" = "Omaha";
+"rules.page.omaha.blurb" = "Four cards in hand: always two from the hand and three from the board. Pot Limit betting.";
+"rules.page.draw.title" = "Five-Card Draw";
+"rules.page.draw.blurb" = "Five face-down cards and one exchange. A pair of jacks is needed to open.";
+"rules.page.stud.title" = "Seven-Card Stud";
+"rules.page.stud.blurb" = "Seven cards each, four face up and three face down. Pot Limit betting.";
+"rules.page.blackjack.title" = "Blackjack";
+"rules.page.blackjack.blurb" = "Alone against the dealer: as close to 21 as possible, without going over.";
+"rules.page.roulette.title" = "Roulette";
+"rules.page.roulette.blurb" = "The bets the layout offers and what they pay.";
+"rules.page.machiavelli.title" = "Machiavelli";
+"rules.page.machiavelli.blurb" = "Combinations to lay down, add to and rearrange, until someone runs out of cards.";
+
+/* The examples: the rows of cards and the line the game says */
+"rules.example.said" = "The game says: “%@”";
+"rules.example.said.a11y" = "The game says: %@.";
+"rules.example.row.a11y" = "%1$@: %2$@.";
+"rules.example.row.cards" = "Example";
+"rules.example.row.winner" = "Wins";
+"rules.example.row.loser" = "Loses";
+"rules.example.row.first" = "First hand";
+"rules.example.row.second" = "Second hand";
+"rules.example.row.hole" = "In hand";
+"rules.example.row.board" = "On the board";
+
+/* --- Poker hands --- */
+"rules.hands.intro.title" = "In short";
+"rules.hands.intro.1" = "These hands hold for all four poker games: Texas Hold'em, Omaha, Five-Card Draw and Seven-Card Stud.";
+"rules.hands.intro.2" = "A poker hand is always made of five cards. The hand that stands higher in the ranking wins.";
+"rules.hands.intro.3" = "Each hand has an example, with the words the game uses at showdown.";
+"rules.hands.intro.3.a11y" = "Each hand has an example, with the words the game uses at showdown.";
+
+"rules.hands.ranking.title" = "The ranking, from the highest to the lowest";
+"rules.hands.entry.title" = "%1$d. %2$@";
+"rules.hands.entry.title.a11y" = "%1$d. %2$@.";
+"rules.hands.rank.9" = "Ten, jack, queen, king and ace of the same suit.";
+"rules.hands.rank.8" = "Five cards in sequence, all of the same suit.";
+"rules.hands.rank.7" = "Four cards of the same rank.";
+"rules.hands.rank.6" = "Three of a kind and a pair together.";
+"rules.hands.rank.5" = "Five cards of the same suit, not in sequence.";
+"rules.hands.rank.4" = "Five cards in sequence, not all of the same suit.";
+"rules.hands.rank.3" = "Three cards of the same rank.";
+"rules.hands.rank.2" = "Two pairs of different ranks.";
+"rules.hands.rank.1" = "Two cards of the same rank.";
+"rules.hands.rank.0" = "None of the higher hands: the highest card counts.";
+"rules.hands.ranking.ace" = "In a straight the ace sits at the top, after the king, or at the bottom, before the two: ace, two, three, four and five is a straight to the five. It does not bridge: king, ace and two are not in sequence.";
+
+"rules.hands.cards.title" = "Which cards make the hand";
+"rules.hands.cards.1" = "At Texas Hold'em: the best five among the two cards in hand and the five community cards. Both of one's own cards may be used, only one, or neither.";
+"rules.hands.cards.2" = "At Omaha: always two of the four cards in hand and three of the five community cards.";
+"rules.hands.cards.3" = "At Five-Card Draw: the five cards held in hand.";
+"rules.hands.cards.4" = "At Seven-Card Stud: the best five among one's own seven.";
+
+"rules.hands.kicker.title" = "The same hand: kickers";
+"rules.hands.kicker.1" = "Between two hands of the same kind, the one made of higher cards wins: a pair of kings beats a pair of tens, a straight to the king beats a straight to the nine.";
+"rules.hands.kicker.2" = "If those are equal too, the kickers decide: the cards of the hand that are not part of the combination. They are compared one at a time, from the highest.";
+"rules.hands.kicker.3" = "A pair has three kickers, three of a kind has two, two pair and four of a kind have one.";
+"rules.hands.kicker.4" = "With high card and with a flush all five cards are compared, from the highest. In a full house the three of a kind counts first, then the pair. In a straight only the highest card counts.";
+"rules.hands.kicker.5" = "Suits never decide: no suit is worth more than another.";
+"rules.hands.kicker.6" = "At showdown the game always says the first kicker of a pair, of two pair and of three of a kind. It adds the others only when two hands would sound the same, and stops at the one that decides.";
+"rules.hands.kicker.6.a11y" = "At showdown the game always says the first kicker of a pair, of two pair and of three of a kind. It adds the others only when two hands would sound the same, and stops at the one that decides.";
+"rules.hands.kicker.example" = "Example: two pairs of aces, and the king in both hands. The nine decides.";
+
+"rules.hands.split.title" = "When the pot is split";
+"rules.hands.split.1" = "If at showdown the best hands are equal in all five cards, kickers included, the pot is split in equal parts among those who hold them.";
+"rules.hands.split.1.a11y" = "If at showdown the best hands are equal in all five cards, kickers included, the pot is split in equal parts among those who hold them.";
+"rules.hands.split.example" = "Example: two straights to the ten, of different suits. Suits do not count: it is a tie.";
+"rules.hands.split.2" = "If the pot does not divide evenly, the chips left over go one at a time to the winners, starting from the first after the button.";
+"rules.hands.split.2.a11y" = "If the pot does not divide evenly, the chips left over go one at a time to the winners, starting from the first after the button.";
+"rules.hands.split.3" = "At Seven-Card Stud, which has no button, the chips left over from a split pot go to the winners in seat order.";
+"rules.hands.split.3.a11y" = "At Seven-Card Stud, which has no button, the chips left over from a split pot go to the winners in seat order.";
+"rules.hands.split.4" = "A player who is all-in with fewer chips than the others can win only the part of the pot they covered. The rest is a separate pot, among the other players.";
+"rules.hands.split.4.a11y" = "A player who is all-in with fewer chips than the others can win only the part of the pot they covered. The rest is a separate pot, among the other players.";
+
+/* --- Standing up from a poker table: for all four games (D-099) --- */
+"rules.poker.leave.title" = "Leaving the table";
+"rules.poker.leave.1" = "A player may stand up at any moment. Chips already in the pot stay on the table.";
+"rules.poker.leave.2" = "A player who stands up before the game is over takes away only part of the chips in front of them. How much depends on how many they have compared with all the opponents still playing, added together.";
+"rules.poker.leave.3" = "A player who stands up with at least twice the chips of all the remaining opponents takes them all. Below twice, the share goes down gradually.";
+"rules.poker.leave.4" = "A player who stands up with 30 percent more than the opponents takes away %1$d percent of their chips; level, %2$d percent; with half or less, %3$d percent.";
+"rules.poker.leave.5" = "A player who has already knocked out at least one opponent takes away at least %d percent in any case.";
+"rules.poker.leave.6" = "A player who reaches the end of the game has nothing withheld: they take away all the chips they have left.";
+
+/* --- Pot Limit: for Omaha and Seven-Card Stud --- */
+"rules.potlimit.1" = "No bet may be larger than the pot. The first to bet in a round may put in at most what is in the pot at that moment.";
+"rules.potlimit.2" = "A raise may go, at most, to the bet to be matched plus the pot as it stands after matching it.";
+"rules.potlimit.3" = "Example: there are %1$d chips in the pot and a player bets %2$d. The next to speak may raise to as much as %3$d: %2$d to call, plus %4$d, which is the pot after the call.";
+"rules.potlimit.4" = "A raise must increase the bet by at least as much as the previous raise did. There is no limit to the number of raises.";
+"rules.potlimit.5" = "A player with fewer chips than the cap may go all-in with what they have.";
+"rules.potlimit.5.a11y" = "A player with fewer chips than the cap may go all-in with what they have.";
+
+/* --- Texas Hold'em --- */
+"rules.texas.goal.title" = "The aim";
+"rules.texas.goal.1" = "The pot is won in two ways: with the highest hand at showdown, or by being the last one in when everyone else has folded.";
+"rules.texas.goal.1.a11y" = "The pot is won in two ways: with the highest hand at showdown, or by being the last one in when everyone else has folded.";
+"rules.texas.goal.2" = "The hand is made of the best five cards among the two held in hand and the five community cards, face up on the table for everyone.";
+"rules.texas.goal.3" = "The game ends when the player runs out of chips, or when all the opponents do.";
+
+"rules.texas.flow.title" = "How a hand goes";
+"rules.texas.flow.1" = "The button marks who deals, and moves to the next player at every hand. The two players after the button post the blinds, two forced bets: first the small blind, then the big blind.";
+"rules.texas.flow.1.a11y" = "The button marks who deals, and moves to the next player at every hand. The two players after the button post the blinds, two forced bets: first the small blind, then the big blind.";
+"rules.texas.flow.2" = "When only two players are left, the small blind is posted by the one with the button.";
+"rules.texas.flow.2.a11y" = "When only two players are left, the small blind is posted by the one with the button.";
+"rules.texas.flow.3" = "Everyone is dealt two cards face down, which only they see. First betting round: the player after the big blind speaks first.";
+"rules.texas.flow.3.a11y" = "Everyone is dealt two cards face down, which only they see. First betting round: the player after the big blind speaks first.";
+"rules.texas.flow.4" = "Then the community cards come out: three together, the flop; a fourth, the turn; a fifth, the river. After each there is a betting round, and the first player still in after the button speaks first.";
+"rules.texas.flow.4.a11y" = "Then the community cards come out: three together, the flop; a fourth, the turn; a fifth, the river. After each there is a betting round, and the first player still in after the button speaks first.";
+"rules.texas.flow.5" = "After the last round comes the showdown: those still in turn their cards up and the highest hand wins.";
+"rules.texas.flow.5.a11y" = "After the last round comes the showdown: those still in turn their cards up and the highest hand wins.";
+"rules.texas.flow.6" = "If everyone else folds, the pot goes to the one who is left, without showing the cards.";
+
+"rules.texas.moves.title" = "The moves";
+"rules.texas.moves.1" = "Check: passing without putting in chips. Only possible when there is nothing to match.";
+"rules.texas.moves.1.a11y" = "Check: passing without putting in chips. Only possible when there is nothing to match.";
+"rules.texas.moves.2" = "Call: putting in what it takes to match the highest bet.";
+"rules.texas.moves.2.a11y" = "Call: putting in what it takes to match the highest bet.";
+"rules.texas.moves.3" = "Raise: betting first, or raising over another player's bet.";
+"rules.texas.moves.4" = "Fold: giving up the hand. The chips already put in stay in the pot.";
+"rules.texas.moves.4.a11y" = "Fold: giving up the hand. The chips already put in stay in the pot.";
+"rules.texas.moves.5" = "All-in: betting all the chips one has. A player who is all-in stays in the hand until showdown, without betting any more.";
+"rules.texas.moves.5.a11y" = "All-in: betting all the chips one has. A player who is all-in stays in the hand until showdown, without betting any more.";
+
+"rules.texas.limit.title" = "No Limit: how much may be bet";
+"rules.texas.limit.1" = "There is no cap: at any moment a player may bet up to all their chips.";
+"rules.texas.limit.2" = "The minimum bet is the big blind. A raise must increase the bet by at least as much as the previous raise did.";
+"rules.texas.limit.2.a11y" = "The minimum bet is the big blind. A raise must increase the bet by at least as much as the previous raise did.";
+"rules.texas.limit.3" = "A player without the chips for the minimum may still go all-in. An all-in smaller than a full raise does not reopen the raising: those who had already spoken may only call or fold.";
+"rules.texas.limit.3.a11y" = "A player without the chips for the minimum may still go all-in. An all-in smaller than a full raise does not reopen the raising: those who had already spoken may only call or fold.";
+"rules.texas.limit.4" = "There is no limit to the number of raises.";
+
+"rules.texas.special.title" = "At the app's tables";
+"rules.texas.special.1" = "There are %d players. The size of the blinds depends on the table.";
+"rules.texas.special.2" = "The Fast tables have the decisive hand: after %d hands in a row in which nobody folded before the flop, the next hand is played with the blinds doubled. The croupier announces it.";
+"rules.texas.special.3" = "A player who runs out of chips is out of the game.";
+
+/* --- Omaha --- */
+"rules.omaha.goal.title" = "The aim";
+"rules.omaha.goal.1" = "The pot is won with the highest hand at showdown, or by being the last one in when everyone else has folded.";
+"rules.omaha.goal.1.a11y" = "The pot is won with the highest hand at showdown, or by being the last one in when everyone else has folded.";
+"rules.omaha.goal.2" = "There are four cards in hand, and five community cards on the table. Only the highest hand wins: no part of the pot goes to the lowest hand.";
+
+"rules.omaha.two.title" = "Two from the hand, three from the board";
+"rules.omaha.two.1" = "The hand is always made of two of the four cards in hand and three of the five community cards. Never one more, never one less.";
+"rules.omaha.two.2" = "Four cards of the same suit on the board do not give a flush to a player holding only one card of that suit: two are needed.";
+"rules.omaha.two.example" = "Example: four hearts on the board and only one heart in hand. It is not a flush.";
+"rules.omaha.two.3" = "In the same way, three cards of the same rank in hand are not three of a kind: only two of them can be used.";
+
+"rules.omaha.flow.title" = "How a hand goes";
+"rules.omaha.flow.1" = "Button and blinds work as at Texas Hold'em: the two players after the button post the small blind and the big blind.";
+"rules.omaha.flow.1.a11y" = "Button and blinds work as at Texas Hold'em: the two players after the button post the small blind and the big blind.";
+"rules.omaha.flow.2" = "Everyone is dealt four cards face down. There are four betting rounds: before the flop, after the flop, after the turn and after the river.";
+"rules.omaha.flow.2.a11y" = "Everyone is dealt four cards face down. There are four betting rounds: before the flop, after the flop, after the turn and after the river.";
+"rules.omaha.flow.3" = "Before the flop the player after the big blind speaks first. In the other rounds, the first still in after the button.";
+"rules.omaha.flow.3.a11y" = "Before the flop the player after the big blind speaks first. In the other rounds, the first still in after the button.";
+"rules.omaha.flow.4" = "After the last round comes the showdown among those still in. If everyone else folds earlier, the pot goes to the one who is left.";
+"rules.omaha.flow.4.a11y" = "After the last round comes the showdown among those still in. If everyone else folds earlier, the pot goes to the one who is left.";
+
+"rules.omaha.pot.title" = "Pot Limit";
+"rules.omaha.pot.1" = "The minimum bet is the big blind.";
+"rules.omaha.pot.1.a11y" = "The minimum bet is the big blind.";
+
+"rules.omaha.special.title" = "At the app's table";
+"rules.omaha.special.1" = "There are %d players.";
+"rules.omaha.special.2" = "The blinds go up during the game: every %1$d hands played they grow by %2$d percent. The croupier announces it.";
+
+/* --- Five-Card Draw --- */
+"rules.draw.goal.title" = "The aim";
+"rules.draw.goal.1" = "The pot is won with the highest hand among one's own five cards, or by being the last one in when everyone else has folded.";
+"rules.draw.goal.2" = "There are no community cards: everyone plays with their own only, and the others do not see them until showdown.";
+"rules.draw.goal.2.a11y" = "There are no community cards: everyone plays with their own only, and the others do not see them until showdown.";
+
+"rules.draw.flow.title" = "How a hand goes";
+"rules.draw.flow.1" = "Before the cards everyone puts the ante in the pot: a stake that is the same for all and depends on the table. There are no blinds.";
+"rules.draw.flow.2" = "Everyone is dealt five cards face down. First betting round: the player after the button speaks first.";
+"rules.draw.flow.2.a11y" = "Everyone is dealt five cards face down. First betting round: the player after the button speaks first.";
+"rules.draw.flow.3" = "Then comes the exchange. In turn, from the player after the button, those still in discard from none to %d cards and receive as many new ones.";
+"rules.draw.flow.3.a11y" = "Then comes the exchange. In turn, from the player after the button, those still in discard from none to %d cards and receive as many new ones.";
+"rules.draw.flow.4" = "Second betting round: the player after the button speaks first again, not the one who opened. Then comes the showdown among those still in.";
+"rules.draw.flow.4.a11y" = "Second betting round: the player after the button speaks first again, not the one who opened. Then comes the showdown among those still in.";
+
+"rules.draw.open.title" = "Opening";
+"rules.draw.open.1" = "To open is to make the first bet of the hand. Opening takes at least a pair of jacks: two jacks, two queens, two kings, two aces, or a higher hand.";
+"rules.draw.open.2" = "A player without openers may pass with Check. Once a player has opened, anyone may call or raise, with any hand.";
+"rules.draw.open.2.a11y" = "A player without openers may pass with Check. Once a player has opened, anyone may call or raise, with any hand.";
+
+"rules.draw.dq.title" = "The disqualified opening";
+"rules.draw.dq.1" = "The table does not prevent opening without the pair of jacks: the check is made at showdown.";
+"rules.draw.dq.1.a11y" = "The table does not prevent opening without the pair of jacks: the check is made at showdown.";
+"rules.draw.dq.2" = "A player who opened without it and reaches showdown is disqualified: they cannot win, whatever hand they hold. The chips they bet stay in the pot, which goes to the best hand among the others.";
+"rules.draw.dq.2.a11y" = "A player who opened without it and reaches showdown is disqualified: they cannot win, whatever hand they hold. The chips they bet stay in the pot, which goes to the best hand among the others.";
+"rules.draw.dq.3" = "If instead everyone else folds before showdown, the player who opened wins the pot without showing the cards.";
+"rules.draw.dq.3.a11y" = "If instead everyone else folds before showdown, the player who opened wins the pot without showing the cards.";
+"rules.draw.dq.4" = "What counts is the hand at the moment of opening: a player who opens with two jacks and then discards them in the exchange is still in order.";
+
+"rules.draw.prog.title" = "When nobody opens: the progressive pot";
+"rules.draw.prog.1" = "If nobody opens in the first round, the hand is void: the antes stay in the pot and the cards are dealt again.";
+"rules.draw.prog.2" = "At the next hand everyone puts the ante in again, on top of what was already there: that is the progressive pot. All of it goes to whoever wins the first hand that is played.";
+"rules.draw.prog.3" = "As long as the hands are void the button stays where it is, and the minimum to open stays the pair of jacks.";
+"rules.draw.prog.3.a11y" = "As long as the hands are void the button stays where it is, and the minimum to open stays the pair of jacks.";
+
+"rules.draw.limit.title" = "Fixed bets";
+"rules.draw.limit.1" = "The amounts are set by the table. In the first round every bet and every raise is worth the small bet; in the second round the big bet, which is double.";
+"rules.draw.limit.2" = "In each round, after the first bet at most %d raises are allowed.";
+"rules.draw.limit.3" = "A player without enough chips puts in what they have, and is all-in.";
+"rules.draw.limit.3.a11y" = "A player without enough chips puts in what they have, and is all-in.";
+
+"rules.draw.special.title" = "At the app's table";
+"rules.draw.special.1" = "There are %d players, with one 52-card deck and no jokers.";
+"rules.draw.special.2" = "At every void hand the ante of the next hand grows by %d percent. It goes back to the starting amount as soon as a hand is played.";
+"rules.draw.special.3" = "Now and then there is a decisive hand: the fixed bets double, and the raises allowed in each round go from %1$d to %2$d. The croupier announces it before dealing.";
+"rules.draw.special.4" = "The decisive hand comes after a number of hands played that changes every time, from %1$d to %2$d, or after %3$d void hands in a row.";
+
+/* --- Seven-Card Stud --- */
+"rules.stud.goal.title" = "The aim";
+"rules.stud.goal.1" = "Everyone is dealt seven cards of their own: three face down and four face up, which everybody sees. There are no community cards.";
+"rules.stud.goal.2" = "The pot goes to the best hand of five cards chosen among one's own seven, or to the last one in.";
+
+"rules.stud.ante.title" = "The ante and the bring-in";
+"rules.stud.ante.title.a11y" = "The ante and the bring-in";
+"rules.stud.ante.1" = "Before the cards everyone puts in the ante: a stake that is the same for all and depends on the table. There are no blinds and no button.";
+"rules.stud.ante.1.a11y" = "Before the cards everyone puts in the ante: a stake that is the same for all and depends on the table. There are no blinds and no button.";
+"rules.stud.ante.2" = "Everyone is dealt two cards face down and one face up. The player with the lowest face-up card posts the bring-in: a forced bet, of an amount set by the table.";
+"rules.stud.ante.2.a11y" = "Everyone is dealt two cards face down and one face up. The player with the lowest face-up card posts the bring-in: a forced bet, of an amount set by the table.";
+"rules.stud.ante.3" = "The ace is the highest card. Between cards of the same rank the suit decides: the lowest is clubs, then diamonds, hearts and spades.";
+"rules.stud.ante.4" = "After the bring-in the next player speaks. Calling it is enough to stay in. A raise must reach at least the table's minimum bet: this is called completing.";
+
+"rules.stud.streets.title" = "The streets";
+"rules.stud.streets.1" = "There are five betting rounds, one after each deal of cards. They are called streets, and take the number of cards each player holds at that moment.";
+"rules.stud.streets.2" = "Third street: two cards face down and one face up. The round opens with the bring-in.";
+"rules.stud.streets.3" = "Fourth, fifth and sixth street: each time one face-up card each, and a betting round.";
+"rules.stud.streets.4" = "Seventh street: the last card, face down, and the last betting round. Then comes the showdown among those still in.";
+"rules.stud.streets.4.a11y" = "Seventh street: the last card, face down, and the last betting round. Then comes the showdown among those still in.";
+"rules.stud.streets.5" = "From fourth street on, the player showing the highest hand in their face-up cards speaks first: high card, pair, two pair, three of a kind and four of a kind count. On a tie, the first in seat order.";
+
+"rules.stud.up.title" = "The other players' face-up cards";
+"rules.stud.up.1" = "Every player's face-up cards stay in view for the whole hand. The face-down ones are seen only by their owner, until showdown.";
+"rules.stud.up.1.a11y" = "Every player's face-up cards stay in view for the whole hand. The face-down ones are seen only by their owner, until showdown.";
+"rules.stud.up.2" = "At the table every face-up card is announced as it is dealt. An opponent's can be found at any moment beside their name.";
+
+"rules.stud.pot.title" = "Pot Limit";
+"rules.stud.pot.1" = "The minimum bet is an amount set by the table. The antes count as part of the pot.";
+
+"rules.stud.special.title" = "At the app's table";
+"rules.stud.special.1" = "There are %d players, with one 52-card deck and no jokers.";
+"rules.stud.special.2" = "Ante, bring-in and minimum bet go up during the game: every %1$d hands played they grow by %2$d percent.";
+"rules.stud.special.3" = "The House Prize: a player who knocks out all the opponents receives %d extra chips on leaving the table. A player who stands up earlier does not, even when ahead.";
+
+/* --- Blackjack --- */
+"rules.blackjack.goal.title" = "The aim";
+"rules.blackjack.goal.1" = "It is played alone against the dealer. The total closer to 21 without going over wins.";
+"rules.blackjack.goal.2" = "A player who goes over 21 busts and loses the bet at once, even if the dealer busts afterwards.";
+
+"rules.blackjack.values.title" = "What the cards are worth";
+"rules.blackjack.values.1" = "Cards from two to ten are worth their number. Jack, queen and king are worth 10. Suits do not count.";
+"rules.blackjack.values.2" = "The ace is worth 11 or 1: it is worth 11 as long as the total does not go over 21, otherwise 1.";
+"rules.blackjack.values.3" = "A total in which an ace is worth 11 is called soft: one more card cannot bust it.";
+"rules.blackjack.values.4" = "It is played with %1$d 52-card decks shuffled together. The dealer reshuffles them between rounds, once %2$d percent has been dealt.";
+
+"rules.blackjack.flow.title" = "How a round goes";
+"rules.blackjack.flow.1" = "The bet is placed before the cards are seen, between the table's minimum and maximum.";
+"rules.blackjack.flow.2" = "The player is dealt two cards. The dealer takes two: one face up and one face down.";
+"rules.blackjack.flow.3" = "The player plays first and may ask for as many cards as they like. At 21 the hand stops by itself.";
+"rules.blackjack.flow.4" = "Then the dealer turns up the face-down card and plays. The higher total wins; a winning hand pays even money, that is, as much as was bet.";
+"rules.blackjack.flow.5" = "On equal totals nobody wins, and the bet goes back to the player.";
+
+"rules.blackjack.natural.title" = "Blackjack";
+"rules.blackjack.natural.1" = "An ace and a card worth 10 as the first two cards make blackjack. It pays %1$d to %2$d: a bet of %3$d chips wins %4$d.";
+"rules.blackjack.natural.2" = "If the dealer has blackjack too it is a tie, and the bet goes back to the player.";
+"rules.blackjack.natural.3" = "A 21 made with three or more cards, or after a Split, is not a blackjack: it is an ordinary 21 and pays even money.";
+"rules.blackjack.natural.4" = "When the dealer's face-up card is an ace or is worth 10, the dealer looks at the face-down card at once. With a blackjack the round ends there, before the player makes a move.";
+
+"rules.blackjack.moves.title" = "The moves";
+"rules.blackjack.moves.1" = "Hit: asking for another card.";
+"rules.blackjack.moves.1.a11y" = "Hit: asking for another card.";
+"rules.blackjack.moves.2" = "Stand: stopping with the total one has.";
+"rules.blackjack.moves.3" = "Double: the bet is doubled and one card only is dealt, then the hand is over. Only possible on the first two cards of a hand, with any total.";
+"rules.blackjack.moves.4" = "Split: two cards of the same value are split into two hands, each with a bet equal to the first. Two different cards worth 10 count too, such as a king and a ten.";
+"rules.blackjack.moves.5" = "A hand may be split up to %1$d times, for at most %2$d hands. After a Split, Double is allowed.";
+"rules.blackjack.moves.6" = "Two split aces receive one card each: no more cards may be asked for, nor Double, nor may they be split again.";
+"rules.blackjack.moves.7" = "Surrender: giving up the hand and taking back half the bet. Only possible as the first move, on the first two cards, and not after a Split.";
+"rules.blackjack.moves.7.a11y" = "Surrender: giving up the hand and taking back half the bet. Only possible as the first move, on the first two cards, and not after a Split.";
+"rules.blackjack.moves.8" = "Double and Split cost another bet equal to the first: the chips to pay for it are needed.";
+"rules.blackjack.moves.9" = "There is no insurance against the dealer's blackjack.";
+
+"rules.blackjack.dealer.title" = "How the dealer plays";
+"rules.blackjack.dealer.1" = "The dealer does not choose: they draw while holding 16 or less, and stand from 17 up.";
+"rules.blackjack.dealer.2" = "The dealer stands on a soft 17 too, that is, with an ace worth 11.";
+"rules.blackjack.dealer.3" = "If the dealer busts, all the player's hands still in play win.";
+"rules.blackjack.dealer.4" = "If the player has no hand left to beat, having bust, surrendered or made blackjack, the dealer turns up the card and draws no more.";
+
+"rules.blackjack.special.title" = "At the app's tables";
+"rules.blackjack.special.1" = "Minimum and maximum bet depend on the table. Bets are multiples of the minimum.";
+"rules.blackjack.special.2" = "A player may stand up between rounds with all their chips. A player who stands up during a round leaves the bet on the table.";
+"rules.blackjack.special.3" = "The game ends when there are no chips left for the minimum bet.";
+
+/* --- Roulette --- */
+"rules.roulette.goal.title" = "The aim";
+"rules.roulette.goal.1" = "The bet is on where the ball will stop: a number, a group of numbers, a colour. There are no cards and no opponents.";
+"rules.roulette.goal.2" = "The wheel has %1$d pockets: the numbers from 1 to 36, %2$d red and %3$d black, and a single zero, green.";
+
+"rules.roulette.flow.title" = "How a round goes";
+"rules.roulette.flow.1" = "Any number of bets may be placed on the layout. Each is a multiple of the table's minimum bet and may not go over the maximum.";
+"rules.roulette.flow.2" = "In all, no more than the chips one has can be played: if the bets go over, when the wheel starts the smallest ones are taken off until the total fits.";
+"rules.roulette.flow.3" = "Spin starts the wheel. A number comes up, and each bet wins or loses on its own.";
+"rules.roulette.flow.4" = "A winning bet comes back together with its winnings. Then the layout is cleared, and for the next round the bets are placed again.";
+
+"rules.roulette.bets.title" = "The bets and what they pay";
+"rules.roulette.bets.1" = "Pays %1$d to 1 means: a bet of %2$d chips wins %3$d, and the %2$d that were bet come back too.";
+"rules.roulette.bet.color" = "Red or black: the %1$d numbers of that colour. Pays %2$d to 1.";
+"rules.roulette.bet.parity" = "Even or odd: the %1$d even numbers, or the %1$d odd ones. Pays %2$d to 1.";
+"rules.roulette.bet.half" = "Manque or passe: %1$d numbers, from 1 to 18 or from 19 to 36. Pays %2$d to 1.";
+"rules.roulette.bet.dozen" = "Dozen: %1$d numbers in a row, from 1 to 12, from 13 to 24 or from 25 to 36. Pays %2$d to 1.";
+"rules.roulette.bet.column" = "Column: the %1$d numbers of one of the three columns of the layout. Pays %2$d to 1.";
+"rules.roulette.bet.split" = "Split: %1$d numbers next to each other on the layout. Pays %2$d to 1.";
+"rules.roulette.bet.street" = "Street: the %1$d numbers of one row of the layout. Pays %2$d to 1.";
+"rules.roulette.bet.corner" = "Corner: %1$d numbers that form a square on the layout. Pays %2$d to 1.";
+"rules.roulette.bet.sixline" = "Six line: the %1$d numbers of two neighbouring rows. Pays %2$d to 1.";
+"rules.roulette.bet.straight" = "Straight up: %1$d number only, which may also be the zero. Pays %2$d to 1.";
+
+"rules.roulette.zero.title" = "The zero";
+"rules.roulette.zero.1" = "The zero is neither red nor black, neither even nor odd, and belongs to no half, dozen or column.";
+"rules.roulette.zero.2" = "When the zero comes up, the bets on red, black, even, odd, manque and passe are not lost: they come back in full.";
+"rules.roulette.zero.3" = "Dozens and columns lose instead, like every other bet that does not include the zero.";
+"rules.roulette.zero.4" = "The zero may be bet straight up, or as a split with the 1, the 2 or the 3: these bets win like the others.";
+
+"rules.roulette.special.title" = "At the app's tables";
+"rules.roulette.special.1" = "Minimum and maximum bet depend on the table, and hold for each single bet.";
+"rules.roulette.special.2" = "A player may stand up before spinning with all their chips. The game ends when there are no chips left for the minimum bet.";
+
+/* --- Machiavelli --- */
+"rules.machiavelli.goal.title" = "The aim";
+"rules.machiavelli.goal.1" = "The first player left with no cards in hand wins. There are no bets and no pot: cards are laid on the table in combinations.";
+"rules.machiavelli.goal.2" = "It is played with %1$d 52-card decks shuffled together, with no jokers: %2$d cards, and every card is there twice.";
+"rules.machiavelli.goal.3" = "Everyone is dealt %d cards. The rest form the stock, from which cards are drawn.";
+"rules.machiavelli.goal.4" = "A game is a single hand.";
+
+"rules.machiavelli.melds.title" = "The combinations";
+"rules.machiavelli.melds.1" = "There are two kinds of combination, and they always have at least %d cards.";
+"rules.machiavelli.melds.2" = "Three or four of a kind: three or four cards of the same rank, all of different suits. Two identical cards cannot sit together.";
+"rules.machiavelli.melds.3" = "Run: three or more cards in sequence of the same suit, as long as one likes.";
+"rules.machiavelli.melds.4" = "In a run the ace sits after the king or before the two. It does not bridge: king, ace and two are not in sequence.";
+
+"rules.machiavelli.turn.title" = "The turn";
+"rules.machiavelli.turn.1" = "In one's own turn any number of moves may be made, in any order. The table has to be in order only when the turn closes.";
+"rules.machiavelli.turn.2" = "Laying down: a new combination is put on the table, made of cards from one's own hand.";
+"rules.machiavelli.turn.3" = "Adding on: cards from one's own hand are added to a combination already on the table, whoever laid it.";
+"rules.machiavelli.turn.4" = "Rearranging: the combinations on the table are taken apart and put together another way, along with cards from one's own hand. The combinations laid by the opponents count too.";
+"rules.machiavelli.turn.5" = "The cards on the table stay on the table: they move from one combination to another, but are not taken into the hand.";
+"rules.machiavelli.turn.6" = "As long as the turn is open, a card just laid down can be taken back and used another way. Restart undoes all the moves of the turn.";
+
+"rules.machiavelli.end.title" = "Closing the turn";
+"rules.machiavelli.end.1" = "Pass: closes the turn. Only possible after laying down at least one card from one's own hand, and only if every combination on the table is valid.";
+"rules.machiavelli.end.2" = "Draw: a player who has laid down nothing closes the turn by drawing one card from the stock. A player who has already laid cards down cannot draw.";
+"rules.machiavelli.end.3" = "When the stock is gone, a player who lays down nothing passes the turn without drawing.";
+
+"rules.machiavelli.out.title" = "Closing the game";
+"rules.machiavelli.out.1" = "The player who lays down their last card goes out: the game ends at once, and they have won it.";
+"rules.machiavelli.out.2" = "If the stock is gone and for a whole round nobody lays anything down, the game ends all the same. The player with the fewest cards in hand wins; on a tie, the one who comes first in the order of play.";
+
+"rules.machiavelli.points.title" = "The points";
+"rules.machiavelli.points.1" = "At the end of the game everyone has a score: the points of the cards they laid down, minus the points of the cards left in their hand.";
+"rules.machiavelli.points.2" = "An ace is worth %1$d points, a face card %2$d, every other card %3$d. The player who goes out takes %4$d more.";
+"rules.machiavelli.points.3" = "The points do not decide who wins: they are for the loser, to take back part of the buy-in.";
+
+"rules.machiavelli.special.title" = "At the app's table";
+"rules.machiavelli.special.1" = "It is played against one or two opponents, who change from one game to the next. The first turn is always the player's; then the opponents, in order.";
+"rules.machiavelli.special.2" = "The winner takes back the whole buy-in. The loser takes back part of it according to their score: nothing up to %1$d points, then more and more, up to %3$d percent from %2$d points on.";
+"rules.machiavelli.special.3" = "A player who stands up before the end loses the whole buy-in.";
+
+/* ------------------------------------------------------------------ */
 /* M2.4 — Five-Card Draw table (Whiskey Room) — D-042/043/044 */
 "draw.table.a11y" = "Five-Card Draw table";
 "draw.phase.firstbet" = "First betting round";
