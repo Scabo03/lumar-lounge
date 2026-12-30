@@ -285,6 +285,12 @@ final class PreparedMachiavelliLinesTests: XCTestCase {
             "lo Studente, 2 carte, 0 punti",
             "lo Studente, 1 carte, 0 punti",
         ])
+        // After the hand has ended it reads his points; the player's own are nowhere on screen.
+        XCTAssertEqual(state.seat(1).map { uiLocalized("machiavelli.dot.a11y", names[1] ?? "", $0.handCount, $0.score) },
+                       "lo Studente, 1 carte, 24 punti")
+        // What the three buttons give as their reason while the turn is not the player's.
+        XCTAssertEqual(uiLocalized("machiavelli.blocked.turn"), "Non è il tuo turno.")
+        XCTAssertEqual(uiLocalized("machiavelli.blocked.turn.of", names[1] ?? ""), "Non è il tuo turno: gioca lo Studente.")
         XCTAssertEqual(state.seat(1)?.score, 24)
         XCTAssertEqual(state.seat(0)?.score, 56)
         XCTAssertEqual(state.heroHand, [], "Nothing is left in the hand the table shows.")

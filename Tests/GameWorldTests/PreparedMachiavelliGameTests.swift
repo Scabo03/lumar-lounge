@@ -253,6 +253,9 @@ final class PreparedMachiavelliGameTests: XCTestCase {
     func testASeededGameIsStillTheSameGame() async throws {
         // Two whole games between bots, read off the driver as it stood before it learned to
         // take a shoe: the hand dealt to seat 0, every card it drew, who won, the points.
+        // (The cards drawn and the points are also what these two bots choose to do: if a bot
+        // is changed on purpose, the hand dealt must still be the one written here, and the
+        // rest is read again.)
         let before: [UInt64: (hand: String, draws: String, scores: [Int: Int], events: Int)] = [
             7: ("Q♥ 4♥ 8♠ A♠", "A♦ 8♠ A♠ 3♣ A♣ 8♣", [0: 12, 1: -31], 94),
             2026: ("7♣ 6♠ 7♥ 5♦", "A♥ 10♥ 5♣ K♥ 3♥ J♦ K♥ 9♦", [0: -33, 1: -33], 96),
