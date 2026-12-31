@@ -1,0 +1,237 @@
+{
+ "_": "Esito della produzione di annunci-tavolo.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 12,
+ "delivered": 12,
+ "credits": 224,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "vo_it_clock_your_turn",
+   "text": "A te la mossa.",
+   "seed": 58010,
+   "delivered": true,
+   "credits": 14,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.057,
+    "rate": 13.2,
+    "gap": 0.08,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 9.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_clock_meld",
+   "text": "Una combinazione.",
+   "seed": 58020,
+   "delivered": true,
+   "credits": 17,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.347,
+    "rate": 12.6,
+    "gap": 0.06,
+    "lufs": -18.4,
+    "tp": -5.0,
+    "f0": 171,
+    "f0_spread_st": 3.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_clock_player_drew",
+   "text": "La tua carta.",
+   "seed": 58040,
+   "delivered": true,
+   "credits": 13,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.133,
+    "rate": 11.5,
+    "gap": 0.08,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 133,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_clock_match_end",
+   "text": "La partita è conclusa.",
+   "seed": 58060,
+   "delivered": true,
+   "credits": 22,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.71,
+    "rate": 12.9,
+    "gap": 0.09,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 18.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_clock_opponent_shift",
+   "text": "Il tavolo cambia.",
+   "seed": 58070,
+   "delivered": true,
+   "credits": 17,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.316,
+    "rate": 12.9,
+    "gap": 0.07,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 20.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_clock_player_shift",
+   "text": "Rimaneggi il tavolo.",
+   "seed": 58080,
+   "delivered": true,
+   "credits": 20,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.735,
+    "rate": 11.5,
+    "gap": 0.08,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_new_hand",
+   "text": "Nuova mano.",
+   "seed": 58090,
+   "delivered": true,
+   "credits": 11,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.043,
+    "rate": 10.5,
+    "gap": 0.0,
+    "lufs": -18.4,
+    "tp": -4.3,
+    "f0": 154,
+    "f0_spread_st": 16.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_your_turn",
+   "text": "A te la parola.",
+   "seed": 58100,
+   "delivered": true,
+   "credits": 15,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.07,
+    "rate": 14.0,
+    "gap": 0.09,
+    "lufs": -18.4,
+    "tp": -2.9,
+    "f0": 176,
+    "f0_spread_st": 20.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_showdown",
+   "text": "Si mostrano le carte.",
+   "seed": 58110,
+   "delivered": true,
+   "credits": 21,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.509,
+    "rate": 13.9,
+    "gap": 0.08,
+    "lufs": -18.4,
+    "tp": -2.8,
+    "f0": 143,
+    "f0_spread_st": 19.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_pot_awarded",
+   "text": "Il piatto va al vincitore.",
+   "seed": 58120,
+   "delivered": true,
+   "credits": 26,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.998,
+    "rate": 13.0,
+    "gap": 0.13,
+    "lufs": -18.5,
+    "tp": -3.3,
+    "f0": 154,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_split_pot",
+   "text": "Il piatto si divide.",
+   "seed": 58130,
+   "delivered": true,
+   "credits": 20,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.53,
+    "rate": 13.1,
+    "gap": 0.12,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_tower_house_prize",
+   "text": "La Casa premia il vincitore.",
+   "seed": 58150,
+   "delivered": true,
+   "credits": 28,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.382,
+    "rate": 11.8,
+    "gap": 0.14,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 11.3
+   },
+   "warnings": []
+  }
+ ]
+}

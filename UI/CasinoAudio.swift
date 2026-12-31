@@ -249,8 +249,8 @@ public struct CasinoAudio: Sendable {
             SoundCatalog.voPotAwarded.rawValue:   SoundCatalog.voSkyPotAwarded,
             SoundCatalog.voSplitPot.rawValue:     SoundCatalog.voSkySplitPot,
             SoundCatalog.voHighStakes.rawValue:   SoundCatalog.voSkyStakesUp,
-            // The Skypool's own shuffle line: not recorded, and with no fallback — its
-            // blackjack table stays silent there, as it was (D-151).
+            // The Skypool's own shuffle line, recorded with the new voice (D-162). It has no
+            // fallback: without its file the blackjack table says nothing there.
             SoundCatalog.voBjShuffle.rawValue:    SoundCatalog.voSkyBjShuffle,
         ],
         fallbackKeys: [
@@ -269,10 +269,9 @@ public struct CasinoAudio: Sendable {
             SoundCatalog.voSkyStakesUp.rawValue:    "skypool.croupier.stakesup",
         ],
         ambient: .skypool, botVoices: .skypool,
-        // The phrases of its tutorial have the new voice (D-154). The table's announcements
-        // still have the one they were first made with: until they are made again with the
-        // same recipe they keep quiet in the tutorial, so that one hand has one croupier (D-140).
-        tutorialVoice: "skypool-croupier-v1")
+        // The phrases of its tutorial and the announcements of its tables were made with the
+        // same recipe (D-154, D-162): one croupier, at the table and in the lesson.
+        tableVoice: "skypool-croupier-v1", tutorialVoice: "skypool-croupier-v1")
 
     /// The ClockTower (D-072). Its ambient is the erudite classical MUSIC; its "speaker"
     /// voice (turns, combinations, scores) is NOT the poker croupier, so it needs no
@@ -286,10 +285,9 @@ public struct CasinoAudio: Sendable {
         ambient: .clocktower,                                   // strings (future poker tables)
         ambientByGame: ["machiavelli": .clocktowerMachiavelli], // clockwork (Machiavelli, D-073)
         botVoices: .riverwood,
-        // The phrases of its tutorials are the keeper's with the new recipe (D-154). The clips
-        // of its tables still have the one they were first made with: until they are made
-        // again they keep quiet in a tutorial, so that one hand has one voice (D-140).
-        tutorialVoice: "clocktower-custode-v1")
+        // The phrases of its tutorials and the announcements of its two tables were made with
+        // the keeper's new recipe (D-154, D-162): one voice, at the table and in the lesson.
+        tableVoice: "clocktower-custode-v1", tutorialVoice: "clocktower-custode-v1")
 
     /// Every casino's palette, keyed by casino id. Adding a casino = adding an entry
     /// HERE (declaring its palette). The speech maps / conductor / directors are never

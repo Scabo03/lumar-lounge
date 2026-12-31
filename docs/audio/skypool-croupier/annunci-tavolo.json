@@ -15,24 +15,21 @@
    "seed": 48010,
    "text": "Sei in small blind. Metti la piccola e stai sul pezzo.",
    "when": "Il piccolo buio tocca al giocatore",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_blind_big",
    "seed": 48020,
    "text": "Big blind è tuo. Difendi, se ne vale la pena.",
    "when": "Il grande buio tocca al giocatore",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_role_button",
    "seed": 48030,
    "text": "Button in mano. Ultima parola, usala bene.",
    "when": "Il bàtton è del giocatore",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_your_turn",
@@ -63,8 +60,7 @@
    "seed": 48070,
    "text": "River. Ultima carta, niente più scuse.",
    "when": "La quinta carta",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_showdown",
@@ -95,16 +91,14 @@
    "seed": 48110,
    "text": "Piatto diviso. Nessuno esce contento.",
    "when": "Pareggio",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_stakes_up",
    "seed": 48120,
    "text": "Le poste salgono. Chi resta, fa sul serio.",
    "when": "Omaha: i bui salgono. Texas Rapido: la mano decisiva",
-   "state": "c'era",
-   "breve": true
+   "state": "c'era"
   },
   {
    "file": "vo_it_sky_bj_shuffle",

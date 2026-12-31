@@ -135,22 +135,22 @@ public enum SoundCatalog {
     // The Skypool's own croupier — a distinct, cooler urban voice. None produced yet;
     // each is INFORMATIVE, so it falls back to VoiceOver synthesis (D-030) declared in
     // OmahaSpeechMap until the mp3 is dropped into Resources/Audio/ (ElevenLabs).
-    public static let voSkyHandStart = SoundID("vo_it_sky_hand_start")            // not delivered
-    public static let voSkyBlindSmall = SoundID("vo_it_sky_blind_small")          // not delivered
-    public static let voSkyBlindBig = SoundID("vo_it_sky_blind_big")              // not delivered
-    public static let voSkyRoleButton = SoundID("vo_it_sky_role_button")          // not delivered
-    public static let voSkyYourTurn = SoundID("vo_it_sky_your_turn")              // not delivered
-    public static let voSkyFlop = SoundID("vo_it_sky_flop")                       // not delivered
-    public static let voSkyTurn = SoundID("vo_it_sky_turn")                       // not delivered
-    public static let voSkyRiver = SoundID("vo_it_sky_river")                     // not delivered
-    public static let voSkyShowdown = SoundID("vo_it_sky_showdown")               // not delivered
-    public static let voSkyActionAllIn = SoundID("vo_it_sky_action_all_in")       // not delivered
-    public static let voSkyPotAwarded = SoundID("vo_it_sky_pot_awarded")          // not delivered
-    public static let voSkySplitPot = SoundID("vo_it_sky_split_pot")              // not delivered
+    public static let voSkyHandStart = SoundID("vo_it_sky_hand_start")            // delivered (D-162)
+    public static let voSkyBlindSmall = SoundID("vo_it_sky_blind_small")          // delivered (D-162)
+    public static let voSkyBlindBig = SoundID("vo_it_sky_blind_big")              // delivered (D-162)
+    public static let voSkyRoleButton = SoundID("vo_it_sky_role_button")          // delivered (D-162)
+    public static let voSkyYourTurn = SoundID("vo_it_sky_your_turn")              // delivered (D-162)
+    public static let voSkyFlop = SoundID("vo_it_sky_flop")                       // delivered (D-162)
+    public static let voSkyTurn = SoundID("vo_it_sky_turn")                       // delivered (D-162)
+    public static let voSkyRiver = SoundID("vo_it_sky_river")                     // delivered (D-162)
+    public static let voSkyShowdown = SoundID("vo_it_sky_showdown")               // delivered (D-162)
+    public static let voSkyActionAllIn = SoundID("vo_it_sky_action_all_in")       // delivered (D-162)
+    public static let voSkyPotAwarded = SoundID("vo_it_sky_pot_awarded")          // delivered (D-162)
+    public static let voSkySplitPot = SoundID("vo_it_sky_split_pot")              // delivered (D-162)
     /// Omaha-specific: the croupier reminds the Pot Limit cap on the human's turn.
     public static let voSkyPotLimit = SoundID("vo_it_sky_pot_limit")              // not delivered
     /// Session acceleration (D-064): the blinds ratcheted up.
-    public static let voSkyStakesUp = SoundID("vo_it_sky_stakes_up")              // not delivered
+    public static let voSkyStakesUp = SoundID("vo_it_sky_stakes_up")              // delivered (D-162)
 
     // MARK: The ClockTower "speaker" voice — Machiavelli (D-072, NOT delivered yet)
     // The ClockTower has no croupier: Machiavelli has no pot/bets/showdown. The figure
@@ -183,10 +183,10 @@ public enum SoundCatalog {
     public static let voTowerPotAwarded = SoundID("vo_it_tower_pot_awarded")     // delivered → Stud pot
     public static let voTowerSplitPot = SoundID("vo_it_tower_split_pot")         // delivered → Stud split pot
     public static let voTowerGameEnd = SoundID("vo_it_tower_game_end")           // delivered → Stud session end
-    /// NOT delivered → synthesis fallback (an ESSENTIAL turn signal, kept for accessibility).
-    public static let voTowerYourTurn = SoundID("vo_it_tower_your_turn")         // not delivered
-    /// NOT delivered → synthesis fallback (the rare full-table-win reward line, D-079).
-    public static let voTowerHousePrize = SoundID("vo_it_tower_house_prize")     // not delivered
+    /// The turn signal. Without its file the synthesis says it (an ESSENTIAL signal, kept).
+    public static let voTowerYourTurn = SoundID("vo_it_tower_your_turn")         // delivered (D-162)
+    /// The rare full-table-win reward line (D-079): the clip, then the amount by synthesis.
+    public static let voTowerHousePrize = SoundID("vo_it_tower_house_prize")     // delivered (D-162)
     // Also delivered, but RESERVED for a future ClockTower Texas/community table (they map to
     // blinds/flop/turn/river/button/escalation, which Stud does not have): bundled in
     // Resources/Audio, unwired for now — `vo_it_tower_big_blind/small_blind/flop/turn/river/
@@ -218,7 +218,7 @@ public enum SoundCatalog {
     // pause. A clip or nothing: it has NO synthesis fallback, so the casino whose
     // file does not exist stays silent (D-151).
     public static let voBjShuffle = SoundID("vo_it_bj_shuffle")               // delivered (D-151)
-    public static let voSkyBjShuffle = SoundID("vo_it_sky_bj_shuffle")        // not delivered
+    public static let voSkyBjShuffle = SoundID("vo_it_sky_bj_shuffle")        // delivered (D-162)
 
     // MARK: Blackjack — the presence of other players (D-090, NOT delivered yet)
     // There are no other players at the table mechanically: these are pure

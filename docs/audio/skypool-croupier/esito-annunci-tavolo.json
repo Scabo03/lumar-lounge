@@ -1,0 +1,360 @@
+{
+ "_": "Esito della produzione di annunci-tavolo.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 14,
+ "delivered": 14,
+ "credits": 981,
+ "retaken": [
+  "vo_it_sky_blind_small",
+  "vo_it_sky_blind_big",
+  "vo_it_sky_role_button",
+  "vo_it_sky_river",
+  "vo_it_sky_split_pot",
+  "vo_it_sky_stakes_up"
+ ],
+ "samples": [
+  {
+   "file": "vo_it_sky_hand_start",
+   "text": "Nuova mano.",
+   "seed": 48000,
+   "delivered": true,
+   "credits": 11,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.008,
+    "rate": 10.9,
+    "gap": 0.0,
+    "lufs": -18.4,
+    "tp": -6.1,
+    "f0": 222,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_blind_small",
+   "text": "Sei in small blind. Metti la piccola e stai sul pezzo.",
+   "seed": 48010,
+   "delivered": true,
+   "credits": 162,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49010,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50010,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.878,
+    "rate": 13.9,
+    "gap": 0.38,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 23.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_blind_big",
+   "text": "Big blind è tuo. Difendi, se ne vale la pena.",
+   "seed": 48020,
+   "delivered": true,
+   "credits": 135,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49020,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50020,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.605,
+    "rate": 12.5,
+    "gap": 0.41,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 188,
+    "f0_spread_st": 11.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_role_button",
+   "text": "Button in mano. Ultima parola, usala bene.",
+   "seed": 48030,
+   "delivered": true,
+   "credits": 126,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49030,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50030,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.451,
+    "rate": 12.2,
+    "gap": 0.43,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 200,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_your_turn",
+   "text": "Tocca a te. Il tavolo aspetta.",
+   "seed": 48040,
+   "delivered": true,
+   "credits": 30,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.183,
+    "rate": 13.7,
+    "gap": 0.43,
+    "lufs": -19.1,
+    "tp": -2.3,
+    "f0": 200,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_flop",
+   "text": "Flop sul tavolo. Leggi le carte.",
+   "seed": 48050,
+   "delivered": true,
+   "credits": 32,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.563,
+    "rate": 12.5,
+    "gap": 0.44,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 11.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_turn",
+   "text": "Turn. La faccenda si complica.",
+   "seed": 48060,
+   "delivered": true,
+   "credits": 30,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.736,
+    "rate": 11.0,
+    "gap": 0.49,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 7.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_river",
+   "text": "River. Ultima carta, niente più scuse.",
+   "seed": 48070,
+   "delivered": true,
+   "credits": 114,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49070,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50070,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.442,
+    "rate": 11.0,
+    "gap": 0.41,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_showdown",
+   "text": "Showdown. Carte sul marmo.",
+   "seed": 48080,
+   "delivered": true,
+   "credits": 26,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.367,
+    "rate": 11.0,
+    "gap": 0.46,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 11.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_action_all_in",
+   "text": "All-in. Tutto quanto.",
+   "seed": 48090,
+   "delivered": true,
+   "credits": 21,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.102,
+    "rate": 10.0,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -3.4,
+    "f0": 250,
+    "f0_spread_st": 12.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_pot_awarded",
+   "text": "Il piatto cambia proprietario.",
+   "seed": 48100,
+   "delivered": true,
+   "credits": 30,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.904,
+    "rate": 15.8,
+    "gap": 0.13,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 273,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_split_pot",
+   "text": "Piatto diviso. Nessuno esce contento.",
+   "seed": 48110,
+   "delivered": true,
+   "credits": 111,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49110,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50110,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.034,
+    "rate": 12.2,
+    "gap": 0.42,
+    "lufs": -19.0,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 9.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_stakes_up",
+   "text": "Le poste salgono. Chi resta, fa sul serio.",
+   "seed": 48120,
+   "delivered": true,
+   "credits": 126,
+   "takes": 3,
+   "rejected": [
+    {
+     "seed": 49120,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    },
+    {
+     "seed": 50120,
+     "why": [
+      "presa in più, non necessaria: la prima era buona (richiesta marcata «breve» per errore)"
+     ]
+    }
+   ],
+   "measures": {
+    "duration": 3.439,
+    "rate": 12.2,
+    "gap": 0.4,
+    "lufs": -19.1,
+    "tp": -2.4,
+    "f0": 188,
+    "f0_spread_st": 9.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "vo_it_sky_bj_shuffle",
+   "text": "Carte nuove. Si ricomincia.",
+   "seed": 48130,
+   "delivered": true,
+   "credits": 27,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.162,
+    "rate": 12.5,
+    "gap": 0.4,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 207,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  }
+ ]
+}

@@ -45,16 +45,19 @@ final class CasinoAudioTests: XCTestCase {
         XCTAssertEqual(CasinoAudio.riverwood.tableVoice, "riverwood-croupier-v1")
         XCTAssertEqual(CasinoAudio.riverwood.tutorialVoice, CasinoAudio.riverwood.tableVoice)
         XCTAssertTrue(CasinoAudio.riverwood.tableSpeaksInTutorials)
-        // The Skypool's tutorial has the new voice; its table's announcements not yet (D-154).
+        // The Skypool and the ClockTower too, since their tables' announcements were made
+        // again with the recipes of their tutorials (D-154, D-162).
         XCTAssertEqual(CasinoAudio.skypool.tutorialVoice, "skypool-croupier-v1")
-        XCTAssertFalse(CasinoAudio.skypool.tableSpeaksInTutorials, "two croupiers in one hand: the old clips keep quiet")
+        XCTAssertEqual(CasinoAudio.skypool.tableVoice, "skypool-croupier-v1")
+        XCTAssertTrue(CasinoAudio.skypool.tableSpeaksInTutorials)
         XCTAssertEqual(CasinoAudio.clockTower.tutorialVoice, "clocktower-custode-v1")
-        XCTAssertFalse(CasinoAudio.clockTower.tableSpeaksInTutorials)
+        XCTAssertEqual(CasinoAudio.clockTower.tableVoice, "clocktower-custode-v1")
+        XCTAssertTrue(CasinoAudio.clockTower.tableSpeaksInTutorials)
     }
 
-    /// The blackjack shuffle is a CLIP or nothing (D-151): the Riverwood's croupier says it,
-    /// and the Skypool — whose own line is not recorded — stays as silent as it was.
-    func testTheShuffleIsTheRiverwoodsAndTheSkypoolStaysSilent() {
+    /// The blackjack shuffle is a CLIP or nothing (D-151): each casino's croupier says it with
+    /// a file of their own — the Skypool's since D-162 — and there is no synthesis behind it.
+    func testTheShuffleIsAClipOfEachCasinosCroupierOrNothing() {
         let plan = BlackjackSpeechMap.plan(for: .shoeShuffled(roundNumber: 61))
         XCTAssertEqual(plan.croupier, SoundCatalog.voBjShuffle)
         XCTAssertNil(plan.synthesis)
@@ -63,7 +66,7 @@ final class CasinoAudioTests: XCTestCase {
         XCTAssertEqual(CasinoAudio.riverwood.croupier(plan.croupier).sound, SoundCatalog.voBjShuffle)
         let sky = CasinoAudio.skypool.croupier(plan.croupier)
         XCTAssertEqual(sky.sound, SoundCatalog.voSkyBjShuffle)
-        XCTAssertNil(sky.fallbackKey, "and no register fallback either: nothing is said there")
+        XCTAssertNil(sky.fallbackKey, "and no register fallback either: without the file nothing is said there")
     }
 
     // MARK: - The Skypool has its OWN croupier + register + ambient (D-067)

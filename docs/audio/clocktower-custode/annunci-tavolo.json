@@ -8,7 +8,8 @@
    "text": "A te la mossa.",
    "when": "Machiavelli: il turno del giocatore",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_clock_meld",
@@ -16,15 +17,18 @@
    "text": "Una combinazione.",
    "when": "Machiavelli: un avversario cala; quale lo dice VoiceOver subito dopo",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_clock_player_drew",
    "seed": 58040,
    "text": "La tua carta.",
-   "when": "Machiavelli: il giocatore pesca; quale carta lo dice VoiceOver subito dopo. Si collega solo se dura meno di un secondo (D-126)",
+   "when": "Machiavelli: il giocatore pesca; quale carta lo dice VoiceOver subito dopo. NON collegato: la presa dura 1,13 s, e D-126 la vuole sotto il secondo («se non si può fare corta, meglio non farla»)",
    "state": "mancava",
-   "breve": true
+   "breve": true,
+   "retries": 0,
+   "collegato": false
   },
   {
    "file": "vo_it_clock_match_end",
@@ -32,7 +36,8 @@
    "text": "La partita è conclusa.",
    "when": "Machiavelli: fine partita; chi ha vinto lo dice VoiceOver subito dopo",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_clock_opponent_shift",
@@ -40,7 +45,8 @@
    "text": "Il tavolo cambia.",
    "when": "Machiavelli: un avversario ricompone",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_clock_player_shift",
@@ -48,7 +54,8 @@
    "text": "Rimaneggi il tavolo.",
    "when": "Machiavelli: il giocatore ha ricomposto",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_new_hand",
@@ -56,7 +63,8 @@
    "text": "Nuova mano.",
    "when": "Stud: comincia una mano",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_your_turn",
@@ -64,7 +72,8 @@
    "text": "A te la parola.",
    "when": "Stud: il turno del giocatore",
    "state": "mancava",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_showdown",
@@ -72,7 +81,8 @@
    "text": "Si mostrano le carte.",
    "when": "Stud: si scoprono le carte",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_pot_awarded",
@@ -80,7 +90,8 @@
    "text": "Il piatto va al vincitore.",
    "when": "Stud: prima della riga che dice chi ha vinto",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_split_pot",
@@ -88,7 +99,8 @@
    "text": "Il piatto si divide.",
    "when": "Stud: pareggio",
    "state": "c'era",
-   "breve": true
+   "breve": true,
+   "retries": 0
   },
   {
    "file": "vo_it_tower_game_end",
@@ -105,7 +117,8 @@
    "text": "La Casa premia il vincitore.",
    "when": "Stud: il Premio della Casa, a chi elimina tutti; VoiceOver dice subito dopo la cifra",
    "state": "mancava",
-   "breve": true
+   "breve": true,
+   "retries": 0
   }
  ]
 }

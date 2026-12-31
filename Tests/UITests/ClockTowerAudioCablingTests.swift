@@ -39,6 +39,7 @@ final class ClockTowerAudioCablingTests: XCTestCase {
             SoundCatalog.voClockOpponentShift, SoundCatalog.voClockPlayerShift,   // rearrange cues (D-081)
             SoundCatalog.voTowerNewHand, SoundCatalog.voTowerShowdown, SoundCatalog.voTowerPotAwarded,
             SoundCatalog.voTowerSplitPot, SoundCatalog.voTowerGameEnd,
+            SoundCatalog.voTowerYourTurn, SoundCatalog.voTowerHousePrize,         // made with the new voice (D-162)
         ]
         for id in ambient + voices {
             XCTAssertTrue(exists(id), "cabled ClockTower slot \(id.rawValue) has no file in Resources/Audio")
@@ -49,9 +50,9 @@ final class ClockTowerAudioCablingTests: XCTestCase {
 
     func testExcludedCuesAreAbsentSoTheyFallBack() {
         // Lower ClockTower verbosity (D-080): these were intentionally not produced. They must
-        // be ABSENT so the fallback (synthesis for the turn/prize, silence for the rest) runs.
-        for id in [SoundCatalog.voTowerYourTurn, SoundCatalog.voTowerHousePrize,
-                   SoundCatalog.voClockHandStart, SoundCatalog.voClockDrew, SoundCatalog.voClockPlayerDrew,
+        // be ABSENT so that the content speaks by itself. The player's own draw was made with
+        // the new voice and came out longer than a second: not wired (D-126, D-162).
+        for id in [SoundCatalog.voClockHandStart, SoundCatalog.voClockDrew, SoundCatalog.voClockPlayerDrew,
                    SoundCatalog.voClockPassed] {
             XCTAssertFalse(exists(id), "\(id.rawValue) should be absent (fallback), but a file was cabled")
         }

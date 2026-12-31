@@ -49,8 +49,9 @@ final class SkypoolAudioCablingTests: XCTestCase {
     /// synthesis, bot colour → silence). Documenting them here means adding one later
     /// is a deliberate change to this list.
     func testKnownStillEmptySlots() {
-        XCTAssertFalse(exists(SoundCatalog.voSkyHandStart.rawValue),
-                       "hand-start chime not produced → silent (add here when it lands)")
+        // The hand start and the blackjack shuffle landed with the new voice (D-162).
+        XCTAssertTrue(exists(SoundCatalog.voSkyHandStart.rawValue))
+        XCTAssertTrue(exists(SoundCatalog.voSkyBjShuffle.rawValue))
         XCTAssertFalse(exists(SoundCatalog.voSkyPotLimit.rawValue),
                        "pot-limit reminder is reserved/unused → not produced")
     }

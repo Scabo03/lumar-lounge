@@ -172,9 +172,86 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
         }
     }
 
-    /// The other casinos' croupiers were not touched: the Skypool's shuffle line is still not
-    /// recorded, so its blackjack table says nothing there (D-151).
-    func testTheSkypoolsShuffleIsStillNotRecorded() {
-        XCTAssertFalse(exists(SoundCatalog.voSkyBjShuffle.rawValue))
+    // MARK: - The Skypool's and the ClockTower's tables (D-162)
+
+    private struct TableRequests: Decodable {
+        struct Sample: Decodable {
+            let file: String
+            let text: String
+            let copia_di: String?
+            let collegato: Bool?
+        }
+        let ricetta: String
+        let samples: [Sample]
+    }
+
+    private func tableLot(_ folder: String) throws -> (asked: TableRequests, made: [String: Outcome.Sample]) {
+        let base = Self.audioDocs.appendingPathComponent(folder)
+        let asked = try JSONDecoder().decode(TableRequests.self, from: Data(contentsOf: base.appendingPathComponent("annunci-tavolo.json")))
+        let made = try JSONDecoder().decode(Outcome.self, from: Data(contentsOf: base.appendingPathComponent("esito-annunci-tavolo.json")))
+        return (asked, Dictionary(uniqueKeysWithValues: made.samples.map { ($0.file, $0) }))
+    }
+
+    /// The announcements of the two other casinos' tables: every file that is wired is there,
+    /// made from the text of its request with the recipe of its casino's voice. A request that
+    /// is a copy of another is that very file; one that was made and NOT wired is not there.
+    func testTheOtherTablesAnnouncementsAreThereAndHaveTheirRecipe() throws {
+        for (folder, files) in [("skypool-croupier", 14), ("clocktower-custode", 13)] {
+            let (asked, made) = try tableLot(folder)
+            XCTAssertEqual(asked.ricetta, "\(folder)-v1")
+            XCTAssertEqual(asked.samples.count, files, folder)
+            for request in asked.samples {
+                if let source = request.copia_di {
+                    XCTAssertNil(made[request.file], "\(request.file) is a copy: it was not asked for twice")
+                    let copy = try Data(contentsOf: Self.audio.appendingPathComponent("\(request.file).mp3"))
+                    let original = try Data(contentsOf: Self.audio.appendingPathComponent("\(source).mp3"))
+                    XCTAssertEqual(copy, original, "\(request.file) is not the file of \(source)")
+                    XCTAssertEqual(asked.samples.first { $0.file == source }?.text, request.text, "a copy says the same words")
+                    continue
+                }
+                XCTAssertEqual(made[request.file]?.text, request.text, "\(request.file) was made from another text")
+                XCTAssertEqual(made[request.file]?.delivered, true, "\(request.file) was not delivered")
+                XCTAssertEqual(exists(request.file), request.collegato ?? true,
+                               "\(request.file): in the bundle if wired, and only then")
+            }
+        }
+    }
+
+    /// Every cue the Skypool's tables can ask its croupier for was made again: none is left
+    /// on the voice of before, so its clips may sound in its tutorial (D-140).
+    func testEveryCueTheSkypoolsTablesAskForWasMade() throws {
+        let made = Set(try tableLot("skypool-croupier").asked.samples.map(\.file))
+        let defaults: [SoundID] = [
+            SoundCatalog.voHandStart, SoundCatalog.voBlindSmall, SoundCatalog.voBlindBig, SoundCatalog.voRoleButton,
+            SoundCatalog.voYourTurn, SoundCatalog.voFlop, SoundCatalog.voTurn, SoundCatalog.voRiver,
+            SoundCatalog.voShowdown, SoundCatalog.voActionAllIn, SoundCatalog.voPotAwarded, SoundCatalog.voSplitPot,
+            SoundCatalog.voHighStakes, SoundCatalog.voBjShuffle,
+        ]
+        let asked = Set(defaults.compactMap { CasinoAudio.skypool.croupier($0).sound?.rawValue })
+        XCTAssertEqual(asked, made)
+        XCTAssertTrue(asked.allSatisfy { $0.hasPrefix("vo_it_sky_") })
+        // The reminder of the Pot Limit ceiling has a name and no code that plays it: not made.
+        XCTAssertFalse(exists(SoundCatalog.voSkyPotLimit.rawValue))
+    }
+
+    /// The keeper's cues, at the Machiavelli and at the Stud. The clips his tables play are
+    /// the ones that were made again; the three the Machiavelli names and nobody recorded
+    /// (hand start, an opponent's draw, the end of a hand) and the player's own draw — made,
+    /// and too long to be wired (D-126) — are still said by VoiceOver alone.
+    func testEveryClipTheClockTowersTablesPlayWasMade() throws {
+        let lot = try tableLot("clocktower-custode").asked.samples
+        let wired = Set(lot.filter { $0.collegato ?? true }.map(\.file))
+        let cues: [SoundID] = [
+            SoundCatalog.voClockYourTurn, SoundCatalog.voClockMeld, SoundCatalog.voClockMatchEnd,
+            SoundCatalog.voClockOpponentShift, SoundCatalog.voClockPlayerShift,
+            SoundCatalog.voTowerNewHand, SoundCatalog.voTowerYourTurn, SoundCatalog.voTowerShowdown,
+            SoundCatalog.voTowerPotAwarded, SoundCatalog.voTowerSplitPot, SoundCatalog.voTowerGameEnd,
+            SoundCatalog.voTowerHousePrize,
+        ]
+        XCTAssertEqual(Set(cues.map(\.rawValue)), wired)
+        for silent in [SoundCatalog.voClockHandStart, SoundCatalog.voClockDrew, SoundCatalog.voClockHandEnd,
+                       SoundCatalog.voClockPlayerDrew, SoundCatalog.voClockPassed] {
+            XCTAssertFalse(exists(silent.rawValue), "\(silent.rawValue) has no file: VoiceOver says the fact by itself")
+        }
     }
 }
