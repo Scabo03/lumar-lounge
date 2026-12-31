@@ -160,25 +160,25 @@ fine (D-124).
   `ROADMAP.md`.
 - **Fase:** prova sul dispositivo. I flag temporanei `DebugFlags.freePlay` (gettoni
   illimitati), `DebugFlags.diagnostics` (registrazione della traccia) e
-  `DebugFlags.tutorialTrials` (i due comandi di prova dei tutorial) sono **accesi di
+  `DebugFlags.tutorialTrials` (il comando di prova dei tutorial) sono **accesi di
   proposito** e non vanno spenti senza richiesta.
-- **Tutorial:** sei. Texas, Draw e Blackjack del Riverwood con la voce nuova del croupier (D-150,
-  D-151); Omaha dello Skypool, Stud e Machiavelli del ClockTower (D-158…D-160). I copioni in
-  `docs/tutorial/` sono la **fonte** delle stringhe: si cambia il copione e si rilancia
-  `docs/tutorial/strumenti/stringhe.py`, mai il blocco generato a mano.
+- **Tutorial:** sei, ognuno con la voce nuova del suo casinò. Texas, Draw e Blackjack del
+  Riverwood (D-150, D-151); Omaha dello Skypool, Stud e Machiavelli del ClockTower (D-158…D-162).
+  I copioni in `docs/tutorial/` sono la **fonte** delle stringhe: si cambia il copione e si
+  rilancia `docs/tutorial/strumenti/stringhe.py`, mai il blocco generato a mano.
 - **Regole:** nella schermata iniziale, otto pagine; i numeri li dà `RulesFacts` dai motori (D-152).
 - **Strumenti:** Xcode 27.3, Swift 6.4. **iOS 18 come minimo, Swift 6 in tutti i target,
   zero avvisi** (D-115, D-116).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-160.
+- **Ultima decisione:** D-162.
 
 ## Lavori aperti, in breve
 
-1. **Provare sul telefono** la build 1798587389: i tre tutorial del Riverwood e la voce nuova del croupier,
-   **collegata senza ascolto preventivo** (D-145), con la scelta 1 da decidere all'ascolto (D-147). E, già nelle
-   build precedenti e mai provati: lo showdown (D-136, D-138), gli annunci che non si ripetono (D-137), il
+1. **Provare sul telefono** la build 1798721689: la sezione Regole (D-152), i tre tutorial nuovi e le voci dello
+   Skypool e del ClockTower, **collegate senza ascolto preventivo** (D-155, D-162); i tre tutorial del Riverwood
+   (D-150, D-151). E, già nelle build precedenti e mai provati: lo showdown (D-136, D-138), gli annunci che non si ripetono (D-137), il
    Machiavelli (D-126), la Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129), i suoni
    degli avversari (D-133, D-134). Le correzioni fino a D-124 sono **confermate**.
 2. **Voci degli avversari:** in gioco i nove suoni approvati (D-134), rari e mai sopra una riga promessa
@@ -188,9 +188,9 @@ fine (D-124).
    più grandi, non è iniziata: si comincia solo su richiesta.
 4. **Il telefono riceve solo build TestFlight**, per decisione dell'utente: niente build di
    sviluppo, e il banco (`--device`) lì non si lancia.
-5. **Tutorial e Regole:** sei tutorial e la sezione Regole sono fatti (D-152…D-160), **non ancora in una build**.
-   I tre nuovi parlano con la sintesi finché l'utente non ha ascoltato i campioni delle due voci (D-154, D-155).
-   La Roulette no (D-149): su richiesta.
+5. **Tutorial e Regole:** sei tutorial e la sezione Regole sono fatti e in build (D-152…D-162). La Roulette no
+   (D-149): su richiesta. «La tua carta.» del Machiavelli è prodotta e non collegata: dura più del secondo che
+   D-126 chiede.
 6. Poi: una build con la registrazione spenta, fonetica, calibrazioni, audio.
 
 Elenco completo, con il dettaglio di ogni voce, in `ROADMAP.md`.

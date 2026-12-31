@@ -22,8 +22,8 @@ Sette giochi giocabili da cima a fondo in tre casinò, con VoiceOver di prima cl
 | **Skypool** (città, denaro) | Texas Classico e Rapido · Omaha Pot Limit (Marble) · Blackjack · Roulette |
 | **ClockTower** (prestigio) | Machiavelli (Sala degli Orologi) · Seven-Card Stud Pot Limit (Sala delle Carte) |
 
-L'app è in fase di **prova sul dispositivo**: i due flag temporanei
-`DebugFlags.freePlay` e `DebugFlags.diagnostics` sono accesi, e ogni build su TestFlight
+L'app è in fase di **prova sul dispositivo**: i flag temporanei `DebugFlags.freePlay`,
+`DebugFlags.diagnostics` e `DebugFlags.tutorialTrials` sono accesi, e ogni build su TestFlight
 registra una traccia diagnostica. Nessun altro gioco né casinò è in programma.
 
 Da fine dicembre 2026 **sei giochi hanno un tutorial**, una partita guidata al tavolo vero raccontata da
@@ -57,22 +57,30 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build 1798587389
+### ⏭️ 1-bis. Da provare sul telefono: la build 1798721689
 
-**La build è la 1798587389** (30 dicembre 2026), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
-`tutorialTrials`). Porta i **tre tutorial del Riverwood** e la **voce nuova del croupier**, e contiene tutto ciò
-che c'era nella 1798310742, che non era ancora stata provata.
+**La build è la 1798721689** (31 dicembre 2026), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
+`tutorialTrials`). Porta la **sezione Regole**, i **tre tutorial nuovi** (Omaha, Stud, Machiavelli) con le **voci
+nuove dello Skypool e del ClockTower**, e contiene tutto ciò che c'era nella 1798587389, che non era ancora stata
+provata.
 
 **Nuovo in questa build** — che cosa provare, passo per passo, è nel
+[rapporto](docs/reports/2026-12-skypool-clocktower/README.md), §7; il dettaglio di che cosa è cambiato è al punto
+1-sexies qui sotto:
+
+- **Le Regole**, nella schermata iniziale sotto i casinò (D-152).
+- **I tre tutorial**: Omaha allo Skypool, Stud e Machiavelli al ClockTower (D-158, D-159, D-160), e la frase che
+  manda alle Regole alla fine di tutti e sei (D-153).
+- **Le voci**: 224 frasi e 26 annunci del tavolo, **collegati senza ascolto preventivo** (D-155, D-162).
+- **La frase che cede al cursore**, senza più interruttore (D-161).
+
+**Già nella 1798587389, ancora da provare** — passo per passo nel
 [rapporto](docs/reports/2026-12-tutorial-riverwood/README.md), §8:
 
 - **I tre tutorial**: Texas Hold'em, Five-Card Draw, Blackjack. La prima volta che ci si siede il croupier offre
   la lezione; poi stanno in fondo alla lista dei tavoli, sotto «Tutorial» (D-150).
 - **La voce**: 208 frasi e venti annunci del tavolo, **collegati senza ascolto preventivo** (D-145, D-151). Ciò
   che suona male si rifà file per file: basta dire il passo o l'annuncio.
-- **La scelta 1**, da decidere all'ascolto: se si scorre mentre il croupier parla, la frase cede e riparte, oppure
-  continua. L'interruttore è in Impostazioni, «Tutorial (prova)», accanto al pulsante che fa riproporre l'offerta
-  della prima volta (D-147).
 - **Da confermare** (principio 11): i tempi delle ripetizioni (dodici e diciotto secondi di quiete), e che il
   croupier non si sovrapponga a VoiceOver dopo una pressione. Sul simulatore il banco li trova in regola.
 
@@ -158,7 +166,7 @@ Che cosa serve dall'utente, in ordine:
 1. **Giocarli sul telefono** (punto 1-bis) e dire che cosa non va: nei testi, nei tempi, nella voce.
 2. ~~Decidere la scelta 1~~: decisa il 31 dicembre, la frase cede e riparte (D-161). Resta
    `DebugFlags.tutorialTrials` con il solo pulsante dell'offerta: finita la prova dei tutorial, si
-   tolgono.
+   toglie.
 3. **La Roulette**, quando l'utente la chiede (rimandata, D-149: la scaletta c'è, e al tavolo la Roulette non ha
    croupier). Il meccanismo è pronto: un tutorial nuovo è un copione, le sue mani preparate e una voce in
    `Casino.tutorials`.
