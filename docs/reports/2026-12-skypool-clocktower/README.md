@@ -17,7 +17,7 @@ le voci nuove dei loro casinò, su TestFlight a fine sessione. Decisioni da
 | 5 | Voci delle frasi e annunci del tavolo | **Fatta** (D-155, D-162): 224 frasi e 26 annunci, nel tetto dei crediti |
 | — | Scelta 1 di D-147 | **Decisa** dall'utente: la frase cede e riparte; interruttore tolto (D-161) |
 | — | `test-full`, e il banco dopo l'audio | **Fatti** (§3) |
-| — | Build su TestFlight | **1798721689**, 31 dicembre 2026, con i tre flag di prova accesi |
+| — | Build su TestFlight | **1798724274**, 31 dicembre 2026, con i tre flag di prova accesi. Sostituisce la 1798721689 di poche ore prima, con i due ritocchi del §9 |
 
 ## 2. Che cosa c'è di nuovo nell'app
 
@@ -151,7 +151,7 @@ Le pagine dicono sempre la regola dell'app. I più visibili:
 
 ## 7. Che cosa provare sul telefono
 
-Con VoiceOver acceso, nella build 1798721689. Per rifare un'offerta: Impostazioni, «Tutorial
+Con VoiceOver acceso, nella build 1798724274. Per rifare un'offerta: Impostazioni, «Tutorial
 (prova)», «Ripresenta l'offerta dei tutorial».
 
 1. **Le Regole.** Dalla schermata iniziale, sotto i casinò. Aprire «Le combinazioni del poker» e una
@@ -191,3 +191,42 @@ lo showdown con i kicker, gli annunci che non si ripetono, il testo grande, i su
   [custode del ClockTower](../../audio/ClockTower_custode_ricetta_voce.md) e i suoi
   [annunci](../../audio/ClockTower_custode_annunci_tavolo.md).
 - Strumenti: [`produci-lotti.py`](strumenti/produci-lotti.py), che produce i lotti sotto un tetto solo.
+
+## 9. Due ritocchi dopo la prima build
+
+Decisi dall'utente lo stesso 31 dicembre, sulle due cose trovate scrivendo le Regole
+([D-163](../../decisions/D-163.md)). Sono nella build 1798724274.
+
+**Il tutorial del Draw.** Senza i due fanti il gioco lascia aprire, e squalifica allo showdown: il
+croupier diceva «non puoi aprire». Le frasi nuove, come sono scritte:
+
+- D30, principale: «Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire.
+  Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il
+  primo pulsante è Check. Premi Check.»
+- D30 e D39, prima ripetizione (una clip sola): «Senza i due fanti non dovresti aprire. Premi Check.»
+- D38, principale: «Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre.»
+- D39, principale: «Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire
+  neanche tu. Premi Check.»
+- D30, etichetta di Bet oscurato: «Non aprire: non hai i due fanti, anzi nemmeno una coppia. Al tavolo
+  vero, chi apre senza averli e arriva allo showdown viene squalificato.»
+- D39, etichetta di Bet oscurato: «Non aprire: non hai nemmeno una coppia, e chi apre senza i due fanti
+  allo showdown viene squalificato.»
+
+La frase di D30 proposta dall'utente era di 225 caratteri, cinque oltre il tetto di una frase: «il primo
+pulsante si chiama Check» è diventato «il primo pulsante è Check». Le quattro clip sono rifatte con la
+ricetta del Riverwood, una presa ciascuna, nessun avviso: **446 crediti**. Totale della sessione:
+**25.108 su 26.000**, ne restano 892.
+
+Non toccato, perché non è nel copione: al tavolo vero del Draw, quando passano tutti, il croupier dice
+ancora «Nessuno può aprire. L'ante resta nel piatto, e si ridanno le carte.»
+
+**La Roulette.** Una puntata che porterebbe il totale oltre le fiches del giocatore non si piazza, e
+la casella risponde nel momento in cui viene toccata: il suono del rifiuto e «Non hai abbastanza
+fiches.». Vale dal tappeto e dalla fascia, per il doppio tocco, lo scorrimento in su e il tocco di chi
+vede. La pagina delle Regole dice: «In tutto non si punta più delle fiches che si hanno: una puntata
+che farebbe superare quel totale non viene messa sul tappeto, e il tavolo lo dice subito.» La riga R4
+degli [scostamenti](regole-scostamenti.md) non è più uno scostamento: quelli veri sono dodici.
+
+**Prove:** i test unitari delle due parti e `scripts/test-fast.sh` (1088 test, verde). **Niente banco
+e niente giro completo**, per scelta dell'utente. Da confermare sul telefono: le quattro clip, e come
+arriva «Non hai abbastanza fiches.» mentre VoiceOver sta leggendo la casella.

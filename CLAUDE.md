@@ -172,13 +172,14 @@ fine (D-124).
 - **Test:** due livelli e un banco end-to-end che gioca i sette giochi con VoiceOver acceso
   e ne giudica la traccia (D-114). Una modifica alla pipeline vocale si passa dal banco.
   **L'elenco dei difetti noti è vuoto** (D-117…D-123).
-- **Ultima decisione:** D-162.
+- **Ultima decisione:** D-163.
 
 ## Lavori aperti, in breve
 
-1. **Provare sul telefono** la build 1798721689: la sezione Regole (D-152), i tre tutorial nuovi e le voci dello
+1. **Provare sul telefono** la build 1798724274: la sezione Regole (D-152), i tre tutorial nuovi e le voci dello
    Skypool e del ClockTower, **collegate senza ascolto preventivo** (D-155, D-162); i tre tutorial del Riverwood
-   (D-150, D-151). E, già nelle build precedenti e mai provati: lo showdown (D-136, D-138), gli annunci che non si ripetono (D-137), il
+   (D-150, D-151); i due ritocchi al Draw e alla Roulette, **non passati dal banco** (D-163). E, già nelle
+   build precedenti e mai provati: lo showdown (D-136, D-138), gli annunci che non si ripetono (D-137), il
    Machiavelli (D-126), la Roulette (D-127), il croupier all'ingresso (D-128), il testo grande (D-129), i suoni
    degli avversari (D-133, D-134). Le correzioni fino a D-124 sono **confermate**.
 2. **Voci degli avversari:** in gioco i nove suoni approvati (D-134), rari e mai sopra una riga promessa

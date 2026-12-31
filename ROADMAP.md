@@ -57,12 +57,14 @@ posto**. Sono confermate sul dispositivo, e non più «da confermare»:
 I ritardi del Blackjack prima della carta del banco e del box della puntata (D-097, D-100), che erano in
 questo elenco come stime, non hanno avuto rilievi.
 
-### ⏭️ 1-bis. Da provare sul telefono: la build 1798721689
+### ⏭️ 1-bis. Da provare sul telefono: la build 1798724274
 
-**La build è la 1798721689** (31 dicembre 2026), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
+**La build è la 1798724274** (31 dicembre 2026), con i tre flag di prova accesi (`freePlay`, `diagnostics`,
 `tutorialTrials`). Porta la **sezione Regole**, i **tre tutorial nuovi** (Omaha, Stud, Machiavelli) con le **voci
 nuove dello Skypool e del ClockTower**, e contiene tutto ciò che c'era nella 1798587389, che non era ancora stata
-provata.
+provata. Sostituisce la 1798721689 di poche ore prima, con due ritocchi in più (D-163): al Draw il croupier
+dice «non dovresti aprire» senza i due fanti, e alla Roulette una puntata oltre le proprie fiches non si piazza.
+**Questi due non sono passati dal banco**: li conferma il telefono.
 
 **Nuovo in questa build** — che cosa provare, passo per passo, è nel
 [rapporto](docs/reports/2026-12-skypool-clocktower/README.md), §7; il dettaglio di che cosa è cambiato è al punto
