@@ -38,8 +38,11 @@ paths:
   crediti. (D-144)
 - **Ogni clip di voce ha la sua richiesta e il suo esito in `docs/audio/<voce>/`** (testo, seme, misure): rifare un
   file vuol dire cambiare il seme lì, non altrove. Le clip dei tutorial (`tut_…`) non stanno in `SoundCatalog`: le
-  nomina la stringa `<chiave>.clip` della frase. Frasi e annunci del Riverwood sono collegati **senza ascolto
-  preventivo**, e solo quelli (D-145, D-151).
+  nomina la stringa `<chiave>.clip` della frase. Frasi dei tutorial e annunci del tavolo dei tre casinò
+  sono collegati **senza ascolto preventivo**, dopo l'approvazione dei campioni di ogni voce, e solo quelli (D-145,
+  D-151, D-155, D-162).
+- **Un annuncio «breve» è una parola o due** (`"breve": true`: non più di tre secondi). Una riga di due periodi è una
+  frase e si giudica come tale; un lotto di annunci si produce senza ripetizioni automatiche (`"retries": 0`). (D-162)
 - **La chiave di ElevenLabs non entra mai nel repo**: gli strumenti la leggono dal file indicato da
   `ELEVENLABS_KEY_FILE`, e non la stampano.
 - Nessun cambio a file, volumi o mappature audio se la sessione non lo chiede: ogni scelta

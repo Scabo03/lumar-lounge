@@ -5,16 +5,19 @@ voce, gli annunci che il custode dice ai due tavoli. È la sorella della
 [ricetta del Riverwood](Riverwood_croupier_ricetta_voce.md): stessi strumenti, stessi controlli,
 un'altra voce e un altro carattere.
 
-**Stato, 30 dicembre 2026: in attesa dell'ascolto.** I sette campioni sono prodotti
-([`campioni.md`](../reports/2026-12-skypool-clocktower/campioni.md)); le frasi si producono dopo il
-via dell'utente. Decisioni: [D-154](../decisions/D-154.md) (la ricetta),
-[D-155](../decisions/D-155.md) (che cosa si collega senza ascolto preventivo, e a quale condizione).
+**Stato, 31 dicembre 2026: approvata sui campioni, prodotta e collegata.** L'utente ha ascoltato i
+sette [campioni](../reports/2026-12-skypool-clocktower/campioni.md) e ha dato il via. Con questa
+ricetta sono fatte le 148 frasi dei tutorial dello Stud e del Machiavelli e i
+[annunci dei due tavoli](ClockTower_custode_annunci_tavolo.md), **senza altro ascolto preventivo**:
+si ascoltano giocando. Decisioni: [D-154](../decisions/D-154.md) (la ricetta),
+[D-155](../decisions/D-155.md) (che cosa si collega senza ascolto preventivo, e a quale condizione),
+[D-162](../decisions/D-162.md) (che cosa è stato prodotto).
 
 ## La ricetta — `clocktower-custode-v1`
 
 | | Valore | Stato |
 |---|---|---|
-| **Voce** | Spuds Oxley - Wise and Approachable | la voce di sempre del custode; **da approvare all'ascolto dei campioni** per le frasi lunghe |
+| **Voce** | Spuds Oxley - Wise and Approachable | la voce di sempre del custode; **approvata all'ascolto dei campioni il 31 dicembre** per le frasi lunghe |
 | **Identificativo** | `NOpBlnGInO9m6vDvFkFC` | voce inglese: ElevenLabs la dà per verificata con Eleven v4 solo in inglese |
 | **Modello** | `eleven_v4` | scelto dall'utente il 30 dicembre fra i due campioni di verifica (`eleven_v4`, `eleven_v3`) del 29 |
 | **Stabilità** | **0,75** | indicazione dell'utente |
@@ -72,8 +75,14 @@ riconoscono un accento né una parola pronunciata male**: quello lo sente l'uten
 |---|---|
 | [`clocktower-custode/ricetta.json`](clocktower-custode/ricetta.json) | voce, modello e impostazioni |
 | `clocktower-custode/frasi-stud.json`, `frasi-machiavelli.json` | le frasi dei due tutorial: le scrive [`stringhe.py`](../tutorial/strumenti/stringhe.py) dai copioni. Le frasi dette con le stesse parole nei due giochi sono un file solo |
-| `clocktower-custode/annunci-tavolo.json`, `clocktower-custode/esito-*.json` | gli annunci dei tavoli e gli esiti: si scrivono quando si produce |
+| [`clocktower-custode/annunci-tavolo.json`](clocktower-custode/annunci-tavolo.json) | gli annunci dei due tavoli: nome del file, seme, testo; chi è una copia, chi non è collegato |
+| `clocktower-custode/esito-stud.json`, `esito-machiavelli.json`, `esito-annunci-tavolo.json` | che cosa è uscito: per ogni file il seme che lo rigenera, i crediti, le misure |
 
-I file delle frasi si chiamano `tut_ct_<gioco>_<passo>_<m|r1|r2>`. Le clip che il gioco ha oggi
-(`vo_it_clock_*`, `vo_it_tower_*`, [catalogo](ClockTower_audio_catalog_voices.md)) restano finché non
-vengono rifatte con questa ricetta, e nei tutorial tacciono.
+I file delle frasi si chiamano `tut_ct_<gioco>_<passo>_<m|r1|r2>`. Le clip dei due tavoli
+(`vo_it_clock_*`, `vo_it_tower_*`) sono state rifatte con questa ricetta:
+[annunci del tavolo](ClockTower_custode_annunci_tavolo.md).
+
+**Le misure di ciò che è stato prodotto.** Frasi: ritmo fra 11,0 e 16,7 caratteri al secondo (mediane
+13,6 allo Stud e 13,6 al Machiavelli), pausa interna più lunga 0,71 s, livello fra −18,8 e −18,3 LUFS,
+picco vero mai sopra −2,1 dBTP, intonazione mediana 143–146 Hz; 1.054 secondi di voce. Nessun avviso
+e nessuna presa scartata.

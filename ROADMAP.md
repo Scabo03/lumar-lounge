@@ -92,24 +92,29 @@ che c'era nella 1798310742, che non era ancora stata provata.
 Rapporti delle build precedenti: [showdown e ripetizioni](docs/reports/2026-12-showdown-ripetizioni/README.md), §6;
 [voce e testo](docs/reports/2026-12-voce-e-testo/README.md), §6; [voci in gioco](docs/reports/2026-12-voci-in-gioco/README.md), §5.
 
-### 🔨 1-sexies. Regole, Skypool e ClockTower: costruiti, le voci aspettano l'ascolto
+### ⏭️ 1-sexies. Regole, Skypool e ClockTower: costruiti e con le loro voci, da provare sul telefono
 
-Sessione del 30 dicembre 2026, [rapporto](docs/reports/2026-12-skypool-clocktower/README.md). **Non sono ancora in
-una build.**
+Sessione del 30 e 31 dicembre 2026, [rapporto](docs/reports/2026-12-skypool-clocktower/README.md).
 
 - **Sezione Regole** (D-152): fatta. Dove le regole dell'app si scostano da quelle comuni la pagina dice la regola
   dell'app: l'elenco, con il codice che prova ogni riga, è in
   [regole-scostamenti](docs/reports/2026-12-skypool-clocktower/regole-scostamenti.md).
 - **Tre tutorial nuovi** (D-158, D-159, D-160): Omaha, Stud, Machiavelli. Offerta la prima volta che ci si siede a
   quel gioco in quel casinò, voce «Tutorial» nella lista dei tavoli, fiches finte, saldo intatto. Giocati dal banco
-  con VoiceOver. **Parlano con la sintesi di VoiceOver** finché le voci non sono prodotte.
-- **Le due voci nuove** (D-154): la croupier dello Skypool (Violetta) e il custode del ClockTower (Spuds Oxley),
-  tutte e due con Eleven v4. **Quattordici campioni aspettano l'ascolto** in
-  `~/Downloads/lumar-lounge-campioni-skypool-clocktower/`
-  ([che cosa ascoltare](docs/reports/2026-12-skypool-clocktower/campioni.md)). Dopo il via dell'utente si producono
-  le frasi dei tre tutorial e poi gli annunci del tavolo, senza altro ascolto preventivo (D-155), nel tetto di
-  26.000 crediti: il conto è in [conteggio](docs/tutorial/conteggio.md).
-- **La frase delle Regole** (D-153) chiude tutti e sei i tutorial; quella del Riverwood ha già il suo file.
+  con VoiceOver.
+- **Le due voci nuove** (D-154, D-162): la croupier dello Skypool (Violetta) e il custode del ClockTower (Spuds
+  Oxley), tutte e due con Eleven v4. L'utente ha approvato i campioni il 31 dicembre; sono state prodotte le **224
+  frasi** dei tre tutorial e **26 annunci del tavolo**, **collegati senza altro ascolto preventivo** (D-155). Ciò che
+  suona male si rifà file per file: basta dire il passo o l'annuncio. 24.662 crediti su 26.000: il conto è in
+  [conteggio](docs/tutorial/conteggio.md).
+- **Tavolo e tutorial con una voce sola** anche allo Skypool e al ClockTower: gli annunci del tavolo suonano nei
+  tutorial. Novità ai tavoli veri: allo Skypool si sente «Nuova mano.» a ogni mano e il rimescolo del blackjack ha la
+  sua riga; allo Stud «A te la parola.» e il Premio della Casa sono del custode.
+- **La frase delle Regole** (D-153) chiude tutti e sei i tutorial.
+- **La scelta 1 è decisa** (D-161): se si scorre mentre il croupier parla, la frase cede e riparte. L'interruttore di
+  prova è stato tolto; resta il pulsante che fa ripresentare l'offerta.
+- **Non collegata**: «La tua carta.» del Machiavelli, venuta di 1,13 secondi (D-126 la vuole sotto il secondo). Se
+  all'utente va bene così lunga, il file c'è: basta dirlo.
 
 ### ⏭️ 1-ter. Voci degli avversari: la seconda serie da ascoltare
 
@@ -151,7 +156,8 @@ nell'app**: i tre del Riverwood (D-150), l'Omaha dello Skypool (D-158), lo Stud 
 Che cosa serve dall'utente, in ordine:
 
 1. **Giocarli sul telefono** (punto 1-bis) e dire che cosa non va: nei testi, nei tempi, nella voce.
-2. **Decidere la scelta 1** con l'interruttore di prova. Decisa, l'interruttore e `DebugFlags.tutorialTrials` si
+2. ~~Decidere la scelta 1~~: decisa il 31 dicembre, la frase cede e riparte (D-161). Resta
+   `DebugFlags.tutorialTrials` con il solo pulsante dell'offerta: finita la prova dei tutorial, si
    tolgono.
 3. **La Roulette**, quando l'utente la chiede (rimandata, D-149: la scaletta c'è, e al tavolo la Roulette non ha
    croupier). Il meccanismo è pronto: un tutorial nuovo è un copione, le sue mani preparate e una voce in
@@ -164,7 +170,7 @@ Che cosa serve dall'utente, in ordine:
 Non costruito, e scritto nel meccanismo (§15, §16): `startsMediaSession` sul pulsante atteso; il tocco nei passi
 «trova» con VoiceOver spento; l'allineamento parola per parola dei sottotitoli.
 
-### ⏭️ 1-quater. Le voci dei croupier: il Riverwood è fatto, poi Skypool e ClockTower
+### ✅ 1-quater. Le voci dei croupier: fatte nei tre casinò
 
 Le voci dei croupier cambiano a partire dal tutorial e poi si rifanno al tavolo (D-144). Voci scelte dall'utente:
 Chris Basetta al Riverwood, Violetta allo Skypool, entrambe con Eleven v4; al ClockTower resta Spuds Oxley, con Eleven
@@ -175,9 +181,11 @@ v3 se la v4 non rende in italiano.
   rifatta. **Collegati senza ascolto preventivo** (D-145): si ascoltano giocando, e ciò che suona male si rifà con il
   seme successivo ([come](docs/reports/2026-12-tutorial-riverwood/README.md), §4).
 - **Ancora con la voce vecchia:** le quattro clip `vo_it_action_fold`, `_check`, `_call`, `_raise`, che il gioco non usa.
-- **Poi:** le ricette dello Skypool e del ClockTower, ognuna con i suoi campioni da ascoltare prima (l'eccezione di
-  D-145 vale solo per la ricetta approvata del Riverwood). Stima dei caratteri in
-  [conteggio](docs/tutorial/conteggio.md).
+- **Skypool e ClockTower: fatti** (D-154, D-162). 224 frasi dei tutorial e 26 annunci del tavolo con le ricette
+  `skypool-croupier-v1` e `clocktower-custode-v1`: [Skypool](docs/audio/Skypool_croupier_ricetta_voce.md),
+  [ClockTower](docs/audio/ClockTower_custode_ricetta_voce.md). Campioni approvati dall'utente, il resto collegato
+  senza ascolto preventivo (D-155). Conto in [conteggio](docs/tutorial/conteggio.md).
+- **Ancora con la voce vecchia, e non in uso:** le sette clip `vo_it_tower_*` del Texas del ClockTower.
 
 ### ⏭️ 2. Il banco sul telefono
 
@@ -277,14 +285,14 @@ produzione in [`docs/audio/`](docs/audio/).
   `amb_crowd_distant`, `fx_hand_neutral`.
 - **Croupier del Riverwood e del Draw:** niente. I nove annunci che mancavano sono stati prodotti con la voce nuova
   (D-151).
-- **Skypool:** `vo_it_sky_hand_start`, `vo_it_sky_pot_limit`.
-- **ClockTower:** `vo_it_clock_player_drew` (sotto il secondo, D-126), `vo_it_tower_your_turn`,
-  `vo_it_tower_house_prize`. Sette voci `vo_it_tower_*` del Texas sono già nel bundle, in attesa di un
-  tavolo che le usi.
+- **Skypool:** `vo_it_sky_pot_limit`, che nessun codice suona. Il resto è fatto (D-162).
+- **ClockTower:** `vo_it_clock_player_drew`: prodotta, 1,13 secondi, **non collegata** perché D-126 la vuole sotto
+  il secondo. Sette voci `vo_it_tower_*` del Texas sono nel bundle con la voce di prima, in attesa di un tavolo
+  che le usi. Il resto è fatto (D-162).
 - **Colore degli avversari:** nove suoni in gioco, i momenti vuoti in prova (punto 1-ter,
   [catalogo](docs/audio/Avversari_audio_catalog.md)).
-- **Blackjack:** la voce del rimescolo del Riverwood c'è (D-151); mancano quella dello Skypool
-  (`vo_it_sky_bj_shuffle`, senza ripiego: lì il rimescolo resta un suono) e la presenza degli avventori.
+- **Blackjack:** le voci del rimescolo ci sono, al Riverwood (D-151) e allo Skypool (D-162); manca la presenza
+  degli avventori.
 - **Roulette:** `fx_roulette_win` è una copia di `tbl_chips_stack`; il croupier è stato
   tolto per scelta (D-104) e si ri-aggiunge come dato se le voci verranno prodotte.
 
@@ -391,7 +399,8 @@ Un rigo per mattone, in ordine di costruzione. Il racconto esteso è in
 - ✅ La sezione Regole nella schermata iniziale, e la frase che vi manda alla fine di ogni tutorial (D-152, D-153)
 - ✅ I tre tutorial dello Skypool e del ClockTower: Omaha, Stud, Machiavelli, con copioni a misura dei crediti
   (D-156, D-158…D-160); l'importo di una mossa che chiude un giro letto dalle puntate (D-157)
-- 🔨 Le due voci nuove: ricette scritte, campioni in attesa d'ascolto (D-154, D-155, punto 1-sexies)
+- ✅ Le due voci nuove: campioni approvati, 224 frasi e 26 annunci del tavolo collegati (D-154, D-155, D-162)
+- ✅ La frase del croupier cede al cursore e riparte: scelta 1 decisa, interruttore tolto (D-161)
 - 🔭 Roulette: tutorial non costruito (D-149, punto 1-quinquies)
 
 **Voci degli avversari, dicembre 2026**

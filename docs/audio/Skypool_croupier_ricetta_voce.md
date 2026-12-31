@@ -5,16 +5,19 @@ del tavolo della croupier dello Skypool. È la sorella della
 [ricetta del Riverwood](Riverwood_croupier_ricetta_voce.md): stessi strumenti, stessi controlli,
 un'altra voce e un altro carattere.
 
-**Stato, 30 dicembre 2026: in attesa dell'ascolto.** I sette campioni sono prodotti
-([`campioni.md`](../reports/2026-12-skypool-clocktower/campioni.md)); le frasi si producono dopo il
-via dell'utente. Decisioni: [D-154](../decisions/D-154.md) (la ricetta),
-[D-155](../decisions/D-155.md) (che cosa si collega senza ascolto preventivo, e a quale condizione).
+**Stato, 31 dicembre 2026: approvata sui campioni, prodotta e collegata.** L'utente ha ascoltato i
+sette [campioni](../reports/2026-12-skypool-clocktower/campioni.md) e ha dato il via. Con questa
+ricetta sono fatte le 76 frasi del tutorial dell'Omaha e i 14
+[annunci del tavolo](Skypool_croupier_annunci_tavolo.md), **senza altro ascolto preventivo**: si
+ascoltano giocando. Decisioni: [D-154](../decisions/D-154.md) (la ricetta),
+[D-155](../decisions/D-155.md) (che cosa si collega senza ascolto preventivo, e a quale condizione),
+[D-162](../decisions/D-162.md) (che cosa è stato prodotto).
 
 ## La ricetta — `skypool-croupier-v1`
 
 | | Valore | Stato |
 |---|---|---|
-| **Voce** | Violetta - Ringing, Bright and Joyful | detta dall'utente il 29 dicembre, confermata il 30; **da approvare all'ascolto dei campioni** |
+| **Voce** | Violetta - Ringing, Bright and Joyful | detta dall'utente il 29 dicembre, confermata il 30; **approvata all'ascolto dei campioni il 31** |
 | **Identificativo** | `gfKKsLN1k0oYYN9n2dXX` | |
 | **Modello** | `eleven_v4` | come al Riverwood ([D-144](../decisions/D-144.md)) |
 | **Stabilità** | **0,75** | indicazione dell'utente |
@@ -67,7 +70,8 @@ brevi (`"breve": true`) il ritmo scarta sotto 3 e la clip non dura più di tre s
 |---|---|
 | [`skypool-croupier/ricetta.json`](skypool-croupier/ricetta.json) | voce, modello e impostazioni |
 | [`skypool-croupier/frasi-omaha.json`](skypool-croupier/frasi-omaha.json) | le frasi del tutorial dell'Omaha: nome del file, passo, seme, testo. Lo scrive [`stringhe.py`](../tutorial/strumenti/stringhe.py) dal copione |
-| `skypool-croupier/annunci-tavolo.json`, `skypool-croupier/esito-*.json` | gli annunci del tavolo e gli esiti: si scrivono quando si produce |
+| [`skypool-croupier/annunci-tavolo.json`](skypool-croupier/annunci-tavolo.json) | i quattordici annunci del tavolo: nome del file, seme, testo |
+| `skypool-croupier/esito-omaha.json`, `esito-annunci-tavolo.json` | che cosa è uscito: per ogni file il seme che lo rigenera, i crediti, le misure, le prese scartate |
 
 ```bash
 # Solo regole e conteggio: nessuna richiesta, nessun credito
@@ -75,6 +79,10 @@ python3 -I docs/reports/2026-12-tutorial/strumenti/produci-frasi.py \
   docs/audio/skypool-croupier/frasi-omaha.json --regole
 ```
 
-I file delle frasi si chiamano `tut_sky_omaha_<passo>_<m|r1|r2>`. Le clip che il gioco ha oggi
-(`vo_it_sky_*`, [catalogo](Skypool_audio_catalog.md)) hanno la voce di prima: restano finché non
-vengono rifatte con questa ricetta, e nel tutorial tacciono.
+I file delle frasi si chiamano `tut_sky_omaha_<passo>_<m|r1|r2>`. Le clip del tavolo (`vo_it_sky_*`)
+sono state rifatte con questa ricetta: [annunci del tavolo](Skypool_croupier_annunci_tavolo.md).
+
+**Le misure di ciò che è stato prodotto.** Frasi: ritmo fra 11,0 e 16,1 caratteri al secondo (mediana
+13,8), pausa interna più lunga 0,65 s, livello fra −19,0 e −18,4 LUFS, picco vero mai sopra −2,3 dBTP,
+intonazione mediana 231 Hz; 523 secondi di voce. Nessun avviso e nessuna presa scartata dai controlli
+delle frasi.

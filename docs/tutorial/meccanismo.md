@@ -671,10 +671,12 @@ stessero dentro ([D-158](../decisions/D-158.md), [D-159](../decisions/D-159.md),
 1. **Ogni gioco nomina il suo script, ogni casinò la sua voce.** I prefissi delle clip sono `tut_rw_`,
    `tut_sky_`, `tut_ct_`; i semi partono da una base per gioco, così aggiungere un passo a un copione
    non sposta i semi di un altro.
-2. **Le clip del tavolo tacciono finché hanno un'altra voce** (§8). Allo Skypool e al ClockTower gli
-   annunci del tavolo hanno ancora la voce di prima: in un tutorial non suonano
+2. **Le clip del tavolo tacciono finché hanno un'altra voce** (§8): in un tutorial non suonano
    (`tableSpeaksInTutorials` è falso), e ciò che dicevano lo dice VoiceOver con le stesse parole.
-   Vale anche per «A te la parola» e «A te la mossa»: il turno non resta mai non detto.
+   Vale anche per «A te la parola» e «A te la mossa»: il turno non resta mai non detto. I tre
+   tutorial nuovi sono stati costruiti e provati così. Dal 31 dicembre 2026 gli annunci dello
+   Skypool e del ClockTower hanno la voce dei loro tutorial ([D-162](../decisions/D-162.md)) e
+   suonano anche lì, come al Riverwood.
 3. **Un momento nuovo allo Stud**: la strada **data** (l'ultima carta scoperta è stata detta) e la
    strada che **sta per essere data** (`street`, `streetOpening`). Al Machiavelli i momenti sono
    quelli che c'erano, letti sugli eventi di quel gioco: la carta pescata (`newCards`), la mossa

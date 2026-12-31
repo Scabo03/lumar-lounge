@@ -1,5 +1,10 @@
 # ClockTower — catalogo VOCI (D-072/D-073, ElevenLabs)
 
+> **Stato delle voci, 31 dicembre 2026.** Le clip del custode in uso (`vo_it_clock_*`, `vo_it_tower_*`) sono state
+> rifatte con la voce nuova, più il turno e il Premio della Casa dello Stud: testi, semi e durate in
+> [ClockTower_custode_annunci_tavolo](ClockTower_custode_annunci_tavolo.md) ([D-162](../decisions/D-162.md)). «La tua
+> carta.» è stata prodotta e non collegata. Ciò che segue è il catalogo com'era.
+
 > ## ✅ STATO REALE (D-080): voci prodotte e CABLATE (naming dell'utente).
 > **Convenzione (dell'utente):** `vo_it_tower_*` = croupier di **poker**; `vo_it_clock_*` = arbitro
 > **Machiavelli**. Lo **stesso** custode anziano.

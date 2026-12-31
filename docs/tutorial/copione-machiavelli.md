@@ -843,8 +843,10 @@ Il tutorial conta come fatto da qui.
 - **Dopo Passa e dopo Pesca il passo seguente comincia a turno restituito** (o a carta pescata
   detta), mai subito: finché l'evento del giocatore non è stato presentato il tavolo mostra lo
   stato di prima, e una frase detta in quel momento parlerebbe di un tavolo falso.
-- **«A te la mossa.»** è una clip del custode: finché ha la voce di prima nel tutorial tace, e il
-  turno lo dice VoiceOver con le stesse parole.
+- **«A te la mossa.»** è una clip del custode, come «Una combinazione.», «Rimaneggi il tavolo.» e
+  «La partita è conclusa.», che precedono le righe di VoiceOver. Dal 31 dicembre 2026 hanno la voce
+  delle frasi ([D-162](../decisions/D-162.md)) e nel tutorial suonano; se non l'avessero tacerebbero,
+  e il turno lo direbbe VoiceOver con le stesse parole.
 - **La scheda finale non compare** nel tutorial: dopo «Hai vinto la partita.» il tavolo resta
   com'è, e si esce da Lascia il tavolo. Il contatore delle partite giocate non avanza, e non c'è
   denaro: al tavolo vero il buy-in torna intero a chi vince (D-075), e lo dice la pagina delle

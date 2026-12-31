@@ -1,5 +1,10 @@
 # Skypool Casinò — catalogo audio da produrre (M2 / D-066 / D-067)
 
+> **Stato delle voci, 31 dicembre 2026.** Le clip del croupier (`vo_it_sky_*`) sono state rifatte con la voce nuova,
+> più l'inizio mano e il rimescolo del blackjack: testi, semi e durate in
+> [Skypool_croupier_annunci_tavolo](Skypool_croupier_annunci_tavolo.md) ([D-162](../decisions/D-162.md)). Ciò che segue
+> è il catalogo com'era, e vale ancora per l'ambiente e per il colore degli avversari.
+
 Catalogo **rigenerato** contro l'architettura nuova (D-067): il **croupier è un
 attributo del CASINÒ, non del gioco**. Lo Skypool ha **un solo croupier**, valido per
 **tutti e tre i suoi tavoli** — Texas Classico, Texas Rapido e Omaha Pot Limit

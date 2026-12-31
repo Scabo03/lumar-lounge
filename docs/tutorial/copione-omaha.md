@@ -735,9 +735,10 @@ Il tutorial conta come fatto da qui.
   parità di numero e di rango l'ordine fra due semi non è fissato.
 - **Gli annunci della croupier del tavolo** («Flop sul tavolo. Leggi le carte.», «Tocca a te. Il
   tavolo aspetta.» e gli altri) suonano nel tutorial solo quando hanno la stessa voce delle frasi
-  (`CasinoAudio.tableSpeaksInTutorials`). Finché hanno la voce di prima tacciono, e di ogni momento
-  resta ciò che dice VoiceOver: le carte, le azioni, l'esito; il turno lo dice VoiceOver, «è il tuo
-  turno». Il copione nomina comunque ogni momento per conto suo.
+  (`CasinoAudio.tableSpeaksInTutorials`). Dal 31 dicembre 2026 ce l'hanno
+  ([D-162](../decisions/D-162.md)), e suonano. Se un giorno tornassero a non averla tacerebbero, e
+  di ogni momento resterebbe ciò che dice VoiceOver: le carte, le azioni, l'esito, il turno. Il
+  copione nomina comunque ogni momento per conto suo.
 
 ## Conteggio dei caratteri
 

@@ -701,9 +701,10 @@ Il tutorial conta come fatto da qui.
   di stasera.
 - **In settima strada l'ultima carta coperta si legge terza** nella mano («…re di cuori, due di
   quadri, nove di quadri…»). Il custode non dice in che punto si sente.
-- **Gli annunci del custode al tavolo** («A te la parola.» è sintesi; le tre clip di nuova mano,
-  showdown e piatto hanno la voce di prima) nel tutorial tacciono finché non hanno la stessa voce
-  delle frasi (`CasinoAudio.tableSpeaksInTutorials`); il turno lo dice comunque VoiceOver.
+- **Gli annunci del custode al tavolo** («Nuova mano.», «A te la parola.», «Si mostrano le carte.»,
+  «Il piatto va al vincitore.») suonano nel tutorial solo quando hanno la stessa voce delle frasi
+  (`CasinoAudio.tableSpeaksInTutorials`). Dal 31 dicembre 2026 ce l'hanno
+  ([D-162](../decisions/D-162.md)), e suonano; altrimenti tacerebbero, e il turno lo direbbe VoiceOver.
 - **Niente righe che cadono.** Al tavolo vero «lo Studente apre a 50.» è una riga bassa e le mani
   dello showdown sono medie: nel tutorial ogni riga del tavolo è promessa, come negli altri.
 

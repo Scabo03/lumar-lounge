@@ -80,9 +80,30 @@ ciò che fallisce un controllo ([D-145](../decisions/D-145.md), esteso da
 
 L'ordine è questo: prima le frasi dei tre tutorial, poi gli annunci del tavolo, e solo con ciò che
 resta. Prima di ogni lotto si controlla che la stima stia nel tetto; lo strumento di produzione
-rifiuta da sé una richiesta che lo supererebbe (`--tetto`, `--gia-spesi`). Il margine per le prese
-da rifare è di circa 1.700 crediti, il sette per cento: alla prima produzione, con la stessa
-disciplina, non se ne è rifatta nessuna.
+rifiuta da sé una richiesta che lo supererebbe (`--tetto`, `--gia-spesi`), e il conduttore dei
+lotti ([`produci-lotti.py`](../reports/2026-12-skypool-clocktower/strumenti/produci-lotti.py))
+rilegge i crediti addebitati davvero prima di cominciarne uno.
+
+**Speso davvero: 24.662 crediti su 26.000**, il 30 e il 31 dicembre 2026
+([D-162](../decisions/D-162.md)). Ne restano 1.338.
+
+| Che cosa | File | Previsto | Speso | Prese rifatte |
+|---|---|---|---|---|
+| Campioni delle due voci | 14 | — | 1.740 | 0 |
+| Frase delle Regole del Riverwood | 1 | 119 | 119 | 0 |
+| Omaha | 76 | 7.223 | 7.223 | 0 |
+| Stud | 74 | 7.275 | 7.275 | 0 |
+| Machiavelli | 74 | 7.100 | 7.100 | 0 |
+| Annunci del tavolo dello Skypool | 14 | 465 | 981 | 12, non necessarie |
+| Annunci del tavolo del ClockTower | 12 e una copia | 224 | 224 | 0 |
+| **In tutto** | **265** | | **24.662** | |
+
+Le frasi dei tre tutorial sono costate esattamente i caratteri contati dai copioni: un credito a
+carattere, nessuna presa scartata. I 516 crediti in più degli annunci dello Skypool sono un errore
+di chi li ha prodotti: sei righe di due periodi marcate come annunci brevi, scartate tre volte dal
+tetto dei tre secondi e poi recuperate dalla prima presa, che era buona. Gli annunci previsti erano
+«circa 870»: scritti i testi sono 689, perché tre clip del Machiavelli non si producono per scelta
+e una dello Skypool non la suona nessun codice.
 
 ## La Roulette, stimata
 
