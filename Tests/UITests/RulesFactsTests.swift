@@ -540,18 +540,24 @@ final class RulesFactsTests: XCTestCase {
                        example.stake + example.wins, "«Paga 2 a 1»: the winnings, and the bet back")
     }
 
-    /// «Se le puntate superano le fiches, quando la ruota parte vengono tolte le più piccole.»
-    func testBetsBeyondThePlayersFichesAreTakenOffSmallestFirst() async throws {
-        struct Greedy: RouletteActionProvider {
-            func provideBets(for context: RouletteBetContext) async -> [RouletteBet: Int]? {
-                [.red: 30, .black: 50, .straight(7): 40]          // 120 with 100 in hand
-            }
-        }
-        let driver = RouletteSessionDriver(chips: 100, rules: RouletteTableRules.riverwood, provider: Greedy(), seed: 4)
-        let played = try await driver.playRound()
-        let outcome = try XCTUnwrap(played)
-        XCTAssertEqual(Set(outcome.resolution.results.map(\.bet)), [.black, .straight(7)], "the smallest one went")
-        XCTAssertEqual(outcome.resolution.totalStaked, 90)
+    /// «Una puntata che farebbe superare quel totale non viene messa sul tappeto, e il tavolo
+    /// lo dice subito.» Proved on the TABLE, where the rule lives (D-163): the felt of a table
+    /// with a hundred chips, and bets added until one would not fit.
+    @MainActor
+    func testABetBeyondThePlayersFichesIsNotPlacedOnTheFelt() {
+        let name = "RulesFactsTests.\(UUID().uuidString)"
+        let store = UserDefaults(suiteName: name)!
+        store.removePersistentDomain(forName: name)
+        let table = RouletteTableViewModel(seed: 4, mode: AppVoiceOverMode(store: store),
+                                           rules: RouletteTableRules(minimumBet: 10, maximumBet: 500, buyIn: 100),
+                                           returnLabel: "back")
+        for _ in 0..<9 { table.increase(.red) }                  // 90 on red
+        table.placeMinimum(.straight(7))                          // 100: all the player has
+        XCTAssertEqual(table.slip.totalStaked, 100)
+        table.placeMinimum(.black); table.increase(.red); table.tapCell(.straight(7))
+        XCTAssertEqual(table.slip.totalStaked, 100, "nothing more goes on the felt")
+        XCTAssertFalse(table.slip.contains(.black), "the bet that would not fit is not placed at all")
+        XCTAssertEqual(table.slip.amount(on: .red), 90)
     }
 
     // MARK: - Machiavelli

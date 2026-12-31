@@ -14,9 +14,9 @@ frase detta con le stesse parole in più passi, o in più giochi della stessa vo
 | Tutorial | Voce | Passi | Frasi nel copione | Caratteri nel copione | Clip proprie | Caratteri da produrre |
 |---|---|---|---|---|---|---|
 | [Texas Hold'em](copione-texas.md) | croupier del Riverwood | 50 | 86 | 8.008 | 84 | 7.810 |
-| [Five-Card Draw](copione-draw.md) | croupier del Riverwood | 45 | 81 | 7.926 | 57 | 5.956 |
+| [Five-Card Draw](copione-draw.md) | croupier del Riverwood | 45 | 81 | 7.977 | 57 | 6.007 |
 | [Blackjack](copione-blackjack.md) | croupier del Riverwood | 44 | 82 | 7.491 | 68 | 6.416 |
-| **Riverwood** | | **139** | **249** | **23.425** | **209** | **20.182** |
+| **Riverwood** | | **139** | **249** | **23.476** | **209** | **20.233** |
 | [Omaha Pot Limit](copione-omaha.md) | croupier dello Skypool | 47 | 83 | 7.870 | 76 | 7.223 |
 | [Seven-Card Stud](copione-stud.md) | custode del ClockTower | 45 | 81 | 7.963 | 74 | 7.275 |
 | [Machiavelli](copione-machiavelli.md) | custode del ClockTower | 50 | 110 | 10.440 | 74 | 7.100 |
@@ -84,8 +84,8 @@ rifiuta da sé una richiesta che lo supererebbe (`--tetto`, `--gia-spesi`), e il
 lotti ([`produci-lotti.py`](../reports/2026-12-skypool-clocktower/strumenti/produci-lotti.py))
 rilegge i crediti addebitati davvero prima di cominciarne uno.
 
-**Speso davvero: 24.662 crediti su 26.000**, il 30 e il 31 dicembre 2026
-([D-162](../decisions/D-162.md)). Ne restano 1.338.
+**Speso davvero: 25.108 crediti su 26.000**, il 30 e il 31 dicembre 2026
+([D-162](../decisions/D-162.md), [D-163](../decisions/D-163.md)). Ne restano 892.
 
 | Che cosa | File | Previsto | Speso | Prese rifatte |
 |---|---|---|---|---|
@@ -96,7 +96,8 @@ rilegge i crediti addebitati davvero prima di cominciarne uno.
 | Machiavelli | 74 | 7.100 | 7.100 | 0 |
 | Annunci del tavolo dello Skypool | 14 | 465 | 981 | 12, non necessarie |
 | Annunci del tavolo del ClockTower | 12 e una copia | 224 | 224 | 0 |
-| **In tutto** | **265** | | **24.662** | |
+| Quattro frasi del Draw riscritte ([D-163](../decisions/D-163.md)) | 4 | 446 | 446 | 0 |
+| **In tutto** | **269** | | **25.108** | |
 
 Le frasi dei tre tutorial sono costate esattamente i caratteri contati dai copioni: un credito a
 carattere, nessuna presa scartata. I 516 crediti in più degli annunci dello Skypool sono un errore

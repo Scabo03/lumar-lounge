@@ -567,7 +567,7 @@
 
 "rules.roulette.flow.title" = "Come va un giro";
 "rules.roulette.flow.1" = "Si mettono sul tappeto tutte le puntate che si vogliono. Ognuna è un multiplo della puntata minima del tavolo e non può superare la massima.";
-"rules.roulette.flow.2" = "In tutto non si gioca più delle fiches che si hanno: se le puntate le superano, quando la ruota parte vengono tolte le più piccole finché il totale rientra.";
+"rules.roulette.flow.2" = "In tutto non si punta più delle fiches che si hanno: una puntata che farebbe superare quel totale non viene messa sul tappeto, e il tavolo lo dice subito.";
 "rules.roulette.flow.3" = "Con Gira la ruota parte. Esce un numero, e ogni puntata si vince o si perde per conto suo.";
 "rules.roulette.flow.4" = "Una puntata vinta torna indietro insieme alla vincita. Poi il tappeto si svuota, e per il giro dopo si punta di nuovo.";
 
@@ -1149,6 +1149,7 @@
 "roulette.cell.a11y" = "%1$@, %2$d fiches.";
 "roulette.cell.a11y.empty" = "%1$@, nessuna puntata.";
 "roulette.cell.hint" = "Tocca due volte per puntare, scorri su e giù per regolare.";
+"roulette.bet.blocked.chips" = "Non hai abbastanza fiches.";
 "roulette.symbol.hint" = "Scorri su e giù per regolare, giù a zero per rimuovere.";
 "roulette.register.title" = "Le tue puntate";
 "roulette.register.total.a11y" = "In gioco: %d fiches.";
@@ -1608,17 +1609,17 @@
 "tutorial.draw.d28.main.clip" = "tut_rw_draw_d28_m";
 "tutorial.draw.d29.main" = "Seconda mano. Tutti rimettono l'ante, e stavolta parli tu per primo.";
 "tutorial.draw.d29.main.clip" = "tut_rw_draw_d29_m";
-"tutorial.draw.d30.main" = "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check.";
-"tutorial.draw.d30.main.say" = "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama cek. Premi cek.";
+"tutorial.draw.d30.main" = "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è Check. Premi Check.";
+"tutorial.draw.d30.main.say" = "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo sciodaun viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è cek. Premi cek.";
 "tutorial.draw.d30.main.clip" = "tut_rw_draw_d30_m";
-"tutorial.draw.d30.rep1" = "Senza una coppia di fanti non si apre. Premi Check.";
-"tutorial.draw.d30.rep1.say" = "Senza una coppia di fanti non si apre. Premi cek.";
+"tutorial.draw.d30.rep1" = "Senza i due fanti non dovresti aprire. Premi Check.";
+"tutorial.draw.d30.rep1.say" = "Senza i due fanti non dovresti aprire. Premi cek.";
 "tutorial.draw.d30.rep1.clip" = "tut_rw_draw_d30_r1";
 "tutorial.draw.d30.rep2" = "Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.";
 "tutorial.draw.d30.rep2.say" = "cek è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.";
 "tutorial.draw.d30.rep2.clip" = "tut_rw_draw_d30_r2";
-"tutorial.draw.d30.bet" = "Non aprire: per aprire servono almeno due fanti, e tu non hai nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown perde la mano.";
-"tutorial.draw.d30.bet.say" = "Non aprire: per aprire servono almeno due fanti, e tu non hai nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo sciodaun perde la mano.";
+"tutorial.draw.d30.bet" = "Non aprire: non hai i due fanti, anzi nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown viene squalificato.";
+"tutorial.draw.d30.bet.say" = "Non aprire: non hai i due fanti, anzi nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo sciodaun viene squalificato.";
 "tutorial.draw.d30.fold" = "Non foldare: nessuno ha puntato, restare è gratis.";
 "tutorial.draw.d30.fold.say" = "Non fouldare: nessuno ha puntato, restare è gratis.";
 "tutorial.draw.d30.raise" = "Non c'è niente da rilanciare: nessuno ha ancora puntato.";
@@ -1677,18 +1678,19 @@
 "tutorial.draw.d36.bet" = "Non si può puntare per primi: ha già puntato l'Aggressivo. Adesso si chiama o si rilancia.";
 "tutorial.draw.d37.main" = "Colore all'asso contro una coppia di assi: il piatto è tuo, ottocento fiches.";
 "tutorial.draw.d37.main.clip" = "tut_rw_draw_d37_m";
-"tutorial.draw.d38.main" = "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire.";
+"tutorial.draw.d38.main" = "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre.";
 "tutorial.draw.d38.main.clip" = "tut_rw_draw_d38_m";
-"tutorial.draw.d39.main" = "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check.";
-"tutorial.draw.d39.main.say" = "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi cek.";
+"tutorial.draw.d39.main" = "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi Check.";
+"tutorial.draw.d39.main.say" = "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi cek.";
 "tutorial.draw.d39.main.clip" = "tut_rw_draw_d39_m";
-"tutorial.draw.d39.rep1" = "Senza una coppia di fanti non si apre. Premi Check.";
-"tutorial.draw.d39.rep1.say" = "Senza una coppia di fanti non si apre. Premi cek.";
+"tutorial.draw.d39.rep1" = "Senza i due fanti non dovresti aprire. Premi Check.";
+"tutorial.draw.d39.rep1.say" = "Senza i due fanti non dovresti aprire. Premi cek.";
 "tutorial.draw.d39.rep1.clip" = "tut_rw_draw_d30_r1";
 "tutorial.draw.d39.rep2" = "Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.";
 "tutorial.draw.d39.rep2.say" = "cek è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.";
 "tutorial.draw.d39.rep2.clip" = "tut_rw_draw_d30_r2";
-"tutorial.draw.d39.bet" = "Non aprire: non hai nemmeno una coppia, e per aprire servono almeno due fanti.";
+"tutorial.draw.d39.bet" = "Non aprire: non hai nemmeno una coppia, e chi apre senza i due fanti allo showdown viene squalificato.";
+"tutorial.draw.d39.bet.say" = "Non aprire: non hai nemmeno una coppia, e chi apre senza i due fanti allo sciodaun viene squalificato.";
 "tutorial.draw.d39.fold" = "Non foldare: nessuno ha puntato, restare è gratis.";
 "tutorial.draw.d39.fold.say" = "Non fouldare: nessuno ha puntato, restare è gratis.";
 "tutorial.draw.d39.raise" = "Non c'è niente da rilanciare: nessuno ha ancora puntato.";

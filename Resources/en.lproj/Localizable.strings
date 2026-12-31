@@ -558,7 +558,7 @@
 
 "rules.roulette.flow.title" = "How a round goes";
 "rules.roulette.flow.1" = "Any number of bets may be placed on the layout. Each is a multiple of the table's minimum bet and may not go over the maximum.";
-"rules.roulette.flow.2" = "In all, no more than the chips one has can be played: if the bets go over, when the wheel starts the smallest ones are taken off until the total fits.";
+"rules.roulette.flow.2" = "In all, no more than the chips one has can be staked: a bet that would take the total past them is not placed on the felt, and the table says so at once.";
 "rules.roulette.flow.3" = "Spin starts the wheel. A number comes up, and each bet wins or loses on its own.";
 "rules.roulette.flow.4" = "A winning bet comes back together with its winnings. Then the layout is cleared, and for the next round the bets are placed again.";
 
@@ -1092,6 +1092,7 @@
 "roulette.cell.a11y" = "%1$@, %2$d fiches.";
 "roulette.cell.a11y.empty" = "%1$@, no bet.";
 "roulette.cell.hint" = "Double-tap to bet, swipe up or down to adjust.";
+"roulette.bet.blocked.chips" = "You do not have enough chips.";
 "roulette.symbol.hint" = "Swipe up or down to adjust, down to zero to remove.";
 "roulette.register.title" = "Your bets";
 "roulette.register.total.a11y" = "At stake: %d fiches.";
@@ -1344,10 +1345,10 @@
 "tutorial.draw.d27.raise" = "There is nothing to raise: nobody has bet in this round yet. To bet first you use Bet.";
 "tutorial.draw.d28.main" = "Showdown: the cards are shown. Your three kings beat the Rock's pair of tens, and the pot is yours: four hundred chips.";
 "tutorial.draw.d29.main" = "Second hand. Everyone puts in the ante again, and this time you speak first.";
-"tutorial.draw.d30.main" = "Four hearts and no pair: you do not have two jacks, so you cannot open. Nobody has bet: staying in is free, and the first button is called Check. Press Check.";
-"tutorial.draw.d30.rep1" = "Without a pair of jacks you do not open. Press Check.";
+"tutorial.draw.d30.main" = "Four hearts and no pair: you do not have the two jacks, so you should not open. Whoever opens without them is disqualified at showdown. Nobody has bet: staying in is free, and the first button is Check. Press Check.";
+"tutorial.draw.d30.rep1" = "Without the two jacks you should not open. Press Check.";
 "tutorial.draw.d30.rep2" = "Check is the first of the four buttons, on the left. From your cards, swipe left five times.";
-"tutorial.draw.d30.bet" = "Do not open: to open you need at least two jacks, and you do not even have a pair. At a real table, whoever opens without them and reaches the showdown loses the hand.";
+"tutorial.draw.d30.bet" = "Do not open: you do not have the two jacks, not even a pair. At the real table, whoever opens without them and reaches showdown is disqualified.";
 "tutorial.draw.d30.fold" = "Do not fold: nobody has bet, staying in is free.";
 "tutorial.draw.d30.raise" = "There is nothing to raise: nobody has bet yet.";
 "tutorial.draw.d31.main" = "The Aggressor has opened for fifty. Now staying in costs something, and the first button is called Call. You are one heart short of a flush: it is worth the price. Press Call.";
@@ -1378,11 +1379,11 @@
 "tutorial.draw.d36.fold" = "Do not fold: you have an ace-high flush, one of the strongest hands.";
 "tutorial.draw.d36.bet" = "You cannot bet first: the Aggressor has already bet. Now you call or you raise.";
 "tutorial.draw.d37.main" = "An ace-high flush against a pair of aces: the pot is yours, eight hundred chips.";
-"tutorial.draw.d38.main" = "Third hand, the last. This time listen to what happens when nobody can open.";
-"tutorial.draw.d39.main" = "All three have checked. You do not even have a pair: you cannot open either. Press Check.";
-"tutorial.draw.d39.rep1" = "Without a pair of jacks you do not open. Press Check.";
+"tutorial.draw.d38.main" = "Third hand, the last. This time listen to what happens when nobody opens.";
+"tutorial.draw.d39.main" = "All three have checked. You do not even have a pair: you should not open either. Press Check.";
+"tutorial.draw.d39.rep1" = "Without the two jacks you should not open. Press Check.";
 "tutorial.draw.d39.rep2" = "Check is the first of the four buttons, on the left. From your cards, swipe left five times.";
-"tutorial.draw.d39.bet" = "Do not open: you do not even have a pair, and to open you need at least two jacks.";
+"tutorial.draw.d39.bet" = "Do not open: you do not even have a pair, and whoever opens without the two jacks is disqualified at showdown.";
 "tutorial.draw.d39.fold" = "Do not fold: nobody has bet, staying in is free.";
 "tutorial.draw.d39.raise" = "There is nothing to raise: nobody has bet yet.";
 "tutorial.draw.d40.main" = "Nobody had two jacks: the hand is void. The ante chips stay in the pot, and more are added at the next hand. It is called a progressive pot.";

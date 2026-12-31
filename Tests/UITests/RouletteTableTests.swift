@@ -34,6 +34,36 @@ final class RouletteTableTests: XCTestCase {
         XCTAssertFalse(m.slip.contains(.red), "the symbol swiped to zero removes the bet")
     }
 
+    // MARK: - The total never passes the player's chips (D-163)
+
+    func testABetThatWouldPassThePlayersChipsIsRefusedWhenItIsTouched() {
+        let m = model(RouletteTableRules(minimumBet: 10, maximumBet: 500, buyIn: 30))
+        m.placeMinimum(.red); m.placeMinimum(.black); m.placeMinimum(.even)      // 30: all there is
+        XCTAssertEqual(m.slip.totalStaked, 30)
+
+        // A fourth bet, one more minimum on a bet that is there, the sighted tap: none goes on.
+        var next = m.slip
+        next.place(.odd)
+        XCTAssertEqual(m.stakeBlockedReason(for: next), uiLocalized("roulette.bet.blocked.chips"))
+        m.placeMinimum(.odd); m.increase(.red); m.tapCell(.black)
+        XCTAssertEqual(m.slip.bets, [.red: 10, .black: 10, .even: 10], "the felt is as it was")
+
+        // Taking chips off is never blocked, and it makes room again — from either zone.
+        m.decreaseFromTheBand(.even)
+        XCTAssertEqual(m.slip.totalStaked, 20)
+        m.placeMinimum(.odd)
+        XCTAssertEqual(m.slip.amount(on: .odd), 10)
+        XCTAssertNil(m.stakeBlockedReason(for: m.slip), "a slip that fits has nothing to say")
+    }
+
+    func testTheReasonOfARefusedBetIsWrittenInBothLanguages() {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        for (language, words) in [("it", "Non hai abbastanza fiches."), ("en", "You do not have enough chips.")] {
+            let strings = NSDictionary(contentsOf: root.appendingPathComponent("Resources/\(language).lproj/Localizable.strings")) as? [String: String]
+            XCTAssertEqual(strings?["roulette.bet.blocked.chips"], words, language)
+        }
+    }
+
     // MARK: - The frequency order (D-101)
 
     func testTheBoardIsOrderedByBettingFrequency() {

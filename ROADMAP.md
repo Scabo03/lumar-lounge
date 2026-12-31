@@ -170,10 +170,10 @@ Che cosa serve dall'utente, in ordine:
 3. **La Roulette**, quando l'utente la chiede (rimandata, D-149: la scaletta c'è, e al tavolo la Roulette non ha
    croupier). Il meccanismo è pronto: un tutorial nuovo è un copione, le sue mani preparate e una voce in
    `Casino.tutorials`.
-4. **Due cose trovate scrivendo le Regole, da decidere** (D-152): il tutorial del Draw dice «non puoi aprire» senza i
-   due fanti, mentre il motore lascia aprire e giudica allo showdown; alla Roulette l'interfaccia lascia comporre
-   puntate oltre le proprie fiches e il banco toglie le più piccole al via, mentre il commento del driver dice il
-   contrario. Le pagine descrivono ciò che l'app fa.
+4. ~~Due cose trovate scrivendo le Regole~~: decise e fatte il 31 dicembre (D-163). Il tutorial del Draw dice «non
+   dovresti aprire» senza i due fanti, e perché; alla Roulette una puntata che porterebbe il totale oltre le proprie
+   fiches non si piazza, e la casella lo dice. **Da confermare sul telefono**: non sono passate dal banco. Resta, se
+   l'utente vuole: al tavolo vero del Draw il croupier dice ancora «Nessuno può aprire» quando passano tutti.
 
 Non costruito, e scritto nel meccanismo (§15, §16): `startsMediaSession` sul pulsante atteso; il tocco nei passi
 «trova» con VoiceOver spento; l'allineamento parola per parola dei sottotitoli.

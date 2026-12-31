@@ -77,7 +77,7 @@ Il motore dà una carta a testa per cinque giri, **a partire dal posto dopo il b
 pesca dalla cima del mazzo, nello stesso ordine. Chi parla per primo, in tutti e due i giri, è il
 primo giocatore ancora in mano dopo il bàtton. Il bàtton avanza di un posto a ogni mano giocata.
 
-| | Mano 1 · aprire, cambiare, puntare | Mano 2 · quando non puoi aprire | Mano 3 · nessuno apre |
+| | Mano 1 · aprire, cambiare, puntare | Mano 2 · quando non devi aprire | Mano 3 · nessuno apre |
 |---|---|---|---|
 | **Bàtton** | il Sasso | l'Aggressivo | Tu |
 | **Chi parla per primo** | l'Aggressivo | Tu | il Novizio |
@@ -433,7 +433,7 @@ della frase.
 
 ---
 
-## Mano 2 · quando non puoi aprire
+## Mano 2 · quando non devi aprire
 
 ### D29 · dice · seconda mano
 
@@ -448,17 +448,17 @@ fante di cuori, nove di picche, otto di cuori, cinque di cuori». Poi «tocca a 
 
 **Quando parte.** Il turno è stato offerto.
 
-> **Croupier:** «Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check.»
+> **Croupier:** «Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è Check. Premi Check.»
 
 **Aspetta.** Check.
 
-> **Prima ripetizione:** «Senza una coppia di fanti non si apre. Premi Check.»
+> **Prima ripetizione:** «Senza i due fanti non dovresti aprire. Premi Check.»
 
 > **Seconda ripetizione:** «Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.»
 
 **Oscurati.**
 
-- Bet: «Non aprire: per aprire servono almeno due fanti, e tu non hai nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown perde la mano.»
+- Bet: «Non aprire: non hai i due fanti, anzi nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown viene squalificato.»
 - Fold: «Non foldare: nessuno ha puntato, restare è gratis.»
 - Raise: «Non c'è niente da rilanciare: nessuno ha ancora puntato.»
 
@@ -592,7 +592,7 @@ fino alla fine della frase.
 
 **Quando parte.** Finito il respiro di D37. Poi il regista lascia cominciare la mano.
 
-> **Croupier:** «Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire.»
+> **Croupier:** «Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre.»
 
 **VoiceOver.** Dopo la frase il croupier del tavolo dice «ante», poi: «le tue carte: re di cuori,
 dieci di quadri, sette di fiori, quattro di picche, due di quadri», «giocatore 1 passa»,
@@ -602,17 +602,17 @@ dieci di quadri, sette di fiori, quattro di picche, due di quadri», «giocatore
 
 **Quando parte.** Hanno passato tutti e tre e il turno è stato offerto.
 
-> **Croupier:** «Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check.»
+> **Croupier:** «Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi Check.»
 
 **Aspetta.** Check.
 
-> **Prima ripetizione:** «Senza una coppia di fanti non si apre. Premi Check.»
+> **Prima ripetizione:** «Senza i due fanti non dovresti aprire. Premi Check.»
 
 > **Seconda ripetizione:** «Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.»
 
 **Oscurati.**
 
-- Bet: «Non aprire: non hai nemmeno una coppia, e per aprire servono almeno due fanti.»
+- Bet: «Non aprire: non hai nemmeno una coppia, e chi apre senza i due fanti allo showdown viene squalificato.»
 - Fold: «Non foldare: nessuno ha puntato, restare è gratis.»
 - Raise: «Non c'è niente da rilanciare: nessuno ha ancora puntato.»
 
@@ -701,10 +701,10 @@ conto dei tre tutorial del Riverwood e dei crediti è in [conteggio](conteggio.m
 
 | | Frasi | Caratteri | Media |
 |---|---|---|---|
-| Frasi principali | 45 | 4.662 | 104 |
+| Frasi principali | 45 | 4.713 | 105 |
 | Prime ripetizioni | 18 | 813 | 45 |
 | Seconde ripetizioni | 18 | 2.451 | 136 |
-| **In tutto** | **81** | **7.926** | |
+| **In tutto** | **81** | **7.977** | |
 
-I passi sono 45: 27 dicono soltanto, 10 chiedono di premere, 4 di trovare, 2 di scegliere, 2 di regolare. La frase più lunga ha 216 caratteri (la seconda ripetizione di D00). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
+I passi sono 45: 27 dicono soltanto, 10 chiedono di premere, 4 di trovare, 2 di scegliere, 2 di regolare. La frase più lunga ha 217 caratteri (la frase principale di D30). Le etichette dei pulsanti oscurati non sono contate: le dice VoiceOver e non costano crediti.
 <!-- conteggio:fine -->

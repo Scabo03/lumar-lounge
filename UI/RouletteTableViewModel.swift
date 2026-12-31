@@ -273,15 +273,40 @@ public final class RouletteTableViewModel: ObservableObject {
     // MARK: - Bet editing — the ONE set of methods both zones call (D-102)
 
     public func placeMinimum(_ bet: RouletteBet) {
-        slip.place(bet)
-        playUI(SoundCatalog.fxRouletteChipPlace)
+        stake { $0.place(bet) }
     }
 
     /// The sighted tap: place the minimum if empty, otherwise stack another minimum —
     /// the natural "keep dropping chips" gesture. Both branches call the slip.
     public func tapCell(_ bet: RouletteBet) {
-        slip.increase(bet)
+        stake { $0.increase(bet) }
+    }
+
+    /// Puts chips on the felt — unless the TOTAL would then pass what the player has: such a
+    /// bet is not placed at all, and the cell answers on the spot, with the refusal cue and
+    /// the reason (D-163). The felt used to take any total, and the bank dropped the smallest
+    /// bets when the wheel started: the player found out only then, from what was missing.
+    ///
+    /// One gate for the three ways of adding chips and for both zones (D-102): the cap is on
+    /// the total, so it cannot be different from the table and from the band.
+    private func stake(_ edit: (inout RouletteBetSlip) -> Void) {
+        var next = slip
+        edit(&next)
+        if let reason = stakeBlockedReason(for: next) {
+            playUI(SoundCatalog.uiCancel)
+            diag("ui.blocked", ["name": "bet", "reason": reason])
+            announcements.announceLiveValue(reason)
+            return
+        }
+        slip = next
         playUI(SoundCatalog.fxRouletteChipPlace)
+    }
+
+    /// Why the felt cannot become this slip, or nil if it can: it would stake more than the
+    /// player's chips. Taking chips OFF is never blocked. A fact, never advice (D-073).
+    func stakeBlockedReason(for next: RouletteBetSlip) -> String? {
+        guard next.totalStaked > slip.totalStaked, next.totalStaked > state.chips else { return nil }
+        return uiLocalized("roulette.bet.blocked.chips")
     }
 
     /// A swipe-up on a cell/symbol. The new amount is read by VoiceOver from the
@@ -289,8 +314,7 @@ public final class RouletteTableViewModel: ObservableObject {
     /// legible right where the swipe happens, exactly as the sighted player sees the
     /// fiches grow on the felt.
     public func increase(_ bet: RouletteBet) {
-        slip.increase(bet)
-        playUI(SoundCatalog.fxRouletteChipPlace)
+        stake { $0.increase(bet) }
     }
 
     /// A swipe-down: remove a minimum, and REMOVE the bet outright once it reaches zero

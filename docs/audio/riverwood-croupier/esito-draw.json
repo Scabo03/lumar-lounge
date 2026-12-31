@@ -2,7 +2,7 @@
  "_": "Esito della produzione di frasi-draw.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
  "files": 57,
  "delivered": 57,
- "credits": 5956,
+ "credits": 6007,
  "retaken": [],
  "samples": [
   {
@@ -671,44 +671,6 @@
    "warnings": []
   },
   {
-   "file": "tut_rw_draw_d30_m",
-   "text": "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check.",
-   "seed": 15300,
-   "delivered": true,
-   "credits": 164,
-   "takes": 1,
-   "rejected": [],
-   "measures": {
-    "duration": 11.431,
-    "rate": 14.3,
-    "gap": 0.38,
-    "lufs": -18.5,
-    "tp": -2.4,
-    "f0": 167,
-    "f0_spread_st": 11.3
-   },
-   "warnings": []
-  },
-  {
-   "file": "tut_rw_draw_d30_r1",
-   "text": "Senza una coppia di fanti non si apre. Premi Check.",
-   "seed": 15301,
-   "delivered": true,
-   "credits": 51,
-   "takes": 1,
-   "rejected": [],
-   "measures": {
-    "duration": 3.554,
-    "rate": 14.4,
-    "gap": 0.42,
-    "lufs": -18.4,
-    "tp": -2.4,
-    "f0": 188,
-    "f0_spread_st": 7.8
-   },
-   "warnings": []
-  },
-  {
    "file": "tut_rw_draw_d30_r2",
    "text": "Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.",
    "seed": 15302,
@@ -1013,44 +975,6 @@
    "warnings": []
   },
   {
-   "file": "tut_rw_draw_d38_m",
-   "text": "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire.",
-   "seed": 15380,
-   "delivered": true,
-   "credits": 82,
-   "takes": 1,
-   "rejected": [],
-   "measures": {
-    "duration": 5.887,
-    "rate": 13.9,
-    "gap": 0.35,
-    "lufs": -18.5,
-    "tp": -2.3,
-    "f0": 150,
-    "f0_spread_st": 13.8
-   },
-   "warnings": []
-  },
-  {
-   "file": "tut_rw_draw_d39_m",
-   "text": "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check.",
-   "seed": 15390,
-   "delivered": true,
-   "credits": 98,
-   "takes": 1,
-   "rejected": [],
-   "measures": {
-    "duration": 6.193,
-    "rate": 15.8,
-    "gap": 0.43,
-    "lufs": -18.5,
-    "tp": -2.4,
-    "f0": 158,
-    "f0_spread_st": 10.3
-   },
-   "warnings": []
-  },
-  {
    "file": "tut_rw_draw_d40_m",
    "text": "Nessuno aveva due fanti: la mano è nulla. Le fiches dell'ante restano nel piatto, e alla mano dopo se ne aggiungono altre. Si chiama piatto progressivo.",
    "seed": 15400,
@@ -1085,6 +1009,82 @@
     "tp": -2.4,
     "f0": 154,
     "f0_spread_st": 11.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d30_m",
+   "text": "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è Check. Premi Check.",
+   "seed": 15300,
+   "delivered": true,
+   "credits": 217,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 15.036,
+    "rate": 14.4,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 11.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d30_r1",
+   "text": "Senza i due fanti non dovresti aprire. Premi Check.",
+   "seed": 15301,
+   "delivered": true,
+   "credits": 51,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.506,
+    "rate": 14.5,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -3.7,
+    "f0": 176,
+    "f0_spread_st": 8.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d38_m",
+   "text": "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre.",
+   "seed": 15380,
+   "delivered": true,
+   "credits": 76,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.506,
+    "rate": 13.8,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_rw_draw_d39_m",
+   "text": "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi Check.",
+   "seed": 15390,
+   "delivered": true,
+   "credits": 102,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.301,
+    "rate": 16.2,
+    "gap": 0.41,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 11.3
    },
    "warnings": []
   }

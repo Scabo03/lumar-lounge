@@ -154,10 +154,7 @@
  "Non c'è niente da rilanciare: in questo giro nessuno ha ancora puntato. Per puntare per primi si usa Bet.": "There is nothing to raise: nobody has bet in this round yet. To bet first you use Bet.",
  "Showdown: si scoprono le carte. Il tuo tris di re batte la coppia di dieci del Sasso, e il piatto è tuo: quattrocento fiches.": "Showdown: the cards are shown. Your three kings beat the Rock's pair of tens, and the pot is yours: four hundred chips.",
  "Seconda mano. Tutti rimettono l'ante, e stavolta parli tu per primo.": "Second hand. Everyone puts in the ante again, and this time you speak first.",
- "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check.": "Four hearts and no pair: you do not have two jacks, so you cannot open. Nobody has bet: staying in is free, and the first button is called Check. Press Check.",
- "Senza una coppia di fanti non si apre. Premi Check.": "Without a pair of jacks you do not open. Press Check.",
  "Check è il primo dei quattro pulsanti, a sinistra. Dalle tue carte, scorri cinque volte verso sinistra.": "Check is the first of the four buttons, on the left. From your cards, swipe left five times.",
- "Non aprire: per aprire servono almeno due fanti, e tu non hai nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown perde la mano.": "Do not open: to open you need at least two jacks, and you do not even have a pair. At a real table, whoever opens without them and reaches the showdown loses the hand.",
  "Non foldare: nessuno ha puntato, restare è gratis.": "Do not fold: nobody has bet, staying in is free.",
  "Non c'è niente da rilanciare: nessuno ha ancora puntato.": "There is nothing to raise: nobody has bet yet.",
  "L'Aggressivo ha aperto a cinquanta. Adesso restare costa, e il primo pulsante si chiama Call. Ti manca un solo cuore per il colore: vale la spesa. Premi Call.": "The Aggressor has opened for fifty. Now staying in costs something, and the first button is called Call. You are one heart short of a flush: it is worth the price. Press Call.",
@@ -185,9 +182,6 @@
  "Non foldare: hai un colore all'asso, una delle mani più forti.": "Do not fold: you have an ace-high flush, one of the strongest hands.",
  "Non si può puntare per primi: ha già puntato l'Aggressivo. Adesso si chiama o si rilancia.": "You cannot bet first: the Aggressor has already bet. Now you call or you raise.",
  "Colore all'asso contro una coppia di assi: il piatto è tuo, ottocento fiches.": "An ace-high flush against a pair of aces: the pot is yours, eight hundred chips.",
- "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire.": "Third hand, the last. This time listen to what happens when nobody can open.",
- "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check.": "All three have checked. You do not even have a pair: you cannot open either. Press Check.",
- "Non aprire: non hai nemmeno una coppia, e per aprire servono almeno due fanti.": "Do not open: you do not even have a pair, and to open you need at least two jacks.",
  "Nessuno aveva due fanti: la mano è nulla. Le fiches dell'ante restano nel piatto, e alla mano dopo se ne aggiungono altre. Si chiama piatto progressivo.": "Nobody had two jacks: the hand is void. The ante chips stay in the pot, and more are added at the next hand. It is called a progressive pot.",
  "Al tavolo vero adesso si ridanno le carte. Noi ci fermiamo qui: hai visto aprire, cambiare le carte, puntare e rilanciare.": "At a real table the cards would now be dealt again. We stop here: you have seen opening, changing cards, betting and raising.",
  "Non c'è ancora una mano: prima si punta.": "There is no hand yet: you bet first.",
@@ -574,5 +568,11 @@
  "Hai chiuso. I punti si contano così: venti a chi chiude, dieci per ogni asso calato, cinque per ogni figura, uno per le altre carte. Ciò che resta in mano si toglie.": "You have gone out. Points are counted like this: twenty for going out, ten for every ace laid, five for every face card, one for the other cards. What is left in hand is taken away.",
  "Hai visto ciò che serve: pescare, calare, attaccare, ricomporre e chiudere.": "You have seen what you need: drawing, laying, adding on, rearranging and going out.",
  "Al tavolo vero nessuno ti dirà quali carte toccare: il riquadro descrive ciò che hai composto, e la mossa la scegli tu.": "At the real table nobody will tell you which cards to tap: the box describes what you have composed, and the move is yours to choose.",
- "Fra un attimo: prima trova il pomello della scala di picche.": "In a moment: find the knob of the run of spades first."
+ "Fra un attimo: prima trova il pomello della scala di picche.": "In a moment: find the knob of the run of spades first.",
+ "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è Check. Premi Check.": "Four hearts and no pair: you do not have the two jacks, so you should not open. Whoever opens without them is disqualified at showdown. Nobody has bet: staying in is free, and the first button is Check. Press Check.",
+ "Senza i due fanti non dovresti aprire. Premi Check.": "Without the two jacks you should not open. Press Check.",
+ "Non aprire: non hai i due fanti, anzi nemmeno una coppia. Al tavolo vero, chi apre senza averli e arriva allo showdown viene squalificato.": "Do not open: you do not have the two jacks, not even a pair. At the real table, whoever opens without them and reaches showdown is disqualified.",
+ "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre.": "Third hand, the last. This time listen to what happens when nobody opens.",
+ "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi Check.": "All three have checked. You do not even have a pair: you should not open either. Press Check.",
+ "Non aprire: non hai nemmeno una coppia, e chi apre senza i due fanti allo showdown viene squalificato.": "Do not open: you do not even have a pair, and whoever opens without the two jacks is disqualified at showdown."
 }

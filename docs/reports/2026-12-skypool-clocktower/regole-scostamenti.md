@@ -92,13 +92,13 @@ segnate come scostamento sono quelle che un giocatore abituato a un casinò nota
 | R1 | scostamento | Con lo zero le puntate semplici si perdono, oppure restano «in prigione», oppure se ne perde metà | Con lo zero le puntate su rosso, nero, pari, dispari, manque e passe tornano indietro per intero, subito | `GameEngine/Roulette/RouletteResolution.swift` · `RouletteResolver.resolve(bets:pocket:)`; `RouletteBet.isEvenMoneyOutside` (D-101) | `rules.roulette.zero.2` |
 | R2 | scostamento | Il tappeto offre anche le terzine con lo zero (0-1-2, 0-2-3), i primi quattro (0-1-2-3) e gli annunci (vicini dello zero, serie, orfanelli) | Non sono offerti. Sullo zero si punta in pieno o a cavallo con 1, 2 o 3 | `GameWorld/RouletteBoard.swift` · `insideMulti`, `straights` | `rules.roulette.zero.4` (dice ciò che c'è) |
 | R3 | variante | I massimi sono diversi per puntate interne ed esterne | Un solo massimo, uguale per ogni tipo di puntata; ogni puntata è un multiplo della minima | `GameWorld/RouletteBetSlip.swift` · `increase(_:)`, `setAmount(_:on:)`; `GameWorld/RouletteTableRules.swift` | `rules.roulette.flow.1`, `rules.roulette.special.1` |
-| R4 | scostamento | Non si può puntare più di quello che si ha davanti | Il tappeto lascia comporre puntate per più delle fiches che si hanno; al via il banco toglie le più piccole finché il totale rientra | `GameWorld/RouletteSessionDriver.swift` · `affordable(_:)`; `UI/RouletteTableViewModel.swift` · `canConfirm`, `confirm()` (nessun limite al totale) | `rules.roulette.flow.2` |
+| R4 | regola comune, dal 31 dicembre 2026 | Non si può puntare più di quello che si ha davanti | Lo stesso: una puntata che porterebbe il totale oltre le fiches del giocatore non si piazza, e la casella lo dice nel momento in cui viene toccata («Non hai abbastanza fiches.») ([D-163](../../decisions/D-163.md)). Fino a quel giorno il tappeto lasciava comporre qualunque totale, e al via il banco toglieva le più piccole | `UI/RouletteTableViewModel.swift` · `stake(_:)`, `stakeBlockedReason(for:)`; `GameWorld/RouletteSessionDriver.swift` · `affordable(_:)` resta come rete, e dall'interfaccia non scatta più | `rules.roulette.flow.2` |
 | R5 | variante | Le puntate vinte possono restare sul tappeto | Dopo ogni giro il tappeto si svuota | `UI/RouletteTableViewModel.swift` · `runBetting()` (`slip.clear()`) | `rules.roulette.flow.4` |
 
-R4 somiglia più a una svista che a una scelta: il commento di `affordable(_:)` dice che il caso «non può
-succedere dall'interfaccia vera, che si ferma al saldo», e l'interfaccia invece non si ferma. La pagina
-descrive ciò che succede. Se la regola voluta è «il totale non supera le fiches», va corretta l'interfaccia e
-poi la frase `rules.roulette.flow.2`.
+R4 era una svista: il commento di `affordable(_:)` diceva che il caso «non può succedere dall'interfaccia vera,
+che si ferma al saldo», e l'interfaccia non si fermava. L'utente ha scelto la regola comune il 31 dicembre 2026:
+l'interfaccia ora si ferma, la frase `rules.roulette.flow.2` lo dice, e R4 non è più uno scostamento
+([D-163](../../decisions/D-163.md)).
 
 ## Machiavelli
 

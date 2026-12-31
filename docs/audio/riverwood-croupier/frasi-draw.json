@@ -288,7 +288,7 @@
    "step": "D30",
    "kind": "main",
    "seed": 15300,
-   "text": "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non puoi aprire. Nessuno ha puntato: restare è gratis, e il primo pulsante si chiama Check. Premi Check."
+   "text": "Quattro cuori e nessuna coppia: non hai i due fanti, quindi non dovresti aprire. Chi apre senza averli, allo showdown viene squalificato. Nessuno ha puntato: restare è gratis, e il primo pulsante è Check. Premi Check."
   },
   {
    "file": "tut_rw_draw_d30_r1",
@@ -296,7 +296,7 @@
    "step": "D30",
    "kind": "rep1",
    "seed": 15301,
-   "text": "Senza una coppia di fanti non si apre. Premi Check."
+   "text": "Senza i due fanti non dovresti aprire. Premi Check."
   },
   {
    "file": "tut_rw_draw_d30_r2",
@@ -432,7 +432,7 @@
    "step": "D38",
    "kind": "main",
    "seed": 15380,
-   "text": "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno può aprire."
+   "text": "Terza mano, l'ultima. Stavolta ascolta che cosa succede quando nessuno apre."
   },
   {
    "file": "tut_rw_draw_d39_m",
@@ -440,7 +440,7 @@
    "step": "D39",
    "kind": "main",
    "seed": 15390,
-   "text": "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non puoi aprire neanche tu. Premi Check."
+   "text": "Hanno passato tutti e tre. Tu non hai nemmeno una coppia: non dovresti aprire neanche tu. Premi Check."
   },
   {
    "file": "tut_rw_draw_d40_m",
