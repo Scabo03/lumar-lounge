@@ -1,0 +1,1415 @@
+{
+ "_": "Esito della produzione di frasi-stud.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 74,
+ "delivered": 74,
+ "credits": 7275,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_ct_stud_s00_m",
+   "text": "Prima volta allo Stud, se non sbaglio: il poker più antico di questa sala. Se desideri che te lo insegni, premi Raise. Se lo conosci già, premi Check o Call e distribuisco.",
+   "seed": 55000,
+   "delivered": true,
+   "credits": 172,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.54,
+    "rate": 13.7,
+    "gap": 0.52,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 19.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s00_r1",
+   "text": "Desideri la lezione? Raise per sì, Check o Call per giocare subito.",
+   "seed": 55001,
+   "delivered": true,
+   "credits": 67,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.049,
+    "rate": 13.3,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s00_r2",
+   "text": "I pulsanti sono tre, tra il tavolo e le tue fiches. Dalle tue fiches, scorri verso sinistra: prima Tu, poi Raise, Fold, e Check o Call.",
+   "seed": 55002,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.854,
+    "rate": 12.4,
+    "gap": 0.5,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 18.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s01_m",
+   "text": "Benvenuto al ClockTower. Io sono il custode di questa sala. Qui si gioca con calma, e stasera si gioca per imparare: non rischi niente di tuo.",
+   "seed": 55010,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.236,
+    "rate": 13.9,
+    "gap": 0.49,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 146,
+    "f0_spread_st": 16.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s02_m",
+   "text": "Prima una cosa. Se desideri leggere ciò che dico, premi Raise. Se ti basta la mia voce, premi Check o Call.",
+   "seed": 55020,
+   "delivered": true,
+   "credits": 107,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.384,
+    "rate": 12.8,
+    "gap": 0.49,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s02_r1",
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno.",
+   "seed": 55021,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.163,
+    "rate": 11.2,
+    "gap": 0.53,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 167,
+    "f0_spread_st": 22.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s02_r2",
+   "text": "Check o Call è il primo dei tre pulsanti, a sinistra; Raise è l'ultimo, subito sopra le tue fiches. Raise per i sottotitoli, Check o Call senza.",
+   "seed": 55022,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.685,
+    "rate": 12.3,
+    "gap": 0.61,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 120,
+    "f0_spread_st": 19.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s03_m",
+   "text": "Cominciamo dal giro del tavolo. Ascolta soltanto.",
+   "seed": 55030,
+   "delivered": true,
+   "credits": 49,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.281,
+    "rate": 14.9,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 18.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s04_m",
+   "text": "In alto siedono i tuoi due avversari: lo Studente a sinistra, il Professore a destra. Sotto ogni nome, le sue carte scoperte.",
+   "seed": 55040,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.51,
+    "rate": 13.1,
+    "gap": 0.56,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 130,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s05_m",
+   "text": "Al centro c'è il tavolo. Vi leggi, dall'alto, la strada che si sta giocando, il piatto e le poste.",
+   "seed": 55050,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.625,
+    "rate": 12.9,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 20.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s06_m",
+   "text": "Tra il tavolo e le tue fiches ci sono i tre pulsanti: Check o Call, Fold e Raise.",
+   "seed": 55060,
+   "delivered": true,
+   "credits": 81,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.815,
+    "rate": 11.9,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 18.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s07_m",
+   "text": "In basso ci sei tu: le tue fiches, a destra, e sotto di loro le tue carte.",
+   "seed": 55070,
+   "delivered": true,
+   "credits": 74,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.823,
+    "rate": 12.7,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s08_m",
+   "text": "Scorrendo, VoiceOver comincia dalle tue carte. Poi vengono gli avversari, il tavolo, i pulsanti e, per ultime, le tue fiches.",
+   "seed": 55080,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.876,
+    "rate": 14.1,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 17.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s09_m",
+   "text": "Ora esplora tu. Va' in fondo: scorri verso destra finché senti le tue fiches.",
+   "seed": 55090,
+   "delivered": true,
+   "credits": 77,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.777,
+    "rate": 13.3,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 19.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s09_r1",
+   "text": "Cerca le tue fiches: sono l'ultimo elemento.",
+   "seed": 55091,
+   "delivered": true,
+   "credits": 44,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.027,
+    "rate": 14.5,
+    "gap": 0.37,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s09_r2",
+   "text": "Le tue fiches sono in basso, sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento. VoiceOver dice: il tuo stack.",
+   "seed": 55092,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.515,
+    "rate": 12.8,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 133,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s10_m",
+   "text": "Sei sulle tue fiches, in fondo. Le tue carte, che sullo schermo stanno qui sotto, per VoiceOver sono il primo elemento: all'altro capo.",
+   "seed": 55100,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.575,
+    "rate": 14.1,
+    "gap": 0.61,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 19.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s11_m",
+   "text": "Trovale: scorri verso sinistra fino all'inizio.",
+   "seed": 55110,
+   "delivered": true,
+   "credits": 47,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.676,
+    "rate": 12.8,
+    "gap": 0.49,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 162,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s11_r1",
+   "text": "Cerca le tue carte: sono il primo elemento.",
+   "seed": 55111,
+   "delivered": true,
+   "credits": 43,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.041,
+    "rate": 14.1,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s11_r2",
+   "text": "Le tue carte sono in basso, sotto le tue fiches. Scorrendo verso sinistra sono il primo elemento: oltre non c'è niente.",
+   "seed": 55112,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.305,
+    "rate": 14.3,
+    "gap": 0.56,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s12_m",
+   "text": "Qui arrivano le tue carte. Subito dopo, scorrendo, trovi le sole scoperte: quelle che vedono tutti. Distribuisco.",
+   "seed": 55120,
+   "delivered": true,
+   "credits": 113,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.425,
+    "rate": 13.4,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 19.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s13_m",
+   "text": "Tre carte: le prime due coperte, che vedi solo tu, e la terza scoperta, che vedono tutti. Hai due re coperti: una coppia che nessuno sospetta.",
+   "seed": 55130,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.495,
+    "rate": 12.4,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 120,
+    "f0_spread_st": 15.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s14_m",
+   "text": "Prima delle carte ognuno ha messo l'ante: venticinque fiches a testa, già nel piatto.",
+   "seed": 55140,
+   "delivered": true,
+   "credits": 85,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.774,
+    "rate": 14.7,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s15_m",
+   "text": "Chi ha la carta scoperta più bassa paga la puntata obbligata: è toccato allo Studente, con il suo cinque. Il Professore ha chiamato.",
+   "seed": 55150,
+   "delivered": true,
+   "credits": 132,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.678,
+    "rate": 15.2,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 133,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s16_m",
+   "text": "Ora la parola è tua. Restare costa quanto l'obbligata: venticinque fiches. Il primo pulsante adesso si chiama Call, e dice la cifra. Premi Call.",
+   "seed": 55160,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.402,
+    "rate": 12.6,
+    "gap": 0.61,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s16_r1",
+   "text": "Restare costa venticinque fiches, e due re le valgono. Premi Call.",
+   "seed": 55161,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.037,
+    "rate": 13.1,
+    "gap": 0.51,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 21.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s16_r2",
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue fiches. Dalle tue fiches, scorri quattro volte verso sinistra.",
+   "seed": 55162,
+   "delivered": true,
+   "credits": 131,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.923,
+    "rate": 14.7,
+    "gap": 0.51,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s17_m",
+   "text": "Hai sentito: lo Studente bussa. Qui bussare vuol dire restare senza puntare. Quando sentirai che uno passa, vorrà dire che lascia la mano.",
+   "seed": 55170,
+   "delivered": true,
+   "credits": 138,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.626,
+    "rate": 13.0,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 12.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s18_m",
+   "text": "Quarta strada: una carta scoperta a testa. Da qui parla per primo chi mostra le carte più alte: adesso il Professore, con il suo asso.",
+   "seed": 55180,
+   "delivered": true,
+   "credits": 134,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.743,
+    "rate": 13.8,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s19_m",
+   "text": "Le carte scoperte degli altri le puoi rileggere quando vuoi. Trova quelle dello Studente: sono in alto a sinistra, sotto il suo nome.",
+   "seed": 55190,
+   "delivered": true,
+   "credits": 133,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.065,
+    "rate": 16.5,
+    "gap": 0.51,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s19_r1",
+   "text": "Cerca le carte scoperte dello Studente, in alto a sinistra.",
+   "seed": 55191,
+   "delivered": true,
+   "credits": 59,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.017,
+    "rate": 14.7,
+    "gap": 0.32,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 130,
+    "f0_spread_st": 13.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s19_r2",
+   "text": "Le carte scoperte dello Studente sono in alto a sinistra, sotto il suo nome. Scorrendo vengono subito dopo Lascia il tavolo.",
+   "seed": 55192,
+   "delivered": true,
+   "credits": 124,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.694,
+    "rate": 14.3,
+    "gap": 0.58,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s20_m",
+   "text": "Il Professore ha bussato. Nessuno ha puntato: resti senza spendere, e il primo pulsante ora si chiama Check. Premi Check.",
+   "seed": 55200,
+   "delivered": true,
+   "credits": 121,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.315,
+    "rate": 13.0,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s20_r1",
+   "text": "Nessuno ha puntato: restare è gratis. Premi Check.",
+   "seed": 55201,
+   "delivered": true,
+   "credits": 50,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.358,
+    "rate": 11.5,
+    "gap": 0.52,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 143,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s20_r2",
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue fiches. È lo stesso di Call: si chiama Check quando restare è gratis.",
+   "seed": 55202,
+   "delivered": true,
+   "credits": 139,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.787,
+    "rate": 14.2,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 125,
+    "f0_spread_st": 15.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s21_m",
+   "text": "Quinta strada, e ti è arrivato il terzo re: un tris. Due sono coperti: gli altri, di re, ne vedono uno soltanto.",
+   "seed": 55210,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.299,
+    "rate": 12.0,
+    "gap": 0.53,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 171,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s22_m",
+   "text": "Trova le tue carte scoperte: è ciò che gli altri vedono di te. Vengono subito dopo le tue carte.",
+   "seed": 55220,
+   "delivered": true,
+   "credits": 96,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.513,
+    "rate": 14.7,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s22_r1",
+   "text": "Cerca le tue carte scoperte: sono il secondo elemento.",
+   "seed": 55221,
+   "delivered": true,
+   "credits": 54,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.673,
+    "rate": 14.7,
+    "gap": 0.4,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s22_r2",
+   "text": "Le tue carte scoperte sono una scritta sotto le tue carte, in basso. Scorrendo sono il secondo elemento, subito dopo le tue carte.",
+   "seed": 55222,
+   "delivered": true,
+   "credits": 130,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.63,
+    "rate": 13.5,
+    "gap": 0.6,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 162,
+    "f0_spread_st": 17.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s23_m",
+   "text": "Lo Studente, che mostra una coppia di cinque, ha aperto a cinquanta. Il Professore ha lasciato. Con un tris è il momento del rilancio: premi Raise.",
+   "seed": 55230,
+   "delivered": true,
+   "credits": 147,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.361,
+    "rate": 14.2,
+    "gap": 0.58,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s23_r1",
+   "text": "Con tre re si rilancia. Premi Raise.",
+   "seed": 55231,
+   "delivered": true,
+   "credits": 36,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.263,
+    "rate": 11.0,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 22.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s23_r2",
+   "text": "Raise è l'ultimo dei tre pulsanti, subito sopra le tue fiches. Dalle tue fiches, scorri due volte verso sinistra.",
+   "seed": 55232,
+   "delivered": true,
+   "credits": 113,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.31,
+    "rate": 13.6,
+    "gap": 0.62,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s24_m",
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: cento fiches, il minimo. Prima c'è meno, dopo c'è più.",
+   "seed": 55240,
+   "delivered": true,
+   "credits": 109,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.987,
+    "rate": 13.6,
+    "gap": 0.55,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 17.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s25_m",
+   "text": "Porta la cifra a centoventi: premi più due volte.",
+   "seed": 55250,
+   "delivered": true,
+   "credits": 49,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.172,
+    "rate": 11.7,
+    "gap": 0.54,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s25_r1",
+   "text": "Alza la cifra fino a centoventi, con più.",
+   "seed": 55251,
+   "delivered": true,
+   "credits": 41,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.114,
+    "rate": 13.2,
+    "gap": 0.34,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s25_r2",
+   "text": "Più è subito a destra della cifra: scorri una volta verso destra e premilo due volte. Se vai oltre, torna indietro con meno.",
+   "seed": 55252,
+   "delivered": true,
+   "credits": 124,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.686,
+    "rate": 14.3,
+    "gap": 0.44,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 19.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s26_m",
+   "text": "Centoventi. Più a destra ci sono il pulsante Piatto e la riga del tetto: qui ogni puntata ha un massimo, che dipende dal piatto. Si chiama Pot Limit.",
+   "seed": 55260,
+   "delivered": true,
+   "credits": 149,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.772,
+    "rate": 13.8,
+    "gap": 0.53,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s27_m",
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra.",
+   "seed": 55270,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.463,
+    "rate": 14.8,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 19.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s27_r1",
+   "text": "La cifra è giusta. Premi conferma.",
+   "seed": 55271,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.511,
+    "rate": 13.5,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.6,
+    "f0": 154,
+    "f0_spread_st": 17.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s27_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Annulla. VoiceOver dice: conferma Raise a centoventi fiches.",
+   "seed": 55272,
+   "delivered": true,
+   "credits": 108,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.269,
+    "rate": 11.7,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 122,
+    "f0_spread_st": 16.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s28_m",
+   "text": "Il riquadro si è chiuso, e sei di nuovo sulle tue carte.",
+   "seed": 55280,
+   "delivered": true,
+   "credits": 56,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.669,
+    "rate": 15.3,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 128,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s29_m",
+   "text": "Sesta strada. Lo Studente ora mostra due coppie, otto e cinque: con un'altra carta uguale fra le coperte avrebbe un full, che batte il tuo tris.",
+   "seed": 55290,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.875,
+    "rate": 13.2,
+    "gap": 0.47,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 18.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s30_m",
+   "text": "Lo Studente ha bussato. Con quelle due coppie in vista, la prudenza non costa niente: premi Check.",
+   "seed": 55300,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.551,
+    "rate": 13.0,
+    "gap": 0.59,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 16.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s31_m",
+   "text": "Settima e ultima carta: questa è coperta, per tutti. A te non cambia niente: resta il tris di re.",
+   "seed": 55310,
+   "delivered": true,
+   "credits": 97,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.916,
+    "rate": 12.3,
+    "gap": 0.56,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 16.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s32_m",
+   "text": "Lo Studente ha bussato ancora. Bussa anche tu, e si mostrano le carte: premi Check.",
+   "seed": 55320,
+   "delivered": true,
+   "credits": 83,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.271,
+    "rate": 13.2,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 15.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s33_m",
+   "text": "Si mostrano le carte: ognuno sceglie le cinque migliori delle sue sette. Lo Studente aveva solo le due coppie che vedevi: il tuo tris le batte, e il piatto è tuo.",
+   "seed": 55330,
+   "delivered": true,
+   "credits": 162,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.072,
+    "rate": 14.6,
+    "gap": 0.54,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s34_m",
+   "text": "Trova le tue fiches.",
+   "seed": 55340,
+   "delivered": true,
+   "credits": 20,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.201,
+    "rate": 16.7,
+    "gap": 0.03,
+    "lufs": -18.4,
+    "tp": -3.1,
+    "f0": 158,
+    "f0_spread_st": 13.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s35_m",
+   "text": "Tremiladuecentoventi. Eri partito da tremila.",
+   "seed": 55350,
+   "delivered": true,
+   "credits": 45,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.62,
+    "rate": 12.4,
+    "gap": 0.53,
+    "lufs": -18.4,
+    "tp": -4.0,
+    "f0": 146,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s36_m",
+   "text": "Seconda mano, l'ultima. Stavolta si impara a leggere le carte degli altri.",
+   "seed": 55360,
+   "delivered": true,
+   "credits": 74,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.519,
+    "rate": 13.4,
+    "gap": 0.54,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 21.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s37_m",
+   "text": "Hai due sei coperti. L'obbligata è toccata ancora allo Studente, e il Professore ha chiamato. Venticinque fiches per la prossima carta: premi Call.",
+   "seed": 55370,
+   "delivered": true,
+   "credits": 147,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.974,
+    "rate": 14.7,
+    "gap": 0.6,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 17.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s37_r1",
+   "text": "Restare costa venticinque fiches. Premi Call.",
+   "seed": 55371,
+   "delivered": true,
+   "credits": 45,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.352,
+    "rate": 13.4,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 171,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s38_m",
+   "text": "Quarta strada. Guarda il Professore: ha ricevuto un altro asso.",
+   "seed": 55380,
+   "delivered": true,
+   "credits": 63,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.792,
+    "rate": 13.1,
+    "gap": 0.58,
+    "lufs": -18.4,
+    "tp": -3.0,
+    "f0": 171,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s39_m",
+   "text": "Trova le sue carte scoperte: sono in alto a destra, sotto il suo nome.",
+   "seed": 55390,
+   "delivered": true,
+   "credits": 70,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.752,
+    "rate": 14.7,
+    "gap": 0.38,
+    "lufs": -18.4,
+    "tp": -2.9,
+    "f0": 154,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s39_r1",
+   "text": "Cerca le carte scoperte del Professore, in alto a destra.",
+   "seed": 55391,
+   "delivered": true,
+   "credits": 57,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.899,
+    "rate": 14.6,
+    "gap": 0.34,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 130,
+    "f0_spread_st": 12.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s39_r2",
+   "text": "Le carte scoperte del Professore sono in alto a destra, sotto il suo nome. Scorrendo vengono subito dopo lo Studente.",
+   "seed": 55392,
+   "delivered": true,
+   "credits": 117,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.981,
+    "rate": 14.7,
+    "gap": 0.49,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s40_m",
+   "text": "Due assi in vista, e il Professore ha aperto a cento. I tuoi due sei non bastano: si lascia la mano, senza rimpianti. Premi Fold.",
+   "seed": 55400,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.244,
+    "rate": 14.0,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 133,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s40_r1",
+   "text": "Contro due assi scoperti, una coppia di sei si lascia. Premi Fold.",
+   "seed": 55401,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.174,
+    "rate": 12.8,
+    "gap": 0.62,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 158,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s40_r2",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue fiches, scorri tre volte verso sinistra.",
+   "seed": 55402,
+   "delivered": true,
+   "credits": 111,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.996,
+    "rate": 13.9,
+    "gap": 0.6,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 18.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s41_m",
+   "text": "Ha vinto il Professore, con i due assi che vedevi. A te è costato poco: allo Stud le carte scoperte degli altri dicono quando lasciare.",
+   "seed": 55410,
+   "delivered": true,
+   "credits": 135,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.556,
+    "rate": 14.1,
+    "gap": 0.51,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 15.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s42_m",
+   "text": "Hai visto ciò che serve: l'ante, la puntata obbligata, le strade, il rilancio, e le carte scoperte degli altri.",
+   "seed": 55420,
+   "delivered": true,
+   "credits": 111,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.993,
+    "rate": 13.9,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 128,
+    "f0_spread_st": 13.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s43_m",
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale.",
+   "seed": 55430,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.754,
+    "rate": 15.3,
+    "gap": 0.25,
+    "lufs": -18.4,
+    "tp": -3.3,
+    "f0": 133,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s44_m",
+   "text": "Stasera non hai rischiato niente: i tuoi gettoni sono quelli di prima. Quando vuoi, trova Lascia il tavolo e premilo. Ti aspetto al tavolo vero.",
+   "seed": 55440,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.623,
+    "rate": 15.0,
+    "gap": 0.51,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 21.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s44_r1",
+   "text": "Per uscire, premi Lascia il tavolo.",
+   "seed": 55441,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.903,
+    "rate": 12.1,
+    "gap": 0.32,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 171,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_stud_s44_r2",
+   "text": "Lascia il tavolo è in alto a sinistra. Scorrendo viene subito dopo Impostazioni.",
+   "seed": 55442,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.72,
+    "rate": 14.0,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 14.4
+   },
+   "warnings": []
+  }
+ ]
+}

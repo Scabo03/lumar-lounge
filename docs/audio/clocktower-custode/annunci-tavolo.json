@@ -1,15 +1,7 @@
 {
- "_": "Gli annunci del tavolo del custode del ClockTower, con la voce nuova: richieste pronte, da produrre dopo le frasi dei tutorial e solo con i crediti che restano (D-155). Quindici file: i dieci che il gioco usa oggi al Machiavelli e allo Stud, e cinque che mancavano. Una richiesta con «copia_di» non si produce: è il file nominato, copiato. Voce e impostazioni: ricetta.json.",
+ "_": "Gli annunci del tavolo del custode del ClockTower, con la voce nuova (D-162). Tredici file: i dieci che il gioco usa oggi al Machiavelli e allo Stud, e i tre che il punto 7 della roadmap dava per mancanti. Una richiesta con «copia_di» non si produce: è il file nominato, copiato. Voce e impostazioni: ricetta.json.",
  "ricetta": "clocktower-custode-v1",
  "samples": [
-  {
-   "file": "vo_it_clock_hand_start",
-   "seed": 58000,
-   "text": "Una nuova mano.",
-   "when": "Machiavelli: comincia la mano; il numero delle carte lo dice VoiceOver subito dopo",
-   "state": "mancava",
-   "breve": true
-  },
   {
    "file": "vo_it_clock_your_turn",
    "seed": 58010,
@@ -27,26 +19,10 @@
    "breve": true
   },
   {
-   "file": "vo_it_clock_drew",
-   "seed": 58030,
-   "text": "Pesca.",
-   "when": "Machiavelli: un avversario pesca; chi lo dice VoiceOver subito dopo",
-   "state": "mancava",
-   "breve": true
-  },
-  {
    "file": "vo_it_clock_player_drew",
    "seed": 58040,
    "text": "La tua carta.",
    "when": "Machiavelli: il giocatore pesca; quale carta lo dice VoiceOver subito dopo. Si collega solo se dura meno di un secondo (D-126)",
-   "state": "mancava",
-   "breve": true
-  },
-  {
-   "file": "vo_it_clock_hand_end",
-   "seed": 58050,
-   "text": "La mano si conclude.",
-   "when": "Machiavelli: fine mano; i punti li dice VoiceOver subito dopo",
    "state": "mancava",
    "breve": true
   },
@@ -122,6 +98,14 @@
    "state": "c'era",
    "breve": true,
    "copia_di": "vo_it_clock_match_end"
+  },
+  {
+   "file": "vo_it_tower_house_prize",
+   "seed": 58150,
+   "text": "La Casa premia il vincitore.",
+   "when": "Stud: il Premio della Casa, a chi elimina tutti; VoiceOver dice subito dopo la cifra",
+   "state": "mancava",
+   "breve": true
   }
  ]
 }

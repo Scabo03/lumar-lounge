@@ -57,7 +57,7 @@ final class RiverwoodCroupierCablingTests: XCTestCase {
     /// The lots whose phrases are still said by VoiceOver: written, in the app, and not yet
     /// voiced (meccanismo, §7.6). Listed here so that a lot cannot be half made without anyone
     /// noticing: a lot on synthesis has NO file in the bundle, a voiced one has them ALL.
-    private static let onSynthesis: Set<String> = ["stud", "machiavelli"]
+    private static let onSynthesis: Set<String> = []
 
     private func clips(of game: String) -> Set<String> {
         Set(Self.italian.filter { $0.key.hasPrefix("tutorial.\(game).") && $0.key.hasSuffix(".clip") }.values)

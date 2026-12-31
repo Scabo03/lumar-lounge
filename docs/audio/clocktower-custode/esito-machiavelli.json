@@ -1,0 +1,1415 @@
+{
+ "_": "Esito della produzione di frasi-machiavelli.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 74,
+ "delivered": 74,
+ "credits": 7100,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_ct_machiavelli_m00_m",
+   "text": "Prima volta al Machiavelli, mi pare. Qui non si punta: si compone. Se desideri che te lo insegni, premi Piazza. Se lo conosci già, premi Pesca e distribuisco.",
+   "seed": 65000,
+   "delivered": true,
+   "credits": 158,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.363,
+    "rate": 13.9,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 21.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m00_r1",
+   "text": "Desideri la lezione? Piazza per sì, Pesca per giocare subito.",
+   "seed": 65001,
+   "delivered": true,
+   "credits": 61,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.303,
+    "rate": 14.2,
+    "gap": 0.37,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 158,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m00_r2",
+   "text": "I pulsanti sono tre, tra il tavolo e la tua mano: Piazza è il primo, a sinistra, Pesca l'ultimo, a destra. Scorrendo vengono subito prima della tua mano.",
+   "seed": 65002,
+   "delivered": true,
+   "credits": 153,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.344,
+    "rate": 13.5,
+    "gap": 0.51,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_m",
+   "text": "Prima una cosa. Se desideri leggere ciò che dico, premi Piazza. Se ti basta la mia voce, premi Pesca.",
+   "seed": 65020,
+   "delivered": true,
+   "credits": 101,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.935,
+    "rate": 12.7,
+    "gap": 0.61,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 16.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_r1",
+   "text": "Sottotitoli sì o no? Piazza per averli, Pesca per farne a meno.",
+   "seed": 65021,
+   "delivered": true,
+   "credits": 63,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.439,
+    "rate": 11.6,
+    "gap": 0.64,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 22.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m02_r2",
+   "text": "Piazza è il primo dei tre pulsanti, a sinistra; Pesca è l'ultimo, a destra. Piazza per i sottotitoli, Pesca senza.",
+   "seed": 65022,
+   "delivered": true,
+   "credits": 114,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.37,
+    "rate": 12.2,
+    "gap": 0.59,
+    "lufs": -18.8,
+    "tp": -2.3,
+    "f0": 130,
+    "f0_spread_st": 21.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m04_m",
+   "text": "In alto siede il tuo avversario, lo Studente, con il numero delle sue carte.",
+   "seed": 65040,
+   "delivered": true,
+   "credits": 76,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.139,
+    "rate": 14.8,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 19.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m05_m",
+   "text": "Al centro c'è il tavolo, dove si calano le combinazioni. Adesso è vuoto.",
+   "seed": 65050,
+   "delivered": true,
+   "credits": 72,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.334,
+    "rate": 13.5,
+    "gap": 0.47,
+    "lufs": -18.4,
+    "tp": -2.6,
+    "f0": 120,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m06_m",
+   "text": "Tra il tavolo e la tua mano ci sono tre pulsanti: Piazza, Passa e Pesca.",
+   "seed": 65060,
+   "delivered": true,
+   "credits": 72,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.913,
+    "rate": 12.2,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 162,
+    "f0_spread_st": 14.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m07_m",
+   "text": "In basso c'è la tua mano: un'intestazione, che dice quante carte hai, e poi le carte, una per una.",
+   "seed": 65070,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.76,
+    "rate": 12.6,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m08_m",
+   "text": "Scorrendo li incontri così: lo Studente, il tavolo, i tre pulsanti, la tua mano.",
+   "seed": 65080,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.551,
+    "rate": 12.2,
+    "gap": 0.49,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_m",
+   "text": "Ora esplora tu. Trova l'intestazione della tua mano: viene subito dopo Pesca.",
+   "seed": 65090,
+   "delivered": true,
+   "credits": 77,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.232,
+    "rate": 12.4,
+    "gap": 0.58,
+    "lufs": -18.5,
+    "tp": -3.4,
+    "f0": 133,
+    "f0_spread_st": 16.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_r1",
+   "text": "Cerca l'intestazione della tua mano, in basso.",
+   "seed": 65091,
+   "delivered": true,
+   "credits": 46,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.979,
+    "rate": 15.4,
+    "gap": 0.25,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m09_r2",
+   "text": "L'intestazione della mano è in basso, sotto i tre pulsanti. Scorrendo verso destra viene subito dopo Pesca. VoiceOver dice: la tua mano.",
+   "seed": 65092,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.173,
+    "rate": 13.4,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 14.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_m",
+   "text": "Ora trova il tavolo.",
+   "seed": 65100,
+   "delivered": true,
+   "credits": 20,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.714,
+    "rate": 11.7,
+    "gap": 0.19,
+    "lufs": -18.5,
+    "tp": -4.2,
+    "f0": 176,
+    "f0_spread_st": 22.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_r1",
+   "text": "Cerca il tavolo, al centro.",
+   "seed": 65101,
+   "delivered": true,
+   "credits": 27,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.088,
+    "rate": 12.9,
+    "gap": 0.33,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 136,
+    "f0_spread_st": 20.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m10_r2",
+   "text": "Il tavolo è al centro, sopra i tre pulsanti. Scorrendo verso sinistra viene subito prima di Piazza. VoiceOver dice: tavolo vuoto.",
+   "seed": 65102,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.705,
+    "rate": 13.3,
+    "gap": 0.52,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m11_m",
+   "text": "Eccolo. Quando ci saranno delle combinazioni, qui troverai un pomello per ognuna, con il suo nome. Distribuisco.",
+   "seed": 65110,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.751,
+    "rate": 14.4,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 122,
+    "f0_spread_st": 17.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m12_m",
+   "text": "Tredici carte a testa. Vince chi resta senza, calandole sul tavolo in combinazioni di almeno tre: scale dello stesso seme, oppure tris e poker dello stesso valore.",
+   "seed": 65120,
+   "delivered": true,
+   "credits": 163,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.611,
+    "rate": 14.0,
+    "gap": 0.5,
+    "lufs": -18.4,
+    "tp": -2.3,
+    "f0": 140,
+    "f0_spread_st": 12.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_m",
+   "text": "Nella tua mano, per ora, non c'è nessuna combinazione. Chi non può calare pesca una carta, e il turno finisce. Premi Pesca.",
+   "seed": 65130,
+   "delivered": true,
+   "credits": 123,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.987,
+    "rate": 13.7,
+    "gap": 0.58,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 130,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_r1",
+   "text": "Non hai niente da calare: premi Pesca.",
+   "seed": 65131,
+   "delivered": true,
+   "credits": 38,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.784,
+    "rate": 13.6,
+    "gap": 0.43,
+    "lufs": -18.4,
+    "tp": -2.9,
+    "f0": 188,
+    "f0_spread_st": 16.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m13_r2",
+   "text": "Pesca è l'ultimo dei tre pulsanti, a destra, subito sopra la tua mano. Dall'intestazione della mano, scorri una volta verso sinistra.",
+   "seed": 65132,
+   "delivered": true,
+   "credits": 133,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.884,
+    "rate": 15.0,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m14_m",
+   "text": "Il sei di cuori: con il cinque e il sette che avevi fa una scala. La calerai al prossimo turno. Ora gioca lo Studente.",
+   "seed": 65140,
+   "delivered": true,
+   "credits": 118,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.825,
+    "rate": 13.4,
+    "gap": 0.63,
+    "lufs": -18.5,
+    "tp": -2.1,
+    "f0": 125,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_m",
+   "text": "Lo Studente ha calato una scala di picche. Tocca a te, e stavolta hai da calare: cinque, sei e sette di cuori. Si fa dal riquadro: premi Piazza.",
+   "seed": 65150,
+   "delivered": true,
+   "credits": 144,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.769,
+    "rate": 13.4,
+    "gap": 0.48,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 19.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_r1",
+   "text": "Per calare, premi Piazza.",
+   "seed": 65151,
+   "delivered": true,
+   "credits": 25,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.173,
+    "rate": 11.5,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 207,
+    "f0_spread_st": 19.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m15_r2",
+   "text": "Piazza è il primo dei tre pulsanti, a sinistra, tra il tavolo e la tua mano. Dall'intestazione della mano, scorri tre volte verso sinistra.",
+   "seed": 65152,
+   "delivered": true,
+   "credits": 139,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.61,
+    "rate": 14.5,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 16.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m16_m",
+   "text": "Si è aperto il riquadro. In alto c'è la selezione, per ora vuota. Sotto, le carte disponibili: prima la tua mano, poi quelle del tavolo.",
+   "seed": 65160,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.683,
+    "rate": 14.0,
+    "gap": 0.48,
+    "lufs": -18.4,
+    "tp": -2.6,
+    "f0": 136,
+    "f0_spread_st": 20.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_m",
+   "text": "Scorri le carte disponibili e tocca due volte il cinque, il sei e il sette di cuori: sono la seconda, la terza e la quarta.",
+   "seed": 65170,
+   "delivered": true,
+   "credits": 123,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.346,
+    "rate": 13.2,
+    "gap": 0.52,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 17.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_r1",
+   "text": "Seleziona il cinque, il sei e il sette di cuori.",
+   "seed": 65171,
+   "delivered": true,
+   "credits": 48,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.596,
+    "rate": 13.3,
+    "gap": 0.12,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m17_r2",
+   "text": "Le carte disponibili sono nella parte bassa del riquadro: scorrendo vengono dopo la selezione. Il cinque di cuori è la seconda. Per togliere una carta, toccala di nuovo.",
+   "seed": 65172,
+   "delivered": true,
+   "credits": 169,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.723,
+    "rate": 14.4,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 128,
+    "f0_spread_st": 14.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m18_m",
+   "text": "Hai sentito: valida. Il riquadro ti dice sempre che cosa hai composto. Al tavolo vero non ti dirà mai che cosa manca.",
+   "seed": 65180,
+   "delivered": true,
+   "credits": 117,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.559,
+    "rate": 13.7,
+    "gap": 0.54,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 115,
+    "f0_spread_st": 17.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_m",
+   "text": "Ora conferma: è l'ultimo pulsante del riquadro.",
+   "seed": 65190,
+   "delivered": true,
+   "credits": 47,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.475,
+    "rate": 13.5,
+    "gap": 0.5,
+    "lufs": -18.4,
+    "tp": -3.3,
+    "f0": 140,
+    "f0_spread_st": 18.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_r1",
+   "text": "La combinazione è valida. Premi Conferma.",
+   "seed": 65191,
+   "delivered": true,
+   "credits": 41,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.276,
+    "rate": 12.5,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 16.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m19_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Chiudi e Ricomincia. VoiceOver dice: conferma la combinazione.",
+   "seed": 65192,
+   "delivered": true,
+   "credits": 110,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.622,
+    "rate": 12.8,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -3.0,
+    "f0": 136,
+    "f0_spread_st": 14.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_m",
+   "text": "La scala è sul tavolo, e sei di nuovo sulla tua mano. Ma il turno non è finito: lo chiudi tu. Premi Passa.",
+   "seed": 65200,
+   "delivered": true,
+   "credits": 106,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.934,
+    "rate": 13.4,
+    "gap": 0.49,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_r1",
+   "text": "Per chiudere il turno, premi Passa.",
+   "seed": 65201,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.543,
+    "rate": 13.8,
+    "gap": 0.32,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 150,
+    "f0_spread_st": 16.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m20_r2",
+   "text": "Passa è il secondo dei tre pulsanti, in mezzo, tra Piazza e Pesca. Dall'intestazione della mano, scorri due volte verso sinistra.",
+   "seed": 65202,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.219,
+    "rate": 14.0,
+    "gap": 0.51,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 18.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m21_m",
+   "text": "Lo Studente ha calato un poker di nove. Sul tavolo adesso ci sono tre combinazioni, e ognuna ha il suo pomello.",
+   "seed": 65210,
+   "delivered": true,
+   "credits": 111,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.965,
+    "rate": 13.9,
+    "gap": 0.43,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 140,
+    "f0_spread_st": 13.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_m",
+   "text": "Trova il pomello della scala di picche: è il primo, sul bordo basso del tavolo.",
+   "seed": 65220,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.794,
+    "rate": 16.5,
+    "gap": 0.35,
+    "lufs": -18.4,
+    "tp": -2.8,
+    "f0": 150,
+    "f0_spread_st": 14.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_r1",
+   "text": "Cerca la scala di picche, sul tavolo.",
+   "seed": 65221,
+   "delivered": true,
+   "credits": 37,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.52,
+    "rate": 14.7,
+    "gap": 0.28,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 21.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m22_r2",
+   "text": "I pomelli sono sul bordo basso del tavolo, subito sopra i pulsanti. Da Piazza, scorrendo verso sinistra, incontri il poker di nove, la scala di cuori e poi la scala di picche.",
+   "seed": 65222,
+   "delivered": true,
+   "credits": 175,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.984,
+    "rate": 14.6,
+    "gap": 0.55,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 125,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m23_m",
+   "text": "Su un pomello, scorrendo in su o in giù con un dito, senti le sue carte una per una. Questa scala finisce con la donna. E tu hai il re di picche.",
+   "seed": 65230,
+   "delivered": true,
+   "credits": 145,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.18,
+    "rate": 13.0,
+    "gap": 0.59,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 122,
+    "f0_spread_st": 17.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m24_m",
+   "text": "Attaccare vuol dire rifare la combinazione con la tua carta in più. Premi Piazza.",
+   "seed": 65240,
+   "delivered": true,
+   "credits": 81,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.684,
+    "rate": 14.3,
+    "gap": 0.53,
+    "lufs": -18.5,
+    "tp": -2.5,
+    "f0": 143,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_m",
+   "text": "Tocca due volte il re di picche: è la prima carta. Poi scorri oltre la tua mano, fino al tavolo: sotto il titolo della scala di picche, tocca il dieci, il fante e la donna.",
+   "seed": 65250,
+   "delivered": true,
+   "credits": 172,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.793,
+    "rate": 14.6,
+    "gap": 0.55,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 146,
+    "f0_spread_st": 17.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_r1",
+   "text": "Seleziona il re di picche e le tre carte della scala di picche.",
+   "seed": 65251,
+   "delivered": true,
+   "credits": 63,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.026,
+    "rate": 15.6,
+    "gap": 0.13,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 17.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m25_r2",
+   "text": "Dopo le carte della tua mano c'è il divisore Tavolo. Da lì, scorrendo in su o in giù con un dito, salti da una combinazione all'altra. Per togliere una carta, toccala di nuovo.",
+   "seed": 65252,
+   "delivered": true,
+   "credits": 176,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.948,
+    "rate": 14.7,
+    "gap": 0.49,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 130,
+    "f0_spread_st": 17.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m26_m",
+   "text": "Scala di picche dal dieci al re. Conferma.",
+   "seed": 65260,
+   "delivered": true,
+   "credits": 42,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.54,
+    "rate": 11.9,
+    "gap": 0.47,
+    "lufs": -18.4,
+    "tp": -2.7,
+    "f0": 162,
+    "f0_spread_st": 14.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m27_m",
+   "text": "Ora la mossa che dà il nome al gioco: ricomporre. Le carte già sul tavolo si possono spostare, di chiunque siano, purché ogni combinazione resti valida.",
+   "seed": 65270,
+   "delivered": true,
+   "credits": 152,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.957,
+    "rate": 13.9,
+    "gap": 0.57,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m28_m",
+   "text": "Hai il sette e l'otto di quadri. Nel poker dello Studente c'è il nove di quadri: tolto quello, i tre nove restano un tris. Premi Piazza.",
+   "seed": 65280,
+   "delivered": true,
+   "credits": 136,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.519,
+    "rate": 14.3,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 16.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m29_m",
+   "text": "Tocca il sette e l'otto di quadri, nella tua mano. Poi va' al poker di nove, la seconda combinazione del tavolo, e tocca il nove di quadri.",
+   "seed": 65290,
+   "delivered": true,
+   "credits": 139,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.162,
+    "rate": 15.2,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 113,
+    "f0_spread_st": 18.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m29_r1",
+   "text": "Seleziona il sette e l'otto di quadri, e il nove di quadri del poker.",
+   "seed": 65291,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.843,
+    "rate": 14.2,
+    "gap": 0.29,
+    "lufs": -18.5,
+    "tp": -2.8,
+    "f0": 133,
+    "f0_spread_st": 15.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_m",
+   "text": "Valida. Prima di confermare trova Ricomincia, senza premerlo: è in fondo al riquadro, fra Chiudi e Conferma.",
+   "seed": 65300,
+   "delivered": true,
+   "credits": 108,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.315,
+    "rate": 13.0,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 143,
+    "f0_spread_st": 20.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_r1",
+   "text": "Cerca Ricomincia, in fondo al riquadro.",
+   "seed": 65301,
+   "delivered": true,
+   "credits": 39,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.753,
+    "rate": 14.2,
+    "gap": 0.38,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 128,
+    "f0_spread_st": 18.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m30_r2",
+   "text": "Ricomincia è in fondo al riquadro, dopo l'ultima carta: viene dopo Chiudi e prima di Conferma.",
+   "seed": 65302,
+   "delivered": true,
+   "credits": 94,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.743,
+    "rate": 13.9,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 150,
+    "f0_spread_st": 16.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m31_m",
+   "text": "Quello annulla tutte le mosse del turno: se un giorno ti perdi fra le carte, torni all'inizio. Stasera lascialo dov'è.",
+   "seed": 65310,
+   "delivered": true,
+   "credits": 118,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.136,
+    "rate": 14.5,
+    "gap": 0.57,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 14.2
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m32_m",
+   "text": "Ora conferma la scala di quadri.",
+   "seed": 65320,
+   "delivered": true,
+   "credits": 32,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.397,
+    "rate": 13.4,
+    "gap": 0.19,
+    "lufs": -18.5,
+    "tp": -3.6,
+    "f0": 128,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m33_m",
+   "text": "Il poker di nove è diventato un tris, ed è ancora valido. Chiudi il turno: premi Passa.",
+   "seed": 65330,
+   "delivered": true,
+   "credits": 87,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.498,
+    "rate": 13.4,
+    "gap": 0.58,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 20.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m34_m",
+   "text": "Lo Studente ha calato un poker di quattro. C'è il quattro di fiori: la carta che manca ai tuoi fiori. Premi Piazza.",
+   "seed": 65340,
+   "delivered": true,
+   "credits": 115,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.48,
+    "rate": 15.4,
+    "gap": 0.45,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 150,
+    "f0_spread_st": 12.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m35_m",
+   "text": "Tocca il due, il tre, il cinque e il sei di fiori. Poi va' al poker di quattro, l'ultima combinazione, e tocca il quattro di fiori: è l'ultima carta di tutte.",
+   "seed": 65350,
+   "delivered": true,
+   "credits": 158,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.683,
+    "rate": 13.5,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 18.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m35_r1",
+   "text": "Seleziona i tuoi quattro fiori, e il quattro di fiori del poker.",
+   "seed": 65351,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.356,
+    "rate": 14.7,
+    "gap": 0.37,
+    "lufs": -18.4,
+    "tp": -2.6,
+    "f0": 143,
+    "f0_spread_st": 14.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m36_m",
+   "text": "Scala di fiori dal due al sei. Conferma.",
+   "seed": 65360,
+   "delivered": true,
+   "credits": 40,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.366,
+    "rate": 11.9,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -3.1,
+    "f0": 154,
+    "f0_spread_st": 18.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m37_m",
+   "text": "Ancora una. Hai due dieci, e il terzo è in testa alla scala di picche, che anche senza di lui resta valida. Premi Piazza.",
+   "seed": 65370,
+   "delivered": true,
+   "credits": 121,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.204,
+    "rate": 14.7,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 143,
+    "f0_spread_st": 18.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m38_m",
+   "text": "Tocca il dieci di cuori e il dieci di fiori. Poi, in testa alla scala di picche, il dieci di picche.",
+   "seed": 65380,
+   "delivered": true,
+   "credits": 100,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.828,
+    "rate": 14.6,
+    "gap": 0.53,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 146,
+    "f0_spread_st": 13.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m38_r1",
+   "text": "Seleziona i tre dieci: i tuoi due, e quello della scala di picche.",
+   "seed": 65381,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.053,
+    "rate": 13.1,
+    "gap": 0.54,
+    "lufs": -18.3,
+    "tp": -2.5,
+    "f0": 140,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m39_m",
+   "text": "Tris di dieci. Conferma.",
+   "seed": 65390,
+   "delivered": true,
+   "credits": 24,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.104,
+    "rate": 11.4,
+    "gap": 0.45,
+    "lufs": -18.5,
+    "tp": -3.7,
+    "f0": 176,
+    "f0_spread_st": 22.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m40_m",
+   "text": "Ti restano due assi, e per ora non hanno compagnia. Chiudi il turno: premi Passa.",
+   "seed": 65400,
+   "delivered": true,
+   "credits": 81,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.522,
+    "rate": 12.4,
+    "gap": 0.71,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 19.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m41_m",
+   "text": "Lo Studente ha attaccato il suo asso alla scala di picche. Con i tuoi due fa un tris: è l'ultima mossa. Premi Piazza.",
+   "seed": 65410,
+   "delivered": true,
+   "credits": 117,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.141,
+    "rate": 14.4,
+    "gap": 0.53,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 16.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m42_m",
+   "text": "Tocca i tuoi due assi: sono le prime due carte. Poi, in fondo alla scala di picche, l'asso di picche.",
+   "seed": 65420,
+   "delivered": true,
+   "credits": 101,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.17,
+    "rate": 14.1,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 154,
+    "f0_spread_st": 18.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m42_r1",
+   "text": "Seleziona i tre assi: i tuoi due, e quello della scala di picche.",
+   "seed": 65421,
+   "delivered": true,
+   "credits": 65,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.679,
+    "rate": 13.9,
+    "gap": 0.48,
+    "lufs": -18.5,
+    "tp": -3.5,
+    "f0": 146,
+    "f0_spread_st": 11.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m43_m",
+   "text": "Tris di assi. Conferma.",
+   "seed": 65430,
+   "delivered": true,
+   "credits": 23,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.072,
+    "rate": 11.1,
+    "gap": 0.48,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 158,
+    "f0_spread_st": 23.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m44_m",
+   "text": "La tua mano è vuota. Chi resta senza carte chiude, e vince: premi Passa.",
+   "seed": 65440,
+   "delivered": true,
+   "credits": 72,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.945,
+    "rate": 12.1,
+    "gap": 0.5,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 176,
+    "f0_spread_st": 17.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m45_m",
+   "text": "Hai chiuso. I punti si contano così: venti a chi chiude, dieci per ogni asso calato, cinque per ogni figura, uno per le altre carte. Ciò che resta in mano si toglie.",
+   "seed": 65450,
+   "delivered": true,
+   "credits": 165,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.833,
+    "rate": 12.9,
+    "gap": 0.55,
+    "lufs": -18.5,
+    "tp": -2.2,
+    "f0": 140,
+    "f0_spread_st": 18.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m46_m",
+   "text": "Hai visto ciò che serve: pescare, calare, attaccare, ricomporre e chiudere.",
+   "seed": 65460,
+   "delivered": true,
+   "credits": 75,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.036,
+    "rate": 12.4,
+    "gap": 0.41,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 154,
+    "f0_spread_st": 18.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_ct_machiavelli_m47_m",
+   "text": "Al tavolo vero nessuno ti dirà quali carte toccare: il riquadro descrive ciò che hai composto, e la mossa la scegli tu.",
+   "seed": 65470,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.533,
+    "rate": 13.9,
+    "gap": 0.54,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 125,
+    "f0_spread_st": 15.9
+   },
+   "warnings": []
+  }
+ ]
+}
