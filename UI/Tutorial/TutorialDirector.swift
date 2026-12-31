@@ -82,8 +82,7 @@ public final class TutorialDirector: ObservableObject {
         self.casinoID = casinoID
         self.progress = progress
         self.offersTheLesson = offer
-        self.machine = TutorialMachine(script: script, startAt: offer ? 0 : TutorialScript.firstStepFromTheList,
-                                       yieldsToCursor: progress.yieldsToCursor)
+        self.machine = TutorialMachine(script: script, startAt: offer ? 0 : TutorialScript.firstStepFromTheList)
     }
 
     /// Ties the tutorial to its table's spoken channel.
@@ -117,7 +116,7 @@ public final class TutorialDirector: ObservableObject {
         }
         if offersTheLesson { progress.markOffered(script.game, at: casinoID) }
         Diagnostics.shared.record("t.begin", ["game": script.game.rawValue, "offer": offersTheLesson,
-                                             "yields": machine.yieldsToCursor, "vo": machine.voiceOver])
+                                             "vo": machine.voiceOver])
         apply(machine.start(at: now))
         while !Task.isCancelled, !stopped {
             try? await Task.sleep(nanoseconds: 100_000_000)

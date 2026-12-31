@@ -259,4 +259,5 @@ file. Una decisione può comparire sotto più temi.
 - [D-158](D-158.md) — Il tutorial dell'Omaha, costruito: il meccanismo esce dal Riverwood
 - [D-159](D-159.md) — Il tutorial del Seven-Card Stud: il copione e la costruzione
 - [D-160](D-160.md) — Il tutorial del Machiavelli: il copione e la costruzione
+- [D-161](D-161.md) — La frase del croupier cede al cursore e riparte: la scelta 1 è decisa, l'interruttore è tolto
 <!-- END GENERATED INDEX -->

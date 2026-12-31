@@ -105,8 +105,6 @@ public struct TutorialMachine: Sendable {
 
     public let script: TutorialScript
     public var timing: TutorialTiming
-    /// D-147, choice 1: the phrase gives way when the player moves the cursor.
-    public var yieldsToCursor: Bool
     /// Whether VoiceOver is running: without it nothing arrives anywhere.
     public var voiceOver: Bool
 
@@ -137,11 +135,10 @@ public struct TutorialMachine: Sendable {
     private var silenceTraced = false
 
     public init(script: TutorialScript, startAt index: Int = 0,
-                timing: TutorialTiming = .standard, yieldsToCursor: Bool = true, voiceOver: Bool = true) {
+                timing: TutorialTiming = .standard, voiceOver: Bool = true) {
         self.script = script
         self.index = index
         self.timing = timing
-        self.yieldsToCursor = yieldsToCursor
         self.voiceOver = voiceOver
     }
 
@@ -301,7 +298,9 @@ public struct TutorialMachine: Sendable {
             effects += hushIfSounding()
             return effects + complete(at: now, why: "found")
         }
-        if case let .speaking(line) = phase, phraseIsClip, yieldsToCursor, !ours, yields < timing.maxYields,
+        // The phrase gives way when the PLAYER moves the cursor, and starts again when they
+        // stop: the answer to the first of the eight choices, heard on the phone (D-147, D-161).
+        if case let .speaking(line) = phase, phraseIsClip, !ours, yields < timing.maxYields,
            !isInItsLastSecond(at: now) {
             yields += 1
             serial += 1                      // the end of the hushed phrase is nobody's

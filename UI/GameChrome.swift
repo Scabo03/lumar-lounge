@@ -151,8 +151,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     /// ⚠️ TEMPORANEO (D-107): mirrors the recorder so the toggle can stop it.
     @State private var recording = Diagnostics.shared.isEnabled
-    /// ⚠️ TEMPORANEO (D-147, D-150): the tutorials' trial controls.
-    @State private var croupierYields = TutorialProgress.shared.yieldsToCursor
+    /// ⚠️ TEMPORANEO (D-150): the tutorials' trial command.
     @State private var offersForgotten = false
 
     var body: some View {
@@ -192,16 +191,12 @@ struct SettingsView: View {
                     }
                 }
 
-                // ⚠️ TEMPORANEO (D-147, D-150): the tutorials' trial controls, next to the other
-                // trial flags. The switch lets the two answers to "what does the croupier do
-                // if I swipe while he speaks" be heard on the same phone; the button brings
-                // back the offer of the first time.
+                // ⚠️ TEMPORANEO (D-150): the tutorials' trial command, next to the other trial
+                // flags: the button brings back the offer of the first time. The switch that
+                // let the two answers to "what does the croupier do if I swipe while he
+                // speaks" be heard is gone: the phrase gives way and starts again (D-161).
                 if DebugFlags.tutorialTrials {
                     Section {
-                        Toggle(uiLocalized("settings.tutorial.yields.label"), isOn: $croupierYields)
-                            .accessibilityIdentifier("settings.tutorial.yields.switch")
-                            .accessibilityLabel(Text(uiLocalized("settings.tutorial.yields.a11y")))
-                            .onChange(of: croupierYields) { _, on in TutorialProgress.shared.yieldsToCursor = on }
                         Button(uiLocalized(offersForgotten ? "settings.tutorial.reoffer.done" : "settings.tutorial.reoffer")) {
                             TutorialProgress.shared.forgetOffers(at: Casinos.all.map(\.id))
                             offersForgotten = true

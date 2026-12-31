@@ -44,11 +44,4 @@ public final class TutorialProgress {
             for game in TutorialGame.allCases { store.removeObject(forKey: key("offered", game, casino)) }
         }
     }
-
-    /// ⚠️ TEMPORANEO (D-147, scelta 1): whether a phrase of the croupier gives way and starts
-    /// again when the player moves VoiceOver's cursor (on, the default), or goes on (off).
-    public var yieldsToCursor: Bool {
-        get { store.object(forKey: "lumar.tutorial.trial.yields") as? Bool ?? true }
-        set { store.set(newValue, forKey: "lumar.tutorial.trial.yields") }
-    }
 }

@@ -334,8 +334,9 @@ aspetta anche quello.
 
 Non esiste un modo per mettere in pausa VoiceOver: la notifica di pausa di Apple vale solo per
 Controllo interruttori. Se il giocatore sposta il cursore durante una frase, VoiceOver legge
-l'elemento sopra la voce del croupier. Le strade sono al §14 (scelta 1); il progetto le prevede
-tutte e due, dietro un interruttore temporaneo, perché **decide l'utente sul telefono**.
+l'elemento sopra la voce del croupier. Le strade erano due (§14, scelta 1), e la prima build le
+portava tutte e due dietro un interruttore temporaneo. **Decisa il 31 dicembre 2026: la frase cede
+e riparte** ([D-161](../decisions/D-161.md)); l'interruttore non c'è più.
 
 ### 7.5 I due strumenti verificati
 
@@ -520,15 +521,15 @@ che cede).
 
 ### 13.3 Sul telefono
 
-Le voci, le fonetiche e i tempi si dichiarano confermati solo dopo l'ascolto (principio 11). La
-prima build con un tutorial porta l'interruttore temporaneo della scelta 1.
+Le voci, le fonetiche e i tempi si dichiarano confermati solo dopo l'ascolto (principio 11).
 
 ## 14. Scelte lasciate all'utente, con un parere
 
 **Decise il 29 dicembre 2026 ([D-147](../decisions/D-147.md)): valgono i pareri.** Sulla settima
-l'utente ha precisato che il croupier nomina tutti e due i nomi, «piatto» e «pot». L'interruttore
-temporaneo della scelta 1 è in Impostazioni, sotto «Tutorial (prova)». Il testo che segue è quello
-del progetto, lasciato com'era.
+l'utente ha precisato che il croupier nomina tutti e due i nomi, «piatto» e «pot». La scelta 1 è
+stata decisa all'ascolto, il 31 dicembre: **B, la frase cede e riparte**, e l'interruttore che
+serviva a provarla è stato tolto ([D-161](../decisions/D-161.md)). Il testo che segue è quello del
+progetto, lasciato com'era.
 
 **1. Se il giocatore scorre mentre il croupier parla.**
 
@@ -599,7 +600,7 @@ copioni e gli avversari a copione in `GameWorld/PreparedHands.swift`; tutto il r
 | La macchina dei passi | `TutorialMachine.swift` | Stato e riduzione puri: riceve fatti, restituisce richieste. Il tempo è un argomento |
 | Il regista | `TutorialDirector.swift` | Sul main actor: fa parlare il croupier dal `SpeechConductor` del tavolo, ascolta il cursore, trattiene il gioco |
 | Ciò che si vede | `TutorialViews.swift` | La fascia dei sottotitoli, la scheda con la ragione, il bordo del pulsante atteso |
-| Che cosa è già stato offerto | `TutorialProgress.swift` | Offerta e tutorial fatto, per gioco e per casinò; l'interruttore della scelta 1 |
+| Che cosa è già stato offerto | `TutorialProgress.swift` | Offerta e tutorial fatto, per gioco e per casinò |
 
 **Che cosa è cambiato o si è precisato costruendo.**
 
@@ -641,8 +642,8 @@ copioni e gli avversari a copione in `GameWorld/PreparedHands.swift`; tutto il r
 11. **La ragione di un pulsante oscurato arriva subito, e una alla volta** (§6.4, punto 4). È la
     risposta a una cosa che il giocatore ha appena fatto: se il croupier sta parlando la sua frase
     sfuma, se sta per parlare viene ritirata, e in tutti e due i casi **riparte da capo quando la
-    ragione è stata detta**. Vale anche con l'interruttore della scelta 1 spento: quello riguarda il
-    cursore che si muove, non una pressione. In volo verso l'orecchio c'è **una ragione sola**: una
+    ragione è stata detta**. Non dipende dalla scelta 1, che riguarda il cursore che si muove e non
+    una pressione. In volo verso l'orecchio c'è **una ragione sola**: una
     seconda pressione non si accoda, prende il posto di quella che aspettava, e una ragione il cui
     passo è finito non si dice. Nella prima versione la ragione aspettava dietro la frase: al banco,
     premendo tre pulsanti oscurati di fila, l'ultima si sentiva trentacinque secondi dopo e due

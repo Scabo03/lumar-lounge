@@ -34,7 +34,6 @@
 //                               would open on the offer instead of on a hand; `offer` makes them
 //                               all due again, to play the offer itself. Never the player's own
 //                               preferences
-//   -benchTutorialYields on|off whether a phrase gives way to the cursor, for this launch (D-147)
 //   -benchTextCeiling off       let the text of a table grow past the ceiling of D-129. The
 //                               table does not stand up then: it is for the accessibility
 //                               audit, which can only judge whether a text follows the
@@ -101,9 +100,6 @@ public enum BenchLaunch {
                     store.set(true, forKey: "lumar.tutorial.\(casino).\(game.rawValue).offered")
                 }
             }
-        }
-        if let yields = value(after: "-benchTutorialYields") {
-            store.set(yields == "on", forKey: "lumar.tutorial.trial.yields")
         }
         return store
     }()

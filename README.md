@@ -40,13 +40,12 @@ Flag temporanei attivi in questa build, **da rimuovere prima del rilascio pubbli
   il recupero via cavo usa la **condivisione file del Finder** (`UIFileSharingEnabled` in
   Info.plist). Definito in [`GameWorld/DebugFlags.swift`](GameWorld/DebugFlags.swift); per la
   build di **correzione** mettere `diagnostics = false`.
-- **`DebugFlags.tutorialTrials` — Comandi di prova dei tutorial (D-147, D-150).** Attivo. Nelle
-  Impostazioni compare la sezione **«Tutorial (prova)»** con due comandi: un interruttore per
-  sentire le due strade della scelta 1 del meccanismo (se si scorre mentre il croupier parla, la
-  frase cede e riparte, oppure continua) e un pulsante che fa **riproporre l'offerta della prima
-  volta** ai tavoli del Riverwood. Non tocca gettoni né regole. Definito in
-  [`GameWorld/DebugFlags.swift`](GameWorld/DebugFlags.swift); deciso sul telefono quale strada
-  tenere, mettere `tutorialTrials = false`.
+- **`DebugFlags.tutorialTrials` — Comando di prova dei tutorial (D-150, D-161).** Attivo. Nelle
+  Impostazioni compare la sezione **«Tutorial (prova)»** con un pulsante che fa **riproporre
+  l'offerta della prima volta** a ogni gioco che ha un tutorial. Non tocca gettoni né regole.
+  L'interruttore della scelta 1 è stato tolto: la frase cede e riparte (D-161). Definito in
+  [`GameWorld/DebugFlags.swift`](GameWorld/DebugFlags.swift); finita la prova dei tutorial,
+  mettere `tutorialTrials = false`.
 
 ## Stato di sviluppo
 

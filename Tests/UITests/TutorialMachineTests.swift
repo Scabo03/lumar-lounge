@@ -32,8 +32,8 @@ final class TutorialMachineTests: XCTestCase {
     }
 
     /// Starts a machine and brings it to step `id`, pressing what each step asks for.
-    private func machine(at id: String, yields: Bool = true, voiceOver: Bool = true) -> TutorialMachine {
-        var m = TutorialMachine(script: script(), yieldsToCursor: yields, voiceOver: voiceOver)
+    private func machine(at id: String, voiceOver: Bool = true) -> TutorialMachine {
+        var m = TutorialMachine(script: script(), voiceOver: voiceOver)
         var now = 0.0
         _ = m.start(at: now)
         func said(_ m: inout TutorialMachine) {
@@ -346,8 +346,8 @@ final class TutorialMachineTests: XCTestCase {
 
     // MARK: - The phrase gives way to the cursor (D-147, choice 1)
 
-    private func speakingAtT05(yields: Bool = true, isClip: Bool = true) -> TutorialMachine {
-        var m = machine(at: "T05", yields: yields)
+    private func speakingAtT05(isClip: Bool = true) -> TutorialMachine {
+        var m = machine(at: "T05")
         m.phraseStarted(serial: m.phraseSerial, duration: 10, isClip: isClip, at: 200)
         return m
     }
@@ -373,13 +373,6 @@ final class TutorialMachineTests: XCTestCase {
         XCTAssertNotEqual(m.phraseSerial, serial, "the end of the hushed phrase is nobody's")
         XCTAssertEqual(says(m.tick(at: 207.4)), [], "the reason lasts until 206; a second and a half after that")
         XCTAssertEqual(says(m.tick(at: 207.5)), ["tutorial.texas.t05.main"], "from the beginning")
-    }
-
-    func testAReasonHushesThePhraseEvenWhereItDoesNotGiveWayToTheCursor() {
-        // The trial switch is about a cursor that moves; a press is a question, and is answered.
-        var m = speakingAtT05(yields: false)
-        XCTAssertEqual(m.refused(.fold, reasonLasts: 4, at: 202).first, .hush(fade: 0.15))
-        XCTAssertEqual(m.phase, .yielded(.main))
     }
 
     func testAReasonTakesBackAPhraseThatHasNotStartedYet() {
@@ -436,12 +429,6 @@ final class TutorialMachineTests: XCTestCase {
     func testAPhraseInItsLastSecondDoesNotGiveWay() {
         var m = speakingAtT05()
         XCTAssertEqual(m.cursorArrived(on: "opponent.2", readFor: 1, ours: false, at: 209.2), [])
-        XCTAssertEqual(m.phase, .speaking(.main))
-    }
-
-    func testWithTheSwitchOffThePhraseGoesOn() {
-        var m = speakingAtT05(yields: false)
-        XCTAssertEqual(m.cursorArrived(on: "opponent.2", readFor: 1, ours: false, at: 203), [])
         XCTAssertEqual(m.phase, .speaking(.main))
     }
 

@@ -1209,11 +1209,9 @@
 "tutorial.name.raise.a11y" = "Raise";
 /* ⚠️ TEMPORANEO (D-147, D-150): i comandi di prova dei tutorial nelle Impostazioni */
 "settings.tutorial.header" = "Tutorial (prova)";
-"settings.tutorial.yields.label" = "Il croupier si ferma se scorro";
-"settings.tutorial.yields.a11y" = "Nei tutorial il croupier si ferma se scorro, e ricomincia quando mi fermo";
 "settings.tutorial.reoffer" = "Ripresenta l'offerta dei tutorial";
 "settings.tutorial.reoffer.done" = "Fatto: i tutorial verranno offerti di nuovo";
-"settings.tutorial.footer" = "Comandi di prova. Acceso: se sposti il cursore di VoiceOver mentre il croupier parla, la frase sfuma e riparte da capo quando ti fermi. Spento: la frase continua, e VoiceOver le parla sopra. Il secondo comando fa ripresentare al croupier l'offerta del tutorial, la prossima volta che ti siedi a ogni gioco.";
+"settings.tutorial.footer" = "Comando di prova: fa ripresentare l'offerta del tutorial, la prossima volta che ti siedi a ogni gioco.";
 /* Draw: ciò che VoiceOver aggiunge dopo due clip del croupier che non possono dirlo (D-151) */
 "draw.announce.carried.amount" = "%d fiches";
 "draw.announce.disqualified.who" = "giocatore %d squalificato";

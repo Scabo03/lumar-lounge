@@ -227,10 +227,17 @@ final class TutorialAccountTests: XCTestCase {
         }
     }
 
-    func testTheTrialSwitchIsOnUnlessThePlayerTurnsItOff() {
-        XCTAssertTrue(progress.yieldsToCursor, "the phrase gives way: the choice of D-147")
-        progress.yieldsToCursor = false
-        XCTAssertFalse(progress.yieldsToCursor)
+    func testThePhraseGivesWayToTheCursorWithNoSwitchToTurnItOff() throws {
+        // The first of the eight choices is decided (D-161): the phrase gives way and starts
+        // again. The trial switch is gone from the Settings, and so are its strings.
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        for language in ["it", "en"] {
+            let strings = try String(contentsOf: root.appendingPathComponent("Resources/\(language).lproj/Localizable.strings"), encoding: .utf8)
+            XCTAssertFalse(strings.contains("settings.tutorial.yields"), "\(language): the switch's strings are still there")
+        }
+        let settings = try String(contentsOf: root.appendingPathComponent("UI/GameChrome.swift"), encoding: .utf8)
+        XCTAssertFalse(settings.contains("yields"), "the Settings still have the switch")
+        XCTAssertTrue(settings.contains("settings.tutorial.reoffer"), "the command that brings the offer back stays while the builds are being tried")
     }
 }
 

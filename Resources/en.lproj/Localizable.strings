@@ -1147,11 +1147,9 @@
 "tutorial.name.raise" = "Raise";
 "tutorial.name.raise.a11y" = "raise";
 "settings.tutorial.header" = "Tutorials (trial)";
-"settings.tutorial.yields.label" = "The croupier stops if I swipe";
-"settings.tutorial.yields.a11y" = "In tutorials the croupier stops if I swipe, and starts again when I stop";
 "settings.tutorial.reoffer" = "Offer the tutorials again";
 "settings.tutorial.reoffer.done" = "Done: the tutorials will be offered again";
-"settings.tutorial.footer" = "Trial controls. On: if you move VoiceOver's cursor while the croupier speaks, the phrase fades and starts again when you stop. Off: the phrase goes on, and VoiceOver talks over it. The second control makes the croupier offer each game's tutorial again, the next time you sit down.";
+"settings.tutorial.footer" = "Trial command: makes the tutorial be offered again, the next time you sit at each game.";
 "draw.announce.carried.amount" = "%d chips";
 "draw.announce.disqualified.who" = "player %d disqualified";
 
