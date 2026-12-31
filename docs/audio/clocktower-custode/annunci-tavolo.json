@@ -1,5 +1,5 @@
 {
- "_": "Gli annunci del tavolo del custode del ClockTower, con la voce nuova: richieste pronte, da produrre dopo il via sui campioni (D-155). Sedici file: i dieci che il gioco usa oggi al Machiavelli e allo Stud, e sei che mancavano. Voce e impostazioni: ricetta.json.",
+ "_": "Gli annunci del tavolo del custode del ClockTower, con la voce nuova: richieste pronte, da produrre dopo le frasi dei tutorial e solo con i crediti che restano (D-155). Quindici file: i dieci che il gioco usa oggi al Machiavelli e allo Stud, e cinque che mancavano. Una richiesta con «copia_di» non si produce: è il file nominato, copiato. Voce e impostazioni: ricetta.json.",
  "ricetta": "clocktower-custode-v1",
  "samples": [
   {
@@ -38,7 +38,7 @@
    "file": "vo_it_clock_player_drew",
    "seed": 58040,
    "text": "La tua carta.",
-   "when": "Machiavelli: il giocatore pesca; quale carta lo dice VoiceOver subito dopo. Sotto il secondo e mezzo, o resta alla sintesi (D-126)",
+   "when": "Machiavelli: il giocatore pesca; quale carta lo dice VoiceOver subito dopo. Si collega solo se dura meno di un secondo (D-126)",
    "state": "mancava",
    "breve": true
   },
@@ -117,18 +117,11 @@
   {
    "file": "vo_it_tower_game_end",
    "seed": 58140,
-   "text": "La serata è conclusa.",
-   "when": "Stud: fine della sessione",
+   "text": "La partita è conclusa.",
+   "when": "Stud: fine della sessione. Stesse parole della fine partita del Machiavelli: un file solo, copiato",
    "state": "c'era",
-   "breve": true
-  },
-  {
-   "file": "vo_it_tower_house_prize",
-   "seed": 58150,
-   "text": "La Casa premia il vincitore.",
-   "when": "Stud: il Premio della Casa; la cifra la dice VoiceOver subito dopo",
-   "state": "mancava",
-   "breve": true
+   "breve": true,
+   "copia_di": "vo_it_clock_match_end"
   }
  ]
 }

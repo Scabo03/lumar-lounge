@@ -1,0 +1,1453 @@
+{
+ "_": "Esito della produzione di frasi-omaha.json: per ogni file il seme che lo rigenera, i crediti, le misure e le prese scartate. Scritto da produci-frasi.py --riassunto.",
+ "files": 76,
+ "delivered": 76,
+ "credits": 7223,
+ "retaken": [],
+ "samples": [
+  {
+   "file": "tut_sky_omaha_o00_m",
+   "text": "Prima volta a Omaha, vedo. Qui chi improvvisa paga. Se vuoi che ti insegni il gioco, premi Raise. Se lo conosci già, premi Check o Call e do le carte.",
+   "seed": 45000,
+   "delivered": true,
+   "credits": 150,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.975,
+    "rate": 15.0,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o00_r1",
+   "text": "La lezione la vuoi? Raise per sì, Check o Call per giocare subito.",
+   "seed": 45001,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.377,
+    "rate": 12.3,
+    "gap": 0.46,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o00_r2",
+   "text": "I pulsanti sono tre, tra il tavolo e le tue carte. Dalle tue fiches, scorri verso sinistra: le tue carte, poi Raise, Fold, e Check o Call.",
+   "seed": 45002,
+   "delivered": true,
+   "credits": 138,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.997,
+    "rate": 12.5,
+    "gap": 0.44,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o01_m",
+   "text": "Benvenuto allo Skypool. Io sono la croupier. Stasera si gioca per imparare, e le fiches le mette la casa: non capita spesso.",
+   "seed": 45010,
+   "delivered": true,
+   "credits": 124,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.743,
+    "rate": 14.2,
+    "gap": 0.52,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 222,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o02_m",
+   "text": "Prima una cosa. Se vuoi leggere quello che dico, premi Raise. Se ti basta la mia voce, premi Check o Call.",
+   "seed": 45020,
+   "delivered": true,
+   "credits": 106,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.411,
+    "rate": 14.3,
+    "gap": 0.47,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o02_r1",
+   "text": "Sottotitoli sì o no? Raise per averli, Check o Call per farne a meno.",
+   "seed": 45021,
+   "delivered": true,
+   "credits": 69,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.77,
+    "rate": 12.0,
+    "gap": 0.46,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 194,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o02_r2",
+   "text": "Check o Call è il primo dei tre pulsanti, a sinistra; Raise è l'ultimo, subito sopra le tue carte. Raise per i sottotitoli, Check o Call senza.",
+   "seed": 45022,
+   "delivered": true,
+   "credits": 143,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.094,
+    "rate": 12.9,
+    "gap": 0.53,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o03_m",
+   "text": "Prima il giro del tavolo. Tu ascolta soltanto.",
+   "seed": 45030,
+   "delivered": true,
+   "credits": 46,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.353,
+    "rate": 13.7,
+    "gap": 0.43,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 14.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o04_m",
+   "text": "In alto siedono i tuoi tre avversari: il Ragazzo, il Professionista e lo Squalo.",
+   "seed": 45040,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.873,
+    "rate": 13.6,
+    "gap": 0.4,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 11.6
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o05_m",
+   "text": "Al centro c'è il tavolo. Lì stanno le carte comuni e, sotto di loro, il piatto.",
+   "seed": 45050,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.846,
+    "rate": 13.5,
+    "gap": 0.44,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 207,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o06_m",
+   "text": "Tra il tavolo e le tue carte ci sono i tre pulsanti: Check o Call, Fold e Raise.",
+   "seed": 45060,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.503,
+    "rate": 12.3,
+    "gap": 0.47,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 13.8
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o07_m",
+   "text": "In basso ci sono le tue carte: a Omaha sono quattro. Subito sopra, a destra, le tue fiches.",
+   "seed": 45070,
+   "delivered": true,
+   "credits": 91,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.634,
+    "rate": 13.7,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.3,
+    "f0": 250,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o08_m",
+   "text": "Scorrendo verso destra li incontri così: avversari, tavolo, pulsanti, le tue carte, le tue fiches.",
+   "seed": 45080,
+   "delivered": true,
+   "credits": 98,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.368,
+    "rate": 13.3,
+    "gap": 0.47,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o09_m",
+   "text": "Adesso esplora tu. Vai in fondo: scorri verso destra finché senti le tue fiches.",
+   "seed": 45090,
+   "delivered": true,
+   "credits": 80,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.975,
+    "rate": 13.4,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o09_r1",
+   "text": "Cerca le tue fiches: sono l'ultimo elemento.",
+   "seed": 45091,
+   "delivered": true,
+   "credits": 44,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.028,
+    "rate": 14.5,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.6,
+    "f0": 214,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o09_r2",
+   "text": "Le tue fiches sono in basso, subito sopra le tue carte, a destra. Scorrendo verso destra sono l'ultimo elemento. VoiceOver dice: il tuo stack.",
+   "seed": 45092,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.311,
+    "rate": 13.8,
+    "gap": 0.53,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o10_m",
+   "text": "Sei sulle tue fiches, in fondo: tutto il resto è a sinistra.",
+   "seed": 45100,
+   "delivered": true,
+   "credits": 60,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.002,
+    "rate": 15.0,
+    "gap": 0.4,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 194,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o11_m",
+   "text": "Ora trova il piatto. VoiceOver lo chiama pot: piatto e pot sono la stessa cosa.",
+   "seed": 45110,
+   "delivered": true,
+   "credits": 79,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.279,
+    "rate": 12.6,
+    "gap": 0.56,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 273,
+    "f0_spread_st": 11.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o11_r1",
+   "text": "Cerca il piatto: è sul tavolo. VoiceOver dice pot.",
+   "seed": 45111,
+   "delivered": true,
+   "credits": 50,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.491,
+    "rate": 11.1,
+    "gap": 0.44,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o11_r2",
+   "text": "Il piatto è al centro del tavolo, sotto le carte comuni. Dai pulsanti, scorrendo verso sinistra, incontri il tavolo e poi il piatto.",
+   "seed": 45112,
+   "delivered": true,
+   "credits": 132,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.892,
+    "rate": 14.8,
+    "gap": 0.45,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o12_m",
+   "text": "Eccolo: il piatto, o pot. Tienilo d'occhio: questo tavolo è Pot Limit, e quanto puoi puntare lo decide lui.",
+   "seed": 45120,
+   "delivered": true,
+   "credits": 107,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.279,
+    "rate": 12.9,
+    "gap": 0.52,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 222,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o13_m",
+   "text": "Ora trova le tue carte.",
+   "seed": 45130,
+   "delivered": true,
+   "credits": 23,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 1.645,
+    "rate": 14.0,
+    "gap": 0.25,
+    "lufs": -18.4,
+    "tp": -3.2,
+    "f0": 316,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o13_r1",
+   "text": "Cerca le tue carte: sono in basso.",
+   "seed": 45131,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.29,
+    "rate": 14.8,
+    "gap": 0.28,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 261,
+    "f0_spread_st": 14.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o13_r2",
+   "text": "Le tue carte sono in basso, sotto i tre pulsanti. Scorrendo verso destra vengono subito dopo Raise.",
+   "seed": 45132,
+   "delivered": true,
+   "credits": 99,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.508,
+    "rate": 15.2,
+    "gap": 0.44,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o14_m",
+   "text": "Qui arrivano le tue quattro carte: tieni a mente il posto. Do le carte.",
+   "seed": 45140,
+   "delivered": true,
+   "credits": 71,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.187,
+    "rate": 13.7,
+    "gap": 0.57,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o15_m",
+   "text": "Quattro carte: VoiceOver le legge seme per seme. Hai due donne: una coppia già fatta.",
+   "seed": 45150,
+   "delivered": true,
+   "credits": 85,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.624,
+    "rate": 12.8,
+    "gap": 0.54,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o16_m",
+   "text": "A Omaha la regola è una sola: la combinazione si fa con due carte della mano e tre del tavolo. Sempre due, sempre tre.",
+   "seed": 45160,
+   "delivered": true,
+   "credits": 118,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.548,
+    "rate": 13.8,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o17_m",
+   "text": "Prima delle carte due giocatori puntano per obbligo: venti il Professionista, quaranta lo Squalo. Sono i bui: small blind e big blind.",
+   "seed": 45170,
+   "delivered": true,
+   "credits": 134,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.602,
+    "rate": 14.0,
+    "gap": 0.46,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o18_m",
+   "text": "Parli tu per primo. Restare costa quanto il big blind: quaranta fiches. Il primo pulsante adesso si chiama Call, e dice la cifra. Premi Call.",
+   "seed": 45180,
+   "delivered": true,
+   "credits": 141,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.329,
+    "rate": 13.7,
+    "gap": 0.5,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o18_r1",
+   "text": "Restare costa quaranta fiches, e due donne le valgono. Premi Call.",
+   "seed": 45181,
+   "delivered": true,
+   "credits": 66,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.836,
+    "rate": 13.6,
+    "gap": 0.41,
+    "lufs": -18.9,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o18_r2",
+   "text": "Call è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue carte. Dalle tue carte, scorri tre volte verso sinistra.",
+   "seed": 45182,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.193,
+    "rate": 13.6,
+    "gap": 0.58,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 11.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o19_m",
+   "text": "Giocatore uno, due e tre sono il Ragazzo, il Professionista e lo Squalo: al tavolo li senti chiamare per numero.",
+   "seed": 45190,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.426,
+    "rate": 13.3,
+    "gap": 0.57,
+    "lufs": -18.8,
+    "tp": -2.3,
+    "f0": 214,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o20_m",
+   "text": "Il flop: tre carte comuni, scoperte sul tavolo. C'è una donna: con le tue due fa un tris.",
+   "seed": 45200,
+   "delivered": true,
+   "credits": 89,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.92,
+    "rate": 12.9,
+    "gap": 0.57,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o21_m",
+   "text": "Trovale: le carte comuni sono sul tavolo, sopra il piatto.",
+   "seed": 45210,
+   "delivered": true,
+   "credits": 58,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.96,
+    "rate": 14.6,
+    "gap": 0.4,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o21_r1",
+   "text": "Cerca le carte comuni, al centro.",
+   "seed": 45211,
+   "delivered": true,
+   "credits": 33,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.375,
+    "rate": 13.9,
+    "gap": 0.28,
+    "lufs": -18.9,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 14.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o21_r2",
+   "text": "Le carte comuni sono sul tavolo, sopra il piatto. Dal piatto, scorri una volta verso sinistra.",
+   "seed": 45212,
+   "delivered": true,
+   "credits": 94,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.602,
+    "rate": 14.2,
+    "gap": 0.47,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o22_m",
+   "text": "Tre cuori sul tavolo: chi ne ha due in mano ha un colore, che batte il tuo tris. Nessuno ha puntato: restare è gratis, e il primo pulsante ora si chiama Check. Premi Check.",
+   "seed": 45220,
+   "delivered": true,
+   "credits": 172,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.335,
+    "rate": 13.9,
+    "gap": 0.56,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 231,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o22_r1",
+   "text": "Restare è gratis. Premi Check.",
+   "seed": 45221,
+   "delivered": true,
+   "credits": 30,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.729,
+    "rate": 11.0,
+    "gap": 0.36,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o22_r2",
+   "text": "Check è il primo dei tre pulsanti: a sinistra, tra il tavolo e le tue carte. È lo stesso di Call: si chiama Check quando restare è gratis.",
+   "seed": 45222,
+   "delivered": true,
+   "credits": 138,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.819,
+    "rate": 14.1,
+    "gap": 0.52,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 240,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o23_m",
+   "text": "Il turn: un altro cuore. Sul tavolo sono quattro, e tu in mano hai l'asso di cuori. A Texas sarebbe colore. Qui no: dalla mano ne servono due.",
+   "seed": 45230,
+   "delivered": true,
+   "credits": 142,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.353,
+    "rate": 12.5,
+    "gap": 0.56,
+    "lufs": -18.6,
+    "tp": -2.3,
+    "f0": 207,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o24_m",
+   "text": "Il tuo asso da solo non conta: ti resta il tris di donne. Hanno passato tutti e due. Passa anche tu: premi Check.",
+   "seed": 45240,
+   "delivered": true,
+   "credits": 113,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.477,
+    "rate": 15.1,
+    "gap": 0.45,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o25_m",
+   "text": "Il river, l'ultima carta: un re. A te non cambia niente.",
+   "seed": 45250,
+   "delivered": true,
+   "credits": 56,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.926,
+    "rate": 11.4,
+    "gap": 0.56,
+    "lufs": -18.4,
+    "tp": -2.5,
+    "f0": 207,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o26_m",
+   "text": "Il Professionista ha puntato sessanta, lo Squalo ha lasciato. Hai un tris di donne: sessanta fiches le vale. Premi Call.",
+   "seed": 45260,
+   "delivered": true,
+   "credits": 120,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.084,
+    "rate": 14.8,
+    "gap": 0.41,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 222,
+    "f0_spread_st": 11.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o26_r1",
+   "text": "Sessanta fiches per vedere le carte, e il tuo tris le vale. Premi Call.",
+   "seed": 45261,
+   "delivered": true,
+   "credits": 71,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.674,
+    "rate": 15.2,
+    "gap": 0.46,
+    "lufs": -18.9,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o27_m",
+   "text": "Lo showdown: si scoprono le carte. Il Professionista aveva due coppie, re e nove. Il tuo tris le batte: due donne dalla mano, una dal tavolo.",
+   "seed": 45270,
+   "delivered": true,
+   "credits": 141,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.786,
+    "rate": 13.1,
+    "gap": 0.56,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o28_m",
+   "text": "Il piatto è tuo. Trova le tue fiches.",
+   "seed": 45280,
+   "delivered": true,
+   "credits": 37,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.532,
+    "rate": 14.6,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 261,
+    "f0_spread_st": 15.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o29_m",
+   "text": "Duemilacentoquaranta. Eri partito da duemila.",
+   "seed": 45290,
+   "delivered": true,
+   "credits": 45,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.407,
+    "rate": 13.2,
+    "gap": 0.5,
+    "lufs": -18.4,
+    "tp": -3.2,
+    "f0": 240,
+    "f0_spread_st": 10.3
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o30_m",
+   "text": "Seconda mano. I bui girano: stavolta il big blind tocca a te, quaranta fiches prima di vedere le carte.",
+   "seed": 45300,
+   "delivered": true,
+   "credits": 103,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.532,
+    "rate": 13.7,
+    "gap": 0.6,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 207,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o31_m",
+   "text": "Asso e re di picche: con tre picche sul tavolo, il colore più alto sarebbe tuo. Il tuo buio è già nel piatto e nessuno ha rilanciato: restare è gratis. Premi Check.",
+   "seed": 45310,
+   "delivered": true,
+   "credits": 164,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 11.73,
+    "rate": 14.0,
+    "gap": 0.5,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o32_m",
+   "text": "Tre picche sul tavolo, e tu ne hai due con l'asso: colore all'asso. Due dalla mano, tre dal tavolo. Per ora nessuno può batterti.",
+   "seed": 45320,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.349,
+    "rate": 13.8,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o33_m",
+   "text": "Lo Squalo ha passato. Con la mano più forte non si aspetta: si punta, e chi vuole restare paga. Premi Raise.",
+   "seed": 45330,
+   "delivered": true,
+   "credits": 108,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.933,
+    "rate": 13.6,
+    "gap": 0.51,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o33_r1",
+   "text": "Con il colore all'asso si punta. Premi Raise.",
+   "seed": 45331,
+   "delivered": true,
+   "credits": 45,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.439,
+    "rate": 13.1,
+    "gap": 0.42,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 261,
+    "f0_spread_st": 13.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o33_r2",
+   "text": "Raise è l'ultimo dei tre pulsanti, subito sopra le tue carte. Dalle tue carte, scorri una volta verso sinistra.",
+   "seed": 45332,
+   "delivered": true,
+   "credits": 111,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.854,
+    "rate": 14.1,
+    "gap": 0.56,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o34_m",
+   "text": "Si è aperto il riquadro del rilancio. Sei sulla cifra: quaranta fiches, il minimo. Prima c'è meno, dopo c'è più.",
+   "seed": 45340,
+   "delivered": true,
+   "credits": 112,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.813,
+    "rate": 14.3,
+    "gap": 0.48,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o35_m",
+   "text": "Qui c'è la regola del tavolo. Scorri verso destra: dopo più c'è il pulsante Piatto, e dopo ancora la riga del tetto. Trovala.",
+   "seed": 45350,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.119,
+    "rate": 13.7,
+    "gap": 0.46,
+    "lufs": -18.4,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o35_r1",
+   "text": "Cerca la riga del tetto: è nel riquadro, dopo il pulsante Piatto.",
+   "seed": 45351,
+   "delivered": true,
+   "credits": 65,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.463,
+    "rate": 14.6,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o35_r2",
+   "text": "La riga del tetto è sotto la cifra, al centro del riquadro. Dalla cifra, scorri tre volte verso destra: più, Piatto, il tetto.",
+   "seed": 45352,
+   "delivered": true,
+   "credits": 126,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.215,
+    "rate": 12.3,
+    "gap": 0.48,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o36_m",
+   "text": "Centosessanta: quanto c'è nel piatto adesso. Più di così non puoi puntare, nemmeno con duemila fiches davanti. È il Pot Limit.",
+   "seed": 45360,
+   "delivered": true,
+   "credits": 126,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.815,
+    "rate": 14.3,
+    "gap": 0.5,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o37_m",
+   "text": "Torna indietro di uno: il pulsante Piatto porta la cifra al tetto in un colpo solo. Premilo.",
+   "seed": 45370,
+   "delivered": true,
+   "credits": 92,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.037,
+    "rate": 15.2,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o37_r1",
+   "text": "Porta la cifra al tetto: premi il pulsante Piatto.",
+   "seed": 45371,
+   "delivered": true,
+   "credits": 50,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 3.464,
+    "rate": 14.4,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 250,
+    "f0_spread_st": 13.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o37_r2",
+   "text": "Il pulsante Piatto è a destra di più, l'ultimo sulla riga della cifra. Dalla riga del tetto, scorri una volta verso sinistra.",
+   "seed": 45372,
+   "delivered": true,
+   "credits": 125,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 8.57,
+    "rate": 14.6,
+    "gap": 0.53,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o38_m",
+   "text": "Centosessanta. Ora conferma: è l'ultimo pulsante del riquadro, in basso a destra.",
+   "seed": 45380,
+   "delivered": true,
+   "credits": 81,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.917,
+    "rate": 13.7,
+    "gap": 0.51,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o38_r1",
+   "text": "La cifra è giusta. Premi conferma.",
+   "seed": 45381,
+   "delivered": true,
+   "credits": 34,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.471,
+    "rate": 13.8,
+    "gap": 0.38,
+    "lufs": -19.0,
+    "tp": -2.3,
+    "f0": 222,
+    "f0_spread_st": 15.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o38_r2",
+   "text": "Conferma è l'ultimo pulsante del riquadro, dopo Annulla. Al tetto VoiceOver la legge così: tetto pot limit, centosessanta fiches.",
+   "seed": 45382,
+   "delivered": true,
+   "credits": 129,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 9.489,
+    "rate": 13.6,
+    "gap": 0.59,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 231,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o39_m",
+   "text": "Il riquadro si è chiuso e sei di nuovo sulle tue carte. Succede ogni volta.",
+   "seed": 45390,
+   "delivered": true,
+   "credits": 75,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.088,
+    "rate": 14.7,
+    "gap": 0.39,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o40_m",
+   "text": "Hanno lasciato tutti e tre. Il piatto è tuo senza scoprire le carte: anche così si vince.",
+   "seed": 45400,
+   "delivered": true,
+   "credits": 89,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.806,
+    "rate": 15.3,
+    "gap": 0.45,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 13.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o41_m",
+   "text": "Terza mano, l'ultima. Stavolta hai lo small blind: venti fiches.",
+   "seed": 45410,
+   "delivered": true,
+   "credits": 64,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 4.982,
+    "rate": 12.8,
+    "gap": 0.46,
+    "lufs": -18.5,
+    "tp": -2.9,
+    "f0": 231,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o42_m",
+   "text": "Re, otto, cinque e due, di quattro semi: carte che non stanno insieme. E lo Squalo ha rilanciato quanto il piatto: restare costa altre centoventi fiches. Premi Fold.",
+   "seed": 45420,
+   "delivered": true,
+   "credits": 165,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 12.033,
+    "rate": 13.7,
+    "gap": 0.55,
+    "lufs": -18.7,
+    "tp": -2.3,
+    "f0": 240,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o42_r1",
+   "text": "Con quattro carte così non si paga per vedere. Lascia la mano: premi Fold.",
+   "seed": 45421,
+   "delivered": true,
+   "credits": 74,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.528,
+    "rate": 13.4,
+    "gap": 0.42,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 12.0
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o42_r2",
+   "text": "Fold è il secondo dei tre pulsanti, subito a destra di Call. Dalle tue carte, scorri due volte verso sinistra.",
+   "seed": 45422,
+   "delivered": true,
+   "credits": 110,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.97,
+    "rate": 13.8,
+    "gap": 0.54,
+    "lufs": -18.7,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 13.4
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o43_m",
+   "text": "Ha vinto lo Squalo, e a te è costato solo il buio. A Omaha le mani da lasciare sono più di quelle da giocare.",
+   "seed": 45430,
+   "delivered": true,
+   "credits": 109,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.794,
+    "rate": 14.0,
+    "gap": 0.65,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 207,
+    "f0_spread_st": 10.7
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o44_m",
+   "text": "Hai visto quello che serve: due carte dalla mano, tre dal tavolo, e mai più del piatto.",
+   "seed": 45440,
+   "delivered": true,
+   "credits": 87,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 5.822,
+    "rate": 14.9,
+    "gap": 0.35,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o45_m",
+   "text": "Le regole di ogni gioco, con tutte le combinazioni, le trovi quando vuoi nella sezione Regole della schermata iniziale.",
+   "seed": 45450,
+   "delivered": true,
+   "credits": 119,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 7.437,
+    "rate": 16.0,
+    "gap": 0.31,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o46_m",
+   "text": "Qui le fiches erano della casa: i tuoi gettoni sono quelli di prima. Quando sei pronto, trova Lascia il tavolo e premilo. Al tavolo vero non faccio sconti.",
+   "seed": 45460,
+   "delivered": true,
+   "credits": 155,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 10.133,
+    "rate": 15.3,
+    "gap": 0.43,
+    "lufs": -18.6,
+    "tp": -2.4,
+    "f0": 214,
+    "f0_spread_st": 12.9
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o46_r1",
+   "text": "Per uscire, premi Lascia il tavolo.",
+   "seed": 45461,
+   "delivered": true,
+   "credits": 35,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 2.689,
+    "rate": 13.0,
+    "gap": 0.24,
+    "lufs": -18.8,
+    "tp": -2.4,
+    "f0": 222,
+    "f0_spread_st": 11.1
+   },
+   "warnings": []
+  },
+  {
+   "file": "tut_sky_omaha_o46_r2",
+   "text": "Lascia il tavolo è nell'angolo in alto a sinistra. Scorrendo verso destra viene subito prima del Ragazzo.",
+   "seed": 45462,
+   "delivered": true,
+   "credits": 105,
+   "takes": 1,
+   "rejected": [],
+   "measures": {
+    "duration": 6.538,
+    "rate": 16.1,
+    "gap": 0.47,
+    "lufs": -18.5,
+    "tp": -2.4,
+    "f0": 240,
+    "f0_spread_st": 11.5
+   },
+   "warnings": []
+  }
+ ]
+}
