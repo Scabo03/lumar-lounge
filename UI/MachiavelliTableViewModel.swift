@@ -702,6 +702,9 @@ public final class MachiavelliTableViewModel: ObservableObject {
         let tableGroups = ws.tableEntries.map { group in
             group.map { MachiavelliChainCard(index: $0.index, card: $0.card, isHand: false) }
         }
+        // The box is a screen the PLAYER asked for, like the raise box of the poker tables:
+        // said so in the trace, so that the landing it causes is known to be theirs.
+        diag("ui.suspend", ["kind": "piazzaBox"])
         box = MachiavelliBoxState(handCards: handCards, tableGroups: tableGroups, selected: [])
         playUI(SoundCatalog.uiBoxOpen)
         if let tutorial {

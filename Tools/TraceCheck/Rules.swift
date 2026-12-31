@@ -249,7 +249,12 @@ public enum TraceRules {
 
     /// The `ui.suspend` kinds during which the PLAYER holds the initiative: the app
     /// is waiting for a decision, so silence there is not a stall.
-    static let humanSuspensions: Set<String> = ["turn", "bet.open", "drawBox", "raiseBox", "betSlip", "tutorial"]
+    static let humanSuspensions: Set<String> = ["turn", "bet.open", "drawBox", "raiseBox", "piazzaBox", "betSlip", "tutorial"]
+
+    /// The boxes the PLAYER opens with a press of their own — the raise box of the poker
+    /// tables, the box of Piazza at the Machiavelli. The landing such a box causes is theirs:
+    /// they chose to move on, whatever was being said (D-160 for the second).
+    static let boxesThePlayerOpens: Set<String> = ["raiseBox", "piazzaBox"]
 
     public static func check(_ trace: Trace, expectations: Expectations? = nil) -> Verdict {
         let label = BenchLabel(trace.label)
@@ -503,12 +508,12 @@ public enum TraceRules {
     static func focusNeverCutsHighLine(_ ledger: LineLedger, _ records: [TraceRecord]) -> [Finding] {
         var out: [Finding] = []
         for record in records where record.kind == "focus.screenChanged" {
-            // A screen the PLAYER asked for (navigating, or opening the raise box)
-            // may interrupt: they chose to move on. Only an interruption the app
+            // A screen the PLAYER asked for (navigating, or opening the raise box or the
+            // box of Piazza) may interrupt: they chose to move on. Only an interruption the app
             // caused on its own is a defect.
             let playerCaused = records.contains {
                 abs($0.t - record.t) <= 0.5 &&
-                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && $0.string("kind") == "raiseBox"))
+                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && boxesThePlayerOpens.contains($0.string("kind") ?? "")))
             }
             guard !playerCaused else { continue }
             for span in ledger.spokenSpans where span.priority == "high" {
@@ -542,7 +547,7 @@ public enum TraceRules {
             guard cut, let arrival = arrivals.first(where: { abs($0.t - record.t) <= 0.2 }) else { return nil }
             let playerCaused = records.contains {
                 $0.t <= arrival.t && arrival.t - $0.t <= 1.8 &&
-                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && $0.string("kind") == "raiseBox"))
+                ($0.kind == "nav.screen" || ($0.kind == "ui.suspend" && boxesThePlayerOpens.contains($0.string("kind") ?? "")))
             }
             guard !playerCaused else { return nil }
             let priority = (record.string("prio") ?? "?").uppercased()

@@ -476,6 +476,25 @@ final class TraceRulesTests: XCTestCase {
         XCTAssertTrue(failures(s, .focusNeverCutsHighLine).isEmpty)
     }
 
+    /// The box of Piazza is opened by the player, like the raise box: in a tutorial with no
+    /// clips the keeper's "press Piazza" is a line, and pressing Piazza during it is the very
+    /// thing it asks for (D-160).
+    func testTheBoxOfPiazzaIsAScreenThePlayerAskedFor() {
+        var s = Script(label: "run|tutorialmachiavelli|lesson|vo=0|mode=1")
+        s.enqueue(10.0, "Per calare, premi Piazza."); s.start(10.0, "Per calare, premi Piazza.")
+        s.suspend(11.0, "piazzaBox")
+        s.add(11.02, "focus.screenChanged")
+        s.end(12.8, "Per calare, premi Piazza.", dur: 2.8)
+        XCTAssertTrue(failures(s, .focusNeverCutsHighLine).isEmpty)
+        // …and a box the APP opens by itself still may not: the exchange box of the Draw.
+        var own = Script(label: "run|draw|session|vo=0|mode=1")
+        own.enqueue(10.0, "Fase di scambio."); own.start(10.0, "Fase di scambio.")
+        own.suspend(11.0, "drawBox")
+        own.add(11.02, "focus.screenChanged")
+        own.end(12.8, "Fase di scambio.", dur: 2.8)
+        XCTAssertEqual(failures(own, .focusNeverCutsHighLine).count, 1)
+    }
+
     func testAScreenChangedAfterTheLineIsFine() {
         var s = Script()
         s.spoken(10.0, "Il banco: 19. Perdi 20.", dur: 2.8)
@@ -768,6 +787,13 @@ final class TraceRulesTests: XCTestCase {
         opened.add(40.87, "focus.landed", ["text": .string("Reis, 60 fiches"), "ours": .bool(true)])
         opened.add(40.88, "q.retry", ["text": .string("A te la parola."), "prio": .string("high"), "airtime": .number(0.88)])
         XCTAssertTrue(failures(opened, .landingNeverCutsALine).isEmpty)
+
+        var piazza = Script(label: "run|machiavelli|session|vo=1|mode=0")
+        piazza.enqueue(40.0, "A te la mossa."); piazza.start(40.0, "A te la mossa.")
+        piazza.suspend(40.1, "piazzaBox"); piazza.add(40.1, "focus.screenChanged")
+        piazza.add(40.87, "focus.landed", ["text": .string("Nessuna carta selezionata"), "ours": .bool(true)])
+        piazza.add(40.88, "q.retry", ["text": .string("A te la mossa."), "prio": .string("high"), "airtime": .number(0.88)])
+        XCTAssertTrue(failures(piazza, .landingNeverCutsALine).isEmpty)
     }
 
     /// A trace from before D-122 has no arrivals in it: the rule cannot judge it and says so

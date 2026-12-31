@@ -15,7 +15,8 @@ le voci nuove dei loro casinò. Decisioni da [D-152](../../decisions/D-152.md) a
 | 3 | Copioni di Omaha, Stud, Machiavelli | **Fatti** (D-156, D-158, D-159, D-160) |
 | 4 | I tre tutorial nell'app, con il ripiego di sintesi | **Fatti**, giocati dal banco con VoiceOver |
 | 5 | Voci delle frasi e annunci del tavolo | **Non cominciata**: serve il via dell'utente sui campioni (D-155) |
-| — | `test-full`, build su TestFlight | Dopo la parte 5 |
+| — | `test-full` | **Fatto sul codice finito, prima dell'audio**: un solo rosso, corretto (§3) |
+| — | Build su TestFlight | Dopo la parte 5 |
 
 ## 2. Che cosa c'è di nuovo nell'app
 
@@ -45,7 +46,7 @@ del tavolo dello Skypool e del ClockTower, che hanno ancora la voce di prima, in
 | Banco `tutorialstud`, iOS 27.2, VoiceOver | **verde**: 836 s, traccia PASS; 115 righe promesse, perse 0; 5 ripubblicazioni |
 | Banco `tutorialmachiavelli`, iOS 27.2, VoiceOver | lezione giocata fino in fondo (819 s, test verde). Il giudice aveva segnalato una regola: era la finestra della regola, corretta (vedi §6); **la stessa traccia, rigiudicata, passa**: 106 righe promesse, perse 0 |
 | Banco `rules`, iOS 27.2, VoiceOver | **verde** dopo la fusione in `main`: 599 s, due tracce su due; prima, due giri verdi sul ramo ([prove](regole-prove.md)) |
-| `scripts/test-full.sh` | da fare, dopo la parte 5 |
+| `scripts/test-full.sh`, 31 dicembre, sul codice finito e prima dell'audio (164 minuti) | unitari 1085 e 1082 verdi, tre misure di tempo verdi, strutturali 38 su 38 sui due sistemi, banco **92 test su 92**; tracce 80 su 81. **Un rosso**: `tutorialmachiavelli` su iOS 18, per una dichiarazione che mancava nella traccia (§6). Corretta, e il Machiavelli rigiocato sui due sistemi |
 
 Al Machiavelli le ripubblicazioni sono 30 e la latenza media di una riga promessa è di tre secondi
 (massimo 24): sono quasi tutte le **ragioni dei pulsanti oscurati**, che il banco preme apposta
@@ -76,6 +77,20 @@ nell'app — ognuna con il file e la funzione che la provano: [regole-scostament
 Le pagine dicono sempre la regola dell'app.
 
 ## 6. Ciò che dal codice non risulterebbe
+
+- **Il riquadro di Piazza non era dichiarato nella traccia come schermata chiesta dal giocatore.** Il
+  riquadro del rilancio dei poker lo è (`ui.suspend` di tipo `raiseBox`), e il giudice sa che
+  l'atterraggio che provoca è del giocatore. Al Machiavelli non serviva: al tavolo vero nessuna riga
+  promessa è in corso quando si preme Piazza. Nel tutorial senza clip sì: «…premi Piazza» è una
+  riga, e premere Piazza mentre viene detta è ciò che chiede. Su iOS 18, dove il banco non ha
+  VoiceOver e preme subito, il giudice vedeva sei atterraggi dentro una riga promessa. Ora il
+  riquadro si dichiara (`piazzaBox`) e le due regole sugli atterraggi lo riconoscono, con i loro test.
+- **Senza clip una frase del custode non si può ritirare.** Una clip sfuma quando il giocatore fa la
+  mossa giusta; una riga già consegnata a VoiceOver no. Un giocatore molto veloce, in inglese (dove
+  tutte le frasi sono sintesi) o finché le clip non ci sono, può sentire un'istruzione che ha già
+  eseguito. Su iOS 18 senza VoiceOver il giudice lo riporta come avviso (`events-wait-for-the-ear`:
+  una volta al Machiavelli, sei allo Stud); con VoiceOver acceso, su iOS 27, nessun avviso. È un
+  limite del ripiego di sintesi di tutti e sei i tutorial, non toccato in questa sessione.
 
 - **La regola del giudice sulla carta pescata aveva una finestra sbagliata.** Considerava «stesso
   turno» tutto ciò che accade da una pescata alla successiva: se il giocatore cala e passa, le mosse
