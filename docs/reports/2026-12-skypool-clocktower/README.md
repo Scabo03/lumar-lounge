@@ -46,7 +46,8 @@ del tavolo dello Skypool e del ClockTower, che hanno ancora la voce di prima, in
 | Banco `tutorialstud`, iOS 27.2, VoiceOver | **verde**: 836 s, traccia PASS; 115 righe promesse, perse 0; 5 ripubblicazioni |
 | Banco `tutorialmachiavelli`, iOS 27.2, VoiceOver | lezione giocata fino in fondo (819 s, test verde). Il giudice aveva segnalato una regola: era la finestra della regola, corretta (vedi §6); **la stessa traccia, rigiudicata, passa**: 106 righe promesse, perse 0 |
 | Banco `rules`, iOS 27.2, VoiceOver | **verde** dopo la fusione in `main`: 599 s, due tracce su due; prima, due giri verdi sul ramo ([prove](regole-prove.md)) |
-| `scripts/test-full.sh`, 31 dicembre, sul codice finito e prima dell'audio (164 minuti) | unitari 1085 e 1082 verdi, tre misure di tempo verdi, strutturali 38 su 38 sui due sistemi, banco **92 test su 92**; tracce 80 su 81. **Un rosso**: `tutorialmachiavelli` su iOS 18, per una dichiarazione che mancava nella traccia (§6). Corretta, e il Machiavelli rigiocato sui due sistemi |
+| `scripts/test-full.sh`, 31 dicembre, sul codice finito e prima dell'audio (164 minuti) | unitari 1085 e 1082 verdi, tre misure di tempo verdi, strutturali 38 su 38 sui due sistemi, banco **92 test su 92**; tracce 80 su 81. **Un rosso**: `tutorialmachiavelli` su iOS 18, per una dichiarazione che mancava nella traccia (§6). Corretta |
+| Banco `machiavelli` e `tutorialmachiavelli` dopo la correzione, iOS 18.6 e iOS 27.2 | **verde**: 3 test su 3 su ognuno dei due sistemi, tracce 6 su 6; un avviso su iOS 18 (§6) |
 
 Al Machiavelli le ripubblicazioni sono 30 e la latenza media di una riga promessa è di tre secondi
 (massimo 24): sono quasi tutte le **ragioni dei pulsanti oscurati**, che il banco preme apposta
